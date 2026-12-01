@@ -43,9 +43,9 @@
 - [x] `LMS-021` — Actionable overdue/unpaid report (`LMS-021-overdue-unpaid-report.html` / `.png`)
 - [x] `LMS-014` — Loan renewal (`LMS-014-loan-renewal.html` / `.png`)
 - [x] `LMS-016` — Lost-copy petition & 2x valuation (`LMS-016-lost-copy-petition.html` / `.png`)
-- [ ] `LMS-018` — Public guest catalog (`LMS-018-public-guest-catalog.html` / `.png`)
-- [ ] `LMS-019` — CSV export (`LMS-019-csv-export.html` / `.png`)
-- [ ] `LMS-020` — Open Library ISBN lookup (`LMS-020-isbn-lookup.html` / `.png`)
+- [x] `LMS-018` — Public guest catalog (`LMS-018-public-guest-catalog.html` / `.png`)
+- [x] `LMS-019` — CSV export (`LMS-019-csv-export.html` / `.png`)
+- [x] `LMS-020` — Open Library ISBN lookup (`LMS-020-isbn-lookup.html` / `.png`)
 
 ## 6. Guide, Verification & Process Records
 - [ ] Author `docs/03-design/ui/UI_GUIDE.md` and update `docs/03-design/ui/README.md`

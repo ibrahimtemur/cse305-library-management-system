@@ -37,3 +37,6 @@
 | 17 | Sprint 3 (stretch) | `LMS-021` | Actionable Overdue & Unpaid Report (`015b`) | `projects/4814545891036590926/screens/90df1e4a19e5414e93aaf27011ac0c2e` | `sprint-3/LMS-021-overdue-unpaid-report.{html,png}` |
 | 18 | Sprint 3 (stretch) | `LMS-014` | Loan Renewal with Reserved Guard | `projects/4814545891036590926/screens/54ab8ea2b48f4ba5aabaa62c17b1ee73` | `sprint-3/LMS-014-loan-renewal.{html,png}` |
 | 19 | Sprint 3 (stretch) | `LMS-016` | Lost-Copy Petition & 2x Valuation | `projects/4814545891036590926/screens/82ed55728a2f4c94b0e1f9aa18577b4c` | `sprint-3/LMS-016-lost-copy-petition.{html,png}` |
+| 20 | Sprint 3 (stretch) | `LMS-018` | Public Guest Catalog Portal | `projects/4814545891036590926/screens/f69c733e4e0f446f9e75c16c1dab38d0` | `sprint-3/LMS-018-public-guest-catalog.{html,png}` |
+| 21 | Sprint 3 (stretch) | `LMS-019` | CSV Export of Overdue & Inventory | `projects/4814545891036590926/screens/b4586db880f24b78b13bed1a56f81814` | `sprint-3/LMS-019-csv-export.{html,png}` |
+| 22 | Sprint 3 (stretch) | `LMS-020` | Open Library ISBN Lookup Helper | `projects/4814545891036590926/screens/c3c1b2c27df44f8eabcc4578022fb592` | `sprint-3/LMS-020-isbn-lookup.{html,png}` |

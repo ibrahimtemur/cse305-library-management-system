@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Stitch MCP exported UI prototype for LMS-019 CSV export screen.
+-->
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"primary-fixed-dim":"#adc8f5","secondary":"#006a63","on-primary":"#ffffff","tertiary":"#341f00","inverse-primary":"#adc8f5","surface-dim":"#cbdbf5","on-surface":"#0b1c30","inverse-on-surface":"#eaf1ff","error":"#ba1a1a","on-secondary-fixed-variant":"#00504a","on-primary-fixed":"#001c3b","tertiary-fixed":"#ffddb2","on-tertiary-fixed":"#291800","secondary-fixed":"#9cf2e8","surface-container-lowest":"#ffffff","primary-container":"#1e3a5f","on-secondary-fixed":"#00201d","primary-fixed":"#d5e3ff","on-tertiary-fixed-variant":"#60410c","surface-container-low":"#eff4ff","on-background":"#0b1c30","tertiary-container":"#503300","surface-tint":"#455f87","on-primary-fixed-variant":"#2d486d","secondary-fixed-dim":"#80d5cb","inverse-surface":"#213145","error-container":"#ffdad6","surface-container-high":"#dce9ff","on-surface-variant":"#43474e","background":"#f8f9ff","on-error-container":"#93000a","on-secondary":"#ffffff","tertiary-fixed-dim":"#edbf7f","surface-bright":"#f8f9ff","primary":"#022448","surface-variant":"#d3e4fe","on-tertiary":"#ffffff","on-secondary-container":"#006f67","secondary-container":"#99efe5","outline":"#74777f","surface-container-highest":"#d3e4fe","surface":"#f8f9ff","on-tertiary-container":"#c69b5f","surface-container":"#e5eeff","on-primary-container":"#8aa4cf","on-error":"#ffffff","outline-variant":"#c4c6cf"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["Inter"],"display":["Inter"],"body":["Inter"],"label":["Inter"]},"fontSize":{}}}}</script></head><body class="bg-surface font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-60 bg-primary-container z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 min-h-0"><div class="h-16 flex items-center gap-3 px-5 border-b border-white/10"><div class="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-secondary text-[20px]">local_library</span></div><div class="flex flex-col overflow-hidden"><span class="font-headline font-bold text-sm tracking-tight text-on-primary leading-tight truncate">ADU LMS</span><span class="text-[11px] font-label text-on-primary-container uppercase tracking-wider truncate">Library System</span></div></div><div class="p-3 text-[11px] font-label font-bold uppercase tracking-wider text-on-primary-container/80 px-4 pt-4">Circulation Desk</div><nav class="flex-1 px-3 space-y-1 overflow-y-auto" data-active-classes="bg-white/15 text-on-primary font-semibold shadow-inner"><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container hover:bg-white/10 hover:text-on-primary transition-all duration-150" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">space_dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container hover:bg-white/10 hover:text-on-primary transition-all duration-150" data-path="catalog" href="#"><span class="material-symbols-outlined text-[20px]">menu_book</span><span>Catalog</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container hover:bg-white/10 hover:text-on-primary transition-all duration-150" data-path="desk-checkout" href="#"><span class="material-symbols-outlined text-[20px]">output</span><span>Desk Checkout</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container hover:bg-white/10 hover:text-on-primary transition-all duration-150" data-path="desk-return" href="#"><span class="material-symbols-outlined text-[20px]">input</span><span>Desk Return</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container hover:bg-white/10 hover:text-on-primary transition-all duration-150" data-path="members" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span>Members</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container hover:bg-white/10 hover:text-on-primary transition-all duration-150" data-path="reservations" href="#"><span class="material-symbols-outlined text-[20px]">event_available</span><span>Reservations</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container hover:bg-white/10 hover:text-on-primary transition-all duration-150" data-path="fines-and-overdue" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Fines &amp; Overdue</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-on-primary-container hover:bg-white/10 hover:text-on-primary transition-all duration-150" data-path="reports" href="#"><span class="material-symbols-outlined text-[20px]">assessment</span><span>Reports</span></a></nav></div><div class="p-4 border-t border-white/10"><div class="flex items-center justify-between px-3 py-2 rounded-lg bg-black/20 text-on-primary text-[11px] font-label font-medium"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span><span>Online Demo</span></div><span class="text-on-primary-container text-[10px]">v2.4</span></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"><div class="flex items-center gap-2 text-sm text-on-surface-variant font-body"><span class="hover:text-on-surface transition-colors cursor-pointer">Circulation</span><span class="text-outline-variant">/</span><span class="hover:text-on-surface transition-colors cursor-pointer">Fines &amp; Overdue</span><span class="text-outline-variant">/</span><span class="text-on-surface font-semibold">Fine Settlement (LMS-011)</span></div><div class="flex items-center gap-4"><div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-xs font-label text-on-surface font-medium"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-mono">syn-lib-0001</span><span class="text-on-surface-variant font-normal">(Enginiz Yıldırım)</span></div><button class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span></button><a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-label font-medium text-error hover:bg-error-container/40 transition-colors" data-path="login" href="#"><span class="material-symbols-outlined text-[16px]">logout</span><span>Logout</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full p-8 space-y-8 bg-[#F8FAFC]">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-col space-y-1">
+<h1 class="text-2xl font-bold tracking-tight text-[#0F172A]">CSV Report Exports (LMS-019)</h1>
+<p class="text-sm text-[#475569]">Generate and download comma-separated values for circulation audits, collection mapping, and external accounting.</p>
+</div>
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0FDFA] border border-[#0F766E]/20 text-[#0F766E] text-xs font-semibold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>UTF-8 Encoding (with BOM) — Turkish chars preserved</span>
+</div>
+</div>
+<!-- Main Grid: Two Side-by-Side Export Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Card 1: Overdue Loans & Unpaid Fines CSV -->
+<div class="bg-white rounded-xl p-6 shadow-sm flex flex-col justify-between space-y-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-[#0F766E]/5 rounded-bl-full pointer-events-none"></div>
+<div class="flex flex-col space-y-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-[#FEF3C7] text-[#D97706] flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+</div>
+<div>
+<h2 class="text-lg font-semibold text-[#0F172A]">Overdue Loans &amp; Unpaid Fines</h2>
+<span class="text-xs text-[#64748B] font-mono">EXPORT-TYPE: FINES_OVERDUE_V2</span>
+</div>
+</div>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold uppercase bg-[#FEE2E2] text-[#991B1B]">
+            Active Audit
+          </span>
+</div>
+<div class="p-3.5 rounded-lg bg-[#F8FAFC] flex items-center justify-between text-sm">
+<div class="flex items-center gap-2 text-[#475569]">
+<span class="material-symbols-outlined text-[18px] text-[#D97706]">warning</span>
+<span>15 Overdue Active Loans • 26 Unpaid Fines</span>
+</div>
+<span class="font-bold text-[#0F172A] font-mono">187.50 TRY</span>
+</div>
+<div class="space-y-3">
+<label class="block text-xs font-semibold text-[#475569] uppercase tracking-wider">Filter Options</label>
+<div class="relative">
+<select class="w-full h-10 px-3 rounded-lg bg-[#F8FAFC] text-[#0F172A] text-sm appearance-none outline-none focus:ring-2 focus:ring-[#0F766E]/30 transition-all cursor-pointer">
+<option>All Unpaid &amp; Overdue (Combined Log)</option>
+<option>Active Overdue Only (No Fine Assessment)</option>
+<option>Unpaid Fines Only (Settlement Pending)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-[#64748B] pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<div class="space-y-2">
+<span class="block text-xs font-semibold text-[#475569] uppercase tracking-wider">Included Columns Preview</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-1 rounded bg-[#F1F5F9] text-[#334155] font-mono text-[11px]">loanId</span>
+<span class="px-2 py-1 rounded bg-[#F1F5F9] text-[#334155] font-mono text-[11px]">memberId</span>
+<span class="px-2 py-1 rounded bg-[#F1F5F9] text-[#334155] font-mono text-[11px]">memberName</span>
+<span class="px-2 py-1 rounded bg-[#F1F5F9] text-[#334155] font-mono text-[11px]">copyBarcode</span>
+<span class="px-2 py-1 rounded bg-[#F1F5F9] text-[#334155] font-mono text-[11px]">bookTitle</span>
+<span class="px-2 py-1 rounded bg-[#F1F5F9] text-[#334155] font-mono text-[11px]">dueDate</span>
+<span class="px-2 py-1 rounded bg-[#F1F5F9] text-[#334155] font-mono text-[11px]">overdueDays</span>
+<span class="px-2 py-1 rounded bg-[#F1F5F9] text-[#334155] font-mono text-[11px]">fineAmountTRY</span>
+<span class="px-2 py-1 rounded bg-[#F1F5F9] text-[#334155] font-mono text-[11px]">status</span>
+</div>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full h-11 rounded-lg bg-[#0F766E] hover:bg-[#0D615B] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer" onclick="triggerDownload('Overdue_Fines_Report_2023_10_24.csv')">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download Overdue Report (.csv)</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Full Copy Inventory CSV -->
+<div class="bg-white rounded-xl p-6 shadow-sm flex flex-col justify-between space-y-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-[#1E3A5F]/5 rounded-bl-full pointer-events-none"></div>
+<div class="flex flex-col space-y-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#1E3A5F] flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+</div>
+<div>
+<h2 class="text-lg font-semibold text-[#0F172A]">Full Copy Inventory</h2>
+<span class="text-xs text-[#64748B] font-mono">EXPORT-TYPE: INVENTORY_MASTER_V4</span>
+</div>
+</div>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold uppercase bg-[#DCFCE7] text-[#166534]">
+            Complete Catalog
+          </span>
+</div>
+<div class="p-3.5 rounded-lg bg-[#F8FAFC] flex items-center justify-between text-sm">
+<div class="flex items-center gap-2 text-[#475569]">
+<span class="material-symbols-outlined text-[18px] text-[#1E3A5F]">menu_book</span>
+<span>Total Titles &amp; Physical Holdings</span>
+</div>
+<span class="font-bold text-[#0F172A] font-mono">782 Titles • 1,706 Copies</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="space-y-1.5">
+<label class="block text-xs font-semibold text-[#475569] uppercase tracking-wider">Copy Status</label>
+<div class="relative">
+<select class="w-full h-10 px-3 rounded-lg bg-[#F8FAFC] text-[#0F172A] text-sm appearance-none outline-none focus:ring-2 focus:ring-[#1E3A5F]/35 transition-all cursor-pointer">
+<option>All Statuses</option>
+<option>AVAILABLE</option>
+<option>LOANED</option>
+<option>MAINTENANCE</option>
+<option>LOST</option>
+<option>RESERVED</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-[#64748B] pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="block text-xs font-semibold text-[#475569] uppercase tracking-wider">Category</label>
+<div class="relative">
+<select class="w-full h-10 px-3 rounded-lg bg-[#F8FAFC] text-[#0F172A] text-sm appearance-none outline-none focus:ring-2 focus:ring-[#1E3A5F]/35 transition-all cursor-pointer">
+<option>All Categories</option>
+<option>Engineering &amp; CS</option>
+<option>Architecture</option>
+<option>Business Admin</option>
+<option>Law &amp; Humanities</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-[#64748B] pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<span class="block text-xs font-semibold text-[#475569] uppercase tracking-wider">Included Columns Preview</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-1 rounded bg-[#F1F5F9] text-[#334155] font-mono text-[11px]">copyBarcode</span>
+<span class="px-2 py-1 rounded bg-[#F1F5F9] text-[#334155] font-mono text-[11px]">isbn13</span>
+<span class="px-2 py-1 rounded bg-[#F1F5F9] text-[#334155] font-mono text-[11px]">bookTitle</span>
+<span class="px-2 py-1 rounded bg-[#F1F5F9] text-[#334155] font-mono text-[11px]">category</span>
+<span class="px-2 py-1 rounded bg-[#F1F5F9] text-[#334155] font-mono text-[11px]">referenceOnly</span>
+<span class="px-2 py-1 rounded bg-[#F1F5F9] text-[#334155] font-mono text-[11px]">status</span>
+<span class="px-2 py-1 rounded bg-[#F1F5F9] text-[#334155] font-mono text-[11px]">shelfLocation</span>
+</div>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full h-11 rounded-lg bg-[#1E3A5F] hover:bg-[#162D4A] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer" onclick="triggerDownload('Full_Library_Inventory_Export.csv')">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download Inventory (.csv)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Recent Exports & System Audit -->
+<div class="bg-white rounded-xl p-6 shadow-sm flex flex-col space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-[#1E3A5F]">history</span>
+<h3 class="font-semibold text-base text-[#0F172A]">Recent Exports &amp; System Audit Trail</h3>
+</div>
+<span class="text-xs text-[#64748B]">Showing last 4 generated files on server</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead>
+<tr class="text-[12px] font-semibold text-[#64748B] uppercase tracking-wider bg-[#F8FAFC]">
+<th class="py-3 px-4 rounded-l-lg">Filename</th>
+<th class="py-3 px-4">Export Type</th>
+<th class="py-3 px-4">Timestamp</th>
+<th class="py-3 px-4">File Size</th>
+<th class="py-3 px-4">Status</th>
+<th class="py-3 px-4 rounded-r-lg text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#F1F5F9]">
+<tr class="hover:bg-[#F8FAFC]/50 transition-colors">
+<td class="py-3 px-4 font-mono font-medium text-[#0F172A]">Overdue_Fines_Report_2023_10_24.csv</td>
+<td class="py-3 px-4 text-[#475569]">Fines &amp; Overdue</td>
+<td class="py-3 px-4 text-[#475569]">2023-10-24 14:12</td>
+<td class="py-3 px-4 font-mono text-xs text-[#64748B]">24.5 KB</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase bg-[#DCFCE7] text-[#166534]">PAID / GENERATED</span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#1E3A5F] transition-colors cursor-pointer" onclick="triggerDownload('Overdue_Fines_Report_2023_10_24.csv')">
+<span class="material-symbols-outlined text-[14px]">refresh</span>
+<span>Re-download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-[#F8FAFC]/50 transition-colors">
+<td class="py-3 px-4 font-mono font-medium text-[#0F172A]">Full_Library_Inventory_Export.csv</td>
+<td class="py-3 px-4 text-[#475569]">Inventory Master</td>
+<td class="py-3 px-4 text-[#475569]">2023-10-22 09:45</td>
+<td class="py-3 px-4 font-mono text-xs text-[#64748B]">182.1 KB</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase bg-[#DCFCE7] text-[#166534]">SUCCESS</span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#1E3A5F] transition-colors cursor-pointer" onclick="triggerDownload('Full_Library_Inventory_Export.csv')">
+<span class="material-symbols-outlined text-[14px]">refresh</span>
+<span>Re-download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-[#F8FAFC]/50 transition-colors">
+<td class="py-3 px-4 font-mono font-medium text-[#0F172A]">Circulation_Audit_Q3_Summary.csv</td>
+<td class="py-3 px-4 text-[#475569]">Circulation Logs</td>
+<td class="py-3 px-4 text-[#475569]">2023-10-01 17:30</td>
+<td class="py-3 px-4 font-mono text-xs text-[#64748B]">412.8 KB</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase bg-[#DCFCE7] text-[#166534]">SUCCESS</span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#1E3A5F] transition-colors cursor-pointer" onclick="triggerDownload('Circulation_Audit_Q3_Summary.csv')">
+<span class="material-symbols-outlined text-[14px]">refresh</span>
+<span>Re-download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-[#F8FAFC]/50 transition-colors">
+<td class="py-3 px-4 font-mono font-medium text-[#0F172A]">Member_Directory_Active_IDs.csv</td>
+<td class="py-3 px-4 text-[#475569]">Members List</td>
+<td class="py-3 px-4 text-[#475569]">2023-09-15 11:20</td>
+<td class="py-3 px-4 font-mono text-xs text-[#64748B]">68.4 KB</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase bg-[#F1F5F9] text-[#334155]">ARCHIVED</span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#1E3A5F] transition-colors cursor-pointer" onclick="triggerDownload('Member_Directory_Active_IDs.csv')">
+<span class="material-symbols-outlined text-[14px]">refresh</span>
+<span>Re-download</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Simulated Toast Notification Container -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col space-y-2 pointer-events-none" id="toast-container"></div>
+<script>
+    function triggerDownload(filename) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'flex items-center gap-3 px-4 py-3 rounded-lg bg-[#0F172A] text-white shadow-lg pointer-events-auto transform translate-y-2 opacity-0 transition-all duration-300';
+      toast.innerHTML = \`
+        <span class="material-symbols-outlined text-[#0F766E] text-[20px]">check_circle</span>
+        <div class="flex flex-col">
+          <span class="text-xs font-semibold">Preparing CSV Export</span>
+          <span class="text-[11px] text-slate-300 font-mono">\${filename}</span>
+        </div>
+      \`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      }, 10);
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+  </script>
+</div></main></div></body></html>
