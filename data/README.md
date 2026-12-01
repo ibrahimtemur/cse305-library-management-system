@@ -168,7 +168,7 @@ All files are UTF-8 (no BOM), LF line endings, a JSON array of objects. Dates ar
 (`AVAILABLE` | `LOANED` | `RESERVED` | `MAINTENANCE` | `LOST`).
 Per-title copy distribution across the 782 books: `1` copy (`250` titles), `2` copies (`255` titles), `3` copies (`162` titles), `4` copies (`115` titles).
 `LOANED` copies (`59`) are exactly the copies with an `ACTIVE` loan; `LOST` copies (`5`) are exactly the copies with a `LOST` loan;
-`RESERVED` copies (`3`) are exactly the copies held by a `READY` reservation; all `7` copies of the `3` `referenceOnly` books are `AVAILABLE`.
+`RESERVED` copies (`3`) are exactly the copies held by a `READY` reservation; all `4` copies of the `3` `referenceOnly` books are `AVAILABLE`.
 
 ### `loans.json` (164 rows: 59 `ACTIVE` [15 overdue, 12 due-soon within 0..3 days, 32 on-time], 100 `RETURNED`, 5 `LOST`; 146 with `renewalCount=0`, 18 with `renewalCount=1`)
 
@@ -200,3 +200,12 @@ and validation of the committed seed files (row counts, unique ISBN-13 and barco
 foreign keys, `7/3/3` loan limits, 30-day loan periods, post-renewal 30-day borrowing cooldown, `LOST` copy fine freeze
 within the 30-day replacement window, `READY` reservation 3-day hold window, non-circulating `referenceOnly` invariance,
 absence of credentials/appraisedValue/real e-mails, and byte-identical regeneration).
+
+## 8. Application Startup Seeding & Date Shifting (`LMS-002`)
+
+On Spring Boot startup, `SeedStartupRunner` (`edu.adu.lms.seed`) triggers `SeedDataLoader#loadIfEmpty()` inside a single `@Transactional` boundary when `lms.seed.enabled=true`:
+
+- **Configuration properties:** `lms.seed.enabled` defaults to `true` in `src/main/resources/application.properties` and `false` in `src/test/resources/application.properties` (so unit/slice/default tests stay isolated and seed integration tests opt in explicitly); `lms.seed.location` defaults to `data/seed` (read from the filesystem relative to the repository working directory).
+- **Idempotency:** Before inserting any row, `SeedDataLoader` checks `count() > 0` across all seven repositories (`Book`, `BookCopy`, `Member`, `Librarian`, `Loan`, `Fine`, `Reservation`). If any table is non-empty, loading is skipped without modifying existing rows or re-shifting dates.
+- **Load order & atomic rollback:** Entities are persisted in foreign-key order (`Book` -> `BookCopy` -> `Member` -> `Librarian` -> `Loan` -> `Fine` -> `Reservation`) using in-memory natural-key maps (`isbn13`, `barcode`, `memberId`, `username`, `loanId`). Any missing file, duplicate natural key, missing foreign-key reference, or `Fine.memberId` mismatch against `Loan.member` (since `Fine` has no direct `Member` FK per HW01 §3.5) throws `IllegalStateException` and rolls back the entire transaction.
+- **Date shifting (`OPEN-04`):** `SeedDateShifter` computes `delta = ChronoUnit.DAYS.between(2026-10-22, LocalDate.now(clock))` once per load and shifts `Member.registeredOn`, `Loan` (`checkoutDate`, `dueDate`, `returnDate`, `renewedOn`, `lostReportedOn`), `Fine` (`assessedOn`, `settledOn`), and `Reservation` (`createdOn`, `readyOn`, `holdUntil`) uniformly. `null` values remain `null` (so `LOST` loans keep `returnDate = null` while `lostReportedOn` shifts), and `Book.firstPublishYear` is left untouched.
