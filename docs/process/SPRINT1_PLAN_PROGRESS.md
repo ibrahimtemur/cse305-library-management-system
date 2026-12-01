@@ -1,21 +1,20 @@
 <!--
   Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
   Student No(s)#: 231805033, 231805026
-  General Comments: Interruption-safe progress checklist for HW03 Option B Sprint 1 planning deliverables on branch docs/sprint-1-plan.
+  General Comments: Interruption-safe progress checklist for starting Sprint 1 (HW03 Option B, due 2026-12-15) on branch docs/sprint-1-start.
 -->
-# Sprint 1 Planning Progress Checklist (`docs/sprint-1-plan`)
+# Sprint 1 Start Progress Checklist (`docs/sprint-1-start`)
 
 - **Assignment:** CSE305 HW03 — Option B: Agile Process (Sprint #1)
-- **Active Team Member:** Ibrahim Temur (`231805033` — Product Owner)
-- **Branch:** `docs/sprint-1-plan` (branched from `develop` at `44b6df5`)
-- **Provisional Sprint Window:** `2026-12-01` – `2026-12-14` (ADUZEM deadline `2026-12-15 23:59` pending official verification; tracked as `OPEN-07`)
+- **Confirmed HW03 Due Date:** `2026-12-15` (internal Sprint Review, Sprint Retrospective & packaging target: `2026-12-14`)
+- **Active Team Member:** Omer Faruk Kuş (`231805026` — Scrum Master)
+- **Branch:** `docs/sprint-1-start` (branched from `develop` at `23ee01e`)
 
 ## Step Checklist
 
-- [x] **Step 0 — Baseline Audit & Branch Setup:** Reported `main` (`44b6df5`), `develop` (`44b6df5`), `submission-archives` (`8322b70`), tags (`hw01-final`, `hw02-final`), directory state, JUnit (`1` passing test via VM Maven Central Google mirror in `~/.m2/settings.xml`) and Python seed tests (`79` passed, `1` skipped = `80`), Trello MCP status (`0` tools mounted in VM; user-verified `1` open board, `2` members, `Public = YES`), and next free `DEC` (`DEC-24`); created `docs/sprint-1-plan` and set repo-local Git author to `Ibrahim Temur`.
-- [x] **Step 1 — Capacity Calculation:** Verified via script (`35.0 h/person`, `70.0 h` gross, `-6.0 h` ceremonies, `-5.0 h` HW03 docs/PDF/packaging, `-10.5 h` 15% buffer = `48.5 h` net story capacity vs `28.5 h` planned = `-20.0 h` slack).
-- [x] **Step 2 — Commitment Proposal & Parallel Worktree Design:** Product Owner approved committing all `6` Sprint 1 Must stories (`LMS-001`..`LMS-005`, `LMS-008` = `26 pts`, `28.5 h`, `0` stories deferred to Sprint 2, `LMS-009` not pulled in), starting `LMS-008` HW01 limitations analysis on `2026-12-02` (HW01 model unchanged), and adopting isolated per-developer/story `git worktree` checkouts.
-- [x] **Step 3a & 3b — `docs/04-sprints/sprint-1/SPRINT_BACKLOG.md`:** Sprint goal + runnable demo scenario, committed stories table with verbatim `USER_STORIES.md` acceptance criteria, provisional `Dec 1–14` calendar (including `Dec 8` pre-downgrade screenshot, `Dec 9–10` Free-plan check, `Dec 14` review/retro/end screenshot), parallel worktree protocol, Definition of Done, risks (`RISK-H01` `0.45` trigger), and `30` assigned tasks (`14.0 h` Ibrahim / `14.5 h` Omer = `28.5 h` verified by script).
-- [x] **Step 3c & 3d — `docs/04-sprints/sprint-1/TRELLO_SPRINT1.md`:** List mapping (`Sprint 1 (Nov 11–Dec 8)` = To Do, `In Progress`, `Done`), Free-plan transition note (`2026-12-09` downgrade, max 10 boards / 10 collaborators, Free-only features), card workflow rules, 3-stage screenshot plan (`trello-start.png`, `trello-mid.png`, `trello-end.png`), MCP tool limitations, and manual copy-paste pack for card Owners/Reviewers and checklists.
-- [x] **Step 3e — Process Logs (`PROJECT_STATE.md` & `ai-usage-log.md`):** Record `DEC-24` (provisional Sprint 1 window & capacity), `DEC-25` (HW03 Option B scope — no standalone `docs/03-design/` package), `OPEN-07` (ADUZEM HW03 deadline verification), and AI usage log entry (`Pending human review`).
-- [x] **Step 4 — Human Review & Merge to `develop`:** Present Turkish verification checklist, record only user-confirmed reviews, and merge `docs/sprint-1-plan` into `develop` after approval.
+- [x] **Step 1 — Author & Branch Setup:** Ran `tools/set-author.ps1 omer` (`Omer Faruk Kuş <kusomer889@gmail.com>`) and branched `docs/sprint-1-start` from `develop`.
+- [x] **Step 2 — Clean Up Old Sprint 1 Draft Artifacts:** Removed `docs/04-sprints/sprint-1/TRELLO_SPRINT1.md` (consolidated into `SPRINT_BACKLOG.md`) and reset `docs/process/SPRINT1_PLAN_PROGRESS.md`.
+- [x] **Step 3 — Trello MCP Update & Read-Only Verification:** Renamed Sprint 1 list to `Sprint 1 (Dec 1–15)`, verified all `6` cards (`LMS-001`..`LMS-005`, `LMS-008`) remain in `To Do` with `6/6` owners and `30/30` checklist items from `TASKS.md`, zero extra labels, and `LMS-008` in `To Do`.
+- [x] **Step 4 — Rewrite `docs/04-sprints/sprint-1/SPRINT_BACKLOG.md`:** Cleanly authored Sprint Goal, Demo Scenario, verbatim Acceptance Criteria, Implementation Order (`LMS-001 -> LMS-002 -> LMS-003 [adds Spring Security to pom.xml] -> LMS-004 -> LMS-005`), per-story `feature/lms-00x-*` branches, `30` assigned tasks (`14.0 h` Ibrahim / `14.5 h` Omer = `28.5 h`), script-verified capacity check against `SPRINT_PLAN.md`, consolidated Trello tracking section, and DoD.
+- [x] **Step 5 — Process Logs (`PROJECT_STATE.md` & `ai-usage-log.md`):** Recorded clean Sprint 1 start baseline and exact model names (`Pending human review`), leaving `docs/02-inception/PRODUCT_BACKLOG.md`, `pom.xml`, and `src/` untouched.
+- [x] **Step 6 — Automated Verification, Human Review & Merge to `develop`:** Ran `python tools/agile/validate_backlog.py` (`OVERALL: PASS`), verified headers/totals/links, confirmed human review by Omer Faruk Kuş, and merged `docs/sprint-1-start` into `develop`.
