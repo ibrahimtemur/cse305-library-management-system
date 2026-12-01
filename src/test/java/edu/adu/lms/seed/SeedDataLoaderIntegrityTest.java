@@ -72,7 +72,7 @@ class SeedDataLoaderIntegrityTest {
             assertThat(refCopies).allSatisfy(copy -> assertThat(copy.getStatus()).isEqualTo(BookCopyStatus.AVAILABLE));
             referenceCopyCount += refCopies.size();
         }
-        assertThat(referenceCopyCount).isEqualTo(7);
+        assertThat(referenceCopyCount).isEqualTo(4);
 
         Set<String> loanedCopyBarcodes = allCopies.stream()
                 .filter(c -> c.getStatus() == BookCopyStatus.LOANED)

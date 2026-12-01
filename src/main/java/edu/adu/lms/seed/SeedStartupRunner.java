@@ -5,6 +5,8 @@
  */
 package edu.adu.lms.seed;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
@@ -14,6 +16,8 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class SeedStartupRunner implements ApplicationRunner {
+
+    private static final Logger log = LoggerFactory.getLogger(SeedStartupRunner.class);
 
     private final SeedProperties seedProperties;
     private final SeedDataLoader seedDataLoader;
@@ -26,6 +30,7 @@ public class SeedStartupRunner implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
         if (!seedProperties.isEnabled()) {
+            log.debug("Seed loader is disabled (lms.seed.enabled=false).");
             return;
         }
         seedDataLoader.loadIfEmpty();

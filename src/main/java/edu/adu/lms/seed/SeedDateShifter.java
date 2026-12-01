@@ -9,6 +9,8 @@ import org.springframework.stereotype.Component;
 
 import java.time.Clock;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.Objects;
 
 /**
  * Computes the day offset between {@link #REFERENCE_DATE} and runtime date and shifts seed dates consistently.
@@ -21,18 +23,27 @@ public class SeedDateShifter {
     private final Clock clock;
 
     public SeedDateShifter(Clock clock) {
-        this.clock = clock;
+        this.clock = Objects.requireNonNull(clock, "clock must not be null");
     }
 
+    /**
+     * Returns {@code LocalDate.now(clock) - REFERENCE_DATE} in calendar days.
+     */
     public long computeDeltaDays() {
-        throw new UnsupportedOperationException("Not yet implemented (TDD Red)");
+        return ChronoUnit.DAYS.between(REFERENCE_DATE, LocalDate.now(clock));
     }
 
+    /**
+     * Shifts the given date using the current {@link #computeDeltaDays()} offset, preserving {@code null}.
+     */
     public LocalDate shift(LocalDate date) {
-        throw new UnsupportedOperationException("Not yet implemented (TDD Red)");
+        return shift(date, computeDeltaDays());
     }
 
+    /**
+     * Shifts the given date by an explicit {@code deltaDays} offset, preserving {@code null}.
+     */
     public LocalDate shift(LocalDate date, long deltaDays) {
-        throw new UnsupportedOperationException("Not yet implemented (TDD Red)");
+        return date == null ? null : date.plusDays(deltaDays);
     }
 }
