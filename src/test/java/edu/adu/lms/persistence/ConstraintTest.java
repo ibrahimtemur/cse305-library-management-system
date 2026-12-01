@@ -124,8 +124,8 @@ class ConstraintTest {
     }
 
     @Test
-    @DisplayName("Duplicate Fine fineId and Reservation reservationId are rejected")
-    void duplicateFineIdAndReservationIdRejected() {
+    @DisplayName("Duplicate Fine fineId is rejected")
+    void duplicateFineIdRejected() {
         Book book = bookRepository.saveAndFlush(sampleBook("9780000000023"));
         BookCopy copy = bookCopyRepository.saveAndFlush(new BookCopy("LMS-COPY-9023", book, BookCopyStatus.AVAILABLE));
         Member member = memberRepository.saveAndFlush(sampleMember("SYN-STU-9025", "syn-stu-9025@synthetic.lms.local"));
@@ -146,6 +146,13 @@ class ConstraintTest {
                 "FINE-9020", loan2, null, 2, new BigDecimal("0.50"),
                 "TRY", FineStatus.UNPAID, LocalDate.of(2026, 10, 5), null
         ))).isInstanceOf(DataIntegrityViolationException.class);
+    }
+
+    @Test
+    @DisplayName("Duplicate Reservation reservationId is rejected")
+    void duplicateReservationIdRejected() {
+        Book book = bookRepository.saveAndFlush(sampleBook("9780000000025"));
+        Member member = memberRepository.saveAndFlush(sampleMember("SYN-STU-9026", "syn-stu-9026@synthetic.lms.local"));
 
         reservationRepository.saveAndFlush(new Reservation(
                 "RES-9020", member, book, null, 1,
