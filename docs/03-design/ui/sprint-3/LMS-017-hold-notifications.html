@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Stitch MCP exported UI prototype for LMS-017 member hold notifications screen.
+-->
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>ADU LMS Student Portal</title><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-container": "#1e3a5f", "secondary-container": "#99efe5", "on-primary-container": "#8aa4cf", "tertiary-fixed-dim": "#edbf7f", "surface-tint": "#455f87", "on-tertiary-fixed": "#291800", "on-secondary-container": "#006f67", "surface-container-lowest": "#ffffff", "on-secondary": "#ffffff", "on-primary-fixed": "#001c3b", "tertiary": "#341f00", "inverse-primary": "#adc8f5", "surface-bright": "#f8f9ff", "primary": "#022448", "surface-dim": "#cbdbf5", "on-tertiary-fixed-variant": "#60410c", "primary-fixed-dim": "#adc8f5", "surface-container-high": "#dce9ff", "on-tertiary-container": "#c69b5f", "on-surface-variant": "#43474e", "secondary-fixed": "#9cf2e8", "secondary-fixed-dim": "#80d5cb", "on-error-container": "#93000a", "background": "#f8f9ff", "surface": "#f8f9ff", "outline": "#74777f", "on-tertiary": "#ffffff", "secondary": "#006a63", "on-secondary-fixed": "#00201d", "surface-container": "#e5eeff", "tertiary-container": "#503300", "error-container": "#ffdad6", "on-secondary-fixed-variant": "#00504a", "tertiary-fixed": "#ffddb2", "inverse-surface": "#213145", "surface-container-highest": "#d3e4fe", "primary-fixed": "#d5e3ff", "on-surface": "#0b1c30", "outline-variant": "#c4c6cf", "on-error": "#ffffff", "on-primary": "#ffffff", "on-primary-fixed-variant": "#2d486d", "on-background": "#0b1c30", "inverse-on-surface": "#eaf1ff", "error": "#ba1a1a", "surface-container-low": "#eff4ff", "surface-variant": "#d3e4fe" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": ["Inter"], "display": ["Inter"], "body": ["Inter"], "label": ["Inter"] }, "fontSize": {} } } }</script></head><body class="bg-background font-body text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest border-b border-outline-variant/40"><div class="h-16 px-8 flex items-center justify-between"><div class="flex items-center gap-8"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded bg-primary-container flex items-center justify-center text-on-primary font-headline font-bold text-sm tracking-wider shadow-sm">ADU</div><div class="flex flex-col"><span class="text-xs font-bold tracking-tight text-on-surface leading-none">ADU LMS STUDENT PORTAL</span><span class="text-[10px] text-on-surface-variant font-medium mt-1 leading-none">Adnan Menderes University • CSE305</span></div></div><nav class="hidden md:flex items-center gap-6 h-16 pt-0.5" data-active-classes="text-secondary font-semibold border-b-2 border-secondary"><a class="h-full flex items-center text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" data-path="catalog" href="#">Catalog</a><a class="h-full flex items-center text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-account" href="#">My Account</a><a class="h-full flex items-center text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" data-path="hold-notifications" href="#"><span>Hold Notifications</span><span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-error text-on-error text-[10px] font-bold leading-none">1</span></a></nav></div><div class="flex items-center gap-4"><button aria-label="Notifications" class="relative p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></button><div class="flex items-center gap-3 pl-3 border-l border-outline-variant/50"><div class="flex items-center gap-2.5 py-1 px-2.5 rounded-lg bg-surface-container-low"><div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-[11px] font-bold">TE</div><div class="flex flex-col text-left"><span class="text-xs font-semibold text-on-surface leading-tight">Tutkucan Ergül</span><span class="text-[10px] text-on-surface-variant font-mono leading-none">SYN-STU-0001</span></div><span class="ml-1 px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[9px] font-bold uppercase tracking-wider">STUDENT</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><a class="flex items-center gap-1 text-xs font-medium text-on-surface-variant hover:text-error transition-colors px-2 py-1 rounded" data-path="login" href="#"><span class="material-symbols-outlined text-[16px]">logout</span><span>Logout</span></a></div></div></div></header><main class="w-full min-h-screen pt-16 bg-background"><div class="flex flex-col w-full">
+<div class="max-w-5xl mx-auto py-8 px-6 w-full space-y-6">
+<!-- 1. Breadcrumb & Page Header -->
+<header class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="space-y-1.5 max-w-2xl">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container text-[11px] font-bold tracking-wider uppercase shadow-sm">
+            LMS-017 / BR-013
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-mono text-[11px] font-semibold">
+            SYN-STU-0001
+          </span>
+<span class="text-xs text-on-surface-variant font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+            Sync Engine Nominal
+          </span>
+</div>
+<h1 class="text-2xl font-bold text-on-surface tracking-tight font-headline">
+          Hold Notifications &amp; Reservation Status
+        </h1>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+          Authoritative real-time feed for physical copy allocations, countdown pickup deadlines, and strictly ordered FIFO waitlist progressions.
+        </p>
+</div>
+<!-- Action / Meta Chips -->
+<div class="flex items-center gap-2.5 self-start md:self-auto pt-1">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs font-medium text-secondary">
+<span class="material-symbols-outlined text-[16px] text-secondary">sync</span>
+<span>Live Sync 09:42:15</span>
+</div>
+<a class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container text-xs font-semibold text-primary hover:bg-surface-container-high transition-colors" href="#rules-drawer">
+<span class="material-symbols-outlined text-[16px]">policy</span>
+<span>Policy BR-013</span>
+</a>
+<button class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition-colors shadow-sm" id="markAllBtn" type="button">
+<span class="material-symbols-outlined text-[16px]">done_all</span>
+<span>Mark All Read</span>
+</button>
+</div>
+</header>
+<!-- 2. Prominent Top Alert Banner -->
+<section class="rounded-xl bg-secondary-container/20 p-5 shadow-sm relative overflow-hidden" style="background-color: #F0FDFA;">
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 relative z-10">
+<div class="space-y-2 flex-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary text-[10px] font-bold tracking-wider uppercase">
+              Action Required
+            </span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase">
+              72h Statutory Window (BR-013)
+            </span>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary text-on-secondary flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+</div>
+<div class="space-y-1">
+<h2 class="text-base font-bold text-on-secondary-fixed-variant leading-snug">
+                Your reserved copy is READY for pickup — hold expires in 3 days (BR-013)!
+              </h2>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                Visit the Adnan Menderes Central Library circulation desk with your physical student ID card (<span class="font-semibold text-on-surface">Rule BR-016</span>) before <span class="font-mono font-bold text-secondary">2026-10-23 23:59 UTC+3</span>. After this deadline, unclaimed items automatically expire and are promoted to the next waiting patron in the FIFO queue.
+              </p>
+</div>
+</div>
+</div>
+<!-- Side metadata quick card -->
+<div class="bg-surface-container-lowest p-3.5 rounded-lg shadow-sm flex flex-col gap-2 shrink-0 w-full sm:w-auto min-w-[210px]">
+<div class="flex items-center justify-between gap-3 text-xs">
+<span class="text-on-surface-variant font-medium">Staging Terminal</span>
+<span class="font-bold text-on-surface">Desk 04</span>
+</div>
+<div class="flex items-center justify-between gap-3 text-xs">
+<span class="text-on-surface-variant font-medium">Current Status</span>
+<span class="font-bold text-secondary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              Staged / Ready
+            </span>
+</div>
+<div class="pt-1.5 mt-0.5 bg-surface-container-low px-2 py-1 rounded text-[11px] text-on-surface-variant flex items-center justify-between font-medium">
+<span>Hours: 08:30 - 22:00</span>
+<a class="text-secondary font-bold hover:underline flex items-center" href="#policies">
+              Protocol →
+            </a>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Notification Filter Tabs & Controls -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1">
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" id="filterTabs">
+<button class="filter-tab px-3 py-1.5 rounded-full bg-primary text-on-primary text-xs font-semibold tracking-tight transition-colors shadow-sm" data-filter="all" type="button">
+          All Notifications (3)
+        </button>
+<button class="filter-tab px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high text-xs font-medium tracking-tight transition-colors" data-filter="ready" type="button">
+          Ready for Pickup (1)
+        </button>
+<button class="filter-tab px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high text-xs font-medium tracking-tight transition-colors" data-filter="queue" type="button">
+          Waitlist Queue (1)
+        </button>
+<button class="filter-tab px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high text-xs font-medium tracking-tight transition-colors" data-filter="expired" type="button">
+          Archived / Expired (1)
+        </button>
+</div>
+<div class="flex items-center gap-3 text-xs text-on-surface-variant self-end sm:self-auto shrink-0">
+<span class="font-medium" id="itemCount">Showing 3 of 3 items</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<div class="flex items-center gap-1 text-on-surface font-semibold cursor-pointer">
+<span class="material-symbols-outlined text-[15px]">sort</span>
+<span>Priority First</span>
+</div>
+</div>
+</div>
+<!-- 4. Notification Cards Stack -->
+<div class="space-y-4" id="cardsContainer">
+<!-- CARD 1: Ready for Pickup (Unread) -->
+<article class="notif-card bg-surface-container-lowest rounded-xl p-6 shadow-md transition-all hover:shadow-lg relative overflow-hidden" data-category="ready">
+<!-- Vertical accent bar -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary"></div>
+<div class="flex flex-col gap-4">
+<!-- Card Header & Badges -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-wider">
+                NEW / UNREAD
+              </span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest"></span>
+                READY FOR PICKUP
+              </span>
+<span class="text-xs text-on-surface-variant font-mono">
+                Allocation: 2026-10-20 09:15 UTC+3
+              </span>
+</div>
+<div class="flex items-center gap-1 text-xs font-semibold text-secondary">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>2d 14h Remaining</span>
+</div>
+</div>
+<!-- Book & Allocation Details Grid -->
+<div class="flex flex-col md:flex-row gap-5 items-start">
+<div class="w-20 h-28 rounded-lg bg-surface-container-high overflow-hidden shrink-0 shadow-sm relative">
+<img class="w-full h-full object-cover" data-alt="Cover of the science fiction novel Burning Chrome by William Gibson with dark cyberpunk neon aesthetic and gritty futuristic typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEl0J5Ee_9R4z61eeT639PeJ7sMnxKuaQ76ciwFGwvx39_x_P0s6Pe83aZtiOLZEw7SKnnXBfX4OLA-B2LhyESl0OzfQKrZQSz2CQkwqWYuIAWb3a_Xy_vMjZOH1ISbxiFJAOwDFtHDBmALtBRHL6gXh50ljKBW43DCxiaIpGocjlOvRWkiok6sES-jugHeTX2U4nN4i3Jrdz2y2XYmJa4MeWJT8Fpya_-wuEb1-3SCxNEvJXnRD3zsYSBbvHtYg"/>
+</div>
+<div class="flex-1 space-y-3">
+<div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+<span>Science Fiction / Cyberpunk</span>
+<span>•</span>
+<span class="font-mono">ISBN-13: 9780006480433</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface font-headline leading-tight mt-0.5">
+                  Burning Chrome
+                </h3>
+<p class="text-xs text-on-surface-variant font-medium">By William Gibson</p>
+</div>
+<!-- Metadata Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-surface-container-low p-3 rounded-lg text-xs">
+<div>
+<div class="text-[10px] uppercase font-bold text-on-surface-variant tracking-wider">Physical Copy ID</div>
+<div class="font-mono font-semibold text-on-surface mt-0.5">LMS-COPY-1003</div>
+<div class="text-[11px] text-on-surface-variant">Central Stacks B2</div>
+</div>
+<div>
+<div class="text-[10px] uppercase font-bold text-on-surface-variant tracking-wider">Staging Location</div>
+<div class="font-semibold text-secondary mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">pin_drop</span>
+                    Desk Shelf H-02
+                  </div>
+<div class="text-[11px] text-on-surface-variant">Desk Terminal 04</div>
+</div>
+<div>
+<div class="text-[10px] uppercase font-bold text-on-surface-variant tracking-wider">Pickup Window (BR-013)</div>
+<div class="font-mono font-bold text-error mt-0.5">2026-10-23 23:59</div>
+<div class="text-[11px] text-on-surface-variant">Auto-dispatch at deadline</div>
+</div>
+</div>
+<!-- Statutory Policy Instruction -->
+<div class="bg-surface-container px-3.5 py-2.5 rounded-lg flex items-start gap-2.5 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">badge</span>
+<div>
+<span class="font-semibold text-on-surface">Required for Checkout:</span>
+                  Present physical Student ID <span class="font-mono font-semibold text-on-surface">SYN-STU-0001</span> at Desk Terminal #04. If you no longer need this title, cancel below to dispatch it to Patron #2 instantly.
+                </div>
+</div>
+</div>
+</div>
+<!-- Actions Footer -->
+<div class="pt-3 flex flex-wrap items-center justify-between gap-3 bg-surface-container-lowest">
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg bg-secondary text-on-secondary text-xs font-semibold hover:bg-on-secondary-container transition-colors shadow-sm flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Acknowledge / Mark as Read</span>
+</button>
+<button class="px-3.5 py-2 rounded-lg bg-error-container/50 text-error text-xs font-semibold hover:bg-error-container transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">cancel</span>
+<span>Cancel Hold Allocation</span>
+</button>
+</div>
+<a class="text-xs font-semibold text-primary hover:text-secondary transition-colors flex items-center gap-1" href="#">
+<span>View Book Catalog Record</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- CARD 2: Waitlist Queue Row -->
+<article class="notif-card bg-surface-container-lowest rounded-xl p-6 shadow-sm transition-all hover:shadow-md relative overflow-hidden" data-category="queue">
+<div class="flex flex-col gap-4">
+<!-- Card Header & Badges -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold uppercase tracking-wider">
+                WAITING IN QUEUE
+              </span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface text-[10px] font-bold uppercase tracking-wider">
+                #2 IN QUEUE (FIFO)
+              </span>
+<span class="text-xs text-on-surface-variant font-mono">
+                Reservation: RES-0002
+              </span>
+</div>
+<span class="text-xs text-on-surface-variant font-medium">
+              Queue Velocity: Normal
+            </span>
+</div>
+<!-- Book & Queue Progress -->
+<div class="flex flex-col md:flex-row gap-5 items-start">
+<div class="w-20 h-28 rounded-lg bg-surface-container-high overflow-hidden shrink-0 shadow-sm relative">
+<img class="w-full h-full object-cover" data-alt="Textbook cover for Fundamentals of Database Systems by Elmasri and Navathe with clean academic layout and database network diagrams" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpWiDVT8kEi3khkGXAjFNiRWZabVgRXWEndIynBYcvyfEx2BSVaSkSex-Bw-zpei-JLAirZzZ1N9nWsEO3fJeoU9zu2bnPi1iYn8Rhs64b_o1q5VKkFk2pxszbN2oAq8CN3B6B_tRFAk5mCo7QzU2st4pmGuh_WOI2ZQVKoiKjHJiZideXCLdZ2fB47I6re_uMVvMWBsn4O8nulOVYyFD76vMleuuEbv5qX3yiuK51Tit7em_9qZa5pcHznyvGsg"/>
+</div>
+<div class="flex-1 space-y-3">
+<div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+<span>Computer Science / Databases</span>
+<span>•</span>
+<span class="font-mono">ISBN-13: 9780130960160</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface font-headline leading-tight mt-0.5">
+                  Fundamentals of Database Systems
+                </h3>
+<p class="text-xs text-on-surface-variant font-medium">By Ramez Elmasri &amp; Shamkant B. Navathe (7th Ed.)</p>
+</div>
+<!-- Queue Visual Progress -->
+<div class="bg-surface-container-low p-4 rounded-lg space-y-2">
+<div class="flex items-center justify-between text-xs font-semibold">
+<span class="text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">groups</span>
+                    Position 2 of 4 Waiting Patrons
+                  </span>
+<span class="text-secondary font-mono">Estimated Ready: ~4.5 days</span>
+</div>
+<!-- Custom Progress Bar -->
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all" style="width: 50%;"></div>
+</div>
+<div class="text-[11px] text-on-surface-variant flex items-center justify-between pt-1 font-medium">
+<span>Active copy hold expires: 2026-10-23 (Patron #1 staged)</span>
+<span class="font-mono text-outline">Reserved 2026-10-13 (7d ago)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Actions Footer -->
+<div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-semibold hover:bg-surface-container-highest transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[15px]">timeline</span>
+<span>View Queue Audit Log</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-lg text-error hover:bg-error-container/40 text-xs font-medium transition-colors" type="button">
+                Cancel Waitlist Reservation
+              </button>
+</div>
+<a class="text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span>Reserve Alternate Copy</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</div>
+</article>
+<!-- CARD 3: Archived / Expired Notification -->
+<article class="notif-card bg-surface-container-low rounded-xl p-5 shadow-none transition-all hover:shadow-sm opacity-80 hover:opacity-100" data-category="expired">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest text-outline flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">event_busy</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant text-[10px] font-bold uppercase tracking-wider">
+                  EXPIRED / UNCLAIMED
+                </span>
+<span class="text-xs text-on-surface-variant font-mono">
+                  Sep 28, 2026 23:59 UTC+3
+                </span>
+</div>
+<h4 class="text-sm font-semibold text-on-surface">
+                The Guns of Navarone • Alistair MacLean
+              </h4>
+<p class="text-xs text-on-surface-variant leading-relaxed max-w-2xl">
+                Hold allocation lapsed following the 72-hour statutory pickup expiry window. Physical copy was automatically re-allocated per the FIFO allocation algorithm (<span class="font-medium">Policy BR-013</span>).
+              </p>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0 self-stretch sm:self-auto justify-between sm:justify-center">
+<span class="font-mono text-[11px] text-outline">ISBN: 9780006158042</span>
+<button class="text-xs font-semibold text-primary hover:text-secondary transition-colors flex items-center gap-1" type="button">
+<span>Re-Request</span>
+<span class="material-symbols-outlined text-[14px]">refresh</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- 5. Regulatory Notice & Institutional Circulation Support -->
+<section class="bg-surface-container-lowest rounded-xl p-6 shadow-sm space-y-5" id="policies">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[22px]">verified_user</span>
+<h3 class="text-sm font-bold tracking-tight uppercase font-headline">
+          Institutional Circulation Bylaws &amp; Patron Compliance
+        </h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-on-surface-variant">
+<div class="bg-surface-container-low p-3.5 rounded-lg space-y-1">
+<div class="font-bold text-on-surface flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            Rule BR-013: 72h Hold Window
+          </div>
+<p class="leading-relaxed">
+            Staged hold books are strictly preserved for 72 consecutive hours from the initial ready dispatch timestamp. Timers are authoritative.
+          </p>
+</div>
+<div class="bg-surface-container-low p-3.5 rounded-lg space-y-1">
+<div class="font-bold text-on-surface flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            Rule BR-016: ID Verification
+          </div>
+<p class="leading-relaxed">
+            Only the patron registered to SYN-STU-0001 with physical university ID is permitted to collect the physical copy at Desk Terminal 04.
+          </p>
+</div>
+<div class="bg-surface-container-low p-3.5 rounded-lg space-y-1">
+<div class="font-bold text-on-surface flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+            Rule BR-006: Anti-Hoarding
+          </div>
+<p class="leading-relaxed">
+            Three successive unclaimed expired holds trigger a 14-day hold restriction cooldown on student patron accounts.
+          </p>
+</div>
+</div>
+<!-- Support Footer Banner -->
+<div class="bg-surface-container-high/40 p-4 rounded-lg flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-on-surface">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-bold">
+            04
+          </div>
+<div>
+<div class="font-semibold">Central Circulation Helpdesk &amp; Desk Terminal 04</div>
+<div class="text-[11px] text-on-surface-variant">Central Library Building, Ground Floor West Wing • Open Weekdays 08:30 – 22:00</div>
+</div>
+</div>
+<div class="flex items-center gap-4 text-xs font-medium">
+<a class="hover:text-primary transition-colors flex items-center gap-1" href="tel:+902562182000">
+<span class="material-symbols-outlined text-[15px]">call</span>
+<span>Ext. 2044</span>
+</a>
+<a class="hover:text-primary transition-colors flex items-center gap-1" href="mailto:library@adu.edu.tr">
+<span class="material-symbols-outlined text-[15px]">mail</span>
+<span>library@adu.edu.tr</span>
+</a>
+</div>
+</div>
+</section>
+</div>
+<script>
+    (function() {
+      const tabs = document.querySelectorAll('.filter-tab');
+      const cards = document.querySelectorAll('.notif-card');
+      const countEl = document.getElementById('itemCount');
+      const markAllBtn = document.getElementById('markAllBtn');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => {
+            t.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+            t.classList.add('bg-surface-container', 'text-on-surface-variant');
+          });
+          tab.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+          tab.classList.remove('bg-surface-container', 'text-on-surface-variant');
+
+          const filter = tab.getAttribute('data-filter');
+          let visibleCount = 0;
+
+          cards.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.style.display = 'block';
+              visibleCount++;
+            } else {
+              card.style.display = 'none';
+            }
+          });
+
+          if (countEl) {
+            countEl.textContent = `Showing ${visibleCount} of 3 items`;
+          }
+        });
+      });
+
+      if (markAllBtn) {
+        markAllBtn.addEventListener('click', () => {
+          const unreadBadges = document.querySelectorAll('.notif-card span');
+          unreadBadges.forEach(span => {
+            if (span.textContent.trim() === 'NEW / UNREAD') {
+              span.textContent = 'READ';
+              span.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+              span.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+            }
+          });
+          markAllBtn.classList.add('opacity-50', 'pointer-events-none');
+          markAllBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span><span>Marked Read</span>';
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest border-t border-outline-variant/40 py-6"><div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant"><div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4"><span class="font-medium text-on-surface">© 2025 Adnan Menderes University</span><span>CSE305 System Engineering Project</span></div><div class="flex items-center gap-6"><a class="hover:text-primary transition-colors" href="#">Library Regulations</a><a class="hover:text-primary transition-colors" href="#">Loan Policies</a><a class="hover:text-primary transition-colors" href="#">Helpdesk Support</a></div></div></footer></body></html>

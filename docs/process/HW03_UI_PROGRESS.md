@@ -34,8 +34,8 @@
 - [x] `LMS-013` — Librarian member inspection (`LMS-013-librarian-member-inspection.html` / `.png`)
 
 ## 4. Sprint 3 Committed Screens (`docs/03-design/ui/sprint-3/`, 4 screens)
-- [ ] `LMS-017` / `LMS-012` — Reservations & FIFO queue (`LMS-017-LMS-012-reservations-queue.html` / `.png`)
-- [ ] `LMS-017` — Hold notification view (`LMS-017-hold-notifications.html` / `.png`)
+- [x] `LMS-017` / `LMS-012` — Reservations & FIFO queue (`LMS-017-LMS-012-reservations-queue.html` / `.png`)
+- [x] `LMS-017` — Hold notification view (`LMS-017-hold-notifications.html` / `.png`)
 - [ ] `LMS-011` — Fine payment & waiver (`LMS-011-fine-settlement.html` / `.png`)
 - [ ] `LMS-015` — Operational dashboard KPI cards (`LMS-015-dashboard-kpis.html` / `.png`)
 

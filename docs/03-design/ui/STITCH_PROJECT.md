@@ -30,3 +30,5 @@
 | 10 | Sprint 2 | `LMS-009` | Overdue Loans & Fines List | `projects/4814545891036590926/screens/751c16ceeaea4ed79267403166f7e3eb` | `sprint-2/LMS-009-overdue-fines.{html,png}` |
 | 11 | Sprint 2 | `LMS-013` | Member Self-Service ("My Account") | `projects/4814545891036590926/screens/41834710e8a441ffb76f83f124fd385d` | `sprint-2/LMS-013-my-account.{html,png}` |
 | 12 | Sprint 2 | `LMS-013` | Librarian Member Inspection | `projects/4814545891036590926/screens/1ca2ff4957ea4a8995271f355da7f466` | `sprint-2/LMS-013-librarian-member-inspection.{html,png}` |
+| 13 | Sprint 3 (commit) | `LMS-017`, `LMS-012` | Reservations & FIFO Queue | `projects/4814545891036590926/screens/8b70f8492b16442faf10ca0e8cc8ba62` | `sprint-3/LMS-017-LMS-012-reservations-queue.{html,png}` |
+| 14 | Sprint 3 (commit) | `LMS-017` | Hold-Ready Notifications | `projects/4814545891036590926/screens/c513b3022d3844a29026b43f6a16cd66` | `sprint-3/LMS-017-hold-notifications.{html,png}` |
