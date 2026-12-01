@@ -18,4 +18,8 @@
 
 | # | Sprint | Story ID(s) | Screen Name | Stitch Screen Resource | Exported Files |
 |---|---|---|---|---|---|
-| *(Screens will be appended as generated and exported)* | | | | | |
+| 1 | Sprint 1 | `LMS-003` | Login Portal | `projects/4814545891036590926/screens/0deb659405854b35ad084b30d5bd6b34` | `sprint-1/LMS-003-login.{html,png}` |
+| 2 | Sprint 1 | `LMS-004` | Catalog Search & Filters | `projects/4814545891036590926/screens/661db34569bc4591990b5c319cd40631` | `sprint-1/LMS-004-catalog-search.{html,png}` |
+| 3 | Sprint 1 | `LMS-004` | Book Detail (`referenceOnly` badge) | `projects/4814545891036590926/screens/bba96aaa49a64a39bcaed1ff372c092b` | `sprint-1/LMS-004-book-detail.{html,png}` |
+| 4 | Sprint 1 | `LMS-005` | Book Add / Edit Form | `projects/4814545891036590926/screens/d247d0bd73394698b5dfd54aee68c729` | `sprint-1/LMS-005-book-form.{html,png}` |
+| 5 | Sprint 1 | `LMS-005` | Copy Registration & Lifecycle | `projects/4814545891036590926/screens/8be8b6bc026b4dfeb2ca673a495ce943` | `sprint-1/LMS-005-copy-management.{html,png}` |

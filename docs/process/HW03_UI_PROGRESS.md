@@ -18,11 +18,11 @@
 - [x] Save project & design system metadata in `docs/03-design/ui/STITCH_PROJECT.md`
 
 ## 2. Sprint 1 Screens (`docs/03-design/ui/sprint-1/`, 5 screens)
-- [ ] `LMS-003` — Login (`LMS-003-login.html` / `.png`)
-- [ ] `LMS-004` — Catalog search with filters (`LMS-004-catalog-search.html` / `.png`)
-- [ ] `LMS-004` — Book detail with `referenceOnly` badge (`LMS-004-book-detail.html` / `.png`)
-- [ ] `LMS-005` — Book add/edit form (`LMS-005-book-form.html` / `.png`)
-- [ ] `LMS-005` — Copy registration & copy status lifecycle (`LMS-005-copy-management.html` / `.png`)
+- [x] `LMS-003` — Login (`LMS-003-login.html` / `.png`)
+- [x] `LMS-004` — Catalog search with filters (`LMS-004-catalog-search.html` / `.png`)
+- [x] `LMS-004` — Book detail with `referenceOnly` badge (`LMS-004-book-detail.html` / `.png`)
+- [x] `LMS-005` — Book add/edit form (`LMS-005-book-form.html` / `.png`)
+- [x] `LMS-005` — Copy registration & copy status lifecycle (`LMS-005-copy-management.html` / `.png`)
 
 ## 3. Sprint 2 Screens (`docs/03-design/ui/sprint-2/`, 7 screens)
 - [ ] `LMS-006` — Member list (`LMS-006-member-list.html` / `.png`)

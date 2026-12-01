@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Stitch MCP exported UI prototype for LMS-003 login screen.
+-->
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"surface-container-high":"#dce9ff","outline":"#74777f","on-tertiary-fixed-variant":"#60410c","surface-container-lowest":"#ffffff","error-container":"#ffdad6","on-background":"#0b1c30","primary-fixed":"#d5e3ff","surface":"#f8f9ff","on-surface":"#0b1c30","tertiary":"#341f00","tertiary-fixed":"#ffddb2","outline-variant":"#c4c6cf","surface-container":"#e5eeff","on-tertiary-container":"#c69b5f","inverse-on-surface":"#eaf1ff","tertiary-fixed-dim":"#edbf7f","background":"#f8f9ff","on-secondary":"#ffffff","surface-container-highest":"#d3e4fe","on-error":"#ffffff","surface-bright":"#f8f9ff","surface-tint":"#455f87","surface-variant":"#d3e4fe","primary-container":"#1e3a5f","inverse-primary":"#adc8f5","inverse-surface":"#213145","secondary-fixed-dim":"#80d5cb","secondary-fixed":"#9cf2e8","on-tertiary":"#ffffff","secondary-container":"#99efe5","on-secondary-fixed":"#00201d","tertiary-container":"#503300","primary-fixed-dim":"#adc8f5","surface-container-low":"#eff4ff","on-secondary-fixed-variant":"#00504a","on-primary-container":"#8aa4cf","on-surface-variant":"#43474e","on-secondary-container":"#006f67","on-primary":"#ffffff","on-primary-fixed":"#001c3b","on-error-container":"#93000a","secondary":"#006a63","on-tertiary-fixed":"#291800","on-primary-fixed-variant":"#2d486d","error":"#ba1a1a","primary":"#022448","surface-dim":"#cbdbf5"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["Inter"],"display":["Inter"],"body":["Inter"],"label":["Inter"]},"fontSize":{}}}}</script></head><body class="bg-surface font-body text-on-surface min-h-screen flex flex-col justify-between"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary font-headline font-bold text-sm tracking-wider">ADU</div><div class="flex flex-col"><span class="text-sm font-headline font-bold text-primary leading-tight tracking-tight">ADÜ LIBRARY</span><span class="text-[11px] font-label font-medium text-on-surface-variant tracking-normal">Adnan Menderes University · CSE305</span></div><div class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label font-semibold bg-secondary-container text-on-secondary-container ml-2 uppercase tracking-wide">Live Demo</div></div><nav class="flex items-center gap-6" data-active-classes="text-primary font-semibold"><a class="text-sm font-label text-on-surface-variant hover:text-on-surface transition-colors" data-path="guest-catalog" href="#">Guest Catalog</a><a aria-current="page" class="transition-colors text-primary font-semibold" data-path="login" href="#">Sign In</a></nav><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface flex-1 flex flex-col justify-center"><div class="flex flex-col w-full items-center justify-center py-10 px-4">
+<!-- Ambient Academic Backdrop Accents (Contained) -->
+<div class="relative w-full max-w-[460px] flex flex-col items-center">
+<!-- Top Floating Academic Crest & Micro Badge -->
+<div class="relative -mb-7 z-10 flex flex-col items-center">
+<div class="w-14 h-14 rounded-full bg-primary-container shadow-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">local_library</span>
+</div>
+</div>
+<!-- Centered Card (max-w-[460px]) -->
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-xl shadow-surface-tint/10 overflow-hidden pt-8 pb-7 px-8 relative">
+<!-- Top Accent Bar (Height ~6px) -->
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-primary-container"></div>
+<!-- Card Header -->
+<div class="flex flex-col items-center text-center mt-2 mb-6">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-high text-primary text-[10px] font-label font-bold uppercase tracking-wider mb-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          CSE305 • LIBRARY CIRCULATION SYSTEM
+        </div>
+<h1 class="text-2xl font-headline font-bold text-on-surface tracking-tight leading-tight">
+          ADU Library Management System
+        </h1>
+<p class="text-sm font-body text-on-surface-variant mt-1">
+          Adnan Menderes University — Library Circulation & Catalog Portal
+        </p>
+</div>
+<!-- Inline Error Alert Box (Simulated dismissed toggleable) -->
+<div class="bg-error-container text-on-error-container px-3.5 py-2.5 rounded-lg text-xs flex items-center justify-between gap-2 mb-5 shadow-sm transition-all duration-300" id="errorAlert">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[18px]">error</span>
+<span class="font-medium text-error">Invalid username or password. Please try again.</span>
+</div>
+<button aria-label="Dismiss alert" class="text-on-error-container/70 hover:text-on-error-container p-0.5 rounded transition-colors" onclick="document.getElementById('errorAlert').classList.add('hidden')" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<!-- Login Form -->
+<form class="flex flex-col gap-4" onsubmit="event.preventDefault();">
+<!-- Field 1: Circulation ID -->
+<div>
+<label class="text-on-surface font-label font-semibold text-xs uppercase tracking-wider block mb-1.5" for="usernameInput">
+            Username or Email
+          </label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[19px] pointer-events-none">
+              badge
+            </span>
+<input class="w-full bg-surface-container-low text-on-surface placeholder:text-outline/70 pl-10 pr-3.5 py-2.5 text-sm rounded-lg font-mono focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container shadow-sm transition-all" id="usernameInput" placeholder="syn-lib-0001 or SYN-STU-0001" type="text" value="syn-lib-0001"/>
+</div>
+<span class="text-[11px] font-label text-on-surface-variant mt-1.5 block">
+            Circulation ID (staff) or Student Registration ID
+          </span>
+</div>
+<!-- Field 2: Password -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="text-on-surface font-label font-semibold text-xs uppercase tracking-wider block" for="passwordInput">
+              Password
+            </label>
+<a class="text-xs font-label text-secondary hover:text-on-secondary-container transition-colors font-medium" href="#">
+              Forgot password?
+            </a>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[19px] pointer-events-none">
+              lock
+            </span>
+<input class="w-full bg-surface-container-low text-on-surface placeholder:text-outline/70 pl-10 pr-10 py-2.5 text-sm rounded-lg font-mono tracking-widest focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container shadow-sm transition-all" id="passwordInput" placeholder="Enter your security token" type="password" value="••••••••••••"/>
+<button aria-label="Toggle password visibility" class="absolute right-3 text-outline hover:text-on-surface transition-colors p-0.5" id="togglePassword" onclick="togglePwdVisibility()" type="button">
+<span class="material-symbols-outlined text-[19px]" id="pwdEyeIcon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Checkbox: Remember me -->
+<div class="flex items-center justify-between pt-0.5">
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-primary-container accent-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+<span class="text-xs font-body text-on-surface-variant font-medium">Remember me on this workstation</span>
+</label>
+<span class="text-[11px] font-label text-outline bg-surface-container-high px-1.5 py-0.5 rounded">Station BR-016</span>
+</div>
+<!-- Primary CTA: Sign In -->
+<button class="w-full bg-primary-container hover:bg-primary text-on-primary font-headline font-semibold py-3 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 text-sm mt-1" type="submit">
+<span>Sign In</span>
+<span class="material-symbols-outlined text-[18px]">login</span>
+</button>
+<!-- Public Guest Catalog Link -->
+<div class="text-center pt-2">
+<a class="inline-flex items-center gap-1.5 text-xs font-label font-semibold text-secondary hover:text-on-secondary-container transition-colors group" href="#">
+<span>Browse Public Guest Catalog without signing in</span>
+<span class="material-symbols-outlined text-[15px] transition-transform duration-200 group-hover:translate-x-0.5">arrow_forward</span>
+</a>
+</div>
+</form>
+<!-- Compact Demo Reference Panel -->
+<div class="mt-6 bg-surface-container-low rounded-lg p-3.5 text-xs text-on-surface-variant shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="font-headline font-bold text-[10px] tracking-wider uppercase text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[14px]">science</span>
+            Demo Environment Reference
+          </span>
+<span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-surface-container text-on-surface-variant">
+            SYNTHETIC SEEDS
+          </span>
+</div>
+<p class="text-[11px] leading-relaxed text-on-surface-variant mb-2.5">
+          Click any persona below to quickly autofill test credentials:
+        </p>
+<!-- Clickable Credential Chips -->
+<div class="grid grid-cols-1 gap-1.5">
+<button class="flex items-center justify-between p-2 rounded bg-surface-container-lowest hover:bg-surface-container-high transition-colors text-left group shadow-xs" onclick="setPersona('syn-lib-0001', 'StaffPass2025!', 'Circulation Desk')" type="button">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">badge</span>
+<span class="font-mono text-xs font-semibold text-on-surface group-hover:text-primary">syn-lib-0001</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-surface-container-high text-primary tracking-wide">
+              Circulation Staff
+            </span>
+</button>
+<button class="flex items-center justify-between p-2 rounded bg-surface-container-lowest hover:bg-surface-container-high transition-colors text-left group shadow-xs" onclick="setPersona('SYN-STU-0001', 'StudentPass2025!', 'Borrower Desk')" type="button">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">school</span>
+<span class="font-mono text-xs font-semibold text-on-surface group-hover:text-secondary">SYN-STU-0001</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-secondary-container text-on-secondary-container tracking-wide">
+              Undergraduate
+            </span>
+</button>
+<button class="flex items-center justify-between p-2 rounded bg-surface-container-lowest hover:bg-surface-container-high transition-colors text-left group shadow-xs" onclick="setPersona('SYN-STF-0002', 'FacultyPass2025!', 'Academic Reserve')" type="button">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-tertiary-container">psychology</span>
+<span class="font-mono text-xs font-semibold text-on-surface group-hover:text-tertiary">SYN-STF-0002</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-surface-container-highest text-on-surface-variant tracking-wide">
+              Faculty
+            </span>
+</button>
+</div>
+<div class="mt-2.5 pt-2 flex items-center gap-1.5 text-[10px] text-on-surface-variant font-label">
+<span class="material-symbols-outlined text-[13px] text-secondary">verified_user</span>
+<span>No passwords required in demo mode / pre-configured seeds — Security Rule BR-001</span>
+</div>
+</div>
+</div>
+<!-- Subtle Footer Note Beneath Card -->
+<div class="text-center mt-5 text-[11px] font-label text-on-surface-variant/80 max-w-sm leading-normal">
+<span>Role-Based Access Control (BR-001) • Offline Synthetic Demo</span>
+<div class="mt-0.5 text-[10px] text-outline">
+        © 2025 Adnan Menderes University — Department of Computer Engineering (CSE305)
+      </div>
+</div>
+</div>
+</div>
+<script>
+  function togglePwdVisibility() {
+    const input = document.getElementById('passwordInput');
+    const icon = document.getElementById('pwdEyeIcon');
+    if (!input || !icon) return;
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.textContent = 'visibility_off';
+    } else {
+      input.type = 'password';
+      icon.textContent = 'visibility';
+    }
+  }
+
+  function setPersona(username, placeholderPass, role) {
+    const userInput = document.getElementById('usernameInput');
+    const passInput = document.getElementById('passwordInput');
+    const alertBox = document.getElementById('errorAlert');
+    if (userInput) userInput.value = username;
+    if (passInput) passInput.value = placeholderPass;
+    if (alertBox) alertBox.classList.add('hidden');
+    userInput?.focus();
+  }
+</script></main><footer class="w-full bg-surface-container-low py-6 shadow-[0_-1px_8px_rgba(0,0,0,0.02)]"><div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-label text-on-surface-variant"><span>© 2025 Aydın Adnan Menderes University · Library & Documentation Dept.</span><span>CSE305 Course Project · Information Systems</span></div></footer></body></html>
