@@ -27,3 +27,6 @@
 | 7 | Sprint 2 | `LMS-006` | Member Form & Suspension Control | `projects/4814545891036590926/screens/3f15c4237876449da4a2e18824e9a161` | `sprint-2/LMS-006-member-form-suspension.{html,png}` |
 | 8 | Sprint 2 | `LMS-007` | Circulation Desk Checkout | `projects/4814545891036590926/screens/71cd51a0d9fe4460bc83ce1d57e996e8` | `sprint-2/LMS-007-desk-checkout.{html,png}` |
 | 9 | Sprint 2 | `LMS-010` | Circulation Desk Return | `projects/4814545891036590926/screens/adea2da8ad854650bc0e29220863fa6c` | `sprint-2/LMS-010-desk-return.{html,png}` |
+| 10 | Sprint 2 | `LMS-009` | Overdue Loans & Fines List | `projects/4814545891036590926/screens/751c16ceeaea4ed79267403166f7e3eb` | `sprint-2/LMS-009-overdue-fines.{html,png}` |
+| 11 | Sprint 2 | `LMS-013` | Member Self-Service ("My Account") | `projects/4814545891036590926/screens/41834710e8a441ffb76f83f124fd385d` | `sprint-2/LMS-013-my-account.{html,png}` |
+| 12 | Sprint 2 | `LMS-013` | Librarian Member Inspection | `projects/4814545891036590926/screens/1ca2ff4957ea4a8995271f355da7f466` | `sprint-2/LMS-013-librarian-member-inspection.{html,png}` |

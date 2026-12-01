@@ -29,9 +29,9 @@
 - [x] `LMS-006` — Member form & suspension (`LMS-006-member-form-suspension.html` / `.png`)
 - [x] `LMS-007` — Desk checkout (`LMS-007-desk-checkout.html` / `.png`)
 - [x] `LMS-010` — Desk return (`LMS-010-desk-return.html` / `.png`)
-- [ ] `LMS-009` — Overdue loans & fines list (`LMS-009-overdue-fines.html` / `.png`)
-- [ ] `LMS-013` — My account self-service portal (`LMS-013-my-account.html` / `.png`)
-- [ ] `LMS-013` — Librarian member inspection (`LMS-013-librarian-member-inspection.html` / `.png`)
+- [x] `LMS-009` — Overdue loans & fines list (`LMS-009-overdue-fines.html` / `.png`)
+- [x] `LMS-013` — My account self-service portal (`LMS-013-my-account.html` / `.png`)
+- [x] `LMS-013` — Librarian member inspection (`LMS-013-librarian-member-inspection.html` / `.png`)
 
 ## 4. Sprint 3 Committed Screens (`docs/03-design/ui/sprint-3/`, 4 screens)
 - [ ] `LMS-017` / `LMS-012` — Reservations & FIFO queue (`LMS-017-LMS-012-reservations-queue.html` / `.png`)
