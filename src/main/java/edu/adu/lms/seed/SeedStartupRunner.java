@@ -9,12 +9,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 /**
  * Triggers {@link SeedDataLoader#loadIfEmpty()} at application startup when seeding is enabled.
  */
 @Component
+@Order(10)
 public class SeedStartupRunner implements ApplicationRunner {
 
     private static final Logger log = LoggerFactory.getLogger(SeedStartupRunner.class);

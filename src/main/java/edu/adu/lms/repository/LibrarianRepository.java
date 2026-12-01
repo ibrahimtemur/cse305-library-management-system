@@ -14,5 +14,9 @@ public interface LibrarianRepository extends JpaRepository<Librarian, Long> {
 
     Optional<Librarian> findByUsername(String username);
 
+    Optional<Librarian> findByUsernameIgnoreCase(String username);
+
     Optional<Librarian> findByEmail(String email);
+
+    Optional<Librarian> findByEmailIgnoreCase(String email);
 }
