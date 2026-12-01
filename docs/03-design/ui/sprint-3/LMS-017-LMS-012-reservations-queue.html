@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Stitch MCP exported UI prototype for LMS-017 and LMS-012 reservations queue screen.
+-->
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "primary-fixed": "#d5e3ff",
+        "tertiary-container": "#503300",
+        "outline-variant": "#c4c6cf",
+        "surface-container-highest": "#d3e4fe",
+        "secondary-fixed": "#9cf2e8",
+        "on-secondary-fixed-variant": "#00504a",
+        "surface-variant": "#d3e4fe",
+        "surface-dim": "#cbdbf5",
+        "tertiary": "#341f00",
+        "on-secondary-fixed": "#00201d",
+        "surface-bright": "#f8f9ff",
+        "on-primary": "#ffffff",
+        "on-error": "#ffffff",
+        "secondary-container": "#99efe5",
+        "primary": "#022448",
+        "on-surface": "#0b1c30",
+        "on-secondary-container": "#006f67",
+        "on-tertiary-container": "#c69b5f",
+        "tertiary-fixed": "#ffddb2",
+        "surface-container-lowest": "#ffffff",
+        "on-background": "#0b1c30",
+        "secondary": "#006a63",
+        "inverse-on-surface": "#eaf1ff",
+        "surface-tint": "#455f87",
+        "on-primary-container": "#8aa4cf",
+        "on-error-container": "#93000a",
+        "tertiary-fixed-dim": "#edbf7f",
+        "on-primary-fixed-variant": "#2d486d",
+        "on-secondary": "#ffffff",
+        "background": "#f8f9ff",
+        "inverse-surface": "#213145",
+        "outline": "#74777f",
+        "on-tertiary-fixed-variant": "#60410c",
+        "surface-container-high": "#dce9ff",
+        "on-tertiary": "#ffffff",
+        "on-tertiary-fixed": "#291800",
+        "on-primary-fixed": "#001c3b",
+        "error-container": "#ffdad6",
+        "primary-container": "#1e3a5f",
+        "surface-container": "#e5eeff",
+        "secondary-fixed-dim": "#80d5cb",
+        "surface": "#f8f9ff",
+        "on-surface-variant": "#43474e",
+        "error": "#ba1a1a",
+        "primary-fixed-dim": "#adc8f5",
+        "inverse-primary": "#adc8f5",
+        "surface-container-low": "#eff4ff"
+      },
+      "borderRadius": {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "full": "9999px"
+      },
+      "spacing": {},
+      "fontFamily": {
+        "headline": [
+          "Inter"
+        ],
+        "display": [
+          "Inter"
+        ],
+        "body": [
+          "Inter"
+        ],
+        "label": [
+          "Inter"
+        ]
+      },
+      "fontSize": {}
+    },
+  },
+}</script></head><body class="bg-surface font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-60 bg-primary-container z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 flex items-center gap-3 px-6"><div class="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-on-secondary shadow-sm"><span class="material-symbols-outlined text-[20px]">local_library</span></div><div class="flex flex-col"><span class="text-surface-container-lowest font-headline font-bold text-sm tracking-wide leading-none">ADU LMS</span><span class="text-[11px] text-surface-container-high font-medium tracking-tight mt-0.5">Library Desk Core</span></div></div><div class="px-4 py-2"><div class="text-[11px] font-semibold uppercase tracking-wider text-surface-container-high/80 px-3 mb-2">Circulation &amp; Desk</div><nav class="flex flex-col gap-1" data-active-classes="bg-surface-container-lowest text-primary font-semibold shadow-sm rounded-lg"><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-container-high text-sm font-medium hover:bg-primary hover:text-surface-container-lowest transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[19px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-container-high text-sm font-medium hover:bg-primary hover:text-surface-container-lowest transition-colors" data-path="catalog" href="#"><span class="material-symbols-outlined text-[19px]">menu_book</span><span>Catalog</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-container-high text-sm font-medium hover:bg-primary hover:text-surface-container-lowest transition-colors" data-path="desk-checkout" href="#"><span class="material-symbols-outlined text-[19px]">output</span><span>Desk Checkout</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-container-high text-sm font-medium hover:bg-primary hover:text-surface-container-lowest transition-colors" data-path="desk-return" href="#"><span class="material-symbols-outlined text-[19px]">input</span><span>Desk Return</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-container-high text-sm font-medium hover:bg-primary hover:text-surface-container-lowest transition-colors" data-path="members" href="#"><span class="material-symbols-outlined text-[19px]">group</span><span>Members</span></a><a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 transition-colors bg-surface-container-lowest text-primary font-semibold shadow-sm rounded-lg" data-path="reservations-&amp;-holds" href="#"><span class="material-symbols-outlined text-[19px]">bookmark_added</span><span>Reservations</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-container-high text-sm font-medium hover:bg-primary hover:text-surface-container-lowest transition-colors" data-path="fines-&amp;-overdue" href="#"><span class="material-symbols-outlined text-[19px]">receipt_long</span><span>Fines &amp; Overdue</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-container-high text-sm font-medium hover:bg-primary hover:text-surface-container-lowest transition-colors" data-path="reports" href="#"><span class="material-symbols-outlined text-[19px]">analytics</span><span>Reports</span></a></nav></div></div><div class="p-4"><div class="bg-primary px-3 py-2.5 rounded-lg flex items-center justify-between text-surface-container-high"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span><span class="text-xs font-medium tracking-tight">Online Demo</span></div><span class="text-[11px] font-mono opacity-80">v2.4</span></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"><div class="flex items-center gap-3"><div class="flex items-center gap-1.5 text-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">home</span><span>Desk</span><span class="text-outline-variant">/</span><span class="font-semibold text-on-surface">Reservations &amp; Holds</span></div></div><div class="flex items-center gap-4"><div class="flex items-center gap-2.5 bg-surface-container-low px-3 py-1.5 rounded-full text-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-mono font-bold text-primary text-[11px]">syn-lib-0001</span><span class="text-outline-variant text-[11px]">•</span><span class="font-medium text-on-surface text-[12px]">Enginiz Yıldırım</span></div><button class="w-9 h-9 rounded-full hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span></button><a class="flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-error transition-colors px-2 py-1" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span>Logout</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 bg-surface min-h-screen px-8"><div class="flex flex-col w-full pb-12">
+<!-- Top Navigation & Context Row -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+<div class="flex flex-col">
+<div class="flex items-center gap-2 text-xs font-mono font-medium text-secondary mb-1">
+<span class="inline-flex items-center gap-1 bg-surface-container-high px-2 py-0.5 rounded text-primary text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[13px]">verified</span> LMS-017
+        </span>
+<span class="text-outline-variant">•</span>
+<span class="text-on-surface-variant font-medium">LMS-012 • CSE305 SPEC</span>
+<span class="text-outline-variant">•</span>
+<span class="text-on-surface-variant">Circulation Hold Engine</span>
+</div>
+<h1 class="text-2xl font-headline font-bold text-on-surface tracking-tight">Reservations &amp; Pickup Queue</h1>
+<p class="text-sm text-on-surface-variant mt-0.5">Authoritative FIFO reservation queues, physical copy hold allocations, and automated promotion lifecycle.</p>
+</div>
+<!-- Quick Action Controls -->
+<div class="flex items-center gap-2.5 self-start md:self-auto">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-lowest text-primary text-xs font-semibold shadow-sm hover:bg-surface-container hover:shadow transition-all" type="button">
+<span class="material-symbols-outlined text-[17px]">download</span>
+<span>Export Queue Audit (CSV)</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-primary-container text-on-primary text-xs font-semibold shadow-sm hover:bg-primary transition-all" type="button">
+<span class="material-symbols-outlined text-[17px]">add_circle</span>
+<span>+ Manual Hold Override</span>
+</button>
+</div>
+</div>
+<!-- KPI & Summary Metric Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Active Reservations</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">queue</span>
+</div>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold font-headline text-on-surface">22</span>
+<span class="text-xs font-medium text-on-surface-variant">Total on hold</span>
+</div>
+<div class="flex items-center gap-2 mt-1 text-[11px] font-mono">
+<span class="text-secondary font-semibold">19 Waiting</span>
+<span class="text-outline-variant">•</span>
+<span class="text-secondary-container bg-primary px-1.5 py-0.2 rounded font-bold">3 Ready</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full mt-3 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 86%"></div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Ready for Pickup</span>
+<div class="w-8 h-8 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">shelves</span>
+</div>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold font-headline text-secondary">3 Holds</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-secondary-container text-on-secondary-container">BR-013 Active</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">3-day statutory desk staging window</p>
+</div>
+<div class="flex items-center gap-1.5 mt-3 text-[11px] font-medium text-amber-700">
+<span class="material-symbols-outlined text-[14px]">hourglass_top</span>
+<span>1 expiring within 24h</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Avg Wait Time</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">avg_time</span>
+</div>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold font-headline text-on-surface">4.8</span>
+<span class="text-xs font-medium text-on-surface-variant">Days per patron</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">Across 834 catalog monograph titles</p>
+</div>
+<div class="flex items-center gap-1 mt-3 text-[11px] font-medium text-secondary">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+<span>-0.6 days vs previous cycle</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Promoted This Week</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">published_with_changes</span>
+</div>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold font-headline text-on-surface">14 Holds</span>
+<span class="text-xs font-mono text-on-surface-variant font-medium">(BR-012)</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1">Auto-triggered via desk return scanner</p>
+</div>
+<div class="flex items-center gap-1.5 mt-3 text-[11px] font-medium text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Zero manual overrides required</span>
+</div>
+</div>
+</div>
+<!-- Statutory Rule Callout Banner (Rules BR-012 & BR-013) -->
+<div class="bg-surface-container-low rounded-xl p-4 shadow-sm mb-6 flex items-start gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-secondary/15 flex items-center justify-center text-secondary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">policy</span>
+</div>
+<div class="flex flex-col text-xs leading-relaxed text-on-surface">
+<div class="flex items-center gap-2">
+<span class="font-bold font-headline text-primary text-[13px] tracking-tight">Rules BR-012 &amp; BR-013 — FIFO Allocation &amp; 3-Day Hold Window</span>
+<span class="bg-surface-container px-2 py-0.5 rounded text-[10px] font-mono font-semibold text-primary">ENFORCED</span>
+</div>
+<p class="text-on-surface-variant mt-1">
+        Upon book return at the desk or drop kiosk, the physical copy is automatically locked and promoted to the <strong>#1 WAITING</strong> patron in the FIFO queue. The <strong>READY</strong> copy is held at the circulation staging desk for exactly <strong>3 calendar days (72 hours)</strong>. Unclaimed holds automatically expire and promote to the next reservation in line.
+      </p>
+</div>
+</div>
+<!-- Queue Content Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Filter Tabs & Quick Search Bar -->
+<div class="p-4 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 bg-surface-container-lowest">
+<!-- Tabs -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+<button class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary text-xs font-semibold shadow-xs" type="button">
+<span>All</span>
+<span class="bg-on-primary/20 text-on-primary px-1.5 py-0.2 rounded-full text-[11px] font-mono">22</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors" type="button">
+<span>READY</span>
+<span class="bg-secondary text-on-secondary px-1.5 py-0.2 rounded-full text-[11px] font-mono">3</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors" type="button">
+<span>WAITING</span>
+<span class="bg-amber-100 text-amber-900 px-1.5 py-0.2 rounded-full text-[11px] font-mono">19</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant text-xs font-medium hover:bg-surface-container-high transition-colors" type="button">
+<span>Terminal States: FULFILLED / CANCELLED / EXPIRED</span>
+<span class="bg-surface-dim text-on-surface-variant px-1.5 py-0.2 rounded-full text-[11px] font-mono">48</span>
+</button>
+</div>
+<!-- Search & Filters -->
+<div class="flex items-center gap-2">
+<div class="relative flex-1 min-w-[280px]">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-[17px]">search</span>
+<input class="w-full bg-surface-container-low pl-9 pr-3 py-2 rounded-lg text-xs font-medium text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary transition-all" placeholder="Search by Reservation ID (e.g. RES-0008), Patron, ISBN..." type="text"/>
+</div>
+<select class="bg-surface-container-low text-xs font-medium text-on-surface rounded-lg px-3 py-2 focus:outline-none">
+<option>Filter by Discipline/Category</option>
+<option>Computer Science &amp; IT</option>
+<option>Literature &amp; Fiction</option>
+<option>History &amp; Social Sciences</option>
+</select>
+<select class="bg-surface-container-low text-xs font-medium text-on-surface rounded-lg px-3 py-2 focus:outline-none">
+<option>Sort: FIFO Priority (Oldest First)</option>
+<option>Sort: Hold Expiration Date</option>
+<option>Sort: Book Title (A-Z)</option>
+</select>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" title="Refresh Table" type="button">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- Table Component -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead class="bg-surface-container-low text-on-surface-variant font-semibold text-[11px] uppercase tracking-wider">
+<tr>
+<th class="py-3 px-4">Reservation ID</th>
+<th class="py-3 px-4">Book Title &amp; ISBN-13</th>
+<th class="py-3 px-4">Queue Pos</th>
+<th class="py-3 px-4">Patron / Member</th>
+<th class="py-3 px-4">Created On</th>
+<th class="py-3 px-4">Ready Copy &amp; Hold Until</th>
+<th class="py-3 px-4">Status</th>
+<th class="py-3 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<!-- ROW 1 (READY FOR PICKUP) -->
+<tr class="hover:bg-surface-container/40 transition-colors bg-surface-container-lowest">
+<td class="py-3.5 px-4 font-mono font-bold text-primary whitespace-nowrap">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">bookmark_check</span>
+<span>RES-0008</span>
+</div>
+</td>
+<td class="py-3.5 px-4 max-w-xs">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface text-[13px] leading-tight">Burning Chrome</span>
+<span class="text-on-surface-variant text-[11px] mt-0.5">William Gibson</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-mono text-[11px] text-on-surface-variant">9780006480433</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container font-mono text-[10px] text-on-surface-variant font-medium">FIC-SF-GIB-02</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-bold font-mono text-xs">
+<span class="material-symbols-outlined text-[14px]">star</span>
+                #1 (READY)
+              </span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Tutkucan Ergül</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-mono text-[11px] text-primary">SYN-STU-0001</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-primary-fixed text-on-primary-fixed tracking-wide">STUDENT</span>
+</div>
+<span class="text-[11px] text-on-surface-variant mt-0.5">Chemistry Dept</span>
+</div>
+</td>
+<td class="py-3.5 px-4 font-mono text-on-surface-variant whitespace-nowrap">
+<div>2026-10-10</div>
+<div class="text-[10px] text-outline">10 days ago</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-mono font-bold text-secondary text-[12px]">LMS-COPY-1003</span>
+<span class="text-[11px] text-on-surface-variant">Hold Until: <strong>2026-10-23</strong></span>
+<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900 mt-1 self-start">
+<span class="material-symbols-outlined text-[12px]">timer</span>
+                  1 day remaining
+                </div>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-secondary-container text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                READY
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-1.5">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary text-on-secondary hover:bg-on-secondary-container font-semibold text-xs shadow-xs transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">output</span>
+<span>Checkout</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high text-xs font-medium transition-colors" title="Expire hold and trigger BR-012 cascade" type="button">
+<span>Expire &amp; Promote</span>
+</button>
+<button class="text-error hover:text-on-error-container p-1 rounded hover:bg-error-container/30 transition-colors" title="Cancel Hold" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 2 (WAITING FIFO #1) -->
+<tr class="hover:bg-surface-container/40 transition-colors bg-surface-container-low/30">
+<td class="py-3.5 px-4 font-mono font-bold text-primary whitespace-nowrap">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline">hourglass_empty</span>
+<span>RES-0001</span>
+</div>
+</td>
+<td class="py-3.5 px-4 max-w-xs">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface text-[13px] leading-tight">Fundamentals of Database Systems</span>
+<span class="text-on-surface-variant text-[11px] mt-0.5">Elmasri &amp; Navathe</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-mono text-[11px] text-on-surface-variant">9780130960160</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container font-mono text-[10px] text-on-surface-variant font-medium">CS-DAT-ELM-01</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-bold font-mono text-xs">
+                #1 in Queue
+              </span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Dr. Arda Yılmaz</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-mono text-[11px] text-primary">SYN-STF-0002</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-secondary-fixed text-on-secondary-fixed-variant tracking-wide">FACULTY</span>
+</div>
+<span class="text-[11px] text-on-surface-variant mt-0.5">Computer Engineering</span>
+</div>
+</td>
+<td class="py-3.5 px-4 font-mono text-on-surface-variant whitespace-nowrap">
+<div>2026-10-12</div>
+<div class="text-[10px] text-outline">8 days ago</div>
+</td>
+<td class="py-3.5 px-4 text-on-surface-variant">
+<div class="flex flex-col">
+<span class="text-[11px] font-mono text-outline">Awaiting Return</span>
+<span class="text-[10px] text-on-surface-variant">Active Loan: #LOAN-0098</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-amber-100 text-amber-800">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                WAITING
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high text-xs font-medium transition-colors" type="button">
+                  View Book Queue
+                </button>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high text-error hover:bg-error-container/40 text-xs font-medium transition-colors" type="button">
+                  Cancel Hold
+                </button>
+</div>
+</td>
+</tr>
+<!-- ROW 3 (WAITING FIFO #2) -->
+<tr class="hover:bg-surface-container/40 transition-colors bg-surface-container-lowest">
+<td class="py-3.5 px-4 font-mono font-bold text-primary whitespace-nowrap">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline">hourglass_empty</span>
+<span>RES-0002</span>
+</div>
+</td>
+<td class="py-3.5 px-4 max-w-xs">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface text-[13px] leading-tight">Fundamentals of Database Systems</span>
+<span class="text-on-surface-variant text-[11px] mt-0.5">Elmasri &amp; Navathe</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-mono text-[11px] text-on-surface-variant">9780130960160</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container font-mono text-[10px] text-on-surface-variant font-medium">CS-DAT-ELM-01</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 font-medium font-mono text-xs">
+                #2 in Queue
+              </span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Elif Demir</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-mono text-[11px] text-primary">SYN-STU-0034</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-primary-fixed text-on-primary-fixed tracking-wide">STUDENT</span>
+</div>
+<span class="text-[11px] text-on-surface-variant mt-0.5">Computer Engineering</span>
+</div>
+</td>
+<td class="py-3.5 px-4 font-mono text-on-surface-variant whitespace-nowrap">
+<div>2026-10-13</div>
+<div class="text-[10px] text-outline">7 days ago</div>
+</td>
+<td class="py-3.5 px-4 text-on-surface-variant">
+<span class="text-[11px] font-mono text-outline">—</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-amber-100 text-amber-800">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                WAITING
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high text-xs font-medium transition-colors" type="button">
+                  View Book Queue
+                </button>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high text-error hover:bg-error-container/40 text-xs font-medium transition-colors" type="button">
+                  Cancel Hold
+                </button>
+</div>
+</td>
+</tr>
+<!-- ROW 4 (TERMINAL STATE: EXPIRED) -->
+<tr class="hover:bg-surface-container/40 transition-colors opacity-75 bg-surface-container-low/20">
+<td class="py-3.5 px-4 font-mono font-medium text-on-surface-variant whitespace-nowrap">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline">event_busy</span>
+<span class="line-through">RES-0004</span>
+</div>
+</td>
+<td class="py-3.5 px-4 max-w-xs">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface text-[13px] leading-tight">The Guns of Navarone</span>
+<span class="text-on-surface-variant text-[11px] mt-0.5">Alistair MacLean</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-mono text-[11px] text-on-surface-variant">9780006158042</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container font-mono text-[10px] text-on-surface-variant font-medium">HIS-MAC-NAV-03</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-on-surface-variant font-mono">—</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Mert Çetin</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-mono text-[11px] text-on-surface-variant">SYN-STU-0019</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-error-container text-on-error-container tracking-wide">SUSPENDED</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 font-mono text-on-surface-variant whitespace-nowrap">
+<div>2026-09-28</div>
+</td>
+<td class="py-3.5 px-4 text-on-surface-variant">
+<div class="flex flex-col">
+<span class="font-mono text-[11px]">Copy LMS-COPY-0842</span>
+<span class="text-[10px] text-error font-medium">Unclaimed past 72h window</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-surface-container-high text-on-surface-variant">
+                EXPIRED
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<button class="text-xs font-medium text-primary hover:underline inline-flex items-center gap-1" type="button">
+<span>Audit Log (Promoted to RES-0007)</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- ROW 5 (TERMINAL STATE: CANCELLED) -->
+<tr class="hover:bg-surface-container/40 transition-colors opacity-75 bg-surface-container-lowest">
+<td class="py-3.5 px-4 font-mono font-medium text-on-surface-variant whitespace-nowrap">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline">do_not_disturb_on</span>
+<span class="line-through">RES-0005</span>
+</div>
+</td>
+<td class="py-3.5 px-4 max-w-xs">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface text-[13px] leading-tight">İnce Memed</span>
+<span class="text-on-surface-variant text-[11px] mt-0.5">Yaşar Kemal</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-mono text-[11px] text-on-surface-variant">9780002615075</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container font-mono text-[10px] text-on-surface-variant font-medium">TR-LIT-KEM-01</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-on-surface-variant font-mono">—</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Selin Aksoy</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-mono text-[11px] text-on-surface-variant">SYN-ADM-0005</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-surface-container text-on-surface-variant tracking-wide">ADMIN STAFF</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 font-mono text-on-surface-variant whitespace-nowrap">
+<div>2026-10-02</div>
+</td>
+<td class="py-3.5 px-4 text-on-surface-variant">
+<span class="text-[11px] font-mono text-outline">—</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-error-container/40 text-on-error-container">
+                CANCELLED
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<span class="text-xs text-on-surface-variant">User Cancelled (Portal)</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer & Pagination -->
+<div class="p-4 bg-surface-container-low/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="font-medium text-on-surface">Showing 1–5 of 22 active reservations</span>
+<span class="text-outline-variant">•</span>
+<span class="text-on-surface-variant">48 historical audit records logged</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface-variant flex items-center justify-center hover:bg-surface-container transition-colors disabled:opacity-40" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary-container text-on-primary font-bold text-xs flex items-center justify-center shadow-xs" type="button">1</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container font-medium text-xs flex items-center justify-center transition-colors" type="button">2</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container font-medium text-xs flex items-center justify-center transition-colors" type="button">3</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface-variant flex items-center justify-center hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Automation Protocol Card -->
+<div class="mt-6 bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+<div class="text-xs">
+<span class="font-bold text-on-surface font-headline block">Automated Cron Orchestration</span>
+<span class="text-on-surface-variant leading-relaxed">
+          Nightly daemon sweeps expired 72-hour holds at <strong>00:00 UTC+3</strong>. Desk librarians may manually trigger immediate "Expire &amp; Promote" via this console or the Desk Return Scanner.
+        </span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="text-[11px] font-mono text-secondary font-semibold bg-surface-container-low px-2.5 py-1 rounded">Next sweep: 03h 42m</span>
+<button class="text-xs font-semibold text-primary hover:underline px-2 py-1" type="button">View Cron Logs</button>
+</div>
+</div>
+</div></main></div></body></html>

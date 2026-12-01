@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Stitch MCP exported UI prototype for LMS-006 member form and suspension screen.
+-->
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container-low":"#eff4ff","on-primary":"#ffffff","on-surface-variant":"#43474e","surface":"#f8f9ff","background":"#f8f9ff","on-secondary-container":"#006f67","surface-container":"#e5eeff","on-surface":"#0b1c30","on-background":"#0b1c30","tertiary":"#341f00","surface-variant":"#d3e4fe","tertiary-container":"#503300","on-tertiary-fixed":"#291800","secondary-container":"#99efe5","secondary-fixed-dim":"#80d5cb","outline-variant":"#c4c6cf","surface-dim":"#cbdbf5","error":"#ba1a1a","error-container":"#ffdad6","on-primary-container":"#8aa4cf","outline":"#74777f","surface-container-high":"#dce9ff","on-tertiary-container":"#c69b5f","inverse-primary":"#adc8f5","surface-container-highest":"#d3e4fe","on-tertiary-fixed-variant":"#60410c","surface-container-lowest":"#ffffff","on-tertiary":"#ffffff","inverse-on-surface":"#eaf1ff","primary-fixed-dim":"#adc8f5","on-error":"#ffffff","surface-bright":"#f8f9ff","on-error-container":"#93000a","on-primary-fixed":"#001c3b","on-primary-fixed-variant":"#2d486d","tertiary-fixed":"#ffddb2","on-secondary-fixed":"#00201d","tertiary-fixed-dim":"#edbf7f","primary-fixed":"#d5e3ff","primary":"#022448","primary-container":"#1e3a5f","surface-tint":"#455f87","on-secondary-fixed-variant":"#00504a","on-secondary":"#ffffff","inverse-surface":"#213145","secondary-fixed":"#9cf2e8","secondary":"#006a63"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{},fontFamily:{headline:["Inter"],display:["Inter"],body:["Inter"],label:["Inter"]},fontSize:{}}}}</script></head><body class="bg-surface font-body text-on-surface"><aside class="fixed left-0 top-0 h-full w-60 bg-primary-container z-50 flex flex-col justify-between shadow-sm"><div class="flex flex-col"><div class="h-16 px-5 flex items-center gap-3 bg-primary/40 border-b border-outline-variant/20"><div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary-container font-headline font-bold text-base shadow-sm">A</div><div class="flex flex-col"><span class="text-sm font-headline font-bold text-on-primary tracking-wide leading-tight">ADU LMS</span><span class="text-[10px] uppercase font-label font-semibold tracking-wider text-on-primary-container">Library Systems</span></div></div><nav class="flex flex-col gap-1 p-3" data-active-classes="bg-surface-container-lowest text-primary-container font-semibold shadow-sm"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-surface-variant hover:bg-primary/50 hover:text-on-primary transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-surface-variant hover:bg-primary/50 hover:text-on-primary transition-colors" data-path="catalog" href="#"><span class="material-symbols-outlined text-[20px]">menu_book</span><span>Catalog</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-surface-variant hover:bg-primary/50 hover:text-on-primary transition-colors" data-path="desk-checkout" href="#"><span class="material-symbols-outlined text-[20px]">shopping_bag</span><span>Desk Checkout</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-surface-variant hover:bg-primary/50 hover:text-on-primary transition-colors" data-path="desk-return" href="#"><span class="material-symbols-outlined text-[20px]">assignment_returned</span><span>Desk Return</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm bg-surface-container-lowest text-primary-container font-semibold shadow-sm transition-colors" data-path="members" href="#"><span class="material-symbols-outlined text-[20px]">groups</span><span>Members</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-surface-variant hover:bg-primary/50 hover:text-on-primary transition-colors" data-path="reservations" href="#"><span class="material-symbols-outlined text-[20px]">event_available</span><span>Reservations</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-surface-variant hover:bg-primary/50 hover:text-on-primary transition-colors" data-path="fines-and-overdue" href="#"><span class="material-symbols-outlined text-[20px]">payments</span><span>Fines &amp; Overdue</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-surface-variant hover:bg-primary/50 hover:text-on-primary transition-colors" data-path="reports" href="#"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span>Reports</span></a></nav></div><div class="p-4 border-t border-outline-variant/20"><div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/60 border border-outline-variant/30 text-[11px] font-medium text-surface-variant"><span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span><span>Online Demo • v2.4</span></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest border-b border-outline-variant/40 z-40 flex items-center justify-between px-6"><div class="flex items-center gap-2 text-sm"><span class="text-on-surface-variant font-medium">Members</span><span class="text-outline-variant">/</span><span class="text-on-surface font-semibold">Directory</span></div><div class="flex items-center gap-4"><div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant/30"><span class="material-symbols-outlined text-secondary text-[18px]">badge</span><span class="text-xs font-semibold text-on-surface">syn-lib-0001 (Enginiz Yıldırım)</span></div><button aria-label="Notifications" class="p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span></button><button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant hover:bg-error-container hover:text-on-error-container hover:border-error-container text-xs font-semibold text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[16px]">logout</span><span>Logout</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 bg-surface px-8 py-6 min-h-screen"><div class="flex flex-col w-full pb-12">
+<!-- Top Context / Breadcrumb Backlink & Action Bar -->
+<div class="flex flex-col gap-4 mb-6">
+<div class="flex items-center justify-between">
+<a class="inline-flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Back to Members Directory</span>
+</a>
+<span class="text-[11px] font-mono uppercase tracking-wider text-outline">Ref: BR-011 / LMS-006</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface-container-lowest p-6 rounded-lg shadow-sm">
+<div class="flex items-center gap-4">
+<div class="relative">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center text-primary font-headline font-bold text-xl overflow-hidden shadow-inner">
+<span class="material-symbols-outlined text-3xl text-primary">person</span>
+</div>
+<span class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-error ring-2 ring-surface-container-lowest flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-on-error"></span>
+</span>
+</div>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-2.5">
+<h1 class="text-xl md:text-2xl font-bold font-headline text-on-surface tracking-tight">Edit Member: Hazrat Yorulmaz</h1>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container text-[11px] font-semibold tracking-wide uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+              SUSPENDED
+            </span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1 font-mono">
+            SYN-STU-0003 • Registered Patron • <span class="font-body text-on-surface font-medium">Computer Engineering</span>
+</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">history</span>
+<span>Circulation History</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">barcode</span>
+<span>Print Barcode</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main 12-Column Responsive Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Primary Member Profile Form (approx 7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<div class="bg-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col gap-6">
+<div>
+<div class="flex items-center justify-between">
+<h2 class="text-base font-bold text-on-surface font-headline flex items-center gap-2">
+<span>Member Profile</span>
+<span class="text-xs font-mono font-normal text-on-surface-variant px-2 py-0.5 bg-surface-container rounded">LMS-006</span>
+</h2>
+<span class="text-[11px] text-on-surface-variant font-medium">Last updated: Mar 18, 2025</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">Update institutional patron information, academic department affiliation, and borrowing quota tier.</p>
+</div>
+<form class="flex flex-col gap-5" id="member-profile-form">
+<!-- Synthetic Member ID -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="text-xs font-semibold text-on-surface" for="member-id">Synthetic Member ID</label>
+<span class="inline-flex items-center gap-1 text-[10px] font-semibold uppercase text-outline tracking-wider px-2 py-0.5 rounded bg-surface-container">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+                Read-only • System Assigned
+              </span>
+</div>
+<div class="relative">
+<input class="w-full text-xs font-mono bg-surface-container-low text-on-surface-variant rounded-lg px-3.5 py-2.5 cursor-not-allowed select-all focus:outline-none" id="member-id" readonly="" type="text" value="SYN-STU-0003"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-outline text-[18px]">fingerprint</span>
+</div>
+</div>
+<!-- Name Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-on-surface" for="first-name">First Name</label>
+<input class="w-full text-xs bg-surface-container-lowest text-on-surface rounded-lg px-3.5 py-2.5 focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary focus:outline-none shadow-sm" id="first-name" type="text" value="Hazrat"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-on-surface" for="last-name">Last Name</label>
+<input class="w-full text-xs bg-surface-container-lowest text-on-surface rounded-lg px-3.5 py-2.5 focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary focus:outline-none shadow-sm" id="last-name" type="text" value="Yorulmaz"/>
+</div>
+</div>
+<!-- Synthetic Institutional Email -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="text-xs font-semibold text-on-surface" for="member-email">Synthetic Institutional Email</label>
+<span class="inline-flex items-center gap-1 text-[10px] font-semibold text-secondary px-2 py-0.5 rounded bg-secondary-container/40">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+                Verified Domain
+              </span>
+</div>
+<div class="relative">
+<input class="w-full text-xs font-mono bg-surface-container-lowest text-on-surface rounded-lg px-3.5 py-2.5 focus:ring-2 focus:ring-secondary focus:outline-none shadow-sm" id="member-email" type="email" value="syn-stu-0003@synthetic.lms.local"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant text-[18px]">alternate_email</span>
+</div>
+</div>
+<!-- Department / Faculty Affiliation -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-on-surface" for="faculty-select">Department / Faculty Affiliation</label>
+<div class="relative">
+<select class="w-full appearance-none text-xs bg-surface-container-lowest text-on-surface rounded-lg px-3.5 py-2.5 pr-10 focus:ring-2 focus:ring-secondary focus:outline-none shadow-sm cursor-pointer" id="faculty-select">
+<option selected="" value="CENG">Computer Engineering • Faculty of Engineering</option>
+<option value="EENG">Electrical &amp; Electronics Engineering • Faculty of Engineering</option>
+<option value="MENG">Mechanical Engineering • Faculty of Engineering</option>
+<option value="ARCH">Architecture • Faculty of Architecture</option>
+<option value="BA">Business Administration • Faculty of Economics</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Phone / Contact Number -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-on-surface" for="phone-contact">Contact Phone Number</label>
+<div class="relative">
+<input class="w-full text-xs font-mono bg-surface-container-lowest text-on-surface rounded-lg px-3.5 py-2.5 focus:ring-2 focus:ring-secondary focus:outline-none shadow-sm" id="phone-contact" type="text" value="+90 (555) 019-3382"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant text-[18px]">call</span>
+</div>
+</div>
+<!-- Member Type Tier Selection -->
+<div class="flex flex-col gap-2 pt-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-semibold text-on-surface">Borrowing Quota Tier &amp; Role Policy</label>
+<span class="text-[11px] text-on-surface-variant">BR-004 Loan Limits</span>
+</div>
+<div class="grid grid-cols-1 gap-2.5">
+<!-- Student Option (Active) -->
+<label class="relative flex items-start gap-3 p-3.5 rounded-lg bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container ring-2 ring-primary">
+<input checked="" class="mt-0.5 text-primary focus:ring-primary h-4 w-4" name="quota-tier" type="radio" value="STUDENT"/>
+<div class="flex flex-col w-full">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface uppercase tracking-wide">Student</span>
+<span class="inline-flex items-center text-[10px] font-bold text-primary bg-primary-fixed px-2 py-0.2 rounded-full">ACTIVE TIER</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-0.5">
+                    Max <strong class="text-on-surface">3 books</strong> • 30 days standard loan • <span class="text-error font-semibold">10.00 TRY</span> suspension limit
+                  </p>
+</div>
+</label>
+<!-- Administrative Staff Option -->
+<label class="relative flex items-start gap-3 p-3.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer transition-all shadow-sm">
+<input class="mt-0.5 text-primary focus:ring-primary h-4 w-4" name="quota-tier" type="radio" value="ADMINISTRATIVE_STAFF"/>
+<div class="flex flex-col w-full">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface uppercase tracking-wide">Administrative Staff</span>
+<span class="text-[10px] font-mono text-on-surface-variant">Tier B</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-0.5">
+                    Max <strong class="text-on-surface">3 books</strong> • 30 days standard loan • Policy BR-012 fee waiver eligibility
+                  </p>
+</div>
+</label>
+<!-- Academic Staff Option -->
+<label class="relative flex items-start gap-3 p-3.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer transition-all shadow-sm">
+<input class="mt-0.5 text-primary focus:ring-primary h-4 w-4" name="quota-tier" type="radio" value="ACADEMIC_STAFF"/>
+<div class="flex flex-col w-full">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-on-surface uppercase tracking-wide">Academic Staff</span>
+<span class="text-[10px] font-mono text-secondary font-bold">Extended Tier</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-0.5">
+                    Max <strong class="text-on-surface">7 books</strong> • 60 days extended loan • Priority reservation queue
+                  </p>
+</div>
+</label>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-4">
+<button class="text-xs font-semibold text-outline hover:text-on-surface transition-colors py-2" type="button">
+              Reset to Initial
+            </button>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2.5 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors" type="button">
+                Cancel
+              </button>
+<button class="px-5 py-2.5 rounded-lg bg-primary-container text-on-primary text-xs font-semibold hover:bg-primary transition-colors shadow-sm flex items-center gap-1.5" type="submit">
+<span class="material-symbols-outlined text-[16px]">save</span>
+<span>Save Changes</span>
+</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+<!-- Right Column: Stacked Status Control & Loan Snapshot (approx 5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Card 1: Membership Status & Suspension Control (BR-011) -->
+<div class="bg-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<h2 class="text-base font-bold text-on-surface font-headline">Status &amp; Suspension Control</h2>
+<span class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-error-container text-on-error-container">BR-011</span>
+</div>
+<!-- Banner Alert Status -->
+<div class="bg-error-container/40 p-4 rounded-lg flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-full bg-error flex items-center justify-center shrink-0 shadow-sm text-on-error">
+<span class="material-symbols-outlined text-[22px]">block</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold uppercase tracking-wider text-error">Current Status: SUSPENDED</span>
+<p class="text-xs text-on-surface font-medium mt-0.5">Automated circulation hold applied.</p>
+<span class="text-[11px] text-on-surface-variant mt-1 font-mono">Imposed: Apr 02, 2025 (Cron BR-008)</span>
+</div>
+</div>
+<!-- Metric Details List -->
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col">
+<span class="text-[10px] uppercase font-semibold text-on-surface-variant tracking-wider">Unpaid Fines</span>
+<span class="text-base font-mono font-bold text-error mt-0.5">12.50 TRY</span>
+<span class="text-[10px] text-outline mt-0.5">&gt; 10.00 TRY Limit</span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col">
+<span class="text-[10px] uppercase font-semibold text-on-surface-variant tracking-wider">Active Loans</span>
+<span class="text-base font-mono font-bold text-on-surface mt-0.5">3 / 3 Books</span>
+<span class="text-[10px] text-error font-medium mt-0.5">1 Item Overdue</span>
+</div>
+</div>
+<!-- Policy Explainer Notice -->
+<div class="bg-surface-container p-3.5 rounded-lg flex items-start gap-3 text-on-surface">
+<span class="material-symbols-outlined text-tertiary-container text-[18px] shrink-0 mt-0.5">info</span>
+<p class="text-[11px] leading-relaxed text-on-surface-variant">
+            Suspended members may authenticate to review account status, but cannot initiate new loans, renew active checkouts, or request catalog holds under <strong class="text-on-surface font-semibold">Policy BR-011</strong>.
+          </p>
+</div>
+<!-- Administrative Controls -->
+<div class="flex flex-col gap-2.5 pt-1">
+<div class="flex items-center gap-2">
+<!-- Reactivate / Override button -->
+<button class="w-full py-2.5 px-3 rounded-lg bg-secondary text-on-secondary text-xs font-semibold hover:bg-secondary/90 transition-colors shadow-sm flex items-center justify-center gap-1.5" onclick="alert('Librarian Override: Member SYN-STU-0003 reactivated pending fine clearance.')" type="button">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Reactivate Member</span>
+</button>
+<!-- Inactive Suspend button -->
+<button class="py-2.5 px-3 rounded-lg bg-surface-container text-outline text-xs font-semibold cursor-not-allowed flex items-center justify-center gap-1 opacity-60" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">do_not_disturb_on</span>
+<span>Suspended</span>
+</button>
+</div>
+<a class="w-full py-2.5 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 text-center" href="#">
+<span class="material-symbols-outlined text-[16px]">point_of_sale</span>
+<span>Clear Fines &amp; Settle Balance (12.50 TRY) →</span>
+</a>
+</div>
+<!-- Audit Note -->
+<div class="flex items-center gap-2 pt-2 text-[10px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">history_edu</span>
+<span>Last audit: System Cron verified by <strong>syn-lib-0001</strong> on Apr 02, 2025</span>
+</div>
+</div>
+<!-- Card 2: Active Loans & Quota Snapshot -->
+<div class="bg-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<h3 class="text-sm font-bold text-on-surface font-headline">Active Loans &amp; Quota Snapshot</h3>
+<span class="text-[11px] text-on-surface-variant">3 of 3 allocation slots utilized</span>
+</div>
+<span class="text-xs font-mono font-bold text-on-surface">100%</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-error h-2 rounded-full transition-all" style="width: 100%"></div>
+</div>
+<!-- Mini List of Checked Out Items -->
+<div class="flex flex-col gap-2.5 pt-1">
+<!-- Item 1: Overdue -->
+<div class="p-3 rounded-lg bg-surface-container-low flex items-start justify-between gap-3">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-error text-[18px] shrink-0 mt-0.5">menu_book</span>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-on-surface truncate">The Guns of Navarone</span>
+<span class="text-[11px] text-on-surface-variant font-mono">Barcode: 9780006159674</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[9px] font-bold tracking-wider uppercase">OVERDUE</span>
+<span class="text-[10px] font-mono text-error font-semibold mt-1">Due Apr 04, 2025</span>
+</div>
+</div>
+<!-- Item 2: Active -->
+<div class="p-3 rounded-lg bg-surface-container-low flex items-start justify-between gap-3">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">menu_book</span>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-on-surface truncate">İnce Memed</span>
+<span class="text-[11px] text-on-surface-variant font-mono">Barcode: 9789750807145</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface text-[9px] font-bold tracking-wider uppercase">ACTIVE</span>
+<span class="text-[10px] font-mono text-on-surface-variant mt-1">Due Apr 15, 2025</span>
+</div>
+</div>
+<!-- Item 3: Active -->
+<div class="p-3 rounded-lg bg-surface-container-low flex items-start justify-between gap-3">
+<div class="flex items-start gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">menu_book</span>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-on-surface truncate">Introduction to Algorithms (4th Ed)</span>
+<span class="text-[11px] text-on-surface-variant font-mono">Barcode: 9780262046305</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface text-[9px] font-bold tracking-wider uppercase">ACTIVE</span>
+<span class="text-[10px] font-mono text-on-surface-variant mt-1">Due Apr 22, 2025</span>
+</div>
+</div>
+</div>
+<div class="pt-2 flex justify-end">
+<a class="inline-flex items-center gap-1 text-xs font-semibold text-secondary hover:text-secondary-fixed-dim transition-colors" href="#">
+<span>Desk Return Console</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Regulatory & System Compliance Footnote -->
+<div class="mt-8 bg-surface-container-lowest p-4 rounded-lg shadow-sm flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[18px]">verified_user</span>
+<span>Institutional Compliance: Member records governed by <strong class="text-on-surface">LMS-006</strong> patron lifecycle protocols and <strong class="text-on-surface">BR-011</strong> circulation restrictions.</span>
+</div>
+<div class="flex items-center gap-4 text-[11px] font-mono">
+<span>Daily Rate: 0.25 TRY/day</span>
+<span>Uncapped Overdue Model</span>
+</div>
+</div>
+</div></main></div></body></html>

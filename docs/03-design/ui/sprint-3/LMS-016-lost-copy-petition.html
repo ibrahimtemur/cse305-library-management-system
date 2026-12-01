@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Stitch MCP exported UI prototype for LMS-016 lost-copy petition and valuation screen.
+-->
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"inverse-surface":"#213145","on-surface-variant":"#43474e","surface-dim":"#cbdbf5","secondary":"#006a63","on-error":"#ffffff","error-container":"#ffdad6","secondary-fixed-dim":"#80d5cb","primary":"#022448","on-tertiary-container":"#c69b5f","on-tertiary-fixed-variant":"#60410c","on-tertiary-fixed":"#291800","tertiary":"#341f00","inverse-primary":"#adc8f5","primary-container":"#1e3a5f","surface-container":"#e5eeff","on-primary":"#ffffff","on-primary-container":"#8aa4cf","tertiary-fixed-dim":"#edbf7f","on-secondary-fixed-variant":"#00504a","primary-fixed-dim":"#adc8f5","on-error-container":"#93000a","on-secondary-container":"#006f67","surface-container-lowest":"#ffffff","on-surface":"#0b1c30","background":"#f8f9ff","error":"#ba1a1a","secondary-fixed":"#9cf2e8","inverse-on-surface":"#eaf1ff","on-primary-fixed-variant":"#2d486d","surface-variant":"#d3e4fe","on-background":"#0b1c30","surface-container-highest":"#d3e4fe","outline":"#74777f","outline-variant":"#c4c6cf","surface-bright":"#f8f9ff","on-secondary-fixed":"#00201d","primary-fixed":"#d5e3ff","on-primary-fixed":"#001c3b","on-secondary":"#ffffff","surface-container-low":"#eff4ff","tertiary-fixed":"#ffddb2","secondary-container":"#99efe5","surface-container-high":"#dce9ff","on-tertiary":"#ffffff","tertiary-container":"#503300","surface-tint":"#455f87","surface":"#f8f9ff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["Inter"],"display":["Inter"],"body":["Inter"],"label":["Inter"]},"fontSize":{}}}}</script></head><body class="bg-surface font-body text-on-surface"><aside class="fixed left-0 top-0 h-full w-60 bg-primary-container z-50 flex flex-col justify-between py-5"><div class="flex flex-col"><div class="px-5 pb-6 flex items-center gap-3 border-b border-white/10"><div class="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary-container font-headline font-extrabold text-sm shadow-sm">ADU</div><div class="flex flex-col"><span class="text-xs font-bold tracking-wider text-surface uppercase font-headline leading-tight">ADU LMS</span><span class="text-[10px] font-medium tracking-wider text-on-primary-container uppercase font-label">Library Systems</span></div></div><nav class="flex flex-col gap-1 px-3 pt-5" data-active-classes="bg-surface-container-lowest text-primary font-semibold shadow-sm"><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-surface-container-lowest/80 hover:bg-white/10 hover:text-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-surface-container-lowest/80 hover:bg-white/10 hover:text-surface transition-all" data-path="catalog" href="#"><span class="material-symbols-outlined text-[20px]">menu_book</span><span>Catalog</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-surface-container-lowest/80 hover:bg-white/10 hover:text-surface transition-all" data-path="desk-checkout" href="#"><span class="material-symbols-outlined text-[20px]">output</span><span>Desk Checkout</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-surface-container-lowest/80 hover:bg-white/10 hover:text-surface transition-all" data-path="desk-return" href="#"><span class="material-symbols-outlined text-[20px]">input</span><span>Desk Return</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-surface-container-lowest/80 hover:bg-white/10 hover:text-surface transition-all" data-path="members" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span>Members</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-surface-container-lowest/80 hover:bg-white/10 hover:text-surface transition-all" data-path="reservations" href="#"><span class="material-symbols-outlined text-[20px]">bookmark</span><span>Reservations</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-surface-container-lowest/80 hover:bg-white/10 hover:text-surface transition-all" data-path="fines-and-overdue" href="#"><span class="material-symbols-outlined text-[20px]">warning</span><span>Fines &amp; Overdue</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-surface-container-lowest/80 hover:bg-white/10 hover:text-surface transition-all" data-path="reports" href="#"><span class="material-symbols-outlined text-[20px]">analytics</span><span>Reports</span></a></nav></div><div class="px-4"><div class="flex items-center justify-between px-3 py-2 rounded-full bg-white/10 border border-white/10 text-[11px] font-label font-medium text-surface"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span><span>Online Demo</span></div><span class="text-on-primary-container font-mono">v2.4</span></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest border-b border-outline-variant/40 z-40 flex items-center justify-between px-8"><div class="flex items-center gap-2 text-sm text-on-surface-variant font-label"><span class="hover:text-on-surface cursor-pointer">Circulation</span><span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span><span class="font-semibold text-primary">Fines &amp; Overdue</span></div><div class="flex items-center gap-4"><div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-label font-semibold"><span class="font-mono">syn-lib-0001</span><span class="text-on-secondary-container/70 font-normal">(Enginiz Yıldırım)</span></div><button class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-error hover:bg-error-container/40 transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">logout</span><span>Logout</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface w-full px-8 pb-12"><div class="flex flex-col w-full">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-label text-[11px] font-bold uppercase tracking-wider">LMS-016 Workflow</span>
+<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-label text-[11px] font-bold uppercase tracking-wider">Statutory Window Expired</span>
+</div>
+<h1 class="text-2xl font-headline font-bold text-on-surface">Lost-Copy Petition &amp; Valuation Assessment</h1>
+<p class="text-sm text-on-surface-variant mt-1">Process member lost-copy reports, manage 30-day statutory replacement windows, and assess 2x book valuation commission penalties per BR-015.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high text-on-surface text-xs font-semibold hover:bg-surface-container-highest transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">history</span>
+<span>Audit Trail</span>
+</button>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary/90 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Print Statement</span>
+</button>
+</div>
+</div>
+<!-- Loan Context Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm mb-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-96 h-full bg-gradient-to-l from-primary/5 via-primary/2 to-transparent pointer-events-none"></div>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+<div class="flex items-start gap-5">
+<div class="w-16 h-20 rounded-lg bg-surface-container-high flex-shrink-0 flex items-center justify-center text-primary font-headline font-bold text-sm shadow-sm relative overflow-hidden" data-alt="Vintage book cover of The Guns of Navarone with dark blue and gold typography, academic library aesthetic, high contrast." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBtFODvWqboe4cxLG3UJE8RUOUki_rOZc6oPuIqJIMENLAuaYeOy2OJj1tr1W1NuSPA9YrLMBLOgGPaPABm3prhnWAcTyoVAJjXXIdc5iT-BVcN2Dje2aKQkrrvrZlwVyVyNOj4dmxgY_A7jPTVl7_mU1BrL_fQ320yRC9W9Qw8IqSDptWyxjSo9KAkFgNMf3DEhMKQF4TlAYvEGZG-jDE-uW6aWEkrupYenFrqKiMfDPRNeZ6F8fRrfMcjtSLWhg')">
+<div class="absolute inset-0 bg-primary/20 backdrop-blur-[1px]"></div>
+<span class="material-symbols-outlined text-white text-2xl relative z-10">menu_book</span>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-1">
+<span class="font-mono text-xs font-semibold text-secondary px-2 py-0.5 rounded bg-secondary-container/50">LOAN-0118</span>
+<span class="text-xs text-on-surface-variant font-mono">Barcode: LMS-COPY-1108</span>
+</div>
+<h2 class="text-lg font-headline font-bold text-on-surface">The Guns of Navarone</h2>
+<p class="text-xs text-on-surface-variant font-mono mt-0.5">ISBN: 9780006172475 • First Edition 1957</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-6 lg:gap-10 pt-4 lg:pt-0 border-t lg:border-t-0 border-outline-variant/20">
+<div>
+<span class="text-[11px] font-label font-semibold text-outline uppercase block mb-1">Assigned Member</span>
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container font-bold text-xs flex items-center justify-center">NB</div>
+<div>
+<p class="text-xs font-semibold text-on-surface">Nurcan Bilgin</p>
+<p class="text-[11px] text-on-surface-variant">SYN-STU-0004 • Mech. Eng.</p>
+</div>
+</div>
+</div>
+<div>
+<span class="text-[11px] font-label font-semibold text-outline uppercase block mb-1">Original Due Date</span>
+<div class="flex items-center gap-1.5 text-error font-semibold text-xs">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Sep 01, 2026 (14d overdue)</span>
+</div>
+</div>
+<div>
+<span class="text-[11px] font-label font-semibold text-outline uppercase block mb-1">Status Flag</span>
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-[11px] font-bold uppercase tracking-wider inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+            Lost Petition Active
+          </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Two Side-by-Side Workflow Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+<!-- Stage 1 Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="w-7 h-7 rounded-lg bg-primary text-on-primary font-headline font-bold text-xs flex items-center justify-center">1</span>
+<h3 class="text-base font-headline font-bold text-on-surface">Lost-Book Petition (BR-015)</h3>
+</div>
+<span class="text-xs font-mono text-outline">Stage 1 of 2</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-6">Initial report filing by the member declaring the item lost. Freezes accumulating daily overdue fines as of the report date.</p>
+<div class="space-y-4 mb-6">
+<div>
+<label class="block text-xs font-semibold text-on-surface mb-1.5">Petition Reported Date (`lostReportedOn`)</label>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant/40 rounded-lg px-3.5 py-2 text-xs text-on-surface font-mono focus:outline-none focus:border-primary" type="date" value="2026-09-15"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-outline text-[18px] pointer-events-none">calendar_today</span>
+</div>
+</div>
+<div class="p-3.5 rounded-lg bg-secondary-container/30 border border-secondary-container flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">info</span>
+<div class="text-xs text-on-surface">
+<span class="font-bold">Overdue Fine Frozen on 2026-09-15</span>
+<p class="text-on-surface-variant mt-0.5">Accumulated 14 days of overdue penalties amounting to exactly <strong class="text-on-surface font-mono">3.50 TRY</strong> (0.25 TRY/day uncapped rate).</p>
+</div>
+</div>
+<div class="p-3.5 rounded-lg bg-error-container/40 border border-error-container/60 flex items-start gap-3">
+<span class="material-symbols-outlined text-error text-[20px] mt-0.5">timer_off</span>
+<div class="text-xs text-on-surface">
+<span class="font-bold text-error">30-Day Replacement Window Deadline</span>
+<p class="text-on-surface-variant mt-0.5">Deadline: <strong class="font-mono">Oct 15, 2026</strong> — <span class="text-error font-semibold">Expired</span> (30 days elapsed without physical replacement copy delivered to circulation desk).</p>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/20 flex items-center justify-between">
+<span class="text-[11px] font-mono text-outline">Petition Ref: PET-2026-9912</span>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary/90 transition-colors flex items-center gap-1.5" type="button">
+<span>Update Petition Date</span>
+<span class="material-symbols-outlined text-[16px]">check</span>
+</button>
+</div>
+</div>
+<!-- Stage 2 Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="w-7 h-7 rounded-lg bg-primary text-on-primary font-headline font-bold text-xs flex items-center justify-center">2</span>
+<h3 class="text-base font-headline font-bold text-on-surface">Replacement or 2x Valuation Assessment</h3>
+</div>
+<span class="text-xs font-mono text-outline">Stage 2 of 2</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-4">Choose resolution path based on member action or statutory expiration of the 30-day replacement window.</p>
+<!-- Radio Option Selectors -->
+<div class="space-y-3 mb-5">
+<label class="flex items-start gap-3 p-3.5 rounded-lg border border-outline-variant/30 hover:bg-surface cursor-pointer transition-colors">
+<input class="mt-0.5 text-primary" name="resolutionPath" type="radio5"/>
+<div class="text-xs">
+<span class="font-semibold text-on-surface block">Member Replaced Exact Book</span>
+<span class="text-on-surface-variant">Close Loan as RETURNED, Copy status set to AVAILABLE (Waives 2x penalty, standard processing fee applies).</span>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3.5 rounded-lg border border-primary bg-primary/5 cursor-pointer transition-colors">
+<input checked="" class="mt-0.5 text-primary" name="resolutionPath" type="radio"/>
+<div class="text-xs">
+<span class="font-semibold text-primary block">Not Replaced within 30 Days — Assess 2x Penalty (Selected)</span>
+<span class="text-on-surface-variant">Trigger statutory 2x appraised valuation commission penalty per BR-015 bylaws.</span>
+</div>
+</label>
+</div>
+<!-- Runtime Appraised Value Input -->
+<div class="bg-surface rounded-lg p-4 mb-4">
+<div class="flex items-center justify-between mb-2">
+<label class="text-xs font-semibold text-on-surface">Runtime Appraised Value (`appraisedValue`)</label>
+<span class="text-[10px] font-mono text-secondary px-2 py-0.5 rounded bg-secondary-container/50">ASSUMPTION-15</span>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant/40 rounded-lg pl-3.5 pr-16 py-2 text-sm text-on-surface font-mono font-bold focus:outline-none focus:border-primary" type="text" value="180.00"/>
+<span class="absolute right-3.5 top-2 text-xs font-mono font-semibold text-on-surface-variant">TRY</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1.5">Valuation Commission manual entry derived from current academic supplier catalog pricing.</p>
+</div>
+<!-- Auto-calculated Summary Box -->
+<div class="p-4 rounded-lg bg-surface-container-high/60 space-y-2">
+<div class="flex items-center justify-between text-xs text-on-surface-variant">
+<span>2x Compensation (2.00 × 180.00 TRY)</span>
+<span class="font-mono font-semibold text-on-surface">360.00 TRY</span>
+</div>
+<div class="flex items-center justify-between text-xs text-on-surface-variant pb-2 border-b border-outline-variant/20">
+<span>Plus Frozen Overdue Fine (14 days)</span>
+<span class="font-mono font-semibold text-on-surface">+ 3.50 TRY</span>
+</div>
+<div class="flex items-center justify-between text-xs pt-1">
+<span class="font-bold text-on-surface font-headline">Total Liability Assessment</span>
+<span class="font-mono font-bold text-base text-error">363.50 TRY</span>
+</div>
+</div>
+</div>
+<div class="pt-6 border-t border-outline-variant/20 flex items-center justify-end gap-3">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high text-on-surface text-xs font-semibold hover:bg-surface-container-highest transition-colors" type="button">
+          Save Draft
+        </button>
+<button class="px-5 py-2 rounded-lg bg-error text-on-error text-xs font-semibold hover:bg-error/90 transition-colors flex items-center gap-1.5 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">gavel</span>
+<span>Close Loan as LOST &amp; Assess Charge</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer Audit Stamp and Institutional Bylaws -->
+<div class="bg-surface-container rounded-xl p-5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-mono text-xs font-bold">BR</span>
+<div>
+<p class="font-semibold text-on-surface">Institutional Bylaw BR-015 Enforcement Notice</p>
+<p class="text-[11px] text-on-surface-variant mt-0.5">Unsettled valuation fees automatically restrict library borrowing privileges and prevent university transcript release until fully cleared at the central administrative cashier.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-[11px] font-mono text-outline flex-shrink-0">
+<span>System Timestamp: 2026-10-16 11:42:09 EEST</span>
+<span>•</span>
+<span>Node: ADU-LIB-CIRC-02</span>
+</div>
+</div>
+</div></main></div></body></html>
