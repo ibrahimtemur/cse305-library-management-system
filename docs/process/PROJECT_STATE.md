@@ -5,12 +5,12 @@
 -->
 # Project State — CSE305 Library Management System
 
-- **Last Updated:** 2026-11-11
-- **Active Team Member:** Omer Faruk Kuş (`231805026` — Scrum Master)
+- **Last Updated:** 2026-12-01
+- **Active Team Member:** Ibrahim Temur (`231805033` — Product Owner)
 - **Team Members:** Ibrahim Temur (`231805033` — Product Owner) & Omer Faruk Kuş (`231805026` — Scrum Master)
-- **Active Branch:** `develop`
+- **Active Branch:** `docs/ui-design`
 - **Repository:** `https://github.com/ibrahimtemur/cse305-library-management-system` (Public)
-- **Current Phase:** **HW02 Final (`v1.1`, Tag `hw02-final`, PDF SHA-256 `6bba49893ee4460fedc41726b23356c36f86c2ec561bcf651f9ca1db36451d60`) — Trello Sprint Board Provisioned & Documented, Postponed to 2026-11-24, Ready for ADUZEM Upload** → Next: **HW03 (Due `2026-12-08`): Elaboration + Sprint 1 (`docs/03-design/`, `docs/04-sprints/sprint-1/`, `src/`)**
+- **Current Phase:** **HW03 In Progress (Due `2026-12-15`): Elaboration + Sprint 1** — Stitch MCP UI Design (`docs/03-design/ui/`, 22 desktop prototypes across 18 backlog stories) completed on branch `docs/ui-design` *(Pending human review & merge to `develop`)*
 
 ---
 
@@ -42,6 +42,7 @@
 - **[2026-11-11 | Ibrahim Temur]** Provisioned and documented the public Trello Sprint Board (`https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board`) with 6 lists, 21 story cards (88 pts, 90.0 h), color-coded MoSCoW labels, LMS-001 task checklist, and 2 milestone cards; authored `docs/02-inception/TRELLO_BOARD.md`, updated `docs/02-inception/HW02_Inception_Agile.md` (§2.6), and allowlisted the Trello URL in `tools/export-pdf.py` (`DEC-23`). *(Reviewed and confirmed by Ibrahim Temur and Omer Faruk Kuş on 2026-11-11)*
 - **[2026-11-11 | Omer Faruk Kuş]** Completed HW02 Final PDF Revisions, High-Resolution Snapshot Embedding, Tag Unification & Final Repackaging: integrated user-supplied high-resolution 3815x1741 Trello board snapshot (`docs/02-inception/images/trello-board.png`) into `HW02_Inception_Agile.md` (§2.6) and `TRELLO_BOARD.md`; cleaned up cover table by removing redundant Trello link row while preserving version `1.1` and date `2026-11-11`; re-exported byte-identical leak-free PDF (`HW02_Inception_Agile.pdf`, 18 pages, 6 links, 0 leaks, SHA-256 `6bba49893ee4460fedc41726b23356c36f86c2ec561bcf651f9ca1db36451d60`); rebuilt `dist/cse305_hw02_231805033_231805026.zip`; verified standalone backlog validation (`OVERALL: PASS`); cleaned up legacy intermediate tags (`hw02-final-r2`, `hw02-final-r3`, `hw02-final-r4`), unified under canonical tag `hw02-final` and simplified release title, and updated `submission-archives` branch. *(Reviewed and confirmed jointly by Omer Faruk Kuş and Ibrahim Temur on 2026-11-11)*
 - **[2026-11-11 | Ibrahim Temur]** Finalized HW02 closure: renumbered Trello sprint tracking section to §2.6 in `HW02_Inception_Agile.md`, updated cover table due date to `due 2026-11-24 (extended from 2026-11-10)`, re-exported 18-page leak-free PDF (`HW02_Inception_Agile.pdf`, SHA-256: `d55431dcf593392f244e51ec5492cd87040153c0e6930b1025b47758c7a4147a`), rebuilt `dist/cse305_hw02_231805033_231805026.zip` (SHA-256: `45ecd5f1d4bb92c3c58dc4265872c8afbe256f5ce8abc7b92b3168b294341fa8`), updated `submission-archives` and tag `hw02-final`, fast-forwarded `main` to `develop` upon user approval, and recorded ADUZEM upload completed on 2026-11-11 by Ibrahim Temur (231805033). *(Reviewed and confirmed by Ibrahim Temur on 2026-11-11)*
+- **[2026-12-01 | Ibrahim Temur]** Completed Stitch MCP UI-first design phase on branch `docs/ui-design` (`DEC-24`): created Stitch project `projects/4814545891036590926` and unified `ADU LMS Academic Blue & Teal` design system (`assets/4525695073997977435`); generated and exported `22` desktop screens (`22` `.html` + `22` `.png` files under `docs/03-design/ui/sprint-{1,2,3}/`) mapped to all `18` UI-bearing stories in `PRODUCT_BACKLOG.md` (`5` Sprint 1, `7` Sprint 2, `4` Sprint 3 commit, `6` Sprint 3 stretch); authored `docs/03-design/ui/STITCH_PROJECT.md`, `docs/03-design/ui/UI_GUIDE.md` (navigation map, color/typography tokens, semantic badge matrix, responsive mobile/tablet breakpoint rules, Thymeleaf fragment architecture), `docs/03-design/ui/README.md`, and `docs/process/HW03_UI_PROGRESS.md`; verified story IDs, file integrity, headers, and zero secrets (`Pending human review`). Also recorded confirmed HW03 due date (`2026-12-15`) and `OPEN-01` resolution (`kusomer` added as GitHub collaborator and Trello member). *(Pending human review)*
 
 ---
 
@@ -53,21 +54,22 @@
    - **Consolidated PDF:** `HW02_Inception_Agile.pdf` (SHA-256: `d55431dcf593392f244e51ec5492cd87040153c0e6930b1025b47758c7a4147a`, 18 pages, 6 links, 0 leaks).
    - **Trello Board:** Publicly available at `https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board` (6 lists, 21 stories, 88 pts, 90.0 h, LMS-001 checklist).
    - **Git & Releases:** `hw02-final` tag and release point to commit `fc04892`; `submission-archives` updated (`8322b70`); `main` fast-forwarded to `fc04892` with user approval.
-2. **Next Work Item — HW03: Elaboration + Sprint 1 (Due `2026-12-08`, `docs/03-design/`, `docs/04-sprints/sprint-1/`, `src/`):**
+2. **Next Work Item — HW03: Elaboration + Sprint 1 (Confirmed Due `2026-12-15`, `docs/03-design/`, `docs/04-sprints/sprint-1/`, `src/`):**
+   - **Immediate Gate:** Review `docs/ui-design` Stitch prototypes and `UI_GUIDE.md`, confirm reviewed items, and merge `docs/ui-design` into `develop`.
    - **Sprint 1 Working Increment:** Implement and test Must stories **`LMS-001`..`LMS-005` and `LMS-008`** (`26` story points, `28.5` human hours) in `src/`.
    - **Elaboration Design Deliverables (`docs/03-design/` & `docs/04-sprints/sprint-1/`):** Use-Case Diagram, System Sequence Diagrams (SSDs), Design Class Diagram, TDD/Git/Maven plan, justified GoF/GRASP design patterns, and Sprint 1 backlog/review/retrospective records.
-   - **Schedule & Capacity:** Sprint 1 window is **`2026-11-11` – `2026-12-08`**; midterm exam weeks (**`Nov 17–28`**) run at reduced pace (`3 h/week` per student vs `8 h/week` normal); Sprint 1 net capacity = **`30.2 h`**, planned Must = **`28.5 h`** (`-1.7 h` slack).
+   - **Schedule & Capacity:** Sprint 1 window is **`2026-11-11` – `2026-12-08`** (HW03 submission deadline confirmed **`2026-12-15`**); midterm exam weeks (**`Nov 17–28`**) run at reduced pace (`3 h/week` per student vs `8 h/week` normal); Sprint 1 net capacity = **`30.2 h`**, planned Must = **`28.5 h`** (`-1.7 h` slack).
    - **Open Capacity Risk (`RISK-H01`):** `S1 + S2` Must = `53.0 h` vs `51.0 h` net (`+2.0 h` accepted gap; Sprint 3 Should stories serve as shock absorber if Sprint 1 actual/classic ratio exceeds `0.45` or Sprint 2 Must exceeds net capacity by `> 10%`).
 3. **Open Technical Baseline Entering Sprint 1:**
    - Maven test suite currently has **`1` JUnit 5 test** (`LibraryManagementApplicationTests`) alongside `80` Python `unittest` seed tests (`tools/data/tests/`).
    - `spring-boot-starter-security` / BCrypt is **not yet in `pom.xml`** (to be added in **`LMS-003`**).
-   - **Stitch MCP UI prototypes** (`docs/03-design/ui/`) will be designed in **HW03 / Sprint 1** prior to implementing Thymeleaf views.
+   - **Stitch MCP UI prototypes** (`docs/03-design/ui/`): 22 desktop prototypes + `UI_GUIDE.md` + `STITCH_PROJECT.md` created on `docs/ui-design` *(Pending human review before Thymeleaf implementation in `LMS-003`..`LMS-005`)*.
 4. **Permanent Process Rules Reminder (`AGENTS.md`):**
    - Agent replies in **Turkish** in chat; all repository content, code, comments, and commit messages are in **English** with the mandatory 3-line header (JSON seed files exempt).
    - At the start of every chat session, ask who is at the keyboard (**Ibrahim Temur** or **Omer Faruk Kuş**) and run `./tools/set-author.sh ibrahim` or `./tools/set-author.sh omer` (`--local` git config only).
    - Log the exact model name from the Antigravity model selector in `docs/process/ai-usage-log.md`; keep `"Pending human review"` on any entry not yet explicitly confirmed by the user.
    - Never touch `main` or existing release tags without explicit user approval; push to `origin` after every commit; never commit secrets or real personal data.
-5. **Collaborator Setup (`OPEN-01`):** Collect Omer Faruk Kuş's GitHub username to invite him as a collaborator on `ibrahimtemur/cse305-library-management-system`.
+5. **Collaborator Setup (`OPEN-01 — RESOLVED 2026-12-01`):** Omer Faruk Kuş (`kusomer`) added as collaborator on GitHub (`ibrahimtemur/cse305-library-management-system`) and member on the Trello Sprint Board.
 
 ---
 
@@ -97,11 +99,12 @@
 | DEC-21 | 2026-11-07 | Ibrahim Temur | Generalized Cross-Platform PDF Export Pipeline (`tools/export-pdf.py` & `tools/export-pdf.ps1`) | Parameterizes `export-pdf` with `--input`, `--docs-output`, `--root-output`, `--expected-pages`, and `--max-pages`, supports generic `<!-- landscape:start -->` ... `<!-- landscape:end -->` markers (plus backward-compatible HW01 §3.1 fallback), uses file-based `marked@18.1.2` `-i`/`-o` invocation to prevent Linux 64 KB pipe truncation, and auto-discovers Linux `/usr/bin/chromium` while preserving 100% HW01 regression compatibility. |
 | DEC-22 | 2026-11-07 | Ibrahim Temur | HW02 Agile Backlog Calibration (`21` Stories, `88` Points, `90.0` Human Hours), Accepted `+2.0 h` Must Gap (`RISK-H01`), & Sprint 3 Commitment Line (`17.5 h <= 17.8 h` Net) | Establishes a two-student human-effort capacity model (`8 h/wk` normal, `3 h/wk` midterm weeks Nov 17–28, `4.0 h` ceremonies, `8/4/7 h` HW docs, `10%` buffer -> net `30.2 / 20.8 / 17.8 h`); documents the `+2.0 h` S1+S2 Must gap (`53.0 h` vs `51.0 h` net) as accepted risk `RISK-H01` with Sprint 3 Should shock-absorber and quantitative re-plan triggers; splits `LMS-015` (`015a` KPI cards, `2 pts`, `2.0 h`, committed) and `LMS-021` (`015b` overdue/unpaid report, `3 pts`, `3.0 h`, stretch); defines the committed MVP as all `11` Must stories (`48 pts`, `53.0 h`) + `4` Should stories above the Sprint 3 commitment line (`LMS-017`, `LMS-011`, `LMS-012`, `LMS-015` = `16 pts`, `17.5 h`) = **`64 pts / 70.5 h` across `15` stories**; and verifies all totals and dependencies via `tools/agile/validate_backlog.py`. |
 | DEC-23 | 2026-11-11 | Ibrahim Temur | Trello Sprint Tracking Integration & External Allowlist in PDF Pipeline | Provisions public Trello Sprint Board (`https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board`) to satisfy course requirements ("Use Trello to properly track and manage your sprints"); updates `tools/export-pdf.py` to allowlist the Trello board URL alongside GitHub repository URL; documents structure in `docs/02-inception/TRELLO_BOARD.md` and `HW02_Inception_Agile.md` (§2.6). |
+| DEC-24 | 2026-12-01 | Ibrahim Temur | Stitch MCP Unified UI Design System (`ADU LMS Academic Blue & Teal`), 22 Desktop Prototypes, Thymeleaf Fragment Mapping & Confirmed HW03 Due Date (`2026-12-15`) | Establishes one consistent Academic Blue (`#1E3A5F`) & Teal (`#0F766E`) `Inter` design system (`assets/4525695073997977435` in Stitch project `4814545891036590926`) across 22 desktop prototypes covering all 18 UI-bearing backlog stories (`LMS-003`..`LMS-021`), defines role-based shells (`ROLE_LIBRARIAN` sidebar vs `ROLE_MEMBER`/`ROLE_GUEST` top navbar) and CSS responsive breakpoints in `docs/03-design/ui/UI_GUIDE.md`, maps UI primitives to reusable Thymeleaf fragments prior to Sprint 1 Java/MVC coding, and records the confirmed HW03 due date (`2026-12-15`). |
 
 ---
 
 ## 4. Open Questions & Follow-ups
-- **[OPEN-01]** What is Omer Faruk Kuş's GitHub username so we can send the collaborator invitation (`gh api -X PUT repos/ibrahimtemur/cse305-library-management-system/collaborators/<username> -f permission=push`)?
+- **[OPEN-01 — RESOLVED 2026-12-01]** Omer Faruk Kuş (GitHub: `kusomer`) has been added as a collaborator on `ibrahimtemur/cse305-library-management-system` and as a member on the Trello Sprint Board (`CSE305 LMS — Sprint Board`).
 - **[OPEN-02 — RESOLVED 2026-10-22]** Confirmed Omer Faruk Kuş's GitHub email as `kusomer889@gmail.com` and updated `tools/set-author.ps1` accordingly.
 - **[OPEN-03 — SUPERSEDED BY DEC-20 2026-11-07]** Primary development moved from the Windows 11 OneDrive folder to the remote Linux VM (`DEC-20`), eliminating OneDrive file-locking during builds and tests (`target/` and `data/db/` remain gitignored).
 - **[OPEN-04 — SCHEDULED IN `LMS-002` (Sprint 1)]** All seed dates in `data/seed/*.json` (`loans.json`, `fines.json`, `reservations.json`, `members.json`) are relative to `REFERENCE_DATE = 2026-10-22`. Story `LMS-002` (Sprint 1, `5 pts`, `5.0 h`) implements startup date-shifting (`delta = today - 2026-10-22`) so seeded active, due-soon, and overdue scenarios remain fresh offline.
