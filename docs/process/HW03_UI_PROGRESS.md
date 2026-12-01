@@ -13,9 +13,9 @@
 
 ## 1. Setup & Stitch Foundation
 - [x] Set repo-local Git author (`ibrahim`) and create branch `docs/ui-design` from `develop`
-- [ ] Verify Stitch MCP connection and create Stitch project (`CSE305 Library Management System`)
-- [ ] Create and apply unified Stitch Design System (`ADU LMS Academic Blue & Teal`)
-- [ ] Save project & design system metadata in `docs/03-design/ui/STITCH_PROJECT.md`
+- [x] Verify Stitch MCP connection and create Stitch project (`CSE305 Library Management System` — `projects/4814545891036590926`)
+- [x] Create and apply unified Stitch Design System (`ADU LMS Academic Blue & Teal` — `assets/4525695073997977435`)
+- [x] Save project & design system metadata in `docs/03-design/ui/STITCH_PROJECT.md`
 
 ## 2. Sprint 1 Screens (`docs/03-design/ui/sprint-1/`, 5 screens)
 - [ ] `LMS-003` — Login (`LMS-003-login.html` / `.png`)
