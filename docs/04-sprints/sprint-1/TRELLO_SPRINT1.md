@@ -65,15 +65,20 @@ Because HW03 Option B requires up-to-date Trello tracking evidence (board link +
 
 ---
 
-## 5. Tool Limitations Found & Manual Trello Update Pack
+## 5. Tool Limitations Found & Step 3d Execution Record
 
-### 5.1 Environment & Token Constraints (`2026-12-01`)
-1. **No Trello MCP Tools Mounted in Remote VM:** During Step 0 and again after the user refreshed MCP servers on `2026-12-01`, the remote Linux VM agent session exposed **zero `trello` MCP tools** in its tool declarations. Per repository rules, no tool names or API calls were invented, and `mcp_config.json` credentials were never searched, read, or printed.
-2. **Token Expiry Horizon (`~2026-12-11`):** The Trello token provisioned on `2026-11-11` (`DEC-23`) may expire around `2026-12-11`. Because all required Sprint 1 updates use standard Free-tier UI controls on `6` cards, browser-based updates remain fast, zero-risk, and immune to token expiry.
+### 5.1 Environment & MCP Tool Findings (`2026-12-01`)
+1. **Trello MCP Execution (`@delorenj/mcp-server-trello`):** Once configured on the Linux VM (`~/.gemini/config/mcp_config.json`, outside the repository), the Trello MCP server exposed `57` tools and verified `Public` visibility (`prefs.permissionLevel = public`), `2` board members (`ibrahimtemur1`, `kusomer889`), `2` open boards in the workspace (well within Free limit `10`), and `0` cards in `In Progress`.
+2. **Completed Automatically via Trello MCP (Step 3d):**
+   - Prepended `Owner` & `Reviewer` metadata to all `6` committed Sprint 1 card descriptions (`LMS-001`..`LMS-005`, `LMS-008`).
+   - Assigned the Owner member to each card (`İbrahim Temur` on `LMS-001`, `LMS-003`, `LMS-005`; `kusomer889` on `LMS-002`, `LMS-004`, `LMS-008`).
+   - Kept `LMS-001`'s existing `4`-item checklist untouched and created `Tasks (LMS-00x)` checklists on `LMS-002` (`5` items), `LMS-003` (`6` items), `LMS-004` (`5` items), `LMS-005` (`6` items), and `LMS-008` (`4` items).
+   - Kept all `6` cards in **`Sprint 1 (Nov 11–Dec 8)` (`To Do`)** (none moved to `In Progress`).
+3. **Remaining Tool Limit — No `update_board` Tool & Token Expiry (`~2026-12-11`):** `@delorenj/mcp-server-trello` has no `update_board` tool, so **updating the board description** (§5.2.A) is performed manually in the browser. Additionally, the Trello token provisioned on `2026-11-11` (`DEC-23`) may expire around `2026-12-11`; browser UI updates remain the fallback if an auth error occurs.
 
-### 5.2 Manual Browser Steps to Apply Right Now (Keep All 6 Cards in `To Do`!)
+### 5.2 Board Description Step (Manual) & Reference Card Payloads (Applied via MCP)
 
-Perform the steps below in the Trello web UI on [https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board](https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board), **do not move any card to `In Progress` yet**, and then take **`trello-start.png`**:
+Append the board description block below in the Trello web UI (*Menu → About this board → Description*), verify the `6` cards in `Sprint 1 (Nov 11–Dec 8)`, and capture **`trello-start.png`**:
 
 #### A. Update Board Description (*Menu → About this board → Description*)
 Append the following mapping note:
