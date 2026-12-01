@@ -9,12 +9,12 @@
 - **Branch:** `feature/lms-001-domain-model` (branched from `develop`)
 - **Owner:** Ibrahim Temur (`231805033`)
 - **Reviewer:** Omer Faruk Kuş (`231805026`)
-- **Status:** `In Progress` (TDD workflow initialized)
+- **Status:** `In Progress` (TDD Red complete — starting Green phase)
 
 ## Checklist & Milestones
 - [x] Branch `feature/lms-001-domain-model` created from `develop`; local Git author set to `Ibrahim Temur`
-- [ ] Trello card `LMS-001` moved to `In Progress`
-- [ ] `T-001-1` — Write failing JUnit 5 persistence and invariant tests first (TDD Red)
+- [x] Trello card `LMS-001` moved to `In Progress`
+- [x] `T-001-1` — Write failing JUnit 5 persistence and invariant tests first (TDD Red verified via `.\mvnw.cmd test-compile`)
 - [ ] `T-001-2` — Implement 6 enums (18 values), 7 JPA entities, and 7 Spring Data JPA repositories (TDD Green)
 - [ ] `T-001-4` — Run `.\mvnw.cmd test` & `.\mvnw.cmd -q test`, update docs, AI log, and `PROJECT_STATE.md`
 - [ ] `T-001-3` — Peer review by Omer Faruk Kuş (pending before merge to `develop`)
@@ -22,4 +22,6 @@
 ## TDD & Commit Log
 | Step | Phase | Commit | Notes |
 |---|---|---|---|
-| 1 | Setup | — | Initialized `feature/lms-001-domain-model` and `LMS-001_PROGRESS.md` |
+| 1 | Setup | `51863ce` | Initialized `feature/lms-001-domain-model` and `LMS-001_PROGRESS.md` |
+| 2 | Trello | — | Moved `LMS-001` card to `In Progress` |
+| 3 | TDD Red | pending | Added 7 test classes (`EnumValuesTest`, `SchemaGenerationTest`, `EntityMappingTest`, `AssociationTest`, `ConstraintTest`, `SingleActiveLoanInvariantTest`, `RepositoryQueryTest`); `.\mvnw.cmd test-compile` failed as expected |
