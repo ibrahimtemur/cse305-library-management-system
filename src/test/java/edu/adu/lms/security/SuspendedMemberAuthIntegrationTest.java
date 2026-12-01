@@ -29,7 +29,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "lms.seed.enabled=true",
         "lms.seed.location=data/seed",
         "lms.auth.demo.enabled=true",
-        "spring.datasource.url=jdbc:h2:mem:lms_auth_suspended;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE"
+        "spring.datasource.url=jdbc:h2:mem:lms_auth_shared;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE"
 })
 @AutoConfigureMockMvc
 class SuspendedMemberAuthIntegrationTest {
