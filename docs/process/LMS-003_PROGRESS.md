@@ -15,13 +15,17 @@
 - [x] Branch `feature/lms-003-auth-rbac` created from `develop`; local Git author set to `Ibrahim Temur`
 - [x] `T-003-1` — Stitch login screen prototype (`docs/03-design/ui/sprint-1/LMS-003-login.html`) verified as design baseline
 - [x] `T-003-2` — Write security, BCrypt, RBAC, and suspended member tests first (TDD Red)
-- [ ] `T-003-3` — Implement BCrypt demo passwords (`OPEN-05`), `UserDetailsService`, `SecurityConfig`, and Thymeleaf login + shared fragments (TDD Green + Refactor)
-- [ ] `T-003-6` — Document demo accounts handling in `data/README.md`, update `SPRINT_BACKLOG.md`, `ai-usage-log.md`, and `PROJECT_STATE.md`
+- [x] `T-003-3` — Implement BCrypt demo passwords (`OPEN-05`), `UserDetailsService`, `SecurityConfig`, and Thymeleaf login + shared fragments (TDD Green + Refactor)
+- [x] `T-003-6` — Document demo accounts handling in `data/README.md`, update `SPRINT_BACKLOG.md`, `ai-usage-log.md`, and `PROJECT_STATE.md`
 - [ ] `T-003-4` — Review security configuration (no secrets) by Omer Faruk Kuş *(remains open)*
 - [ ] `T-003-5` — Manual test of each role by Omer Faruk Kuş *(remains open)*
 
 ## TDD & Commit Log
 | Step | Phase | Commit | Notes |
 |---|---|---|---|
-| 1 | Setup & Dependencies | `44d8fa9` | Created `feature/lms-003-auth-rbac`, added Spring Security dependencies to `pom.xml`, initialized `LMS-003_PROGRESS.md`, moved Trello `LMS-003` card to `In Progress` |
-| 2 | TDD Red | pending | Added 4 security/RBAC test classes and minimal compiling stubs (`src/test/resources/application.properties` sets `lms.auth.demo.enabled=false`); `.\mvnw.cmd test` confirmed TDD Red (`55` run, `10` failures, `2` errors, `0` skipped; `41` existing LMS-001/LMS-002 tests passing) |
+| 1 | Setup & Dependencies | `44d8fa9` | Created `feature/lms-003-auth-rbac`, added Spring Security dependencies to `pom.xml`, initialized `LMS-003_PROGRESS.md`, moved Trello `LMS-003` card to `In Progress`, ticked `T-003-1` |
+| 2 | TDD Red | `083eac0` | Added 4 security/RBAC test classes and minimal compiling stubs (`src/test/resources/application.properties` sets `lms.auth.demo.enabled=false`); `.\mvnw.cmd test` confirmed TDD Red (`55` run, `10` failures, `2` errors, `0` skipped; `41` existing LMS-001/LMS-002 tests passing); ticked `T-003-2` |
+| 3 | TDD Green (Backend) | `e513f64` | Implemented `DemoAuthProperties`, `DemoCredentialSeeder`, `@Order(20)` `DemoCredentialStartupRunner`, `@Order(10)` on `SeedStartupRunner`, case-insensitive repo lookups, `LmsUserPrincipal`, `LmsUserDetailsService`, `MemberCirculationGuard`, `RoleBasedAuthSuccessHandler`, `SecurityConfig`, `AuthController`, and `RoleLandingController` |
+| 4 | TDD Green (UI) | `d1873aa` | Created offline `lms.css`, shared Thymeleaf layout/fragments, Stitch-aligned `auth/login.html`, and placeholder role views; `.\mvnw.cmd test` -> `55` run, `0` failures, `0` errors, `0` skipped |
+| 5 | Refactor & Verify | `c34b13b` | Unified `LMS-003` integration tests onto shared `mem:lms_auth_shared` Spring TestContext; verified `55/55` JUnit 5 tests, `80` Python seed tests, `validate_backlog.py` -> `OVERALL: PASS`, mandatory headers, and `git ls-files data/db` empty; ticked `T-003-3` |
+| 6 | Docs & Records | pending | Updated `data/README.md` §9, `SPRINT_BACKLOG.md`, `PROJECT_STATE.md` (`DEC-29`, `OPEN-05`), `ai-usage-log.md`, and `LMS-003_PROGRESS.md` (`Pending human review`; left `T-003-4`/`T-003-5` open and did not merge into `develop`); ticked `T-003-6` |
