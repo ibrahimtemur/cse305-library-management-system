@@ -62,18 +62,10 @@ public class SeedDataLoader {
     private final FineRepository fineRepository;
     private final ReservationRepository reservationRepository;
 
-    public SeedDataLoader(
-            ObjectMapper objectMapper,
-            SeedProperties seedProperties,
-            SeedDateShifter dateShifter,
-            BookRepository bookRepository,
-            BookCopyRepository bookCopyRepository,
-            MemberRepository memberRepository,
-            LibrarianRepository librarianRepository,
-            LoanRepository loanRepository,
-            FineRepository fineRepository,
-            ReservationRepository reservationRepository
-    ) {
+    public SeedDataLoader(ObjectMapper objectMapper, SeedProperties seedProperties, SeedDateShifter dateShifter,
+            BookRepository bookRepository, BookCopyRepository bookCopyRepository, MemberRepository memberRepository,
+            LibrarianRepository librarianRepository, LoanRepository loanRepository, FineRepository fineRepository,
+            ReservationRepository reservationRepository) {
         this.objectMapper = objectMapper;
         this.seedProperties = seedProperties;
         this.dateShifter = dateShifter;
@@ -180,12 +172,8 @@ public class SeedDataLoader {
         return saveAndIndex(entities, librarianRepository::saveAll, Librarian::getUsername, "Librarian");
     }
 
-    private Map<String, Loan> loadLoans(
-            Path seedDir,
-            Map<String, Member> membersById,
-            Map<String, BookCopy> copiesByBarcode,
-            long deltaDays
-    ) {
+    private Map<String, Loan> loadLoans(Path seedDir, Map<String, Member> membersById,
+            Map<String, BookCopy> copiesByBarcode, long deltaDays) {
         List<LoanSeedDto> dtos = readSeedList(seedDir, "loans.json", new TypeReference<>() {});
         List<Loan> entities = dtos.stream()
                 .map(dto -> new Loan(
@@ -204,12 +192,8 @@ public class SeedDataLoader {
         return saveAndIndex(entities, loanRepository::saveAll, Loan::getLoanId, "Loan");
     }
 
-    private int loadFines(
-            Path seedDir,
-            Map<String, Loan> loansById,
-            Map<String, Librarian> librariansByUsername,
-            long deltaDays
-    ) {
+    private int loadFines(Path seedDir, Map<String, Loan> loansById,
+            Map<String, Librarian> librariansByUsername, long deltaDays) {
         List<FineSeedDto> dtos = readSeedList(seedDir, "fines.json", new TypeReference<>() {});
         List<Fine> entities = dtos.stream()
                 .map(dto -> toFineEntity(dto, loansById, librariansByUsername, deltaDays))
@@ -217,12 +201,8 @@ public class SeedDataLoader {
         return fineRepository.saveAll(entities).size();
     }
 
-    private Fine toFineEntity(
-            FineSeedDto dto,
-            Map<String, Loan> loansById,
-            Map<String, Librarian> librariansByUsername,
-            long deltaDays
-    ) {
+    private Fine toFineEntity(FineSeedDto dto, Map<String, Loan> loansById,
+            Map<String, Librarian> librariansByUsername, long deltaDays) {
         Loan loan = requireEntity(loansById, dto.loanId(), "Loan", dto.fineId());
         if (!loan.getMember().getMemberId().equals(dto.memberId())) {
             throw new IllegalStateException(
@@ -239,13 +219,8 @@ public class SeedDataLoader {
                 dateShifter.shift(dto.settledOn(), deltaDays));
     }
 
-    private int loadReservations(
-            Path seedDir,
-            Map<String, Member> membersById,
-            Map<String, Book> booksByIsbn,
-            Map<String, BookCopy> copiesByBarcode,
-            long deltaDays
-    ) {
+    private int loadReservations(Path seedDir, Map<String, Member> membersById, Map<String, Book> booksByIsbn,
+            Map<String, BookCopy> copiesByBarcode, long deltaDays) {
         List<ReservationSeedDto> dtos = readSeedList(seedDir, "reservations.json", new TypeReference<>() {});
         List<Reservation> entities = dtos.stream()
                 .map(dto -> new Reservation(
