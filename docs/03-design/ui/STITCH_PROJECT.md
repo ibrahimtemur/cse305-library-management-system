@@ -23,3 +23,7 @@
 | 3 | Sprint 1 | `LMS-004` | Book Detail (`referenceOnly` badge) | `projects/4814545891036590926/screens/bba96aaa49a64a39bcaed1ff372c092b` | `sprint-1/LMS-004-book-detail.{html,png}` |
 | 4 | Sprint 1 | `LMS-005` | Book Add / Edit Form | `projects/4814545891036590926/screens/d247d0bd73394698b5dfd54aee68c729` | `sprint-1/LMS-005-book-form.{html,png}` |
 | 5 | Sprint 1 | `LMS-005` | Copy Registration & Lifecycle | `projects/4814545891036590926/screens/8be8b6bc026b4dfeb2ca673a495ce943` | `sprint-1/LMS-005-copy-management.{html,png}` |
+| 6 | Sprint 2 | `LMS-006` | Member Directory & Search | `projects/4814545891036590926/screens/43c78e039bff486b99a89ce371298d2a` | `sprint-2/LMS-006-member-list.{html,png}` |
+| 7 | Sprint 2 | `LMS-006` | Member Form & Suspension Control | `projects/4814545891036590926/screens/3f15c4237876449da4a2e18824e9a161` | `sprint-2/LMS-006-member-form-suspension.{html,png}` |
+| 8 | Sprint 2 | `LMS-007` | Circulation Desk Checkout | `projects/4814545891036590926/screens/71cd51a0d9fe4460bc83ce1d57e996e8` | `sprint-2/LMS-007-desk-checkout.{html,png}` |
+| 9 | Sprint 2 | `LMS-010` | Circulation Desk Return | `projects/4814545891036590926/screens/adea2da8ad854650bc0e29220863fa6c` | `sprint-2/LMS-010-desk-return.{html,png}` |
