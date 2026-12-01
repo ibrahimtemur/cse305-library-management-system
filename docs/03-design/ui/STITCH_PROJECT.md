@@ -34,3 +34,6 @@
 | 14 | Sprint 3 (commit) | `LMS-017` | Hold-Ready Notifications | `projects/4814545891036590926/screens/c513b3022d3844a29026b43f6a16cd66` | `sprint-3/LMS-017-hold-notifications.{html,png}` |
 | 15 | Sprint 3 (commit) | `LMS-011` | Fine Payment & Waiver | `projects/4814545891036590926/screens/f978477cd9704f5886818cb11e6afad5` | `sprint-3/LMS-011-fine-settlement.{html,png}` |
 | 16 | Sprint 3 (commit) | `LMS-015` | Operational Dashboard KPIs (`015a`) | `projects/4814545891036590926/screens/f555c73fd8e4431c83d29680d403cce8` | `sprint-3/LMS-015-dashboard-kpis.{html,png}` |
+| 17 | Sprint 3 (stretch) | `LMS-021` | Actionable Overdue & Unpaid Report (`015b`) | `projects/4814545891036590926/screens/90df1e4a19e5414e93aaf27011ac0c2e` | `sprint-3/LMS-021-overdue-unpaid-report.{html,png}` |
+| 18 | Sprint 3 (stretch) | `LMS-014` | Loan Renewal with Reserved Guard | `projects/4814545891036590926/screens/54ab8ea2b48f4ba5aabaa62c17b1ee73` | `sprint-3/LMS-014-loan-renewal.{html,png}` |
+| 19 | Sprint 3 (stretch) | `LMS-016` | Lost-Copy Petition & 2x Valuation | `projects/4814545891036590926/screens/82ed55728a2f4c94b0e1f9aa18577b4c` | `sprint-3/LMS-016-lost-copy-petition.{html,png}` |

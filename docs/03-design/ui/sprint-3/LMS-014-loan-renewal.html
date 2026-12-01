@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Stitch MCP exported UI prototype for LMS-014 loan renewal screen.
+-->
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline":"#74777f","primary-container":"#1e3a5f","primary-fixed-dim":"#adc8f5","on-primary-fixed-variant":"#2d486d","on-tertiary-container":"#c69b5f","surface":"#f8f9ff","on-background":"#0b1c30","on-tertiary":"#ffffff","on-primary-fixed":"#001c3b","on-primary":"#ffffff","on-secondary-fixed":"#00201d","on-error":"#ffffff","surface-container":"#e5eeff","surface-container-highest":"#d3e4fe","on-surface-variant":"#43474e","surface-dim":"#cbdbf5","secondary-fixed":"#9cf2e8","on-secondary-fixed-variant":"#00504a","on-primary-container":"#8aa4cf","error-container":"#ffdad6","surface-container-lowest":"#ffffff","surface-container-low":"#eff4ff","primary":"#022448","inverse-surface":"#213145","primary-fixed":"#d5e3ff","tertiary":"#341f00","on-surface":"#0b1c30","on-secondary-container":"#006f67","on-error-container":"#93000a","on-tertiary-fixed-variant":"#60410c","inverse-on-surface":"#eaf1ff","surface-tint":"#455f87","on-tertiary-fixed":"#291800","on-secondary":"#ffffff","inverse-primary":"#adc8f5","tertiary-fixed":"#ffddb2","secondary":"#006a63","surface-bright":"#f8f9ff","error":"#ba1a1a","surface-variant":"#d3e4fe","tertiary-container":"#503300","secondary-fixed-dim":"#80d5cb","tertiary-fixed-dim":"#edbf7f","secondary-container":"#99efe5","background":"#f8f9ff","surface-container-high":"#dce9ff","outline-variant":"#c4c6cf"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{},fontFamily:{headline:["Inter"],display:["Inter"],body:["Inter"],label:["Inter"]},fontSize:{}}}}</script></head><body class="bg-surface font-body text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-6 flex items-center justify-between"><div class="flex items-center gap-8"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[22px]">menu_book</span></div><div><span class="text-base font-bold tracking-tight text-primary leading-none block font-headline">ADU LMS</span><span class="text-[11px] font-semibold tracking-wider text-secondary uppercase leading-tight block">Student Portal</span></div></div><nav class="flex items-center gap-6 h-16" data-active-classes="text-primary font-semibold border-b-2 border-primary"><a class="h-full flex items-center text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" data-path="catalog" href="#">Catalog</a><a class="h-full flex items-center text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-account" href="#">My Account</a><a class="h-full flex items-center text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors gap-2" data-path="hold-notifications" href="#"><span>Hold Notifications</span><span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-error-container text-on-error-container">1</span></a></nav></div><div class="flex items-center gap-4"><div class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-surface-container-low"><div class="w-7 h-7 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[16px]">person</span></div><div class="flex items-center gap-2"><span class="text-xs font-semibold text-on-surface tracking-tight">SYN-STU-0001 — Tutkucan Ergül</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-secondary-container text-on-secondary-container">STUDENT</span></div></div><button aria-label="Notifications" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors relative"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span></button><a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-error hover:bg-error-container hover:text-on-error-container transition-colors" data-path="login" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span>Logout</span></a></div></div></header><main class="w-full pt-16 flex-1 bg-surface"><div class="flex flex-col w-full max-w-5xl mx-auto px-4 py-8">
+<!-- Page Header -->
+<div class="mb-8">
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-surface-container text-primary">LMS-014</span>
+<span class="text-xs font-semibold text-on-surface-variant">Circulation &amp; Renewal System</span>
+</div>
+<h1 class="text-2xl font-bold font-headline text-primary tracking-tight">Loan Renewal Flow &amp; Reserved Guard</h1>
+<p class="text-sm text-on-surface-variant mt-1">
+      Manage active item loans, review institutional renewal quotas (max 1 renewal per loan cycle, BR-005), and respect reserved item queues (BR-004) and re-borrowing cooldowns (BR-006).
+    </p>
+</div>
+<!-- Policy Alert Banner -->
+<div class="mb-8 p-4 rounded-xl bg-surface-container-low shadow-sm flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">info</span>
+</div>
+<div class="text-xs text-on-surface-variant space-y-1">
+<p class="font-semibold text-on-surface text-sm">Institutional Circulation Rules Active</p>
+<p>Items can be renewed up to 30 days prior to due date. Renewals are automatically blocked if another patron has placed a hold reservation (BR-004) or if the loan is currently overdue with outstanding fines (0.25 TRY/day).</p>
+</div>
+</div>
+<!-- Section 1: Active Loans & Renewal Eligibility -->
+<div class="mb-10">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-semibold font-headline text-primary">Active Loans &amp; Eligibility Status</h2>
+<span class="text-xs font-semibold text-on-surface-variant">3 Items Checked Out</span>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<!-- Case 1: Eligible Loan -->
+<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-16 rounded bg-cover bg-center shrink-0 shadow-sm" data-alt="Book cover image depicting İnce Memed by Yaşar Kemal with abstract Turkish rural landscape artwork in deep blues and earth tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAQH9bXlsVRee9Q0w-vvnLQ2iMqK8VMlKBwxsisGEUWX8tALD7BepkeyIW_l4ZFPWjKMXjyNlZJXCiahkcGAv5Dc6-DjcZFyvdvku48czvOOvFX51xnoWpm6LT3isCDPQL_c6L_X47TDGEwXu4PQZWaeIHzafronI1aK2jU6rPH5abAXUxw79cUblUIIMqz136Rd0dqQqudQb4YHLAhsIyjcrF6R1Ph9tZi1qv8FxvaOXO3QyyNflGwODI03ShJuw')"></div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-[#DCFCE7] text-[#166534]">ON TIME / ELIGIBLE</span>
+<span class="text-xs text-on-surface-variant font-mono">LMS-COPY-1001</span>
+</div>
+<h3 class="text-base font-semibold text-on-surface">İnce Memed</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Due: <span class="font-semibold text-on-surface">Nov 05, 2026</span> • Renewal Count: <span class="font-semibold text-on-surface">0 / 1 used</span></p>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto justify-end">
+<button class="px-4 py-2 rounded-lg bg-[#0F766E] hover:bg-[#0D615B] text-white text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer" onclick="openModal()">
+<span class="material-symbols-outlined text-[16px]">update</span>
+<span>Renew (+30 Days)</span>
+</button>
+</div>
+</div>
+<!-- Case 2: Blocked by Reservation -->
+<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-16 rounded bg-cover bg-center shrink-0 shadow-sm" data-alt="Book cover image of Burning Chrome by William Gibson featuring cyberpunk neon aesthetic with dark blue and teal highlights." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCu3vasEkT7USrF9ndb1ClbsI8ab7m2aM2yOXxcDhY6FVPN1PFaVad6ENkDkIuclOAVYsNTSGS1IMOILVW6_YdLrhw6X40wMW8GcZENDjBJqDu0lfKg1sPidSAxiOU1GacVUIknhJ9_zq7KQ7VRTD-t6VLb3yOTB2Jk5tLrV0VTsIdGgaG5uAfAhXm2AWMjoiRN02Ngc0k6i8saOdRz5x3gRINDP3w7Sc4H7yWRb_D8Mce-JwrFaZ5FDhAgpu_i-Q')"></div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-[#FEF3C7] text-[#92400E]">RESERVE BLOCKED</span>
+<span class="text-xs text-on-surface-variant font-mono">LMS-COPY-1002</span>
+</div>
+<h3 class="text-base font-semibold text-on-surface">Burning Chrome</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Due: <span class="font-semibold text-on-surface">Nov 08, 2026</span> • Renewal Count: 0 / 1 used</p>
+<div class="mt-2 text-xs font-semibold text-[#92400E] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span>Cannot renew — active reservation queue exists (BR-004)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto justify-end">
+<button class="px-4 py-2 rounded-lg bg-surface-container text-on-surface-variant/50 text-xs font-semibold cursor-not-allowed flex items-center gap-1.5" disabled="">
+<span class="material-symbols-outlined text-[16px]">block</span>
+<span>Unavailable</span>
+</button>
+</div>
+</div>
+<!-- Case 3: Blocked Overdue / Maxed -->
+<div class="p-5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-16 rounded bg-cover bg-center shrink-0 shadow-sm" data-alt="Book cover graphic of The Guns of Navarone showing military commando aesthetic with dark slate and crimson tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJk8SmSaSsrocNWpp1B0UhxE27_4rOKvsE104mH1MzS7UqpXhbEXMkG_RlobR0bVl9Y-nUhIQHq1DpP56jGeyYJRwXwBCf9hiEXXudv5inLaH7PusfdRWy1zIoyjmz4isdifh0xsFAAsZVPHj3YJHj4Q48nRvxrZb9SCPIxzt6TxUsn_0vHTZU8O45olHGfIM4P2hBhwQpRv767FsfdABo0fDrYQR0NT4alBKP61s2YPZjtwo5_qKpTOJQsIyP_w')"></div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-[#FEE2E2] text-[#991B1B]">OVERDUE / BLOCKED</span>
+<span class="text-xs text-on-surface-variant font-mono">LMS-COPY-1009</span>
+</div>
+<h3 class="text-base font-semibold text-on-surface">The Guns of Navarone</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Due: Oct 20, 2026 • <span class="text-error font-semibold">5 days overdue</span> (Fine: 1.25 TRY)</p>
+<div class="mt-2 text-xs font-semibold text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">error</span>
+<span>Cannot renew overdue loan (BR-004)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto justify-end">
+<button class="px-4 py-2 rounded-lg bg-surface-container text-on-surface-variant/50 text-xs font-semibold cursor-not-allowed flex items-center gap-1.5" disabled="">
+<span class="material-symbols-outlined text-[16px]">block</span>
+<span>Unavailable</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Selected Loan Renewal Preview & Confirmation Modal Card -->
+<div class="p-6 rounded-xl bg-surface-container-lowest shadow-xl relative overflow-hidden" id="renewal-modal">
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-primary"></div>
+<div class="flex items-start justify-between mb-6">
+<div>
+<span class="text-xs font-semibold text-secondary uppercase tracking-wider block mb-1">Confirmation Preview</span>
+<h2 class="text-xl font-bold font-headline text-primary">Confirm +30-Day Renewal — İnce Memed</h2>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">event_repeat</span>
+</div>
+</div>
+<!-- Details Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+<div class="p-4 rounded-lg bg-surface-container-low">
+<span class="text-[11px] font-semibold text-on-surface-variant uppercase block mb-1">Due Date Extension</span>
+<div class="flex items-center gap-2 text-sm font-semibold text-on-surface">
+<span class="text-error">Nov 05, 2026</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">arrow_forward</span>
+<span class="text-[#166534]">Dec 05, 2026</span>
+</div>
+<span class="text-[11px] text-on-surface-variant mt-1 block">+30 days standard institutional extension</span>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-low">
+<span class="text-[11px] font-semibold text-on-surface-variant uppercase block mb-1">Renewal Counter</span>
+<div class="flex items-center gap-2 text-sm font-semibold text-on-surface">
+<span>0 / 1 used</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">arrow_forward</span>
+<span class="text-primary font-bold">1 / 1 (Maxed)</span>
+</div>
+<span class="text-[11px] text-on-surface-variant mt-1 block">Maximum limit per checkout cycle (BR-005)</span>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-low">
+<span class="text-[11px] font-semibold text-on-surface-variant uppercase block mb-1">Patron &amp; Copy ID</span>
+<div class="text-sm font-semibold text-on-surface font-mono">SYN-STU-0001</div>
+<div class="text-xs text-on-surface-variant font-mono mt-0.5">Copy: LMS-COPY-1001</div>
+</div>
+</div>
+<!-- Amber Notice Box -->
+<div class="mb-6 p-4 rounded-lg bg-[#FEF3C7] text-[#92400E] flex items-start gap-3 border border-[#FDE68A]">
+<span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5">info</span>
+<div class="text-xs leading-relaxed">
+<span class="font-bold">Important Notice (BR-006):</span> 30-day post-renewal re-borrowing cooldown applies after ultimate return. Once renewed, this item cannot be checked out again by the same patron immediately upon return if a waitlist exists.
+      </div>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-5 py-2.5 rounded-lg bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors cursor-pointer" onclick="closeModal()">
+        Cancel
+      </button>
+<button class="px-6 py-2.5 rounded-lg bg-primary hover:bg-[#162D4A] text-on-primary text-xs font-semibold transition-colors shadow-sm flex items-center gap-2 cursor-pointer" onclick="alert('Renewal confirmed successfully! New due date is Dec 05, 2026.');">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Confirm Renewal</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  function openModal() {
+    const modal = document.getElementById('renewal-modal');
+    modal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    modal.classList.add('ring-2', 'ring-primary');
+    setTimeout(() => {
+      modal.classList.remove('ring-2', 'ring-primary');
+    }, 1500);
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('renewal-modal');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script></main><footer class="w-full bg-surface-container-low py-8 mt-auto"><div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant"><div class="flex flex-col gap-1 text-center md:text-left"><span>© 2025 Aydın Adnan Menderes University — Integrated Library Management System</span><span class="text-[11px] text-on-surface-variant/80">CSE305 Library Circulation Regulations: Max 3 items, 30-day loan duration, 0.25 TRY/day overdue fine uncapped.</span></div><div class="flex items-center gap-4"><a class="hover:text-on-surface transition-colors" data-path="regulations" href="#">Circulation Rules</a><a class="hover:text-on-surface transition-colors" data-path="helpdesk" href="#">Library Helpdesk</a></div></div></footer></body></html>
