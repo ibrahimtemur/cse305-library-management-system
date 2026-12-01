@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Shared flash message banner fragment for success, warning, and error alerts.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="flashMessages()">
+    <div th:if="${flashSuccess}" class="alert alert-success" role="status">
+        <span th:text="${flashSuccess}">Success</span>
+    </div>
+    <div th:if="${flashWarning}" class="alert alert-warning" role="alert">
+        <span th:text="${flashWarning}">Warning</span>
+    </div>
+    <div th:if="${flashError}" class="alert alert-error" role="alert">
+        <span th:text="${flashError}">Error</span>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Top 64px navigation bar fragment displaying active identity pill and CSRF logout action.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="navbar(activeNav, unreadHoldCount)" class="top-header">
+    <div class="top-header-inner">
+        <div class="brand-group">
+            <div class="brand-mark">ADU</div>
+            <div>
+                <div class="brand-title">ADÜ LIBRARY</div>
+                <div class="brand-subtitle">Adnan Menderes University · CSE305</div>
+            </div>
+            <span class="demo-pill">Live Demo</span>
+        </div>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+            <a class="nav-link" th:classappend="${activeNav == 'catalog'} ? ' active'" th:href="@{/catalog}"
+               sec:authorize="isAuthenticated()">Catalog</a>
+            <a class="nav-link" th:classappend="${activeNav == 'account'} ? ' active'" th:href="@{/me/account}"
+               sec:authorize="hasRole('MEMBER')">My Account</a>
+            <a class="nav-link" th:classappend="${activeNav == 'dashboard'} ? ' active'" th:href="@{/admin/dashboard}"
+               sec:authorize="hasRole('LIBRARIAN')">Dashboard</a>
+        </nav>
+
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="identity-pill mono" sec:authorize="isAuthenticated()" sec:authentication="name">user</span>
+            <form method="post" th:action="@{/logout}" sec:authorize="isAuthenticated()" style="margin: 0;">
+                <button class="btn-outline" type="submit">Logout</button>
+            </form>
+            <a class="btn-outline" th:href="@{/login}" sec:authorize="!isAuthenticated()">Sign In</a>
+        </div>
+    </div>
+</header>
+</body>
+</html>

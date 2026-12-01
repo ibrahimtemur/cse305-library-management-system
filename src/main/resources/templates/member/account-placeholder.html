@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Placeholder ROLE_MEMBER landing page showing status badge and BR-011 suspension alert.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('My Account')}"></head>
+<body>
+<div th:replace="~{layout/base :: layout('My Account', 'account', 'MEMBER', ~{::section})}">
+    <section>
+        <div th:if="${principal.suspended}" class="alert alert-error" role="alert">
+            <span>
+                <strong>Account Suspended (BR-011):</strong>
+                Your account status is <strong class="mono">SUSPENDED</strong>. Login and account viewing remain available, while borrowing, renewing, and reserving stay blocked.
+            </span>
+        </div>
+
+        <div class="card">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <h1 style="margin: 0; font-size: 24px;">Member Account</h1>
+                    <p style="margin: 4px 0 0; color: var(--color-text-secondary);">
+                        Signed in as <strong th:text="${principal.displayName}">Member</strong>
+                        (<span class="mono" th:text="${principal.principalKey}">SYN-STU-0001</span>)
+                    </p>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <span th:replace="~{fragments/status-badge :: badge(${principal.memberType})}">STUDENT</span>
+                    <span th:replace="~{fragments/status-badge :: badge(${principal.memberStatus})}">ACTIVE</span>
+                </div>
+            </div>
+            <p style="margin-top: 16px; color: var(--color-text-secondary);">
+                LMS-003 placeholder landing view. Full self-service loans, history, cooldowns, and fines arrive in LMS-013.
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+                <a class="btn-outline" th:href="@{/catalog}">Browse Catalog Placeholder</a>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

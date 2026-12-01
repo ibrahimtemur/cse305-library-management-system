@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Reusable semantic status badge fragment matching UI_GUIDE.md Section 4.2.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<span th:fragment="badge(status)"
+      th:with="val=${status != null ? status.toString() : 'UNKNOWN'}"
+      th:text="${val}"
+      th:class="'badge ' + (${val == 'AVAILABLE' or val == 'ACTIVE' or val == 'PAID' or val == 'READY'} ? 'badge-success' :
+                (${val == 'SUSPENDED' or val == 'OVERDUE' or val == 'UNPAID' or val == 'LOST'} ? 'badge-danger' :
+                (${val == 'RESERVED' or val == 'MAINTENANCE' or val == 'WAITING'} ? 'badge-warning' :
+                (${val == 'LOANED' or val == 'ACADEMIC_STAFF'} ? 'badge-info' : 'badge-neutral'))))">
+    STATUS
+</span>
+</body>
+</html>

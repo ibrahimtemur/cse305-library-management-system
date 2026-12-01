@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Librarian 240px sidebar navigation fragment with CSRF-protected logout form.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside th:fragment="sidebar(activeNav)" class="sidebar" aria-label="Librarian Navigation">
+    <div>
+        <div class="sidebar-brand">
+            <div class="brand-mark">ADU</div>
+            <div>
+                <div class="brand-title" style="color: #FFFFFF;">ADÜ LIBRARY</div>
+                <div class="brand-subtitle" style="color: #CBD5E1;">Librarian Console</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a class="sidebar-link" th:classappend="${activeNav == 'dashboard'} ? ' active'" th:href="@{/admin/dashboard}">Dashboard</a>
+            <a class="sidebar-link" th:classappend="${activeNav == 'catalog'} ? ' active'" th:href="@{/catalog}">Catalog</a>
+            <a class="sidebar-link" th:classappend="${activeNav == 'books'} ? ' active'" th:href="@{/admin/books/new}">Add Book (LMS-005)</a>
+            <a class="sidebar-link" th:classappend="${activeNav == 'members'} ? ' active'" th:href="@{/admin/members}">Members</a>
+            <a class="sidebar-link" th:classappend="${activeNav == 'checkout'} ? ' active'" th:href="@{/desk/checkout}">Desk Checkout</a>
+            <a class="sidebar-link" th:classappend="${activeNav == 'return'} ? ' active'" th:href="@{/desk/return}">Desk Return</a>
+            <a class="sidebar-link" th:classappend="${activeNav == 'fines'} ? ' active'" th:href="@{/desk/fines}">Fines &amp; Overdue</a>
+        </nav>
+    </div>
+    <form method="post" th:action="@{/logout}" style="margin-top: 24px;">
+        <button class="btn-sidebar-logout" type="submit">Sign Out</button>
+    </form>
+</aside>
+</body>
+</html>
