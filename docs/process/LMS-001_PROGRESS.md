@@ -24,4 +24,5 @@
 |---|---|---|---|
 | 1 | Setup | `51863ce` | Initialized `feature/lms-001-domain-model` and `LMS-001_PROGRESS.md` |
 | 2 | Trello | — | Moved `LMS-001` card to `In Progress` |
-| 3 | TDD Red | pending | Added 7 test classes (`EnumValuesTest`, `SchemaGenerationTest`, `EntityMappingTest`, `AssociationTest`, `ConstraintTest`, `SingleActiveLoanInvariantTest`, `RepositoryQueryTest`); `.\mvnw.cmd test-compile` failed as expected |
+| 3 | TDD Red | `b135b43` | Added 7 test classes (`EnumValuesTest`, `SchemaGenerationTest`, `EntityMappingTest`, `AssociationTest`, `ConstraintTest`, `SingleActiveLoanInvariantTest`, `RepositoryQueryTest`); `.\mvnw.cmd test-compile` failed as expected |
+| 4a | TDD Green (Enums) | pending | Added 6 HW01 enums (18 constants total) under `edu.adu.lms.domain.enums` |
