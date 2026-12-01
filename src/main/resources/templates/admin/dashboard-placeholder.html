@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Placeholder ROLE_LIBRARIAN landing page for LMS-003 post-login verification.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Librarian Dashboard')}"></head>
+<body>
+<div th:replace="~{layout/base :: layout('Librarian Dashboard', 'dashboard', 'LIBRARIAN', ~{::section})}">
+    <section>
+        <div class="card">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <h1 style="margin: 0; font-size: 24px;">Librarian Dashboard</h1>
+                    <p style="margin: 4px 0 0; color: var(--color-text-secondary);">
+                        Signed in as <strong th:text="${principal.displayName}">Librarian</strong>
+                        (<span class="mono" th:text="${principal.principalKey}">syn-lib-0001</span>)
+                    </p>
+                </div>
+                <span th:replace="~{fragments/status-badge :: badge(${principal.role})}">ROLE_LIBRARIAN</span>
+            </div>
+            <p style="margin-top: 16px; color: var(--color-text-secondary);">
+                LMS-003 placeholder landing view. Catalog search (LMS-004), Book/Copy CRUD (LMS-005), and KPI Dashboard (LMS-015) plug into this shell.
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+                <a class="btn-outline" th:href="@{/catalog}">Open Catalog Placeholder</a>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>
