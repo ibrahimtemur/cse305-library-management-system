@@ -26,4 +26,5 @@
 | 2 | Trello | — | Moved `LMS-001` card to `In Progress` |
 | 3 | TDD Red | `b135b43` | Added 7 test classes (`EnumValuesTest`, `SchemaGenerationTest`, `EntityMappingTest`, `AssociationTest`, `ConstraintTest`, `SingleActiveLoanInvariantTest`, `RepositoryQueryTest`); `.\mvnw.cmd test-compile` failed as expected |
 | 4a | TDD Green (Enums) | `68e5fb9` | Added 6 HW01 enums (18 constants total) under `edu.adu.lms.domain.enums` |
-| 4b | TDD Green (Entities) | pending | Added 7 JPA entities (`Book`, `BookCopy`, `Member`, `Librarian`, `Loan`, `Fine`, `Reservation`) under `edu.adu.lms.domain` |
+| 4b | TDD Green (Entities) | `0b6a308` | Added 7 JPA entities (`Book`, `BookCopy`, `Member`, `Librarian`, `Loan`, `Fine`, `Reservation`) under `edu.adu.lms.domain` |
+| 4c | TDD Green (Repositories) | pending | Added 7 Spring Data JPA repositories under `edu.adu.lms.repository` |
