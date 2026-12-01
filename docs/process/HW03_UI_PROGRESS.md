@@ -36,8 +36,8 @@
 ## 4. Sprint 3 Committed Screens (`docs/03-design/ui/sprint-3/`, 4 screens)
 - [x] `LMS-017` / `LMS-012` — Reservations & FIFO queue (`LMS-017-LMS-012-reservations-queue.html` / `.png`)
 - [x] `LMS-017` — Hold notification view (`LMS-017-hold-notifications.html` / `.png`)
-- [ ] `LMS-011` — Fine payment & waiver (`LMS-011-fine-settlement.html` / `.png`)
-- [ ] `LMS-015` — Operational dashboard KPI cards (`LMS-015-dashboard-kpis.html` / `.png`)
+- [x] `LMS-011` — Fine payment & waiver (`LMS-011-fine-settlement.html` / `.png`)
+- [x] `LMS-015` — Operational dashboard KPI cards (`LMS-015-dashboard-kpis.html` / `.png`)
 
 ## 5. Sprint 3 Stretch Screens (`docs/03-design/ui/sprint-3/`, 6 screens)
 - [ ] `LMS-021` — Actionable overdue/unpaid report (`LMS-021-overdue-unpaid-report.html` / `.png`)

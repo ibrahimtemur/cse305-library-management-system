@@ -32,3 +32,5 @@
 | 12 | Sprint 2 | `LMS-013` | Librarian Member Inspection | `projects/4814545891036590926/screens/1ca2ff4957ea4a8995271f355da7f466` | `sprint-2/LMS-013-librarian-member-inspection.{html,png}` |
 | 13 | Sprint 3 (commit) | `LMS-017`, `LMS-012` | Reservations & FIFO Queue | `projects/4814545891036590926/screens/8b70f8492b16442faf10ca0e8cc8ba62` | `sprint-3/LMS-017-LMS-012-reservations-queue.{html,png}` |
 | 14 | Sprint 3 (commit) | `LMS-017` | Hold-Ready Notifications | `projects/4814545891036590926/screens/c513b3022d3844a29026b43f6a16cd66` | `sprint-3/LMS-017-hold-notifications.{html,png}` |
+| 15 | Sprint 3 (commit) | `LMS-011` | Fine Payment & Waiver | `projects/4814545891036590926/screens/f978477cd9704f5886818cb11e6afad5` | `sprint-3/LMS-011-fine-settlement.{html,png}` |
+| 16 | Sprint 3 (commit) | `LMS-015` | Operational Dashboard KPIs (`015a`) | `projects/4814545891036590926/screens/f555c73fd8e4431c83d29680d403cce8` | `sprint-3/LMS-015-dashboard-kpis.{html,png}` |
