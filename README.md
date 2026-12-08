@@ -23,8 +23,10 @@ A standalone web-based **Library Management System** developed for **CSE305 Soft
 
 ## HW03 Submission Deliverables (Option B: Agile Process — Sprint #1, Due: Tuesday, December 15, 2026)
 
-Under [`DEC-25`](docs/process/PROJECT_STATE.md), HW03 follows **Option B (Agile Process — Sprint #1)** and is packaged as `cse305_hw03_231805033_231805026.zip` containing the working Sprint 1 Spring Boot increment plus Sprint 1 Agile governance artifacts (no separate consolidated HW03 PDF is required):
+Under [`DEC-25`](docs/process/PROJECT_STATE.md), HW03 follows **Option B (Agile Process — Sprint #1)** and is packaged as `cse305_hw03_231805033_231805026.zip` containing the working Sprint 1 Spring Boot increment, Sprint 1 Agile governance artifacts, and—for immediate grading parity with HW01 and HW02—the consolidated print-ready **`HW03_Sprint1.pdf`** report placed both at the repository root and under [`docs/04-sprints/sprint-1/`](docs/04-sprints/sprint-1/):
 
+- **[`HW03_Sprint1.pdf`](HW03_Sprint1.pdf)** *(Root-level consolidated Sprint 1 PDF report — 8 pages, 0 leaks, with embedded landscape Trello closure snapshot)*
+- **[`docs/04-sprints/sprint-1/HW03_Sprint1.md`](docs/04-sprints/sprint-1/HW03_Sprint1.md)** & **[`docs/04-sprints/sprint-1/HW03_Sprint1.pdf`](docs/04-sprints/sprint-1/HW03_Sprint1.pdf)** *(Consolidated Markdown source & byte-identical PDF)*
 - **Sprint 1 Delivery Status:** All `6/6` committed Must stories (`26` story points, `30/30` tasks, `7.5 h` actual human effort vs. `28.5 h` planned) are `Done` and integrated on `develop` (`LMS-001`..`LMS-005` + `LMS-008` spike).
 - **Sprint 1 Planning & Execution:** [`docs/04-sprints/sprint-1/SPRINT_BACKLOG.md`](docs/04-sprints/sprint-1/SPRINT_BACKLOG.md)
 - **Independent QA, Security & Process Audit:** [`docs/04-sprints/sprint-1/REVIEW.md`](docs/04-sprints/sprint-1/REVIEW.md) (`REV-S1-001`, `002`, `005`, `006`, `008` resolved; `003`, `004`, `007` deferred to Sprint 2)
@@ -76,6 +78,7 @@ For immediate inspection when opening the submission archive (`cse305_hw01_23180
 
 ```text
 LibraryManagementSystem/
+├── HW03_Sprint1.pdf                     # Root-level consolidated HW03 Sprint 1 submission PDF (v1.0)
 ├── HW02_Inception_Agile.pdf             # Root-level consolidated HW02 submission PDF (v1.0)
 ├── HW01_Problem_Solution_DomainModel.pdf # Root-level consolidated HW01 submission PDF (v1.2)
 ├── AGENTS.md                            # Permanent AI agent & engineering governance rules
@@ -89,7 +92,7 @@ LibraryManagementSystem/
 │   ├── 03-design/                       # Design spike (SPIKE_LMS-008.md) & architecture notes
 │   │   └── ui/                          # 22 Stitch UI prototypes & UI_GUIDE.md
 │   ├── 04-sprints/
-│   │   └── sprint-1/                    # SPRINT_BACKLOG.md, REVIEW.md, RETROSPECTIVE.md, images/trello-end.png
+│   │   └── sprint-1/                    # HW03_Sprint1.{md,pdf}, SPRINT_BACKLOG.md, REVIEW.md, RETROSPECTIVE.md, images/trello-end.png
 │   └── process/
 │       ├── PROJECT_STATE.md             # Current phase, completed work, decisions, next steps
 │       └── ai-usage-log.md              # Complete audit log of AI-assisted tasks
