@@ -37,6 +37,9 @@
                     <span class="metric-chip" th:text="${stats.referenceOnlyCount + ' Reference Only'}">3 Reference Only</span>
                 </div>
             </div>
+            <div th:if="${principal.librarian}" class="action-group">
+                <a class="btn-action" th:href="@{/admin/books/new}">+ Add New Book</a>
+            </div>
         </div>
 
         <div class="card">
@@ -141,7 +144,13 @@
                             </div>
                         </td>
                         <td>
-                            <a class="btn-outline" th:href="@{/catalog/{isbn}(isbn=${book.isbn13})}">View Detail</a>
+                            <div class="action-group">
+                                <a class="btn-outline btn-sm" th:href="@{/catalog/{isbn}(isbn=${book.isbn13})}">View Detail</a>
+                                <th:block th:if="${principal.librarian}">
+                                    <a class="btn-outline btn-sm" th:href="@{/admin/books/{isbn}/edit(isbn=${book.isbn13})}">Edit</a>
+                                    <a class="btn-secondary btn-sm" th:href="@{/admin/books/{isbn}/copies(isbn=${book.isbn13})}">Copies</a>
+                                </th:block>
+                            </div>
                         </td>
                     </tr>
                     </tbody>

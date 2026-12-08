@@ -32,8 +32,9 @@
                 <div>
                     <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
                         <span class="badge badge-neutral" th:text="${book.category}">Category</span>
-                        <span th:if="${book.referenceOnly}"
-                              th:replace="~{fragments/status-badge :: badge('REFERENCE ONLY')}">REFERENCE ONLY</span>
+                        <th:block th:if="${book.referenceOnly}">
+                            <span th:replace="~{fragments/status-badge :: badge('REFERENCE ONLY')}">REFERENCE ONLY</span>
+                        </th:block>
                     </div>
                     <h1 class="page-title" th:text="${book.title}">Book Title</h1>
                     <p th:if="${book.subtitle != null and !#strings.isEmpty(book.subtitle)}"
@@ -41,6 +42,13 @@
                        th:text="${book.subtitle}">Subtitle</p>
                     <p style="margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--color-primary);"
                        th:text="${#lists.isEmpty(book.authors) ? 'Unknown Author' : #strings.listJoin(book.authors, ', ')}">Authors</p>
+                </div>
+                <div th:if="${principal.librarian}" class="action-group">
+                    <a class="btn-outline btn-sm" th:href="@{/admin/books/{isbn}/edit(isbn=${book.isbn13})}">Edit Book</a>
+                    <a class="btn-secondary btn-sm" th:href="@{/admin/books/{isbn}/copies(isbn=${book.isbn13})}">Manage Copies</a>
+                    <form method="post" th:action="@{/admin/books/{isbn}/delete(isbn=${book.isbn13})}" style="display: inline;">
+                        <button class="btn-danger-outline btn-sm" type="submit">Delete Book</button>
+                    </form>
                 </div>
             </div>
 

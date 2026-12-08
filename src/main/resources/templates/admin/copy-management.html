@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Librarian physical copy registration and GoF BookCopyState lifecycle management view (LMS-005).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Copy Management — ' + ${book.title})}"></head>
+<body>
+<div th:replace="~{layout/base :: layout('Copy Management', 'books', 'LIBRARIAN', ~{::section})}">
+    <section class="stack-lg">
+        <div class="breadcrumb-bar">
+            <div class="breadcrumb-trail">
+                <a class="breadcrumb-link" th:href="@{/catalog}">← Catalog</a>
+                <span>/</span>
+                <a class="breadcrumb-link mono" th:href="@{/catalog/{isbn}(isbn=${book.isbn13})}" th:text="${book.isbn13}">9780000000000</a>
+                <span>/</span>
+                <strong>Physical Copy Management (LMS-005)</strong>
+            </div>
+            <div class="action-group">
+                <a class="btn-outline btn-sm" th:href="@{/catalog/{isbn}(isbn=${book.isbn13})}">View Book Detail</a>
+                <a class="btn-outline btn-sm" th:href="@{/admin/books/{isbn}/edit(isbn=${book.isbn13})}">Edit Book</a>
+            </div>
+        </div>
+
+        <div class="page-header-card">
+            <div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+                    <span class="badge badge-neutral" th:text="${book.category}">Category</span>
+                    <th:block th:if="${book.referenceOnly}">
+                        <span th:replace="~{fragments/status-badge :: badge('REFERENCE ONLY')}">REFERENCE ONLY</span>
+                    </th:block>
+                    <span class="mono" style="font-size: 12px; color: var(--color-text-secondary);" th:text="'ISBN-13: ' + ${book.isbn13}">ISBN-13</span>
+                </div>
+                <h1 class="page-title" th:text="${book.title}">Book Title</h1>
+                <p style="margin: 4px 0 0; font-size: 13px; color: var(--color-text-secondary);"
+                   th:text="${#lists.isEmpty(book.authors) ? 'Unknown Author' : #strings.listJoin(book.authors, ', ')}">Authors</p>
+                <div class="metric-chips">
+                    <span class="metric-chip metric-chip-primary">
+                        <span th:text="${book.totalCopies}">0</span>
+                        <span>registered copies</span>
+                    </span>
+                    <span class="metric-chip metric-chip-secondary">
+                        <span th:text="${book.availableCopies}">0</span>
+                        <span>available</span>
+                    </span>
+                </div>
+            </div>
+            <div class="status-legend">
+                <span th:each="st : ${allStatuses}" class="legend-chip">
+                    <span th:replace="~{fragments/status-badge :: badge(${st})}">STATUS</span>
+                    <strong class="mono" th:text="${book.countForStatus(st)}">0</strong>
+                </span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 style="margin: 0 0 12px; font-size: 16px;">Register New Physical Copy</h2>
+            <form method="post" th:action="@{/admin/books/{isbn}/copies(isbn=${book.isbn13})}" class="copy-register-grid">
+                <div>
+                    <label class="field-label" for="barcode">Copy Barcode *</label>
+                    <input id="barcode"
+                           class="form-control mono"
+                           type="text"
+                           name="barcode"
+                           required
+                           placeholder="LMS-COPY-9001"/>
+                    <span class="field-hint">Unique barcode matching LMS-COPY-XXXX (4 to 8 digits).</span>
+                </div>
+                <div>
+                    <label class="field-label" for="initialStatus">Initial Status</label>
+                    <select id="initialStatus" class="form-select" name="initialStatus">
+                        <option value="AVAILABLE" selected>AVAILABLE (Ready for Circulation)</option>
+                        <option value="MAINTENANCE">MAINTENANCE (Inspection / Repair)</option>
+                    </select>
+                </div>
+                <div>
+                    <button class="btn-secondary" type="submit">+ Register Copy</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card table-card">
+            <div style="padding: 18px 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <h2 style="margin: 0; font-size: 18px;">Physical Copies &amp; State Machine (BR-017)</h2>
+                    <div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 2px;">
+                        GoF BookCopyState enforces valid transitions; LOANED and RESERVED copies are locked to circulation desk workflows.
+                    </div>
+                </div>
+            </div>
+
+            <div th:if="${#lists.isEmpty(book.copies)}" class="empty-state">
+                <h2>No physical copies registered yet</h2>
+                <p>Use the registration form above to add physical copies with unique LMS-COPY-* barcodes.</p>
+            </div>
+
+            <div th:unless="${#lists.isEmpty(book.copies)}" class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Copy Barcode</th>
+                        <th>Lifecycle Status</th>
+                        <th>Policy / Lock Note</th>
+                        <th>Allowed Manual Transitions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="copy : ${book.copies}">
+                        <td class="mono" style="font-weight: 600;" th:text="${copy.barcode}">LMS-COPY-1001</td>
+                        <td>
+                            <span th:replace="~{fragments/status-badge :: badge(${copy.status})}">AVAILABLE</span>
+                        </td>
+                        <td style="font-size: 13px; color: var(--color-text-secondary);">
+                            <span th:if="${copy.status.name() == 'LOANED' or copy.status.name() == 'RESERVED'}"
+                                  class="lock-note">
+                                Circulation Locked — Use Desk Workflow
+                            </span>
+                            <span th:if="${copy.status.name() == 'AVAILABLE'}"
+                                  th:text="${book.referenceOnly ? 'In-library reference copy (BR-014)' : 'Ready for loan / maintenance / lost reporting'}">Ready</span>
+                            <span th:if="${copy.status.name() == 'MAINTENANCE'}">Temporarily in maintenance or repair</span>
+                            <span th:if="${copy.status.name() == 'LOST'}">Marked lost — mark available only if recovered or replaced</span>
+                        </td>
+                        <td>
+                            <div th:with="targets=${manualTargetsByStatus.get(copy.status)}" class="action-group">
+                                <span th:if="${#sets.isEmpty(targets)}" class="field-hint" style="margin-top: 0;">No manual transitions</span>
+                                <form th:each="target : ${targets}"
+                                      method="post"
+                                      th:action="@{/admin/books/{isbn}/copies/{bc}/status(isbn=${book.isbn13}, bc=${copy.barcode})}"
+                                      style="display: inline;">
+                                    <input type="hidden" name="targetStatus" th:value="${target}"/>
+                                    <button type="submit"
+                                            th:class="${target.name() == 'LOST' ? 'btn-danger-outline btn-sm' : (target.name() == 'AVAILABLE' ? 'btn-secondary btn-sm' : 'btn-outline btn-sm')}"
+                                            th:text="${target.name() == 'MAINTENANCE' ? 'Set Maintenance' : (target.name() == 'AVAILABLE' ? 'Mark Available' : 'Report Lost')}">
+                                        Transition
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

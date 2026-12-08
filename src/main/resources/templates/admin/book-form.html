@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Librarian Add/Edit Book form view with validation feedback and BR-014 referenceOnly toggle (LMS-005).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head(${mode == 'edit' ? 'Edit Book' : 'Add Book'})}"></head>
+<body>
+<div th:replace="~{layout/base :: layout(${mode == 'edit' ? 'Edit Book' : 'Add Book'}, 'books', 'LIBRARIAN', ~{::section})}">
+    <section class="stack-lg">
+        <div class="breadcrumb-bar">
+            <div class="breadcrumb-trail">
+                <a class="breadcrumb-link" th:href="@{/catalog}">← Back to Catalog</a>
+                <span>·</span>
+                <span>Catalog</span>
+                <th:block th:if="${mode == 'edit'}">
+                    <span>/</span>
+                    <a class="breadcrumb-link mono" th:href="@{/catalog/{isbn}(isbn=${bookIsbn})}" th:text="${bookIsbn}">9780000000000</a>
+                </th:block>
+                <span>/</span>
+                <strong th:text="${mode == 'edit' ? 'Edit Book' : 'Add Book'}">Add Book</strong>
+            </div>
+            <div th:if="${mode == 'edit'}" class="action-group">
+                <a class="btn-secondary btn-sm" th:href="@{/admin/books/{isbn}/copies(isbn=${bookIsbn})}">Manage Physical Copies</a>
+            </div>
+        </div>
+
+        <div class="page-header-card">
+            <div>
+                <div class="page-title-row">
+                    <h1 class="page-title" th:text="${mode == 'edit' ? 'Edit Bibliographic Record' : 'Add New Book'}">Add New Book</h1>
+                    <span class="badge badge-info" th:text="${mode == 'edit' ? 'Update (LMS-005)' : 'Create (LMS-005)'}">Create (LMS-005)</span>
+                </div>
+                <p style="margin: 6px 0 0; font-size: 13px; color: var(--color-text-secondary);">
+                    Maintain validated ISBN-13 bibliographic metadata and BR-014 circulation eligibility.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <form method="post"
+                  th:object="${bookForm}"
+                  th:action="${mode == 'edit'} ? @{/admin/books/{isbn}(isbn=${bookIsbn})} : @{/admin/books}"
+                  class="form-stack">
+
+                <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-error" role="alert">
+                    <div th:each="err : ${#fields.globalErrors()}" th:text="${err}">Form error</div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div>
+                        <label class="field-label" for="isbn13">ISBN-13 *</label>
+                        <input id="isbn13"
+                               class="form-control mono"
+                               type="text"
+                               th:field="*{isbn13}"
+                               th:readonly="${mode == 'edit'}"
+                               placeholder="9780132350884"/>
+                        <span class="field-hint"
+                              th:text="${mode == 'edit' ? 'ISBN-13 is immutable after creation.' : '13-digit ISBN-13 with valid check digit (hyphens allowed).'}">Hint</span>
+                        <div class="field-error" th:if="${#fields.hasErrors('isbn13')}" th:errors="*{isbn13}">ISBN error</div>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="category">Category *</label>
+                        <select id="category" class="form-select" th:field="*{category}">
+                            <option value="">Select category...</option>
+                            <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}">Category</option>
+                        </select>
+                        <div class="field-error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}">Category error</div>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div>
+                        <label class="field-label" for="title">Title *</label>
+                        <input id="title"
+                               class="form-control"
+                               type="text"
+                               th:field="*{title}"
+                               placeholder="Clean Code: A Handbook of Agile Software Craftsmanship"/>
+                        <div class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Title error</div>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="subtitle">Subtitle</label>
+                        <input id="subtitle"
+                               class="form-control"
+                               type="text"
+                               th:field="*{subtitle}"
+                               placeholder="Optional subtitle"/>
+                        <div class="field-error" th:if="${#fields.hasErrors('subtitle')}" th:errors="*{subtitle}">Subtitle error</div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="field-label" for="authorsText">Authors (comma-separated, 1–5) *</label>
+                    <input id="authorsText"
+                           class="form-control"
+                           type="text"
+                           th:field="*{authorsText}"
+                           placeholder="Robert C. Martin, Ada Lovelace"/>
+                    <div class="field-error" th:if="${#fields.hasErrors('authorsText')}" th:errors="*{authorsText}">Authors error</div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div>
+                        <label class="field-label" for="publisher">Publisher</label>
+                        <input id="publisher"
+                               class="form-control"
+                               type="text"
+                               th:field="*{publisher}"
+                               placeholder="Prentice Hall"/>
+                        <div class="field-error" th:if="${#fields.hasErrors('publisher')}" th:errors="*{publisher}">Publisher error</div>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="firstPublishYear">First Publish Year</label>
+                        <input id="firstPublishYear"
+                               class="form-control mono"
+                               type="number"
+                               min="1400"
+                               max="2100"
+                               th:field="*{firstPublishYear}"
+                               placeholder="2008"/>
+                        <div class="field-error" th:if="${#fields.hasErrors('firstPublishYear')}" th:errors="*{firstPublishYear}">Year error</div>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div>
+                        <label class="field-label" for="pageCount">Page Count</label>
+                        <input id="pageCount"
+                               class="form-control mono"
+                               type="number"
+                               min="1"
+                               th:field="*{pageCount}"
+                               placeholder="464"/>
+                        <div class="field-error" th:if="${#fields.hasErrors('pageCount')}" th:errors="*{pageCount}">Page count error</div>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="openLibraryWorkKey">Open Library Work Key</label>
+                        <input id="openLibraryWorkKey"
+                               class="form-control mono"
+                               type="text"
+                               th:field="*{openLibraryWorkKey}"
+                               placeholder="/works/OL12345W"/>
+                        <div class="field-error" th:if="${#fields.hasErrors('openLibraryWorkKey')}" th:errors="*{openLibraryWorkKey}">Work key error</div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="field-label" for="subjectsText">Subjects (comma-separated)</label>
+                    <input id="subjectsText"
+                           class="form-control"
+                           type="text"
+                           th:field="*{subjectsText}"
+                           placeholder="Software Engineering, Clean Architecture"/>
+                </div>
+
+                <div class="form-checkbox-card">
+                    <label class="checkbox-row" for="referenceOnly">
+                        <input id="referenceOnly" type="checkbox" th:field="*{referenceOnly}"/>
+                        <span>
+                            <strong>Reference Only — Non-Circulating (BR-014)</strong>
+                            <span class="field-hint">Encyclopedias, dictionaries, and catalogs cannot be checked out or reserved.</span>
+                        </span>
+                    </label>
+                </div>
+
+                <div class="form-actions-end">
+                    <a class="btn-outline"
+                       th:href="${mode == 'edit'} ? @{/catalog/{isbn}(isbn=${bookIsbn})} : @{/catalog}">Cancel</a>
+                    <button class="btn-action" type="submit"
+                            th:text="${mode == 'edit' ? 'Save Changes' : 'Create Book'}">Create Book</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>
+</body>
+</html>

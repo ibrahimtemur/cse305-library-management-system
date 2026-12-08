@@ -340,3 +340,33 @@ body {
     .filter-grid { grid-template-columns: 1fr; }
     .detail-meta-grid { grid-template-columns: 1fr; }
 }
+
+/* Book Admin & Copy Management (LMS-005) */
+.form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.copy-register-grid { display: grid; grid-template-columns: minmax(200px, 1.5fr) minmax(200px, 1fr) auto; gap: 12px; align-items: end; }
+.field-error { margin-top: 5px; font-size: 12px; font-weight: 600; color: var(--color-danger-text); }
+.form-control[readonly] { background: var(--color-bg-high); color: var(--color-text-secondary); cursor: not-allowed; }
+.form-checkbox-card {
+    background: var(--color-bg-low); border: 1px solid var(--color-border);
+    border-radius: var(--radius-md); padding: 12px 14px;
+}
+.checkbox-row { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 13px; color: var(--color-text-primary); }
+.checkbox-row input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; }
+.form-actions-end { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; padding-top: 6px; }
+.action-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.btn-sm { padding: 6px 11px; font-size: 12px; }
+.btn-danger-outline {
+    background: #FFFFFF; color: var(--color-danger-text); border: 1px solid var(--color-danger-text);
+    border-radius: var(--radius-md); padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+}
+.btn-danger-outline.btn-sm { padding: 6px 11px; font-size: 12px; }
+.btn-danger-outline:hover { background: var(--color-danger-bg); }
+.lock-note {
+    display: inline-block; padding: 3px 8px; border-radius: 6px;
+    background: var(--color-bg-subtle); color: var(--color-text-secondary); font-size: 12px; font-weight: 600;
+}
+
+@media (max-width: 767px) {
+    .form-grid-2, .copy-register-grid { grid-template-columns: 1fr; }
+}
