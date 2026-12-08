@@ -12,7 +12,7 @@
       th:class="'badge ' + (${val == 'AVAILABLE' or val == 'ACTIVE' or val == 'PAID' or val == 'READY'} ? 'badge-success' :
                 (${val == 'SUSPENDED' or val == 'OVERDUE' or val == 'UNPAID' or val == 'LOST'} ? 'badge-danger' :
                 (${val == 'RESERVED' or val == 'MAINTENANCE' or val == 'WAITING'} ? 'badge-warning' :
-                (${val == 'LOANED' or val == 'ACADEMIC_STAFF'} ? 'badge-info' : 'badge-neutral'))))">
+                (${val == 'LOANED' or val == 'ACADEMIC_STAFF' or val == 'REFERENCE ONLY' or val == 'REFERENCE_ONLY'} ? 'badge-info' : 'badge-neutral'))))">
     STATUS
 </span>
 </body>

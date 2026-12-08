@@ -13,8 +13,9 @@
 </head>
 <body>
 <div th:fragment="layout(title, activeNav, roleShell, content)" class="app-shell">
-    <aside th:if="${roleShell == 'LIBRARIAN'}"
-           th:replace="~{fragments/sidebar :: sidebar(${activeNav})}"></aside>
+    <th:block th:if="${roleShell == 'LIBRARIAN'}">
+        <aside th:replace="~{fragments/sidebar :: sidebar(${activeNav})}"></aside>
+    </th:block>
     <div class="shell-main">
         <header th:replace="~{fragments/navbar :: navbar(${activeNav}, 0)}"></header>
         <main class="shell-content">

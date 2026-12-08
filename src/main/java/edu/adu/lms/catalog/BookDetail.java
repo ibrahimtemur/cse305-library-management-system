@@ -29,6 +29,10 @@ public record BookDetail(
         long availableCopies,
         Map<BookCopyStatus, Long> statusCounts
 ) {
+    public long countForStatus(BookCopyStatus status) {
+        return statusCounts == null || status == null ? 0L : statusCounts.getOrDefault(status, 0L);
+    }
+
     public record CopyItem(String barcode, BookCopyStatus status) {
     }
 }

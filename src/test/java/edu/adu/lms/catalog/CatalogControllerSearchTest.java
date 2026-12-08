@@ -99,7 +99,7 @@ class CatalogControllerSearchTest {
                         .param("size", "25"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Showing 26–50 of")))
-                .andExpect(content().string(containsString("category=Computer+Science")))
+                .andExpect(content().string(containsString("category=Computer%20Science")))
                 .andExpect(content().string(containsString("size=25")));
     }
 

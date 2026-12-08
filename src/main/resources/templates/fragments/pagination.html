@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Reusable server-driven Spring Data Page pagination fragment (UI_GUIDE.md Section 6).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="pagination(page, q, category, availability, size, pageSizes)"
+     th:if="${page != null and page.totalElements > 0}"
+     class="pagination-bar">
+    <div class="pagination-summary"
+         th:with="start=${page.number * page.size + 1}, end=${page.number * page.size + page.numberOfElements}"
+         th:text="'Showing ' + ${start} + '–' + ${end} + ' of ' + ${#numbers.formatInteger(page.totalElements, 1, 'COMMA')} + ' titles'">
+        Showing 1–10 of 782 titles
+    </div>
+
+    <div class="pagination-controls">
+        <div class="page-size-group" aria-label="Rows per page">
+            <span class="page-size-label">Rows per page:</span>
+            <a th:each="ps : ${pageSizes}"
+               class="page-size-btn"
+               th:classappend="${ps == size} ? ' active'"
+               th:href="@{/catalog(q=${q}, category=${category}, availability=${availability != null ? availability.name() : 'ALL'}, page=0, size=${ps})}"
+               th:text="${ps}">10</a>
+        </div>
+
+        <nav th:if="${page.totalPages > 1}" class="pagination-links" aria-label="Catalog pagination">
+            <a th:if="${page.hasPrevious()}"
+               class="page-btn"
+               th:href="@{/catalog(q=${q}, category=${category}, availability=${availability != null ? availability.name() : 'ALL'}, page=${page.number - 1}, size=${size})}">Prev</a>
+            <span th:unless="${page.hasPrevious()}" class="page-btn disabled">Prev</span>
+
+            <th:block th:with="last=${page.totalPages - 1},
+                               winStart=${page.number > 0 ? page.number - 1 : 0},
+                               winEnd=${page.number + 1 < last ? page.number + 1 : last}">
+                <a th:if="${winStart > 0}"
+                   class="page-btn"
+                   th:href="@{/catalog(q=${q}, category=${category}, availability=${availability != null ? availability.name() : 'ALL'}, page=0, size=${size})}">1</a>
+                <span th:if="${winStart > 1}" class="page-ellipsis">…</span>
+
+                <a th:each="p : ${#numbers.sequence(winStart, winEnd)}"
+                   class="page-btn"
+                   th:classappend="${p == page.number} ? ' active'"
+                   th:href="@{/catalog(q=${q}, category=${category}, availability=${availability != null ? availability.name() : 'ALL'}, page=${p}, size=${size})}"
+                   th:text="${p + 1}">1</a>
+
+                <span th:if="${winEnd < last - 1}" class="page-ellipsis">…</span>
+                <a th:if="${winEnd < last}"
+                   class="page-btn"
+                   th:href="@{/catalog(q=${q}, category=${category}, availability=${availability != null ? availability.name() : 'ALL'}, page=${last}, size=${size})}"
+                   th:text="${page.totalPages}">79</a>
+            </th:block>
+
+            <a th:if="${page.hasNext()}"
+               class="page-btn"
+               th:href="@{/catalog(q=${q}, category=${category}, availability=${availability != null ? availability.name() : 'ALL'}, page=${page.number + 1}, size=${size})}">Next</a>
+            <span th:unless="${page.hasNext()}" class="page-btn disabled">Next</span>
+        </nav>
+    </div>
+</div>
+</body>
+</html>
