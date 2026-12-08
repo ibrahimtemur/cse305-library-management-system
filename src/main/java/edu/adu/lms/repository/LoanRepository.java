@@ -18,6 +18,8 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
 
     Optional<Loan> findByBookCopyBarcodeAndStatus(String barcode, LoanStatus status);
 
+    boolean existsByBookCopyBarcodeAndStatus(String barcode, LoanStatus status);
+
     List<Loan> findByMemberMemberIdAndStatus(String memberId, LoanStatus status);
 
     List<Loan> findByStatus(LoanStatus status);
