@@ -9,6 +9,7 @@ import edu.adu.lms.domain.Book;
 import edu.adu.lms.domain.BookCopy;
 import edu.adu.lms.domain.enums.BookCopyStatus;
 import jakarta.persistence.criteria.Join;
+import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Subquery;
 import org.springframework.data.jpa.domain.Specification;
@@ -49,6 +50,7 @@ public final class BookSpecifications {
             return (root, query, cb) -> cb.conjunction();
         }
         String pattern = "%" + escapeLike(rawQuery.trim().toLowerCase(Locale.ROOT)) + "%";
+        String isbnDigits = extractIsbnDigits(rawQuery);
         return (root, query, cb) -> {
             Subquery<Long> authorSubquery = query.subquery(Long.class);
             Root<Book> subBook = authorSubquery.from(Book.class);
@@ -57,12 +59,29 @@ public final class BookSpecifications {
                     cb.equal(subBook.get("id"), root.get("id")),
                     cb.like(cb.lower(authorJoin), pattern, LIKE_ESCAPE_CHAR)
             );
-            return cb.or(
-                    cb.like(cb.lower(root.get("title")), pattern, LIKE_ESCAPE_CHAR),
-                    cb.like(cb.lower(root.get("isbn13")), pattern, LIKE_ESCAPE_CHAR),
-                    cb.exists(authorSubquery)
-            );
+            List<Predicate> predicates = new ArrayList<>();
+            predicates.add(cb.like(cb.lower(root.get("title")), pattern, LIKE_ESCAPE_CHAR));
+            predicates.add(cb.like(cb.lower(root.get("isbn13")), pattern, LIKE_ESCAPE_CHAR));
+            predicates.add(cb.exists(authorSubquery));
+            if (isbnDigits != null) {
+                predicates.add(cb.like(root.get("isbn13"), "%" + isbnDigits + "%", LIKE_ESCAPE_CHAR));
+            }
+            return cb.or(predicates.toArray(Predicate[]::new));
         };
+    }
+
+    private static String extractIsbnDigits(String rawQuery) {
+        String stripped = rawQuery.replaceAll("[\\s-]+", "");
+        if (stripped.length() < 4) {
+            return null;
+        }
+        for (int i = 0; i < stripped.length(); i++) {
+            char ch = stripped.charAt(i);
+            if (ch < '0' || ch > '9') {
+                return null;
+            }
+        }
+        return stripped;
     }
 
     public static Specification<Book> inCategory(String category) {

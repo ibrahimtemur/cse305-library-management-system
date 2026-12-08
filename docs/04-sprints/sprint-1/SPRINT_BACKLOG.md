@@ -31,7 +31,7 @@ A reviewer can verify the complete Sprint 1 increment offline from a clean datab
 
 ## 2. Selected Stories, Ownership, Status & Verbatim Acceptance Criteria
 
-All `6` Sprint 1 Must stories (`26 pts`, `52.0 classic h`, `28.5 planned human h`, `14 agent sessions`) start Sprint 1 in **`To Do`** (`Sprint 1 (Dec 1–15)` on Trello). **Note:** `LMS-008` is **not yet completed** — it remains in `To Do` and will be executed during Sprint 1 after `LMS-001`. **No application code has been written yet** on this branch.
+All `6` Sprint 1 Must stories (`26 pts`, `52.0 classic h`, `28.5 planned human h`, `14 agent sessions`) are **`Done`** (`7.5 h` actual human effort total) and integrated on `develop`, with `LMS-001`–`LMS-005` implemented under `src/` and the `LMS-008` design spike finalized in [`SPIKE_LMS-008.md`](../../03-design/SPIKE_LMS-008.md).
 
 | ID | Title | MoSCoW | Pts | Classic h | Planned Human h | Agent Sessions | Owner | Reviewer | Status | Depends on | Stitch UI Reference | Per-Story Branch (from `develop`) |
 |---|---|---|---:|---:|---:|---:|---|---|---|---|---|---|

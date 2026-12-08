@@ -85,7 +85,7 @@
                 <div>
                     <h2 style="margin: 0; font-size: 18px;">Physical Copies &amp; State Machine (BR-017)</h2>
                     <div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 2px;">
-                        GoF BookCopyState enforces valid transitions; LOANED and RESERVED copies are locked to circulation desk workflows.
+                        GoF BookCopyState enforces valid transitions; LOANED, RESERVED, and LOST-loan copies are locked to circulation desk workflows.
                     </div>
                 </div>
             </div>
@@ -119,10 +119,16 @@
                             <span th:if="${copy.status.name() == 'AVAILABLE'}"
                                   th:text="${book.referenceOnly ? 'In-library reference copy (BR-014)' : 'Ready for loan / maintenance / lost reporting'}">Ready</span>
                             <span th:if="${copy.status.name() == 'MAINTENANCE'}">Temporarily in maintenance or repair</span>
-                            <span th:if="${copy.status.name() == 'LOST'}">Marked lost — mark available only if recovered or replaced</span>
+                            <span th:if="${copy.status.name() == 'LOST' and lostLoanLockedBarcodes.contains(copy.barcode)}"
+                                  class="lock-note">
+                                Locked to Closed LOST Loan (BR-017) — Resolve via Circulation Workflow
+                            </span>
+                            <span th:if="${copy.status.name() == 'LOST' and !lostLoanLockedBarcodes.contains(copy.barcode)}">
+                                Marked lost (inventory) — mark available only if recovered or replaced
+                            </span>
                         </td>
                         <td>
-                            <div th:with="targets=${manualTargetsByStatus.get(copy.status)}" class="action-group">
+                            <div th:with="targets=${manualTargetsByBarcode.get(copy.barcode)}" class="action-group">
                                 <span th:if="${#sets.isEmpty(targets)}" class="field-hint" style="margin-top: 0;">No manual transitions</span>
                                 <form th:each="target : ${targets}"
                                       method="post"

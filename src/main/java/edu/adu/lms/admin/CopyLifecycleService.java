@@ -9,10 +9,12 @@ import edu.adu.lms.catalog.BookNotFoundException;
 import edu.adu.lms.domain.Book;
 import edu.adu.lms.domain.BookCopy;
 import edu.adu.lms.domain.enums.BookCopyStatus;
+import edu.adu.lms.domain.enums.LoanStatus;
 import edu.adu.lms.domain.state.BookCopyStates;
 import edu.adu.lms.domain.state.IllegalCopyTransitionException;
 import edu.adu.lms.repository.BookCopyRepository;
 import edu.adu.lms.repository.BookRepository;
+import edu.adu.lms.repository.LoanRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,10 +38,16 @@ public class CopyLifecycleService {
 
     private final BookRepository bookRepository;
     private final BookCopyRepository bookCopyRepository;
+    private final LoanRepository loanRepository;
 
-    public CopyLifecycleService(BookRepository bookRepository, BookCopyRepository bookCopyRepository) {
+    public CopyLifecycleService(
+            BookRepository bookRepository,
+            BookCopyRepository bookCopyRepository,
+            LoanRepository loanRepository
+    ) {
         this.bookRepository = bookRepository;
         this.bookCopyRepository = bookCopyRepository;
+        this.loanRepository = loanRepository;
     }
 
     @Transactional
@@ -92,8 +100,32 @@ public class CopyLifecycleService {
                     "Manual transition of copy " + copy.getBarcode() + " to " + targetStatus
                             + " is not permitted; use circulation desk workflows.");
         }
+        if (copy.getStatus() == BookCopyStatus.LOST
+                && targetStatus == BookCopyStatus.AVAILABLE
+                && loanRepository.existsByBookCopyBarcodeAndStatus(copy.getBarcode(), LoanStatus.LOST)) {
+            throw new IllegalCopyTransitionException(
+                    "Copy " + copy.getBarcode() + " is linked to a closed LOST loan (BR-017) "
+                            + "and cannot be returned to AVAILABLE manually; resolve via circulation workflows.");
+        }
         copy.transitionTo(targetStatus);
         return bookCopyRepository.saveAndFlush(copy);
+    }
+
+    @Transactional(readOnly = true)
+    public boolean hasClosedLostLoan(String barcode) {
+        if (barcode == null || barcode.isBlank()) {
+            return false;
+        }
+        String normalized = barcode.trim().toUpperCase(Locale.ROOT);
+        return loanRepository.existsByBookCopyBarcodeAndStatus(normalized, LoanStatus.LOST);
+    }
+
+    @Transactional(readOnly = true)
+    public Set<BookCopyStatus> allowedManualTargetsForCopy(String barcode, BookCopyStatus currentStatus) {
+        if (currentStatus == BookCopyStatus.LOST && hasClosedLostLoan(barcode)) {
+            return Set.of();
+        }
+        return allowedManualTargets(currentStatus);
     }
 
     public Set<BookCopyStatus> allowedManualTargets(BookCopyStatus currentStatus) {

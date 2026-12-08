@@ -32,7 +32,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.EnumMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -87,7 +88,7 @@ public class BookAdminController {
             Model model,
             RedirectAttributes redirectAttributes
     ) {
-        validateAuthorBounds(bookForm, bindingResult);
+        validateAuthorAndSubjectFields(bookForm, bindingResult);
         if (bindingResult.hasErrors()) {
             populateFormModel(model, principal, "create", null, bookForm);
             return "admin/book-form";
@@ -131,7 +132,7 @@ public class BookAdminController {
             RedirectAttributes redirectAttributes
     ) {
         bookForm.setIsbn13(isbn13);
-        validateAuthorBounds(bookForm, bindingResult);
+        validateAuthorAndSubjectFields(bookForm, bindingResult);
         if (bindingResult.hasErrors()) {
             populateFormModel(model, principal, "edit", isbn13, bookForm);
             return "admin/book-form";
@@ -177,9 +178,17 @@ public class BookAdminController {
             Model model
     ) {
         BookDetail detail = catalogService.getDetail(isbn13);
-        Map<BookCopyStatus, Set<BookCopyStatus>> manualTargetsByStatus = new EnumMap<>(BookCopyStatus.class);
-        for (BookCopyStatus status : BookCopyStatus.values()) {
-            manualTargetsByStatus.put(status, copyLifecycleService.allowedManualTargets(status));
+        Map<String, Set<BookCopyStatus>> manualTargetsByBarcode = new LinkedHashMap<>();
+        Set<String> lostLoanLockedBarcodes = new HashSet<>();
+        for (BookDetail.CopyItem copy : detail.copies()) {
+            boolean lostLoanLocked = copy.status() == BookCopyStatus.LOST
+                    && copyLifecycleService.hasClosedLostLoan(copy.barcode());
+            if (lostLoanLocked) {
+                lostLoanLockedBarcodes.add(copy.barcode());
+                manualTargetsByBarcode.put(copy.barcode(), Set.of());
+            } else {
+                manualTargetsByBarcode.put(copy.barcode(), copyLifecycleService.allowedManualTargets(copy.status()));
+            }
         }
 
         model.addAttribute("principal", principal);
@@ -187,7 +196,8 @@ public class BookAdminController {
         model.addAttribute("book", detail);
         model.addAttribute("allStatuses", BookCopyStatus.values());
         model.addAttribute("initialStatuses", CopyLifecycleService.MANUAL_INITIAL_STATUSES);
-        model.addAttribute("manualTargetsByStatus", manualTargetsByStatus);
+        model.addAttribute("manualTargetsByBarcode", manualTargetsByBarcode);
+        model.addAttribute("lostLoanLockedBarcodes", lostLoanLockedBarcodes);
         return "admin/copy-management";
     }
 
@@ -253,12 +263,20 @@ public class BookAdminController {
         return List.copyOf(merged);
     }
 
-    private static void validateAuthorBounds(BookForm form, BindingResult bindingResult) {
+    private static void validateAuthorAndSubjectFields(BookForm form, BindingResult bindingResult) {
         List<String> authors = form.parseAuthors();
         if (authors.isEmpty() || authors.size() > 5) {
             if (!bindingResult.hasFieldErrors("authorsText")) {
-                bindingResult.rejectValue("authorsText", "authors.bounds", "Provide between 1 and 5 comma-separated authors.");
+                bindingResult.rejectValue("authorsText", "authors.bounds",
+                        "Provide between 1 and 5 comma-separated authors.");
             }
+        } else if (form.hasOversizedAuthor() && !bindingResult.hasFieldErrors("authorsText")) {
+            bindingResult.rejectValue("authorsText", "authors.length",
+                    "Each author name must not exceed " + BookForm.MAX_AUTHOR_LENGTH + " characters.");
+        }
+        if (form.hasOversizedSubject() && !bindingResult.hasFieldErrors("subjectsText")) {
+            bindingResult.rejectValue("subjectsText", "subjects.length",
+                    "Each subject must not exceed " + BookForm.MAX_SUBJECT_LENGTH + " characters.");
         }
     }
 }

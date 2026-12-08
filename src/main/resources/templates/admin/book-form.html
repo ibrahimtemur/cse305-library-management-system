@@ -158,6 +158,7 @@
                            type="text"
                            th:field="*{subjectsText}"
                            placeholder="Software Engineering, Clean Architecture"/>
+                    <div class="field-error" th:if="${#fields.hasErrors('subjectsText')}" th:errors="*{subjectsText}">Subjects error</div>
                 </div>
 
                 <div class="form-checkbox-card">

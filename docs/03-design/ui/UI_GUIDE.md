@@ -9,7 +9,7 @@
 - **Authors:** Ibrahim Temur (`231805033` — Product Owner & UI Designer), Omer Faruk Kuş (`231805026` — Scrum Master)
 - **Design Tool:** Stitch MCP (`projects/4814545891036590926`, Design System `assets/4525695073997977435` — *ADU LMS Academic Blue & Teal*)
 - **Target Architecture:** Spring Boot 3.5.16 + Spring MVC + Thymeleaf (server-rendered HTML5 + reusable `th:replace` fragments)
-- **Status:** UI prototypes exported and documented prior to Java/Thymeleaf implementation (no application code written yet)
+- **Status:** UI prototypes exported and documented; Sprint 1 Thymeleaf views (`LMS-003`, `LMS-004`, `LMS-005`) implemented offline with `lms.css` (`NFR-004`); Sprint 2–3 views scheduled for upcoming sprints
 
 ---
 

@@ -16,6 +16,9 @@ import java.util.List;
 
 public class BookForm {
 
+    public static final int MAX_AUTHOR_LENGTH = 128;
+    public static final int MAX_SUBJECT_LENGTH = 128;
+
     private String isbn13;
 
     @NotBlank(message = "Title is required.")
@@ -83,6 +86,14 @@ public class BookForm {
                 .map(String::trim)
                 .filter(s -> !s.isEmpty())
                 .toList();
+    }
+
+    public boolean hasOversizedAuthor() {
+        return parseAuthors().stream().anyMatch(author -> author.length() > MAX_AUTHOR_LENGTH);
+    }
+
+    public boolean hasOversizedSubject() {
+        return parseSubjects().stream().anyMatch(subject -> subject.length() > MAX_SUBJECT_LENGTH);
     }
 
     public String getIsbn13() {
