@@ -27,7 +27,9 @@
             <div>
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
                     <span class="badge badge-neutral" th:text="${book.category}">Category</span>
-                    <span th:if="${book.referenceOnly}" th:replace="~{fragments/status-badge :: badge('REFERENCE ONLY')}">REFERENCE ONLY</span>
+                    <th:block th:if="${book.referenceOnly}">
+                        <span th:replace="~{fragments/status-badge :: badge('REFERENCE ONLY')}">REFERENCE ONLY</span>
+                    </th:block>
                     <span class="mono" style="font-size: 12px; color: var(--color-text-secondary);" th:text="'ISBN-13: ' + ${book.isbn13}">ISBN-13</span>
                 </div>
                 <h1 class="page-title" th:text="${book.title}">Book Title</h1>

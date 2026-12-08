@@ -32,8 +32,9 @@
                 <div>
                     <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
                         <span class="badge badge-neutral" th:text="${book.category}">Category</span>
-                        <span th:if="${book.referenceOnly}"
-                              th:replace="~{fragments/status-badge :: badge('REFERENCE ONLY')}">REFERENCE ONLY</span>
+                        <th:block th:if="${book.referenceOnly}">
+                            <span th:replace="~{fragments/status-badge :: badge('REFERENCE ONLY')}">REFERENCE ONLY</span>
+                        </th:block>
                     </div>
                     <h1 class="page-title" th:text="${book.title}">Book Title</h1>
                     <p th:if="${book.subtitle != null and !#strings.isEmpty(book.subtitle)}"

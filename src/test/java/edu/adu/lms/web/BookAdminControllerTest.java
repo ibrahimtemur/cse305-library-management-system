@@ -206,6 +206,33 @@ class BookAdminControllerTest {
     }
 
     @Test
+    @DisplayName("Regression: REFERENCE ONLY badge renders only when referenceOnly=true across detail, copy management, and catalog")
+    @WithUserDetails("syn-lib-0001")
+    void referenceOnlyBadgeHiddenForCirculatingBooksAcrossViews() throws Exception {
+        createBook("9789999999045", "Circulating Regression Title");
+
+        for (String url : new String[]{
+                "/catalog/9789999999045",
+                "/admin/books/9789999999045/copies",
+                "/catalog?q=9789999999045"
+        }) {
+            mockMvc.perform(get(url))
+                    .andExpect(status().isOk())
+                    .andExpect(content().string(not(containsString("REFERENCE ONLY"))));
+        }
+
+        for (String refUrl : new String[]{
+                "/catalog/9780824722876",
+                "/admin/books/9780824722876/copies",
+                "/catalog?q=9780824722876"
+        }) {
+            mockMvc.perform(get(refUrl))
+                    .andExpect(status().isOk())
+                    .andExpect(content().string(containsString("REFERENCE ONLY")));
+        }
+    }
+
+    @Test
     @DisplayName("Security: Missing CSRF token on POST /admin/books is rejected with 403 Forbidden")
     @WithUserDetails("syn-lib-0001")
     void missingCsrfIsRejected() throws Exception {
