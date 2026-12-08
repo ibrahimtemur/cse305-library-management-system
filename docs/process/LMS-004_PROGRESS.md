@@ -15,9 +15,9 @@
 - [x] Branch `feature/lms-004-catalog-search` created from `develop`; local Git author set to `Omer Faruk Kuş`
 - [x] `T-004-1` — Stitch search and detail screen prototypes (`docs/03-design/ui/sprint-1/LMS-004-catalog-search.html`, `LMS-004-book-detail.html`) verified as design baseline
 - [x] `T-004-2` — Write catalog search, detail, 404, and RBAC tests first (TDD Red)
-- [ ] `T-004-3` — Implement specifications, `CatalogService`, `CatalogController`, pagination fragment, and Thymeleaf catalog/detail views (TDD Green + Refactor)
+- [x] `T-004-3` — Implement specifications, `CatalogService`, `CatalogController`, pagination fragment, and Thymeleaf catalog/detail views (TDD Green + Refactor)
 - [ ] `T-004-4` — Manual search checks (Ibrahim Temur — remains open for owner/reviewer handoff)
-- [ ] `T-004-5` — Update `SPRINT_BACKLOG.md`, `ai-usage-log.md`, and `PROJECT_STATE.md`
+- [x] `T-004-5` — Update `SPRINT_BACKLOG.md`, `ai-usage-log.md`, and `PROJECT_STATE.md`
 
 ## Design Deviations from Stitch Prototypes (`UI_GUIDE.md` & Model Scope)
 To stay strictly within `LMS-004` scope and the frozen HW01 JPA domain model (`Book`, `BookCopy`), the following elements visible in the Stitch mockups (`LMS-004-catalog-search.html`, `LMS-004-book-detail.html`) were intentionally omitted or adapted:
@@ -30,4 +30,8 @@ To stay strictly within `LMS-004` scope and the frozen HW01 JPA domain model (`B
 | Step | Phase | Commit | Notes |
 |---|---|---|---|
 | 1 | Setup & Trello | `bd86120` | Created `feature/lms-004-catalog-search`, set local author (`Omer Faruk Kuş`), initialized `LMS-004_PROGRESS.md`, moved Trello `LMS-004` card to `In Progress`, ticked `T-004-1` |
-| 2 | TDD Red | pending | Added catalog DTOs/repository signatures/stubs and 5 JUnit 5/MockMvc test classes (`BookSpecificationsTest`, `CatalogServiceTest`, `CatalogControllerSearchTest`, `CatalogControllerDetailTest`, `CatalogAccessControlTest`); `.\mvnw.cmd test` confirmed TDD Red (`Tests run: 74, Failures: 10, Errors: 7, Skipped: 0`; existing 55 tests passing); ticked `T-004-2` |
+| 2 | TDD Red | `08779de` | Added catalog DTOs/repository signatures/stubs and 5 JUnit 5/MockMvc test classes (`BookSpecificationsTest`, `CatalogServiceTest`, `CatalogControllerSearchTest`, `CatalogControllerDetailTest`, `CatalogAccessControlTest`); `.\mvnw.cmd test` confirmed TDD Red (`Tests run: 74, Failures: 10, Errors: 7, Skipped: 0`; existing 55 tests passing); ticked `T-004-2` |
+| 3 | TDD Green (Backend) | `85593c0` | Implemented `BookSpecifications` (correlated `EXISTS` subqueries + LIKE escaping), `CatalogService` (batch author & copy loading inside `@Transactional(readOnly=true)`), `CatalogController` (`GET /catalog`, `GET /catalog/{isbn13}`), removed `RoleLandingController` placeholder and `catalog/placeholder.html`; `BookSpecificationsTest` & `CatalogServiceTest` green (`Tests run: 7, Failures: 0, Errors: 0, Skipped: 0`) |
+| 4 | TDD Green (UI) | `0b53998` | Created `fragments/pagination.html`, `catalog/list.html`, `catalog/detail.html`; updated `fragments/status-badge.html`, `static/css/lms.css`, `BookDetail.countForStatus`, and fixed `layout/base.html` `th:if` + `th:replace` precedence; `.\mvnw.cmd test` green (`Tests run: 74, Failures: 0, Errors: 0, Skipped: 0`) |
+| 5 | Verify & Audits | `0b53998` | Audited 24 modified/added files for 3-line CSE305 headers (0 missing), verified 0 external CDNs in templates/static (`NFR-004`), ran `.\mvnw.cmd -q test` (exit 0), `80/80` Python seed tests, `validate_backlog.py` (`OVERALL: PASS`), and empty `git ls-files data/db`; ticked `T-004-3` on Trello |
+| 6 | Docs & Process | pending | Updated `SPRINT_BACKLOG.md` (`LMS-004` `In Progress`, `T-004-1/2/3/5` `Done`, `T-004-4` `To Do`), `ai-usage-log.md` (`Pending human review`), `PROJECT_STATE.md`, and `LMS-004_PROGRESS.md`; ticked `T-004-5` on Trello (card stays `In Progress`, `T-004-4` open; branch NOT merged to `develop`) |
