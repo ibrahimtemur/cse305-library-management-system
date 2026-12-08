@@ -189,7 +189,7 @@ Every technical task below matches [`docs/02-inception/TASKS.md`](../../02-incep
   - **`In Progress`**: `0` cards active (max WIP = **`2` cards**, `1` per developer). Pull a card here only when its `feature/lms-00x-*` branch starts.
   - **`Done`**: Holds `HW01` and `HW02` milestones plus all `6` completed Sprint 1 cards (`LMS-001` [`4/4` tasks, `1.0 h`], `LMS-002` [`5/5` tasks, `1.0 h`], `LMS-003` [`6/6` tasks, `1.5 h`], `LMS-004` [`5/5` tasks, `1.0 h`], `LMS-005` [`6/6` tasks, `2.0 h`], `LMS-008` [`4/4` tasks, `1.0 h`]).
 - **Free-Plan Compliance (`2026-12-09` Transition):** Workspace transitions from Premium trial to Trello Free on `2026-12-09`. Usage (`2` open boards, `2` collaborators) is well inside Free limits (`10` boards, `10` collaborators), and only Free-native features (lists, cards, MoSCoW labels, checklists, members, due dates, comments) are used.
-- **Screenshot & Actual-Hours Protocol:** Capture `docs/04-sprints/sprint-1/images/trello-start.png` (`Dec 1`), `trello-mid.png` (`Dec 8`, pre-downgrade), and `trello-end.png` (`Dec 14`, Sprint Review/Retrospective), plus perform a post-downgrade public-read/edit check on `Dec 9–10`. Before moving a finished card to `Done`, record actual hours in a card comment:
+- **Screenshot & Actual-Hours Protocol:** `docs/04-sprints/sprint-1/images/trello-end.png` was captured and archived on `2026-12-08` at Sprint 1 closure (`trello-start.png` and `trello-mid.png` were not archived during the rapid 8-day sprint; archiving `trello-start.png` at Sprint 2 kickoff is logged as an action item in `RETROSPECTIVE.md`). A post-downgrade public-read/edit check remains scheduled for `2026-12-09`–`10`. Before moving each finished card to `Done`, actual hours were recorded in card comments:
   ```text
   Completed on YYYY-MM-DD | Owner: <Name> | Reviewer: <Name>
   Planned human h: <P.P> h | Actual human h: <A.A> h (Classic baseline: <C.C> h)
@@ -210,7 +210,7 @@ Every technical task below matches [`docs/02-inception/TASKS.md`](../../02-incep
 ### Key Sprint 1 Milestones
 | Date | Milestone | Owner |
 |---|---|---|
-| `2026-12-01` | Sprint 1 Planning & clean backlog baseline (`docs/sprint-1-start`), `trello-start.png` | Omer Faruk Kuş / Both |
-| `2026-12-02` – `2026-12-13` | Sequential story execution (`LMS-001 -> LMS-002 -> LMS-003 -> LMS-004 -> LMS-005`) + parallel `LMS-008` spike; `trello-mid.png` on `2026-12-08`; Free-plan audit `2026-12-09`–`10` | Ibrahim & Omer |
-| `2026-12-14` | Sprint 1 Review (live demo), Sprint Retrospective, `trello-end.png`, HW03 documentation & `tools/package.ps1 03` (`cse305_hw03_231805033_231805026.zip`) | Omer Faruk Kuş (SM) / Ibrahim Temur (PO) |
+| `2026-12-01` | Sprint 1 Planning & clean backlog baseline (`docs/sprint-1-start`) | Omer Faruk Kuş / Both |
+| `2026-12-01` – `2026-12-08` | Sequential story execution (`LMS-001 -> LMS-002 -> LMS-003 -> LMS-004 -> LMS-005`) + parallel `LMS-008` spike; independent audit (`REVIEW.md`), TDD fixes (`fix/sprint-1-review-findings`), Sprint Retrospective (`RETROSPECTIVE.md`), `trello-end.png` snapshot & HW03 closure prep | Ibrahim & Omer |
+| `2026-12-09` – `2026-12-10` | Post-downgrade Trello Free-plan public visibility audit | Omer Faruk Kuş / Both |
 | **`2026-12-15`** | **HW03 Submission Deadline:** Individual ADUZEM upload of `cse305_hw03_231805033_231805026.zip` by **both** Ibrahim Temur and Omer Faruk Kuş | Both individually |
