@@ -88,7 +88,7 @@ public class BookAdminController {
             Model model,
             RedirectAttributes redirectAttributes
     ) {
-        validateAuthorBounds(bookForm, bindingResult);
+        validateAuthorAndSubjectFields(bookForm, bindingResult);
         if (bindingResult.hasErrors()) {
             populateFormModel(model, principal, "create", null, bookForm);
             return "admin/book-form";
@@ -132,7 +132,7 @@ public class BookAdminController {
             RedirectAttributes redirectAttributes
     ) {
         bookForm.setIsbn13(isbn13);
-        validateAuthorBounds(bookForm, bindingResult);
+        validateAuthorAndSubjectFields(bookForm, bindingResult);
         if (bindingResult.hasErrors()) {
             populateFormModel(model, principal, "edit", isbn13, bookForm);
             return "admin/book-form";
@@ -263,12 +263,20 @@ public class BookAdminController {
         return List.copyOf(merged);
     }
 
-    private static void validateAuthorBounds(BookForm form, BindingResult bindingResult) {
+    private static void validateAuthorAndSubjectFields(BookForm form, BindingResult bindingResult) {
         List<String> authors = form.parseAuthors();
         if (authors.isEmpty() || authors.size() > 5) {
             if (!bindingResult.hasFieldErrors("authorsText")) {
-                bindingResult.rejectValue("authorsText", "authors.bounds", "Provide between 1 and 5 comma-separated authors.");
+                bindingResult.rejectValue("authorsText", "authors.bounds",
+                        "Provide between 1 and 5 comma-separated authors.");
             }
+        } else if (form.hasOversizedAuthor() && !bindingResult.hasFieldErrors("authorsText")) {
+            bindingResult.rejectValue("authorsText", "authors.length",
+                    "Each author name must not exceed " + BookForm.MAX_AUTHOR_LENGTH + " characters.");
+        }
+        if (form.hasOversizedSubject() && !bindingResult.hasFieldErrors("subjectsText")) {
+            bindingResult.rejectValue("subjectsText", "subjects.length",
+                    "Each subject must not exceed " + BookForm.MAX_SUBJECT_LENGTH + " characters.");
         }
     }
 }

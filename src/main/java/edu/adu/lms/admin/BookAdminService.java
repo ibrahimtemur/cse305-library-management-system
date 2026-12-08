@@ -50,7 +50,7 @@ public class BookAdminService {
         String title = requireTrimmed(form.getTitle(), "Title is required.");
         String category = requireTrimmed(form.getCategory(), "Category is required.");
         List<String> authors = validateAuthors(form.parseAuthors());
-        List<String> subjects = form.parseSubjects();
+        List<String> subjects = validateSubjects(form.parseSubjects());
 
         Book book = new Book(
                 isbn13,
@@ -83,7 +83,7 @@ public class BookAdminService {
         book.setPublisher(trimToNull(form.getPublisher()));
         book.setFirstPublishYear(form.getFirstPublishYear());
         book.setCategory(requireTrimmed(form.getCategory(), "Category is required."));
-        book.setSubjects(form.parseSubjects());
+        book.setSubjects(validateSubjects(form.parseSubjects()));
         book.setPageCount(form.getPageCount());
         book.setOpenLibraryWorkKey(trimToNull(form.getOpenLibraryWorkKey()));
         book.setReferenceOnly(form.isReferenceOnly());
@@ -138,7 +138,23 @@ public class BookAdminService {
         if (authors.isEmpty() || authors.size() > 5) {
             throw new IllegalArgumentException("Between 1 and 5 authors are required.");
         }
+        for (String author : authors) {
+            if (author.length() > BookForm.MAX_AUTHOR_LENGTH) {
+                throw new IllegalArgumentException(
+                        "Each author name must not exceed " + BookForm.MAX_AUTHOR_LENGTH + " characters.");
+            }
+        }
         return authors;
+    }
+
+    private static List<String> validateSubjects(List<String> subjects) {
+        for (String subject : subjects) {
+            if (subject.length() > BookForm.MAX_SUBJECT_LENGTH) {
+                throw new IllegalArgumentException(
+                        "Each subject must not exceed " + BookForm.MAX_SUBJECT_LENGTH + " characters.");
+            }
+        }
+        return subjects;
     }
 
     private static String requireTrimmed(String raw, String message) {
