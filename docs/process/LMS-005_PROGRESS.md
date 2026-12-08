@@ -18,7 +18,7 @@
 - [x] `T-005-3` — Implement GoF `BookCopyState`, `BookAdminService`, `CopyLifecycleService`, `BookAdminController`, Thymeleaf views, and librarian catalog links (TDD Green + Refactor)
 - [ ] `T-005-4` — Review state transitions (Omer Faruk Kuş — pending peer review)
 - [ ] `T-005-5` — Manual test (Ibrahim Temur — pending live browser verification)
-- [ ] `T-005-6` — Update `SPRINT_BACKLOG.md`, `ai-usage-log.md`, and `PROJECT_STATE.md`
+- [x] `T-005-6` — Update `SPRINT_BACKLOG.md`, `ai-usage-log.md`, and `PROJECT_STATE.md`
 
 ## Design Deviations from Stitch Prototypes (`UI_GUIDE.md` & Frozen HW01 Schema)
 To preserve the frozen HW01 JPA schema (`Book`, `BookCopy`) and enforce strict `LMS-005` boundaries:
@@ -34,4 +34,5 @@ To preserve the frozen HW01 JPA schema (`Book`, `BookCopy`) and enforce strict `
 | 1 | Setup & Trello | `872edc7` | Created `feature/lms-005-book-copy-crud` from `develop`, set local author (`Ibrahim Temur`), initialized `LMS-005_PROGRESS.md`, moved Trello `LMS-005` card to `In Progress`, ticked `T-005-1` |
 | 2 | TDD Red | `72330a3` | Added `edu.adu.lms.domain.state`, `edu.adu.lms.admin`, `BookAdminController` stubs, repository queries, and 7 JUnit 5/MockMvc test classes (`BookCopyStateTest`, `Isbn13ValidatorTest`, `BookAdminServiceTest`, `CopyLifecycleServiceTest`, `BookAdminControllerTest`, `BookAdminSecurityTest`, `CatalogLibrarianLinksTest`); `.\mvnw.cmd test` confirmed TDD Red (`Tests run: 126, Failures: 5, Errors: 43, Skipped: 0`; existing 74 tests passing); ticked `T-005-2` |
 | 3 | TDD Green (Backend) | `ca6c4a4` | Implemented GoF `BookCopyState` (`AvailableState`, `LoanedState`, `ReservedState`, `MaintenanceState`, `LostState`, `BookCopyStates`, `BookCopy.transitionTo`), `Isbn13Validator`, `BookAdminService` (CRUD + safe physical delete guard), `CopyLifecycleService` (with server-side manual guard against `LOANED`/`RESERVED`), and `BookAdminController`; backend tests green (`Tests run: 43, Failures: 0, Errors: 0, Skipped: 0`) |
-| 4 | TDD Green (UI) | pending | Created offline `admin/book-form.html` and `admin/copy-management.html`, added librarian-only action links/delete form on `catalog/list.html` and `catalog/detail.html`, and extended `lms.css`; full Maven suite green (`Tests run: 126, Failures: 0, Errors: 0, Skipped: 0`); ticked `T-005-3` |
+| 4 | TDD Green (UI) | `744fd76` | Created offline `admin/book-form.html` and `admin/copy-management.html`, added librarian-only action links/delete form on `catalog/list.html` and `catalog/detail.html`, and extended `lms.css`; full Maven suite green (`Tests run: 126, Failures: 0, Errors: 0, Skipped: 0`); ticked `T-005-3` |
+| 5 | Verify & Docs | pending | Audited `36` changed files for mandatory headers (0 missing), verified 0 external CDNs (`NFR-004`), verified `git ls-files data/db` empty, ran `validate_backlog.py` (`OVERALL: PASS`) and `.\mvnw.cmd -q test` (`126/126`); updated `SPRINT_BACKLOG.md`, `ai-usage-log.md`, `PROJECT_STATE.md` (`DEC-30`), and `LMS-005_PROGRESS.md`; ticked `T-005-6` on Trello (`T-005-4` & `T-005-5` left open) |
