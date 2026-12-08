@@ -14,7 +14,7 @@
 ## Checklist & Milestones
 - [x] Branch `feature/lms-004-catalog-search` created from `develop`; local Git author set to `Omer Faruk Kuş`
 - [x] `T-004-1` — Stitch search and detail screen prototypes (`docs/03-design/ui/sprint-1/LMS-004-catalog-search.html`, `LMS-004-book-detail.html`) verified as design baseline
-- [ ] `T-004-2` — Write catalog search, detail, 404, and RBAC tests first (TDD Red)
+- [x] `T-004-2` — Write catalog search, detail, 404, and RBAC tests first (TDD Red)
 - [ ] `T-004-3` — Implement specifications, `CatalogService`, `CatalogController`, pagination fragment, and Thymeleaf catalog/detail views (TDD Green + Refactor)
 - [ ] `T-004-4` — Manual search checks (Ibrahim Temur — remains open for owner/reviewer handoff)
 - [ ] `T-004-5` — Update `SPRINT_BACKLOG.md`, `ai-usage-log.md`, and `PROJECT_STATE.md`
@@ -29,4 +29,5 @@ To stay strictly within `LMS-004` scope and the frozen HW01 JPA domain model (`B
 ## TDD & Commit Log
 | Step | Phase | Commit | Notes |
 |---|---|---|---|
-| 1 | Setup & Trello | pending | Created `feature/lms-004-catalog-search`, set local author (`Omer Faruk Kuş`), initialized `LMS-004_PROGRESS.md`, moved Trello `LMS-004` card to `In Progress`, ticked `T-004-1` |
+| 1 | Setup & Trello | `bd86120` | Created `feature/lms-004-catalog-search`, set local author (`Omer Faruk Kuş`), initialized `LMS-004_PROGRESS.md`, moved Trello `LMS-004` card to `In Progress`, ticked `T-004-1` |
+| 2 | TDD Red | pending | Added catalog DTOs/repository signatures/stubs and 5 JUnit 5/MockMvc test classes (`BookSpecificationsTest`, `CatalogServiceTest`, `CatalogControllerSearchTest`, `CatalogControllerDetailTest`, `CatalogAccessControlTest`); `.\mvnw.cmd test` confirmed TDD Red (`Tests run: 74, Failures: 10, Errors: 7, Skipped: 0`; existing 55 tests passing); ticked `T-004-2` |
