@@ -83,7 +83,8 @@ public class BookCopy {
     }
 
     public void transitionTo(BookCopyStatus targetStatus) {
-        throw new UnsupportedOperationException("Not implemented");
+        BookCopyState state = currentState();
+        this.status = state.transition(this, targetStatus);
     }
 
     @Override

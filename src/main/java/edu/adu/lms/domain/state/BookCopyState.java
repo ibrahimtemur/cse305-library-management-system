@@ -21,6 +21,10 @@ public interface BookCopyState {
     }
 
     default BookCopyStatus transition(BookCopy copy, BookCopyStatus target) {
-        throw new UnsupportedOperationException("Not implemented");
+        String barcode = copy != null && copy.getBarcode() != null ? copy.getBarcode() : "<unknown>";
+        if (!canTransitionTo(target)) {
+            throw new IllegalCopyTransitionException(barcode, status(), target);
+        }
+        return target;
     }
 }

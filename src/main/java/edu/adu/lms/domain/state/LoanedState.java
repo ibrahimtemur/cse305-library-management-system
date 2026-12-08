@@ -7,9 +7,17 @@ package edu.adu.lms.domain.state;
 
 import edu.adu.lms.domain.enums.BookCopyStatus;
 
+import java.util.Collections;
+import java.util.EnumSet;
 import java.util.Set;
 
 public final class LoanedState implements BookCopyState {
+
+    private static final Set<BookCopyStatus> ALLOWED = Collections.unmodifiableSet(EnumSet.of(
+            BookCopyStatus.AVAILABLE,
+            BookCopyStatus.RESERVED,
+            BookCopyStatus.LOST
+    ));
 
     @Override
     public BookCopyStatus status() {
@@ -18,6 +26,6 @@ public final class LoanedState implements BookCopyState {
 
     @Override
     public Set<BookCopyStatus> allowedTargets() {
-        throw new UnsupportedOperationException("Not implemented");
+        return ALLOWED;
     }
 }
