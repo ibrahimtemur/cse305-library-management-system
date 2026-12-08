@@ -42,6 +42,13 @@
                     <p style="margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--color-primary);"
                        th:text="${#lists.isEmpty(book.authors) ? 'Unknown Author' : #strings.listJoin(book.authors, ', ')}">Authors</p>
                 </div>
+                <div th:if="${principal.librarian}" class="action-group">
+                    <a class="btn-outline btn-sm" th:href="@{/admin/books/{isbn}/edit(isbn=${book.isbn13})}">Edit Book</a>
+                    <a class="btn-secondary btn-sm" th:href="@{/admin/books/{isbn}/copies(isbn=${book.isbn13})}">Manage Copies</a>
+                    <form method="post" th:action="@{/admin/books/{isbn}/delete(isbn=${book.isbn13})}" style="display: inline;">
+                        <button class="btn-danger-outline btn-sm" type="submit">Delete Book</button>
+                    </form>
+                </div>
             </div>
 
             <div class="detail-meta-grid">
