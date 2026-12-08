@@ -1,0 +1,29 @@
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Live progress tracker for user story LMS-008 (Design spike: compensation tracking and reservation terminal states).
+-->
+# LMS-008 Progress Tracker — Design Spike: Compensation Tracking and Reservation Terminal States
+
+- **Story:** `LMS-008` (Sprint 1, Must, 2 pts, 4.0 planned human h, Non-UI Spike)
+- **Branch:** `feature/lms-008-design-spike` (branched from `develop`; **not** merged yet — awaiting PO review `T-008-4`)
+- **Owner:** Omer Faruk Kuş (`231805026` — Scrum Master / Architect)
+- **Reviewer:** Ibrahim Temur (`231805033` — Product Owner)
+- **Status:** `In Progress` *(design spike authored and pushed; `T-008-4` PO review by Ibrahim Temur remains open)*
+- **Approved Design Options:**
+  - **Topic A (Lost-copy compensation tracking):** **Option A3** — Dedicated `LostCompensation` (`lost_compensations`) technical entity + `CompensationStatus` (`UNPAID`, `PAID`, `WAIVED`)
+  - **Topic B (Reservation terminal states & history):** **Option B3** — Extended `ReservationStatus` (`FULFILLED`, `CANCELLED`, `EXPIRED`) + `DEC-27`-style `open_member_book_key` + dedicated `Notification` (`notifications`) entity
+
+## Checklist & Milestones
+- [x] Branch `feature/lms-008-design-spike` created from `develop`; local Git author set to `Omer Faruk Kuş`; Trello card `LMS-008` moved to `In Progress`
+- [ ] `T-008-1` — Analyse HW01 limitations (Omer Faruk Kuş)
+- [ ] `T-008-2` — Write decision record (`DEC-31`) (Omer Faruk Kuş)
+- [ ] `T-008-3` — Draw reservation state diagram & ER diagram (Omer Faruk Kuş)
+- [ ] `T-008-4` — Review effect on `LMS-016` and `LMS-017` (Ibrahim Temur — remains open for PO review)
+- [ ] Update `SPRINT_BACKLOG.md`, `ai-usage-log.md`, and `PROJECT_STATE.md`
+- [ ] Validate (`python tools/agile/validate_backlog.py` -> `OVERALL: PASS`), check headers/links, and verify `src/` & `pom.xml` untouched
+
+## Commit Log
+| Step | Phase | Commit | Notes |
+|---|---|---|---|
+| 1 | Setup & Trello | pending | Created `feature/lms-008-design-spike` from `develop`, set local author (`Omer Faruk Kuş`), moved Trello `LMS-008` card to `In Progress`, initialized `LMS-008_PROGRESS.md` |
