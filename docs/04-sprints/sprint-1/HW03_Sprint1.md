@@ -150,7 +150,7 @@ Full retrospective: [`docs/04-sprints/sprint-1/RETROSPECTIVE.md`](RETROSPECTIVE.
 Read-only verification of [`https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board`](https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board) confirmed `permissionLevel: public`, **`0` cards** in `Sprint 1 (Dec 1–15)`, **`0` cards** in `In Progress`, **`8` cards** in `Done` (`HW01`, `HW02`, and all `6` Sprint 1 stories `LMS-001`..`LMS-005` + `LMS-008`), and **`30/30` checklist items** checked. Only `docs/04-sprints/sprint-1/images/trello-end.png` was archived at Sprint 1 close (`trello-start.png` and `trello-mid.png` were not archived).
 
 <!-- landscape:start -->
-### Sprint 1 Closure Trello Snapshot (`2026-12-08`)
+<h3>Sprint 1 Closure Trello Snapshot (<code>2026-12-08</code>)</h3>
 
 ![CSE305 LMS Sprint Board — Sprint 1 Closure (2026-12-08)](images/trello-end.png)
 <!-- landscape:end -->
@@ -177,8 +177,8 @@ python tools/agile/validate_backlog.py
 .\tools\package.ps1 03
 ```
 
-- **Application URL:** `` `http://localhost:8080` `` (redirects to `/login`, then `/admin/dashboard` for librarians or `/me/account` for members).
-- **H2 Console (`ROLE_LIBRARIAN` only):** `` `http://localhost:8080/h2-console` `` (`JDBC URL`: `jdbc:h2:file:./data/db/lms;AUTO_SERVER=TRUE`, user: `sa`, password: empty).
+- **Application URL:** `http://localhost:8080` (redirects to `/login`, then `/admin/dashboard` for librarians or `/me/account` for members).
+- **H2 Console (`ROLE_LIBRARIAN` only):** `http://localhost:8080/h2-console` (`JDBC URL`: `jdbc:h2:file:./data/db/lms;AUTO_SERVER=TRUE`, user: `sa`, password: empty).
 
 ## 6.2 Synthetic Demo Login Accounts (`data/README.md` §9)
 
