@@ -10,7 +10,7 @@
 - **Owner:** Omer Faruk Kuş (`231805026` — Scrum Master / Architect)
 - **Reviewer:** Ibrahim Temur (`231805033` — Product Owner)
 - **Date:** `2026-12-08`
-- **Status:** Design complete on `feature/lms-008-design-spike`; awaiting PO review (`T-008-4` by Ibrahim Temur)
+- **Status:** Complete & approved (`DEC-31`; `T-008-4` PO review by Ibrahim Temur completed; merged into `develop`)
 
 > [!NOTE]
 > **Frozen Baseline Guardrail (`DEC-24`, `DEC-27`, `DEC-29`):** Neither the frozen HW01 conceptual model ([`HW01_Problem_Solution_DomainModel.md`](../01-proposal/HW01_Problem_Solution_DomainModel.md)), nor the frozen HW02 inception documents (`docs/02-inception/*`), nor Seed v2 (`data/seed/*.json`), nor Sprint 1 Java/Pom files (`src/`, `pom.xml`) are modified by this spike. All solutions below follow the established `DEC-27` / `DEC-29` pattern of **additive technical extensions** implemented in Sprint 3 (`LMS-016`, `LMS-017`, `LMS-012`) while preserving HW01 semantics and Seed v2 counts.
@@ -245,6 +245,6 @@ This calibration is also recorded in [`docs/04-sprints/sprint-1/SPRINT_BACKLOG.m
 
 | AC | Requirement Summary | Artifact / Section Delivering It | Status |
 |---|---|---|---|
-| **AC-1** | Decision record (`DEC-31`) states where `compensationAmount` (`2.00 x appraisedValue`, runtime only) and `PAID`/`WAIVED` outcome are stored and how it relates to `Fine`. | Section 2 (Option A3: `LostCompensation` + `CompensationStatus`, `Loan.appraisedValue` + `@Transient` 2×) & `DEC-31` in [`PROJECT_STATE.md`](../process/PROJECT_STATE.md) | **Satisfied** *(authored; pending `T-008-4` PO review)* |
-| **AC-2** | State diagram documents all `Reservation` transitions (`WAITING -> READY -> FULFILLED`, `CANCELLED`, `EXPIRED`) and the `Notification` entity. | Section 3.2 (`stateDiagram-v2`), Section 3.3 (`erDiagram`), Section 3.4 (`open_member_book_key`, `Notification`, `EnumValuesTest` note) | **Satisfied** *(authored; pending `T-008-4` PO review)* |
-| **AC-3** | Effect on `LMS-016` and `LMS-017` estimates is reviewed and noted in `docs/04-sprints/`. | Section 4 above & AC-3 calibration subsection in [`SPRINT_BACKLOG.md`](../04-sprints/sprint-1/SPRINT_BACKLOG.md) | **Ready for PO review (`T-008-4`)** |
+| **AC-1** | Decision record (`DEC-31`) states where `compensationAmount` (`2.00 x appraisedValue`, runtime only) and `PAID`/`WAIVED` outcome are stored and how it relates to `Fine`. | Section 2 (Option A3: `LostCompensation` + `CompensationStatus`, `Loan.appraisedValue` + `@Transient` 2×) & `DEC-31` in [`PROJECT_STATE.md`](../process/PROJECT_STATE.md) | **Verified** *(approved in `T-008-4`)* |
+| **AC-2** | State diagram documents all `Reservation` transitions (`WAITING -> READY -> FULFILLED`, `CANCELLED`, `EXPIRED`) and the `Notification` entity. | Section 3.2 (`stateDiagram-v2`), Section 3.3 (`erDiagram`), Section 3.4 (`open_member_book_key`, `Notification`, `EnumValuesTest` note) | **Verified** *(approved in `T-008-4`)* |
+| **AC-3** | Effect on `LMS-016` and `LMS-017` estimates is reviewed and noted in `docs/04-sprints/`. | Section 4 above & AC-3 calibration subsection in [`SPRINT_BACKLOG.md`](../04-sprints/sprint-1/SPRINT_BACKLOG.md) | **Verified** *(approved in `T-008-4`)* |

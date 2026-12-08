@@ -40,8 +40,8 @@ All `6` Sprint 1 Must stories (`26 pts`, `52.0 classic h`, `28.5 planned human h
 | `LMS-003` | Login/logout with BCrypt demo passwords and RBAC | Must | 5 | 10.0 | 5.0 | 3 | Ibrahim Temur | Omer Faruk Kuş | `Done` *(1.5 h actual)* | `LMS-001`, `LMS-002` | [LMS-003-login](../../03-design/ui/sprint-1/LMS-003-login.html) | `feature/lms-003-auth-rbac` |
 | `LMS-004` | Catalog search and book detail | Must | 3 | 6.0 | 3.5 | 2 | Omer Faruk Kuş | Ibrahim Temur | `Done` *(1.0 h actual)* | `LMS-002`, `LMS-003` | [catalog-search](../../03-design/ui/sprint-1/LMS-004-catalog-search.html) · [book-detail](../../03-design/ui/sprint-1/LMS-004-book-detail.html) | `feature/lms-004-catalog-search` |
 | `LMS-005` | Book CRUD, copy registration and copy lifecycle | Must | 8 | 16.0 | 7.5 | 3 | Ibrahim Temur | Omer Faruk Kuş | `Done` *(2.0 h actual)* | `LMS-003`, `LMS-004` | [book-form](../../03-design/ui/sprint-1/LMS-005-book-form.html) · [copy-management](../../03-design/ui/sprint-1/LMS-005-copy-management.html) | `feature/lms-005-book-copy-crud` |
-| `LMS-008` | Design spike: compensation tracking and reservation terminal states | Must | 2 | 4.0 | 4.0 | 1 | Omer Faruk Kuş | Ibrahim Temur | `In Progress` *(awaiting `T-008-4` PO review)* | `LMS-001` | Non-UI Spike | `feature/lms-008-design-spike` |
-| **Total** | **`6` Sprint 1 Must Stories** | **Must** | **`26`** | **`52.0`** | **`28.5`** | **`14`** | **`3` Ibrahim / `3` Omer** | **`3` Omer / `3` Ibrahim** | **`5` `Done`, `1` `In Progress`** | — | **`5` Sprint 1 screens** | **Per-story `feature/lms-00x-*`** |
+| `LMS-008` | Design spike: compensation tracking and reservation terminal states | Must | 2 | 4.0 | 4.0 | 1 | Omer Faruk Kuş | Ibrahim Temur | `Done` *(1.0 h actual)* | `LMS-001` | Non-UI Spike | `feature/lms-008-design-spike` |
+| **Total** | **`6` Sprint 1 Must Stories** | **Must** | **`26`** | **`52.0`** | **`28.5`** | **`14`** | **`3` Ibrahim / `3` Omer** | **`3` Omer / `3` Ibrahim** | **`6` `Done` (`7.5 h` actual)** | — | **`5` Sprint 1 screens** | **Per-story `feature/lms-00x-*`** |
 
 ### Verbatim Acceptance Criteria (from `docs/02-inception/USER_STORIES.md`)
 
@@ -88,7 +88,7 @@ All `6` Sprint 1 Must stories (`26 pts`, `52.0 classic h`, `28.5 planned human h
 - **AC-3:** *Given* the decisions, *when* reviewed, *then* the effect on `LMS-016` and `LMS-017` estimates is noted in `docs/04-sprints/`.
 
 ### `LMS-008` AC-3 — Sprint 3 Estimate Calibration Note (`DEC-31`)
-Per [`SPIKE_LMS-008.md`](../../03-design/SPIKE_LMS-008.md) and `DEC-31` (pending `T-008-4` PO review by Ibrahim Temur):
+Per [`SPIKE_LMS-008.md`](../../03-design/SPIKE_LMS-008.md) and `DEC-31` (reviewed & approved by Ibrahim Temur in `T-008-4`):
 - **`LMS-016` (`8 pts`, `5.5 h` human / `12.0 h` classic, S3 Stretch):** **No estimate change.** Option A3 adds the small standalone `LostCompensation` (`lost_compensations`) entity and `CompensationStatus` enum (`UNPAID`/`PAID`/`WAIVED`) while keeping `Loan` and `Fine` untouched and deriving the 30-day window from `Loan.lostReportedOn + 30`.
 - **`LMS-017` (`8 pts`, `8.5 h` human / `16.0 h` classic, S3 Commit):** **Points unchanged (`8 pts`); `+0.5 h` scope watch item absorbed within `8.5 h`.** Covers `Notification` entity/repository/self-service panel (`CON-004`), `open_member_book_key` lifecycle hook (`DEC-27` pattern), and the required Sprint 3 update to `EnumValuesTest` (HW01 enum constant count rises from `18` to `21` when `ReservationStatus` adds `FULFILLED`, `CANCELLED`, `EXPIRED`).
 - **`LMS-012` (`3 pts`, `3.5 h` human / `7.0 h` classic, S3 Commit):** **No estimate change.** Terminal closures (`readyCopy = null`, `queuePosition = null`, `closedOn`, `closedBy`, `openMemberBookKey = null`), queue compaction, and `Clock`-injected hold expiry are fully specified.
@@ -153,10 +153,10 @@ Every technical task below matches [`docs/02-inception/TASKS.md`](../../02-incep
 | `T-005-4` | `LMS-005` | Review state transitions | Review | 1.5 | Omer Faruk Kuş | `Done` | 0.3 |
 | `T-005-5` | `LMS-005` | Manual test | Manual test | 1.0 | Ibrahim Temur | `Done` | 0.3 |
 | `T-005-6` | `LMS-005` | Update AI log | Docs and AI log | 0.5 | Ibrahim Temur | `Done` | 0.2 |
-| `T-008-1` | `LMS-008` | Analyse HW01 limitations | Review | 1.5 | Omer Faruk Kuş | `Done` | |
-| `T-008-2` | `LMS-008` | Write decision record (new DEC) | Docs and AI log | 1.0 | Omer Faruk Kuş | `Done` | |
-| `T-008-3` | `LMS-008` | Draw reservation state diagram | Docs and AI log | 1.0 | Omer Faruk Kuş | `Done` | |
-| `T-008-4` | `LMS-008` | Review effect on LMS-016 and LMS-017 | Review | 0.5 | Ibrahim Temur | `To Do` | |
+| `T-008-1` | `LMS-008` | Analyse HW01 limitations | Review | 1.5 | Omer Faruk Kuş | `Done` | 0.3 |
+| `T-008-2` | `LMS-008` | Write decision record (new DEC) | Docs and AI log | 1.0 | Omer Faruk Kuş | `Done` | 0.3 |
+| `T-008-3` | `LMS-008` | Draw reservation state diagram | Docs and AI log | 1.0 | Omer Faruk Kuş | `Done` | 0.2 |
+| `T-008-4` | `LMS-008` | Review effect on LMS-016 and LMS-017 | Review | 0.5 | Ibrahim Temur | `Done` | 0.2 |
 
 ### Workload Balance Summary (Script-Verified)
 
@@ -185,9 +185,9 @@ Every technical task below matches [`docs/02-inception/TASKS.md`](../../02-incep
 
 - **Board:** [`CSE305 LMS — Sprint Board`](https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board) (`Public = YES`, `2` members: `ibrahimtemur1` [Ibrahim Temur], `kusomer889` [Omer Faruk Kuş]).
 - **List Mapping & Active State:**
-  - **`Sprint 1 (Dec 1–15)`** (`To Do`): `0` cards remaining (`LMS-008` pulled to `In Progress`).
-  - **`In Progress`**: `1` card active (`LMS-008` [`3/4` tasks done; awaiting `T-008-4` review by Ibrahim Temur on `feature/lms-008-design-spike`], max WIP = **`2` cards**, `1` per developer). Pull a card here only when its `feature/lms-00x-*` branch starts.
-  - **`Done`**: Holds `HW01` and `HW02` milestones plus completed Sprint 1 cards (`LMS-001` [`4/4` tasks, `1.0 h`], `LMS-002` [`5/5` tasks, `1.0 h`], `LMS-003` [`6/6` tasks, `1.5 h`], `LMS-004` [`5/5` tasks, `1.0 h`], `LMS-005` [`6/6` tasks, `2.0 h`]).
+  - **`Sprint 1 (Dec 1–15)`** (`To Do`): `0` cards remaining.
+  - **`In Progress`**: `0` cards active (max WIP = **`2` cards**, `1` per developer). Pull a card here only when its `feature/lms-00x-*` branch starts.
+  - **`Done`**: Holds `HW01` and `HW02` milestones plus all `6` completed Sprint 1 cards (`LMS-001` [`4/4` tasks, `1.0 h`], `LMS-002` [`5/5` tasks, `1.0 h`], `LMS-003` [`6/6` tasks, `1.5 h`], `LMS-004` [`5/5` tasks, `1.0 h`], `LMS-005` [`6/6` tasks, `2.0 h`], `LMS-008` [`4/4` tasks, `1.0 h`]).
 - **Free-Plan Compliance (`2026-12-09` Transition):** Workspace transitions from Premium trial to Trello Free on `2026-12-09`. Usage (`2` open boards, `2` collaborators) is well inside Free limits (`10` boards, `10` collaborators), and only Free-native features (lists, cards, MoSCoW labels, checklists, members, due dates, comments) are used.
 - **Screenshot & Actual-Hours Protocol:** Capture `docs/04-sprints/sprint-1/images/trello-start.png` (`Dec 1`), `trello-mid.png` (`Dec 8`, pre-downgrade), and `trello-end.png` (`Dec 14`, Sprint Review/Retrospective), plus perform a post-downgrade public-read/edit check on `Dec 9–10`. Before moving a finished card to `Done`, record actual hours in a card comment:
   ```text

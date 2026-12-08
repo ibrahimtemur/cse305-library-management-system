@@ -11,5 +11,5 @@ Contains architectural design spikes, GoF/GRASP design notes, and Stitch UI desi
 
 | Artifact | Purpose | Status |
 |---|---|---|
-| [`SPIKE_LMS-008.md`](SPIKE_LMS-008.md) | `LMS-008` / `DEC-31` design spike: lost-copy compensation tracking (`LostCompensation`, Option A3), reservation terminal states (`FULFILLED`/`CANCELLED`/`EXPIRED`), `Notification` entity (Option B3), Mermaid state/ER diagrams, and Sprint 3 `EnumValuesTest`/estimate impact | Pending PO review (`T-008-4`) |
+| [`SPIKE_LMS-008.md`](SPIKE_LMS-008.md) | `LMS-008` / `DEC-31` design spike: lost-copy compensation tracking (`LostCompensation`, Option A3), reservation terminal states (`FULFILLED`/`CANCELLED`/`EXPIRED`), `Notification` entity (Option B3), Mermaid state/ER diagrams, and Sprint 3 `EnumValuesTest`/estimate impact | Complete (`DEC-31`, `T-008-4` approved) |
 | [`ui/`](ui/README.md) | Stitch MCP unified design system (`ADU LMS Academic Blue & Teal`), `UI_GUIDE.md`, `STITCH_PROJECT.md`, and 22 exported HTML/PNG prototypes across Sprints 1–3 | Complete (`DEC-26`) |
