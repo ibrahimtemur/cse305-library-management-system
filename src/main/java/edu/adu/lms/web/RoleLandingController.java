@@ -27,11 +27,4 @@ public class RoleLandingController {
         model.addAttribute("activeNav", "account");
         return "member/account-placeholder";
     }
-
-    @GetMapping("/catalog")
-    public String catalogPlaceholder(@AuthenticationPrincipal LmsUserPrincipal principal, Model model) {
-        model.addAttribute("principal", principal);
-        model.addAttribute("activeNav", "catalog");
-        return "catalog/placeholder";
-    }
 }
