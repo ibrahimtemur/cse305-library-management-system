@@ -21,4 +21,8 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
     List<Loan> findByMemberMemberIdAndStatus(String memberId, LoanStatus status);
 
     List<Loan> findByStatus(LoanStatus status);
+
+    boolean existsByBookCopyBookIsbn13(String isbn13);
+
+    boolean existsByBookCopyBookIsbn13AndStatus(String isbn13, LoanStatus status);
 }

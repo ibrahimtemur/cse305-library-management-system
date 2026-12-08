@@ -6,6 +6,8 @@
 package edu.adu.lms.domain;
 
 import edu.adu.lms.domain.enums.BookCopyStatus;
+import edu.adu.lms.domain.state.BookCopyState;
+import edu.adu.lms.domain.state.BookCopyStates;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -74,6 +76,14 @@ public class BookCopy {
 
     public void setStatus(BookCopyStatus status) {
         this.status = status;
+    }
+
+    public BookCopyState currentState() {
+        return BookCopyStates.of(this.status);
+    }
+
+    public void transitionTo(BookCopyStatus targetStatus) {
+        throw new UnsupportedOperationException("Not implemented");
     }
 
     @Override

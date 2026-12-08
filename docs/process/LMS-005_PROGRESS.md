@@ -14,7 +14,7 @@
 ## Checklist & Milestones
 - [x] Branch `feature/lms-005-book-copy-crud` created from `develop`; local Git author set to `Ibrahim Temur`
 - [x] `T-005-1` — Stitch book form and copy table prototypes (`docs/03-design/ui/sprint-1/LMS-005-book-form.html`, `LMS-005-copy-management.html`) verified as design baseline
-- [ ] `T-005-2` — Write CRUD, copy registration, GoF State machine, and RBAC tests first (TDD Red)
+- [x] `T-005-2` — Write CRUD, copy registration, GoF State machine, and RBAC tests first (TDD Red)
 - [ ] `T-005-3` — Implement GoF `BookCopyState`, `BookAdminService`, `CopyLifecycleService`, `BookAdminController`, Thymeleaf views, and librarian catalog links (TDD Green + Refactor)
 - [ ] `T-005-4` — Review state transitions (Omer Faruk Kuş — pending peer review)
 - [ ] `T-005-5` — Manual test (Ibrahim Temur — pending live browser verification)
@@ -31,4 +31,5 @@ To preserve the frozen HW01 JPA schema (`Book`, `BookCopy`) and enforce strict `
 ## TDD & Commit Log
 | Step | Phase | Commit | Notes |
 |---|---|---|---|
-| 1 | Setup & Trello | pending | Created `feature/lms-005-book-copy-crud` from `develop`, set local author (`Ibrahim Temur`), initialized `LMS-005_PROGRESS.md`, moved Trello `LMS-005` card to `In Progress`, ticked `T-005-1` |
+| 1 | Setup & Trello | `872edc7` | Created `feature/lms-005-book-copy-crud` from `develop`, set local author (`Ibrahim Temur`), initialized `LMS-005_PROGRESS.md`, moved Trello `LMS-005` card to `In Progress`, ticked `T-005-1` |
+| 2 | TDD Red | pending | Added `edu.adu.lms.domain.state`, `edu.adu.lms.admin`, `BookAdminController` stubs, repository queries, and 7 JUnit 5/MockMvc test classes (`BookCopyStateTest`, `Isbn13ValidatorTest`, `BookAdminServiceTest`, `CopyLifecycleServiceTest`, `BookAdminControllerTest`, `BookAdminSecurityTest`, `CatalogLibrarianLinksTest`); `.\mvnw.cmd test` confirmed TDD Red (`Tests run: 126, Failures: 5, Errors: 43, Skipped: 0`; existing 74 tests passing); ticked `T-005-2` |
