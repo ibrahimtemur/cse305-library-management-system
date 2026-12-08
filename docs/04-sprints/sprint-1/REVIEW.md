@@ -149,3 +149,23 @@ Before packaging `cse305_hw03_231805033_231805026.zip` (`2026-12-14`–`15`), th
 2. **`REV-S1-002` (`Medium`):** Enforce `<= 128`-character per-author and per-subject validation in `BookAdminController`/`BookAdminService` and display `th:errors="*{subjectsText}"` on `admin/book-form.html`.
 3. **`REV-S1-003` & `REV-S1-005` (`Low`, optional quick wins):** Fail closed in `MemberCirculationGuard` when `principal` is not `LmsUserPrincipal`, and support hyphenated ISBN-13 queries in `BookSpecifications.matchesText`.
 4. **`REV-S1-006` & `REV-S1-008` (`Low` / `Info`, HW03 closure):** Remove stale `"no application code written yet"` sentences in `SPRINT_BACKLOG.md:34` and `UI_GUIDE.md:12`, author `docs/04-sprints/sprint-1/RETROSPECTIVE.md`, and embed Trello Sprint 1 progression screenshots (`trello-start.png`, `trello-mid.png`, `trello-end.png`).
+
+---
+
+## 6. Resolution Status (`fix/sprint-1-review-findings`)
+
+- **Resolution Date:** `2026-12-08`
+- **Active Developer:** Ibrahim Temur (`231805033` — Product Owner & Developer / QA)
+- **Fix Branch:** `fix/sprint-1-review-findings` (branched from `develop`, pending human review and merge into `develop`)
+- **Post-Fix Verification:** `.\mvnw.cmd test` -> `Tests run: 132, Failures: 0, Errors: 0, Skipped: 0` (`BUILD SUCCESS`); `python tools/agile/validate_backlog.py` -> `OVERALL: PASS`; `git ls-files data/db` -> empty (`0` tracked files).
+
+| ID | Severity | Status | Evidence & Resolution Notes |
+|---|---|---|---|
+| `REV-S1-001` | **Medium** | **Resolved** | Fixed in `6113e2c` (TDD Red test in `b2bd928`). Added `LoanRepository.existsByBookCopyBarcodeAndStatus(String, LoanStatus)` and guarded `CopyLifecycleService.changeStatusManually` plus `BookAdminController`/`admin/copy-management.html` (`manualTargetsByBarcode`, `lostLoanLockedBarcodes`) against manual `LOST -> AVAILABLE` when a closed `LOST` loan exists (`BR-017`). GoF `BookCopyState` / `LostState` rules and `CopyLifecycleService.changeStatus` remain untouched; manual `AVAILABLE`/`MAINTENANCE -> LOST` remains intentionally permitted for shelf/inventory loss per Product Owner decision. Verified by `CopyLifecycleServiceTest.revS1001RejectsManualLostToAvailableWhenClosedLostLoanExists` and `BookAdminControllerTest.revS1001CopyManagementLocksLostCopyWithClosedLostLoan`. |
+| `REV-S1-002` | **Medium** | **Resolved** | Fixed in `a3a4e0e` (TDD Red test in `b2bd928`). Added `BookForm.MAX_AUTHOR_LENGTH` / `MAX_SUBJECT_LENGTH` (`128`), `BookAdminService` per-item length validation on create and update, `BookAdminController.validateAuthorAndSubjectFields` field errors, and `<div class="field-error" th:errors="*{subjectsText}">` in `admin/book-form.html`. Subject count cap intentionally omitted per Product Owner decision. Verified by `BookAdminServiceTest.revS1002RejectsAuthorOrSubjectExceeding128CharactersOnCreateAndUpdate` and `BookAdminControllerTest.revS1002OversizedAuthorOrSubjectReturnsFormValidationErrors`. |
+| `REV-S1-003` | **Low** | **Deferred to Sprint 2** | Tracked for Sprint 2 (`LMS-006` / `LMS-007`) alongside live member suspension checks and session invalidation. |
+| `REV-S1-004` | **Low** | **Deferred to Sprint 2** | Tracked for Sprint 2 (`UI_GUIDE.md` §5 mobile sidebar drawer toggle and Sprint 2 circulation desk routes). |
+| `REV-S1-005` | **Low** | **Resolved** | Fixed in `c65423b` (TDD Red test in `b2bd928`). Updated `BookSpecifications.matchesText` with `extractIsbnDigits` to match hyphenated and space-separated ISBN-13 queries (`>= 4` digits) while preserving `LIKE` wildcard escaping. Verified by `BookSpecificationsTest.revS1005MatchesHyphenatedAndSpacedIsbnQueries`. |
+| `REV-S1-006` | **Low** | **Resolved** | Fixed in the documentation closure commit on `fix/sprint-1-review-findings`. Updated `docs/04-sprints/sprint-1/SPRINT_BACKLOG.md` (§2) and `docs/03-design/ui/UI_GUIDE.md` (status header) to reflect completed Sprint 1 implementation status; `validate_backlog.py` re-verified (`OVERALL: PASS`). |
+| `REV-S1-007` | **Info** | **Deferred to Sprint 2** | Custom offline Thymeleaf `error.html` / `403` / `404` shell templates deferred to Sprint 2 UI polish. |
+| `REV-S1-008` | **Info** | **Open (Closure Checklist)** | Remaining HW03 Option B closure items (`docs/04-sprints/sprint-1/RETROSPECTIVE.md`, Trello `trello-end.png` snapshot, and `tools/package.ps1 03` + dual ADUZEM uploads). |
