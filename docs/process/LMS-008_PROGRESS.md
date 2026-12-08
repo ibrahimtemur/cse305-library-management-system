@@ -16,9 +16,9 @@
 
 ## Checklist & Milestones
 - [x] Branch `feature/lms-008-design-spike` created from `develop`; local Git author set to `Omer Faruk Kuş`; Trello card `LMS-008` moved to `In Progress`
-- [ ] `T-008-1` — Analyse HW01 limitations (Omer Faruk Kuş)
+- [x] `T-008-1` — Analyse HW01 limitations (Omer Faruk Kuş — documented in `SPIKE_LMS-008.md` §1, ticked on Trello)
 - [ ] `T-008-2` — Write decision record (`DEC-31`) (Omer Faruk Kuş)
-- [ ] `T-008-3` — Draw reservation state diagram & ER diagram (Omer Faruk Kuş)
+- [x] `T-008-3` — Draw reservation state diagram & ER diagram (Omer Faruk Kuş — Mermaid `stateDiagram-v2` & `erDiagram` in `SPIKE_LMS-008.md` §3, ticked on Trello)
 - [ ] `T-008-4` — Review effect on `LMS-016` and `LMS-017` (Ibrahim Temur — remains open for PO review)
 - [ ] Update `SPRINT_BACKLOG.md`, `ai-usage-log.md`, and `PROJECT_STATE.md`
 - [ ] Validate (`python tools/agile/validate_backlog.py` -> `OVERALL: PASS`), check headers/links, and verify `src/` & `pom.xml` untouched
@@ -26,4 +26,5 @@
 ## Commit Log
 | Step | Phase | Commit | Notes |
 |---|---|---|---|
-| 1 | Setup & Trello | pending | Created `feature/lms-008-design-spike` from `develop`, set local author (`Omer Faruk Kuş`), moved Trello `LMS-008` card to `In Progress`, initialized `LMS-008_PROGRESS.md` |
+| 1 | Setup & Trello | `70f2f83` | Created `feature/lms-008-design-spike` from `develop`, set local author (`Omer Faruk Kuş`), moved Trello `LMS-008` card to `In Progress`, initialized `LMS-008_PROGRESS.md` |
+| 2 | Spike Document & Diagrams | pending | Authored `docs/03-design/SPIKE_LMS-008.md` (Options A3 & B3, Mermaid `stateDiagram-v2` & `erDiagram`, JPA/H2 specs, `EnumValuesTest` impact, AC-3 calibration, AC verification table), updated `docs/03-design/README.md`, ticked `T-008-1` & `T-008-3` on Trello |
