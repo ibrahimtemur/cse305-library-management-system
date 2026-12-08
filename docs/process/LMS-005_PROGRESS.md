@@ -1,0 +1,34 @@
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Live progress tracker for user story LMS-005 (Book CRUD, copy registration and copy lifecycle).
+-->
+# LMS-005 Progress Tracker — Book CRUD, Copy Registration and Copy Lifecycle
+
+- **Story:** `LMS-005` (Sprint 1, Must, 8 pts, 7.5 planned human h)
+- **Branch:** `feature/lms-005-book-copy-crud` (created from `develop`)
+- **Owner:** Ibrahim Temur (`231805033`)
+- **Reviewer:** Omer Faruk Kuş (`231805026`)
+- **Status:** `In Progress`
+
+## Checklist & Milestones
+- [x] Branch `feature/lms-005-book-copy-crud` created from `develop`; local Git author set to `Ibrahim Temur`
+- [x] `T-005-1` — Stitch book form and copy table prototypes (`docs/03-design/ui/sprint-1/LMS-005-book-form.html`, `LMS-005-copy-management.html`) verified as design baseline
+- [ ] `T-005-2` — Write CRUD, copy registration, GoF State machine, and RBAC tests first (TDD Red)
+- [ ] `T-005-3` — Implement GoF `BookCopyState`, `BookAdminService`, `CopyLifecycleService`, `BookAdminController`, Thymeleaf views, and librarian catalog links (TDD Green + Refactor)
+- [ ] `T-005-4` — Review state transitions (Omer Faruk Kuş — pending peer review)
+- [ ] `T-005-5` — Manual test (Ibrahim Temur — pending live browser verification)
+- [ ] `T-005-6` — Update `SPRINT_BACKLOG.md`, `ai-usage-log.md`, and `PROJECT_STATE.md`
+
+## Design Deviations from Stitch Prototypes (`UI_GUIDE.md` & Frozen HW01 Schema)
+To preserve the frozen HW01 JPA schema (`Book`, `BookCopy`) and enforce strict `LMS-005` boundaries:
+1. **Physical Delete vs. Soft Archive (AC-b):** `Book` has no `archived` column in the frozen HW01 schema. Safe physical deletion is enforced instead: `BookAdminService.delete(isbn13)` rejects deletion with `BookDeletionNotAllowedException` if any physical copy, loan, or reservation exists for the book, and deletes the `Book` only when none exist.
+2. **Shelf Location / Aisle Omitted:** The Stitch copy-management mockup displays a Shelf Location field/column, which has no backing column in `BookCopy`; omitted to keep the HW01 schema frozen.
+3. **"Remove Copy" Button Omitted:** Visible in the Stitch copy-management mockup, but outside `LMS-005` acceptance criteria; omitted.
+4. **Server-Side Manual Transition Guard:** While `CopyLifecycleService.changeStatus` exposes all legal transitions in the GoF `BookCopyState` machine for circulation workflows (`LMS-007`/`LMS-010`), `POST /admin/books/{isbn13}/copies/{barcode}/status` (`changeStatusManually`) strictly rejects both UI and direct HTTP requests targeting `LOANED`/`RESERVED` or modifying `LOANED`/`RESERVED` copies.
+5. **Offline Compliance (`NFR-004`):** External Google Fonts, Tailwind CDN, and Material Symbols CDN links from Stitch exports are replaced by `static/css/lms.css` and plain HTML/Thymeleaf fragments (`layout/base.html`, `fragments/flash-messages.html`, `fragments/status-badge.html`).
+
+## TDD & Commit Log
+| Step | Phase | Commit | Notes |
+|---|---|---|---|
+| 1 | Setup & Trello | pending | Created `feature/lms-005-book-copy-crud` from `develop`, set local author (`Ibrahim Temur`), initialized `LMS-005_PROGRESS.md`, moved Trello `LMS-005` card to `In Progress`, ticked `T-005-1` |
