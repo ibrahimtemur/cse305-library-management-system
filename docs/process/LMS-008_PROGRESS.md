@@ -20,12 +20,13 @@
 - [x] `T-008-2` — Write decision record (`DEC-31`) (Omer Faruk Kuş — recorded in `PROJECT_STATE.md`, ticked on Trello)
 - [x] `T-008-3` — Draw reservation state diagram & ER diagram (Omer Faruk Kuş — Mermaid `stateDiagram-v2` & `erDiagram` in `SPIKE_LMS-008.md` §3, ticked on Trello)
 - [ ] `T-008-4` — Review effect on `LMS-016` and `LMS-017` (Ibrahim Temur — remains open for PO review)
-- [ ] Update `SPRINT_BACKLOG.md`, `ai-usage-log.md`, and `PROJECT_STATE.md`
-- [ ] Validate (`python tools/agile/validate_backlog.py` -> `OVERALL: PASS`), check headers/links, and verify `src/` & `pom.xml` untouched
+- [x] Update `SPRINT_BACKLOG.md`, `ai-usage-log.md`, and `PROJECT_STATE.md`
+- [x] Validate (`python tools/agile/validate_backlog.py` -> `OVERALL: PASS`), check headers/links, and verify `src/` & `pom.xml` untouched
 
 ## Commit Log
 | Step | Phase | Commit | Notes |
 |---|---|---|---|
 | 1 | Setup & Trello | `70f2f83` | Created `feature/lms-008-design-spike` from `develop`, set local author (`Omer Faruk Kuş`), moved Trello `LMS-008` card to `In Progress`, initialized `LMS-008_PROGRESS.md` |
 | 2 | Spike Document & Diagrams | `20ad262` | Authored `docs/03-design/SPIKE_LMS-008.md` (Options A3 & B3, Mermaid `stateDiagram-v2` & `erDiagram`, JPA/H2 specs, `EnumValuesTest` impact, AC-3 calibration, AC verification table), updated `docs/03-design/README.md`, ticked `T-008-1` & `T-008-3` on Trello |
-| 3 | Decision Record & Backlog | pending | Recorded `DEC-31` in `PROJECT_STATE.md`, updated `SPRINT_BACKLOG.md` (`LMS-008` `In Progress`, `T-008-1..3` `Done`, `T-008-4` `To Do`, AC-3 calibration note), ticked `T-008-2` on Trello |
+| 3 | Decision Record & Backlog | `5faf8ef` | Recorded `DEC-31` in `PROJECT_STATE.md`, updated `SPRINT_BACKLOG.md` (`LMS-008` `In Progress`, `T-008-1..3` `Done`, `T-008-4` `To Do`, AC-3 calibration note), ticked `T-008-2` on Trello |
+| 4 | AI Log & Final Verification | pending | Appended `LMS-008` entry to `docs/process/ai-usage-log.md` (`Pending human review`); verified `validate_backlog.py` (`OVERALL: PASS`), `6/6` headers, zero broken links, and untouched `src/` & `pom.xml` |
