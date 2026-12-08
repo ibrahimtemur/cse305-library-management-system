@@ -38,10 +38,10 @@ All `6` Sprint 1 Must stories (`26 pts`, `52.0 classic h`, `28.5 planned human h
 | `LMS-001` | Domain model and persistence skeleton | Must | 3 | 6.0 | 3.5 | 2 | Ibrahim Temur | Omer Faruk Kuş | `Done` *(1.0 h actual)* | — | Non-UI | `feature/lms-001-domain-model` |
 | `LMS-002` | Seed loader with date shifting | Must | 5 | 10.0 | 5.0 | 3 | Omer Faruk Kuş | Ibrahim Temur | `Done` *(1.0 h actual)* | `LMS-001` | Non-UI | `feature/lms-002-seed-loader` |
 | `LMS-003` | Login/logout with BCrypt demo passwords and RBAC | Must | 5 | 10.0 | 5.0 | 3 | Ibrahim Temur | Omer Faruk Kuş | `Done` *(1.5 h actual)* | `LMS-001`, `LMS-002` | [LMS-003-login](../../03-design/ui/sprint-1/LMS-003-login.html) | `feature/lms-003-auth-rbac` |
-| `LMS-004` | Catalog search and book detail | Must | 3 | 6.0 | 3.5 | 2 | Omer Faruk Kuş | Ibrahim Temur | `To Do` | `LMS-002`, `LMS-003` | [catalog-search](../../03-design/ui/sprint-1/LMS-004-catalog-search.html) · [book-detail](../../03-design/ui/sprint-1/LMS-004-book-detail.html) | `feature/lms-004-catalog-search` |
+| `LMS-004` | Catalog search and book detail | Must | 3 | 6.0 | 3.5 | 2 | Omer Faruk Kuş | Ibrahim Temur | `Done` *(1.0 h actual)* | `LMS-002`, `LMS-003` | [catalog-search](../../03-design/ui/sprint-1/LMS-004-catalog-search.html) · [book-detail](../../03-design/ui/sprint-1/LMS-004-book-detail.html) | `feature/lms-004-catalog-search` |
 | `LMS-005` | Book CRUD, copy registration and copy lifecycle | Must | 8 | 16.0 | 7.5 | 3 | Ibrahim Temur | Omer Faruk Kuş | `To Do` | `LMS-003`, `LMS-004` | [book-form](../../03-design/ui/sprint-1/LMS-005-book-form.html) · [copy-management](../../03-design/ui/sprint-1/LMS-005-copy-management.html) | `feature/lms-005-book-copy-crud` |
 | `LMS-008` | Design spike: compensation tracking and reservation terminal states | Must | 2 | 4.0 | 4.0 | 1 | Omer Faruk Kuş | Ibrahim Temur | `To Do` | `LMS-001` | Non-UI Spike | `feature/lms-008-design-spike` |
-| **Total** | **`6` Sprint 1 Must Stories** | **Must** | **`26`** | **`52.0`** | **`28.5`** | **`14`** | **`3` Ibrahim / `3` Omer** | **`3` Omer / `3` Ibrahim** | **`3` `Done`, `3` `To Do`** | — | **`5` Sprint 1 screens** | **Per-story `feature/lms-00x-*`** |
+| **Total** | **`6` Sprint 1 Must Stories** | **Must** | **`26`** | **`52.0`** | **`28.5`** | **`14`** | **`3` Ibrahim / `3` Omer** | **`3` Omer / `3` Ibrahim** | **`4` `Done`, `2` `To Do`** | — | **`5` Sprint 1 screens** | **Per-story `feature/lms-00x-*`** |
 
 ### Verbatim Acceptance Criteria (from `docs/02-inception/USER_STORIES.md`)
 
@@ -136,11 +136,11 @@ Every technical task below matches [`docs/02-inception/TASKS.md`](../../02-incep
 | `T-003-4` | `LMS-003` | Review security configuration (no secrets) | Review | 1.0 | Omer Faruk Kuş | `Done` | 0.2 |
 | `T-003-5` | `LMS-003` | Manual test of each role | Manual test | 0.5 | Omer Faruk Kuş | `Done` | 0.2 |
 | `T-003-6` | `LMS-003` | Document demo accounts handling, update AI log | Docs and AI log | 0.5 | Ibrahim Temur | `Done` | 0.2 |
-| `T-004-1` | `LMS-004` | Stitch search and detail screens | Stitch design | 0.5 | Omer Faruk Kuş | `To Do` *(prototypes in `docs/03-design/ui/sprint-1/`)* | |
-| `T-004-2` | `LMS-004` | Write search tests first | TDD tests | 1.0 | Omer Faruk Kuş | `To Do` | |
-| `T-004-3` | `LMS-004` | Steer agent: search and detail | Implementation (steer agent) | 1.0 | Omer Faruk Kuş | `To Do` | |
-| `T-004-4` | `LMS-004` | Manual search checks | Manual test | 0.5 | Ibrahim Temur | `To Do` | |
-| `T-004-5` | `LMS-004` | Update AI log | Docs and AI log | 0.5 | Omer Faruk Kuş | `To Do` | |
+| `T-004-1` | `LMS-004` | Stitch search and detail screens | Stitch design | 0.5 | Omer Faruk Kuş | `Done` *(prototypes in `docs/03-design/ui/sprint-1/`)* | 0.1 |
+| `T-004-2` | `LMS-004` | Write search tests first | TDD tests | 1.0 | Omer Faruk Kuş | `Done` | 0.2 |
+| `T-004-3` | `LMS-004` | Steer agent: search and detail | Implementation (steer agent) | 1.0 | Omer Faruk Kuş | `Done` | 0.3 |
+| `T-004-4` | `LMS-004` | Manual search checks | Manual test | 0.5 | Ibrahim Temur | `Done` | 0.2 |
+| `T-004-5` | `LMS-004` | Update AI log | Docs and AI log | 0.5 | Omer Faruk Kuş | `Done` | 0.2 |
 | `T-005-1` | `LMS-005` | Stitch book form and copy table | Stitch design | 1.0 | Ibrahim Temur | `To Do` *(prototypes in `docs/03-design/ui/sprint-1/`)* | |
 | `T-005-2` | `LMS-005` | Write CRUD and state machine tests first | TDD tests | 1.5 | Ibrahim Temur | `To Do` | |
 | `T-005-3` | `LMS-005` | Steer agent: CRUD, copies, State pattern | Implementation (steer agent) | 2.0 | Ibrahim Temur | `To Do` | |
@@ -179,9 +179,9 @@ Every technical task below matches [`docs/02-inception/TASKS.md`](../../02-incep
 
 - **Board:** [`CSE305 LMS — Sprint Board`](https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board) (`Public = YES`, `2` members: `ibrahimtemur1` [Ibrahim Temur], `kusomer889` [Omer Faruk Kuş]).
 - **List Mapping & Active State:**
-  - **`Sprint 1 (Dec 1–15)`** (`To Do`): Holds `3` remaining Sprint 1 Must cards (`LMS-004`, `LMS-005`, `LMS-008`).
+  - **`Sprint 1 (Dec 1–15)`** (`To Do`): Holds `2` remaining Sprint 1 Must cards (`LMS-005`, `LMS-008`).
   - **`In Progress`**: `0` cards currently active (max WIP = **`2` cards**, `1` per developer). Pull a card here only when its `feature/lms-00x-*` branch starts.
-  - **`Done`**: Holds `HW01` and `HW02` milestones plus completed Sprint 1 cards (`LMS-001` [`4/4` tasks, `1.0 h`], `LMS-002` [`5/5` tasks, `1.0 h`], `LMS-003` [`6/6` tasks, `1.5 h`]).
+  - **`Done`**: Holds `HW01` and `HW02` milestones plus completed Sprint 1 cards (`LMS-001` [`4/4` tasks, `1.0 h`], `LMS-002` [`5/5` tasks, `1.0 h`], `LMS-003` [`6/6` tasks, `1.5 h`], `LMS-004` [`5/5` tasks, `1.0 h`]).
 - **Free-Plan Compliance (`2026-12-09` Transition):** Workspace transitions from Premium trial to Trello Free on `2026-12-09`. Usage (`2` open boards, `2` collaborators) is well inside Free limits (`10` boards, `10` collaborators), and only Free-native features (lists, cards, MoSCoW labels, checklists, members, due dates, comments) are used.
 - **Screenshot & Actual-Hours Protocol:** Capture `docs/04-sprints/sprint-1/images/trello-start.png` (`Dec 1`), `trello-mid.png` (`Dec 8`, pre-downgrade), and `trello-end.png` (`Dec 14`, Sprint Review/Retrospective), plus perform a post-downgrade public-read/edit check on `Dec 9–10`. Before moving a finished card to `Done`, record actual hours in a card comment:
   ```text
