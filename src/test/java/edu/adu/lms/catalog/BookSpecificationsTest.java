@@ -112,4 +112,30 @@ class BookSpecificationsTest {
         );
         assertThat(refs.getContent()).extracting(Book::getIsbn13).containsExactly("9780824722876");
     }
+
+    @Test
+    @DisplayName("REV-S1-005: Hyphenated and spaced ISBN-13 queries match normalized ISBN-13 values while short/non-digit queries stay unchanged")
+    void revS1005MatchesHyphenatedAndSpacedIsbnQueries() {
+        PageRequest pageReq = PageRequest.of(0, 10, Sort.by("title").ascending());
+
+        Page<Book> fullHyphenated = bookRepository.findAll(
+                BookSpecifications.matchesText("978-0-8247-2287-6"), pageReq);
+        assertThat(fullHyphenated.getContent()).extracting(Book::getIsbn13).containsExactly("9780824722876");
+
+        Page<Book> partialHyphenated = bookRepository.findAll(
+                BookSpecifications.matchesText("0-321-125"), pageReq);
+        assertThat(partialHyphenated.getContent()).extracting(Book::getIsbn13).containsExactly("9780321125217");
+
+        Page<Book> spacedIsbn = bookRepository.findAll(
+                BookSpecifications.matchesText("978 0 1323 5088 4"), pageReq);
+        assertThat(spacedIsbn.getContent()).extracting(Book::getIsbn13).containsExactly("9780132350884");
+
+        Page<Book> tooShortDigits = bookRepository.findAll(
+                BookSpecifications.matchesText("97-8"), pageReq);
+        assertThat(tooShortDigits.getContent()).isEmpty();
+
+        Page<Book> hyphenatedTitle = bookRepository.findAll(
+                BookSpecifications.matchesText("Domain-Driven"), pageReq);
+        assertThat(hyphenatedTitle.getContent()).extracting(Book::getIsbn13).containsExactly("9780321125217");
+    }
 }

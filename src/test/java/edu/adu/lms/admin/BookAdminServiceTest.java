@@ -161,6 +161,46 @@ class BookAdminServiceTest {
                 .isInstanceOf(BookNotFoundException.class);
     }
 
+    @Test
+    @DisplayName("REV-S1-002: Rejects parsed author or subject entries exceeding 128 characters on create and update")
+    void revS1002RejectsAuthorOrSubjectExceeding128CharactersOnCreateAndUpdate() {
+        String maxAuthor = "A".repeat(128);
+        String maxSubject = "S".repeat(128);
+        String oversizedAuthor = "A".repeat(129);
+        String oversizedSubject = "S".repeat(129);
+
+        BookForm badAuthorCreate = validForm("9789999999052", "Bad Author Book", false);
+        badAuthorCreate.setAuthorsText(oversizedAuthor);
+        assertThatThrownBy(() -> bookAdminService.create(badAuthorCreate))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("128");
+
+        BookForm badSubjectCreate = validForm("9789999999052", "Bad Subject Book", false);
+        badSubjectCreate.setSubjectsText(oversizedSubject);
+        assertThatThrownBy(() -> bookAdminService.create(badSubjectCreate))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("128");
+
+        BookForm boundaryForm = validForm("9789999999052", "Boundary Metadata Book", false);
+        boundaryForm.setAuthorsText(maxAuthor);
+        boundaryForm.setSubjectsText(maxSubject);
+        Book created = bookAdminService.create(boundaryForm);
+        assertThat(created.getAuthors()).containsExactly(maxAuthor);
+        assertThat(created.getSubjects()).containsExactly(maxSubject);
+
+        BookForm badAuthorUpdate = validForm("9789999999052", "Updated Title", false);
+        badAuthorUpdate.setAuthorsText("Valid Author, " + oversizedAuthor);
+        assertThatThrownBy(() -> bookAdminService.update("9789999999052", badAuthorUpdate))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("128");
+
+        BookForm badSubjectUpdate = validForm("9789999999052", "Updated Title", false);
+        badSubjectUpdate.setSubjectsText("Valid Subject, " + oversizedSubject);
+        assertThatThrownBy(() -> bookAdminService.update("9789999999052", badSubjectUpdate))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("128");
+    }
+
     private static BookForm validForm(String isbn13, String title, boolean referenceOnly) {
         BookForm form = new BookForm();
         form.setIsbn13(isbn13);

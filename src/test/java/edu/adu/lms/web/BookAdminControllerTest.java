@@ -9,9 +9,12 @@ import edu.adu.lms.admin.BookAdminService;
 import edu.adu.lms.admin.BookForm;
 import edu.adu.lms.admin.CopyLifecycleService;
 import edu.adu.lms.domain.BookCopy;
+import edu.adu.lms.domain.Loan;
 import edu.adu.lms.domain.enums.BookCopyStatus;
+import edu.adu.lms.domain.enums.LoanStatus;
 import edu.adu.lms.repository.BookCopyRepository;
 import edu.adu.lms.repository.BookRepository;
+import edu.adu.lms.repository.LoanRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,6 +59,9 @@ class BookAdminControllerTest {
 
     @Autowired
     private BookCopyRepository bookCopyRepository;
+
+    @Autowired
+    private LoanRepository loanRepository;
 
     @Test
     @DisplayName("AC-a & NFR-004: Librarian can open Add Book form without external CDNs and create a book via PRG")
@@ -230,6 +236,84 @@ class BookAdminControllerTest {
                     .andExpect(status().isOk())
                     .andExpect(content().string(containsString("REFERENCE ONLY")));
         }
+    }
+
+    @Test
+    @DisplayName("REV-S1-001 (BR-017): Copy management locks LOST copies with closed LOST loans while allowing recovery on inventory-only LOST copies")
+    @WithUserDetails("syn-lib-0001")
+    void revS1001CopyManagementLocksLostCopyWithClosedLostLoan() throws Exception {
+        Loan lostLoan = loanRepository.findByStatus(LoanStatus.LOST).stream().findFirst().orElseThrow();
+        BookCopy lostCopy = lostLoan.getBookCopy();
+        String isbn13 = lostCopy.getBook().getIsbn13();
+        String barcode = lostCopy.getBarcode();
+
+        mockMvc.perform(get("/admin/books/" + isbn13 + "/copies"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Locked to Closed LOST Loan (BR-017)")))
+                .andExpect(content().string(not(containsString(
+                        "/admin/books/" + isbn13 + "/copies/" + barcode + "/status"))));
+
+        mockMvc.perform(post("/admin/books/" + isbn13 + "/copies/" + barcode + "/status")
+                        .with(csrf())
+                        .param("targetStatus", "AVAILABLE"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/admin/books/" + isbn13 + "/copies"))
+                .andExpect(flash().attributeExists("flashError"));
+
+        assertThat(bookCopyRepository.findByBarcode(barcode).orElseThrow().getStatus())
+                .isEqualTo(BookCopyStatus.LOST);
+
+        createBook("9789999999052", "Inventory Lost Copy Book");
+        copyLifecycleService.registerCopy("9789999999052", "LMS-COPY-9850");
+        copyLifecycleService.changeStatusManually("9789999999052", "LMS-COPY-9850", BookCopyStatus.LOST);
+
+        mockMvc.perform(get("/admin/books/9789999999052/copies"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Mark Available")));
+
+        mockMvc.perform(post("/admin/books/9789999999052/copies/LMS-COPY-9850/status")
+                        .with(csrf())
+                        .param("targetStatus", "AVAILABLE"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/admin/books/9789999999052/copies"))
+                .andExpect(flash().attributeExists("flashSuccess"));
+
+        assertThat(bookCopyRepository.findByBarcode("LMS-COPY-9850").orElseThrow().getStatus())
+                .isEqualTo(BookCopyStatus.AVAILABLE);
+    }
+
+    @Test
+    @DisplayName("REV-S1-002: Oversized author or subject (> 128 chars) returns form validation errors instead of HTTP 500")
+    @WithUserDetails("syn-lib-0001")
+    void revS1002OversizedAuthorOrSubjectReturnsFormValidationErrors() throws Exception {
+        mockMvc.perform(post("/admin/books")
+                        .with(csrf())
+                        .param("isbn13", "9789999999069")
+                        .param("title", "Oversized Metadata Book")
+                        .param("authorsText", "A".repeat(129))
+                        .param("subjectsText", "S".repeat(129))
+                        .param("category", "Computer Science"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Each author name must not exceed 128 characters.")))
+                .andExpect(content().string(containsString("Each subject must not exceed 128 characters.")));
+
+        assertThat(bookRepository.existsByIsbn13("9789999999069")).isFalse();
+
+        createBook("9789999999069", "Original Saved Title");
+
+        mockMvc.perform(post("/admin/books/9789999999069")
+                        .with(csrf())
+                        .param("isbn13", "9789999999069")
+                        .param("title", "Attempted Update")
+                        .param("authorsText", "Valid Author, " + "B".repeat(129))
+                        .param("subjectsText", "Valid Subject, " + "T".repeat(129))
+                        .param("category", "Computer Science"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Each author name must not exceed 128 characters.")))
+                .andExpect(content().string(containsString("Each subject must not exceed 128 characters.")));
+
+        assertThat(bookRepository.findByIsbn13("9789999999069").orElseThrow().getTitle())
+                .isEqualTo("Original Saved Title");
     }
 
     @Test
