@@ -129,3 +129,18 @@ To demonstrate granular task tracking within Trello, story `LMS-001` contains th
    - Stitch UI designs (if applicable) are saved in `docs/03-design/ui/`.
    - Commit follows Conventional Commits format and has been pushed to `origin`.
 4. **Hour Reconciliation:** At the sprint review, the actual human effort is recorded in card comments to calibrate future sprint velocity.
+
+---
+
+## 7. Sprint 1 Closure Snapshot (2026-12-08)
+
+- **Sprint 1 Working Window:** `2026-12-01` – `2026-12-15` (confirmed HW03 Option B due date: `2026-12-15`). All `6/6` committed Sprint 1 Must stories (`LMS-001`..`LMS-005`, `LMS-008`; `26 pts`, `30/30` checklist items completed, `7.5 h` actual human effort vs. `28.5 h` planned) reached `Done` ahead of schedule by `2026-12-08`.
+- **Verified Live Board State (`2026-12-08` read-only check on `34K6O3Y1`):**
+  - **Visibility:** `Public` (`permissionLevel: public`).
+  - **`Sprint 1 (Dec 1–15)` (`To Do`):** `0` cards remaining.
+  - **`In Progress`:** `0` cards active.
+  - **`Done`:** `8` cards total (`HW01` and `HW02` milestones plus `LMS-001` [`4/4`], `LMS-002` [`5/5`], `LMS-003` [`6/6`], `LMS-004` [`5/5`], `LMS-005` [`6/6`], and `LMS-008` [`4/4`]).
+  - **Upcoming Check:** Post-downgrade Trello Free-plan public-read verification remains scheduled for `2026-12-09`–`10` ahead of the `2026-12-15` ADUZEM submission deadline.
+- **Archived Snapshot:** Only `docs/04-sprints/sprint-1/images/trello-end.png` was captured and archived on `2026-12-08` (`trello-start.png` and `trello-mid.png` were not archived during the rapid 8-day execution window; capturing `trello-start.png` at Sprint 2 kickoff is logged as action item `ACT-S2-05` in [`docs/04-sprints/sprint-1/RETROSPECTIVE.md`](../04-sprints/sprint-1/RETROSPECTIVE.md)).
+
+![CSE305 LMS Sprint Board — Sprint 1 Closure (2026-12-08)](../04-sprints/sprint-1/images/trello-end.png)

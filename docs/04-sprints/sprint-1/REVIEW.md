@@ -155,9 +155,9 @@ Before packaging `cse305_hw03_231805033_231805026.zip` (`2026-12-14`–`15`), th
 ## 6. Resolution Status (`fix/sprint-1-review-findings`)
 
 - **Resolution Date:** `2026-12-08`
-- **Active Developer:** Ibrahim Temur (`231805033` — Product Owner & Developer / QA)
-- **Fix Branch:** `fix/sprint-1-review-findings` (branched from `develop`, pending human review and merge into `develop`)
-- **Post-Fix Verification:** `.\mvnw.cmd test` -> `Tests run: 132, Failures: 0, Errors: 0, Skipped: 0` (`BUILD SUCCESS`); `python tools/agile/validate_backlog.py` -> `OVERALL: PASS`; `git ls-files data/db` -> empty (`0` tracked files).
+- **Active Developer:** Ibrahim Temur (`231805033` — Product Owner & Developer / QA); closure verified by Omer Faruk Kuş (`231805026` — Scrum Master / Release Manager)
+- **Fix Branch:** `fix/sprint-1-review-findings` (merged into `develop` at `550ace8`; Sprint 1 closure completed on `docs/sprint-1-closure`)
+- **Post-Fix Verification:** `.\mvnw.cmd test` -> `Tests run: 132, Failures: 0, Errors: 0, Skipped: 0` (`BUILD SUCCESS`); `python -m unittest discover -s tools/data/tests` -> `Ran 80 tests in 0.401s` (`OK`); `python tools/agile/validate_backlog.py` -> `OVERALL: PASS`; `git ls-files data/db` -> empty (`0` tracked files).
 
 | ID | Severity | Status | Evidence & Resolution Notes |
 |---|---|---|---|
@@ -168,4 +168,4 @@ Before packaging `cse305_hw03_231805033_231805026.zip` (`2026-12-14`–`15`), th
 | `REV-S1-005` | **Low** | **Resolved** | Fixed in `c65423b` (TDD Red test in `b2bd928`). Updated `BookSpecifications.matchesText` with `extractIsbnDigits` to match hyphenated and space-separated ISBN-13 queries (`>= 4` digits) while preserving `LIKE` wildcard escaping. Verified by `BookSpecificationsTest.revS1005MatchesHyphenatedAndSpacedIsbnQueries`. |
 | `REV-S1-006` | **Low** | **Resolved** | Fixed in the documentation closure commit on `fix/sprint-1-review-findings`. Updated `docs/04-sprints/sprint-1/SPRINT_BACKLOG.md` (§2) and `docs/03-design/ui/UI_GUIDE.md` (status header) to reflect completed Sprint 1 implementation status; `validate_backlog.py` re-verified (`OVERALL: PASS`). |
 | `REV-S1-007` | **Info** | **Deferred to Sprint 2** | Custom offline Thymeleaf `error.html` / `403` / `404` shell templates deferred to Sprint 2 UI polish. |
-| `REV-S1-008` | **Info** | **Open (Closure Checklist)** | Remaining HW03 Option B closure items (`docs/04-sprints/sprint-1/RETROSPECTIVE.md`, Trello `trello-end.png` snapshot, and `tools/package.ps1 03` + dual ADUZEM uploads). |
+| `REV-S1-008` | **Info** | **Resolved** | Sprint 1 closure artifacts completed on `docs/sprint-1-closure` (`2026-12-08`): authored [`docs/04-sprints/sprint-1/RETROSPECTIVE.md`](RETROSPECTIVE.md), archived [`docs/04-sprints/sprint-1/images/trello-end.png`](images/trello-end.png) and updated [`docs/02-inception/TRELLO_BOARD.md`](../../02-inception/TRELLO_BOARD.md) §7 + `SPRINT_BACKLOG.md`, updated root [`README.md`](../../../README.md), and verified `tools/package.ps1 03` (`cse305_hw03_231805033_231805026.zip`) ahead of `develop -> main` release approval and dual individual ADUZEM uploads (`2026-12-15` deadline). |
