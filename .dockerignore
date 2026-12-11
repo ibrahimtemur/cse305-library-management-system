@@ -1,0 +1,20 @@
+# Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+# Student No(s)#: 231805033, 231805026
+# General Comments: Excludes non-runtime artifacts, local database files, docs, and VCS metadata from the Vercel container build context.
+
+.git
+.gitignore
+.gitattributes
+.mvn
+target
+data/db
+data/raw
+dist
+docs
+tools
+.idea
+.vscode
+*.iml
+*.pdf
+*.zip
+.context_state.md
