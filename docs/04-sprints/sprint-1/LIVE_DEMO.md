@@ -57,6 +57,7 @@ Vercel's Container runtime (beta) was tested first on `chore/vercel-deploy` (see
 - Both the Vercel **Container** preset (with `Dockerfile.vercel` renamed to `Dockerfile`) and a `vercel.json` `services` declaration failed during deployment with `"Container service must specify an entrypoint"`.
 - Switching to the **Other** preset completed the build in `32 ms` without running Docker and served HTTP `404`.
 - As the approved fallback, the same root `Dockerfile` was deployed to a **Render Free Web Service (Docker)** with zero modifications to `src/`, achieving a clean build and startup.
+- After confirming the Render deployment, the unused `vercel.json` file from the Vercel trial was removed and the `Dockerfile` header comment was simplified for Render/Docker.
 
 ---
 

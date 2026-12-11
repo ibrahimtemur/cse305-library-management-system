@@ -1,6 +1,6 @@
 # Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
 # Student No(s)#: 231805033, 231805026
-# General Comments: Multi-stage OCI container build for Vercel Container runtime deployment of the Spring Boot 3.5 LMS demo.
+# General Comments: Multi-stage Docker container build for Render deployment of the Spring Boot 3.5 LMS demo.
 
 FROM maven:3.9-eclipse-temurin-17 AS builder
 WORKDIR /build
