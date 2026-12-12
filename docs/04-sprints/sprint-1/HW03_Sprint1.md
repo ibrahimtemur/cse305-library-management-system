@@ -72,61 +72,69 @@ Under architectural decision **`DEC-25`**, the team executed **HW03 Option B (Ag
    - Stored BCrypt (`$2a$10$...`) hashes in a separate `account_credentials` table (`63` synthetic accounts seeded at `@Order(20)` after `@Order(10)` `SeedStartupRunner`), keeping `Librarian`, `Member`, and `data/seed/*.json` free of password fields (`NFR-008`, `OPEN-05`).
    - Enforced Spring Security 6 form login (`/login`), CSRF-protected `POST /logout` and all `7` application POST forms, RBAC (`/admin/**` and `/desk/**` -> `ROLE_LIBRARIAN`, `/me/**` -> `ROLE_MEMBER`, `/catalog/**` -> authenticated roles, `/h2-console/**` -> `ROLE_LIBRARIAN` only), and `MemberCirculationGuard` (`BR-011` login-allowed + `403` block on circulation routes for `SUSPENDED` members).
 4. **`LMS-004` Catalog Search & Book Detail (`edu.adu.lms.catalog`, `CatalogController`):**
-   - Delivered partial case-insensitive search (`BookSpecifications`) over `title`, `authors` (`EXISTS` subquery), and `isbn13` (including hyphenated/spaced ISBN-13 normalization via `REV-S1-005`), category and availability filters (`ALL`, `AVAILABLE_ONLY`, `REFERENCE_ONLY`), server pagination, and batch author/copy-count queries preventing `N+1` queries under `spring.jpa.open-in-view=false`.
-   - Rendered full bibliographic metadata, all `5` copy status badges, and `REFERENCE ONLY - NOT FOR LOAN` banners (`BR-014`).
+   - Delivered partial case-insensitive search (`BookSpecifications`) over `title`, `authors` (`EXISTS` subquery), and `isbn13` (normalized via `REV-S1-005`), category/availability filters (`ALL`, `AVAILABLE_ONLY`, `REFERENCE_ONLY`), server pagination, batch author/copy-count queries (`open-in-view=false`), all `5` copy status badges, and `REFERENCE ONLY` banners (`BR-014`).
 5. **`LMS-005` Book CRUD, Copy Registration & GoF State Lifecycle (`DEC-30`, `edu.adu.lms.domain.state`, `edu.adu.lms.admin`, `BookAdminController`):**
-   - Implemented stateless GoF **State** pattern (`BookCopyState`: `AvailableState`, `LoanedState`, `ReservedState`, `MaintenanceState`, `LostState`, `BookCopyStates`) covering the `5x5` transition matrix (`BookCopy.transitionTo`), `Isbn13Validator`, safe physical delete guards against copies/loans/reservations, unique `LMS-COPY-*` registration, and `BR-017` protection against unlocking `LOST` copies linked to closed `LOST` loans (`REV-S1-001`).
-6. **Stitch MCP UI-First Design & Offline Assets (`DEC-26`, `NFR-004`):**
-   - Designed `22` desktop prototypes (`docs/03-design/ui/sprint-{1,2,3}/`) under the unified `ADU LMS Academic Blue & Teal` palette (`UI_GUIDE.md`) before Thymeleaf implementation; implemented `13` templates + local `static/css/lms.css` + inline SVGs with `0` external CDN dependencies.
+   - Implemented stateless GoF **State** (`BookCopyState`: `AvailableState`, `LoanedState`, `ReservedState`, `MaintenanceState`, `LostState`, `BookCopyStates`; `BookCopy.transitionTo`), `Isbn13Validator`, safe physical delete guards, `LMS-COPY-*` registration, and `BR-017` protection blocking manual `LOST -> AVAILABLE` on closed `LOST` loans (`REV-S1-001`).
+6. **Stitch MCP UI-First Design & Offline Assets (`DEC-26`, `NFR-004`):** `22` desktop prototypes (`docs/03-design/ui/sprint-{1,2,3}/`, `UI_GUIDE.md`) designed before coding; `13` Thymeleaf templates + `lms.css` + inline SVGs (`0` external CDNs).
+
+<div style="page-break-before: always;"></div>
 
 ## 2.2 Sprint 1 System Sequence Diagrams (SSD — Black-Box Operations)
 
 Full traceability & operation contracts: [`docs/03-design/SPRINT1_SSD.md`](../../03-design/SPRINT1_SSD.md). Four black-box System Sequence Diagrams map Sprint 1 user-facing flows (`LMS-003`..`LMS-005`) to frozen HW02 use cases (`UC-01`, `UC-02`, `UC-03`, `UC-10`) and business rules (`BR-001`, `BR-011`, `BR-017`).
 
+### SSD-1 — Authentication, Role Redirect & RBAC (`LMS-003`, `UC-02`, `UC-10`, `BR-001`, `BR-011`)
+
+<img src="../../03-design/images/ssd-lms-003-login-rbac.svg" alt="SSD-1 LMS-003 Login and RBAC" style="max-height: 168mm;">
+
+- **Role Landing & BCrypt:** `LmsUserDetailsService` authenticates against `AccountCredential` BCrypt hashes and redirects librarians to `/admin/dashboard` and members to `/me/account` (`RoleBasedAuthSuccessHandler`).
+- **RBAC & `BR-011` Guard:** `SecurityConfig` blocks member access to `/admin/**`, `/desk/**`, and `/h2-console/**` (`403`), while `MemberCirculationGuard` keeps `SUSPENDED` members read-only (`403` on `/me/loans/**` and `/me/reservations/**`).
+
+<div style="page-break-before: always;"></div>
+
+### SSD-2 — Catalog Search, Filtering & Book Detail (`LMS-004`, `UC-01`)
+
+<img src="../../03-design/images/ssd-lms-004-catalog-search.svg" alt="SSD-2 LMS-004 Catalog Search and Book Detail" style="max-height: 168mm;">
+
+- **Dynamic Query & Normalization:** `CatalogSearchCriteria.of(...)` normalizes `q`, `category`, `availability` (`ALL`, `AVAILABLE_ONLY`, `REFERENCE_ONLY`), `page`, and `size` (`10`/`25`/`50`) for `BookSpecifications`.
+- **Detail & Missing Title:** `GET /catalog/{isbn13}` returns `BookDetail` (bibliographic metadata, per-status copy counts, `CopyItem[]`), or `404 Not Found` (`BookNotFoundException`).
+
+<div style="page-break-before: always;"></div>
+
+### SSD-3 — Librarian Book CRUD & Safe Delete Guard (`LMS-005a`, `UC-03`)
+
+<img src="../../03-design/images/ssd-lms-005a-book-crud.svg" alt="SSD-3 LMS-005a Librarian Book CRUD" style="max-height: 185mm;">
+
+- **ISBN-13 & Form Validation:** Creation and updates (`ROLE_LIBRARIAN` + CSRF) validate checksum-checked ISBN-13 (`Isbn13Validator`), 1–5 authors (`<= 128` chars), and unique ISBNs (`DuplicateIsbnException`).
+- **Integrity Delete Guard:** `BookAdminService.delete(isbn13)` throws `BookDeletionNotAllowedException` whenever active loans, historical loans, reservations, or physical copies exist.
+
+<div style="page-break-before: always;"></div>
+
+### SSD-4 — Copy Registration & GoF Lifecycle Transitions (`LMS-005b`, `UC-03`, `BR-017`)
+
+<img src="../../03-design/images/ssd-lms-005b-copy-lifecycle.svg" alt="SSD-4 LMS-005b Copy Registration and Lifecycle" style="max-height: 180mm;">
+
+- **Barcode & Initial State Guard:** New copies require `^LMS-COPY-\d{4,8}$` barcodes and initial status in `MANUAL_INITIAL_STATUSES` (`AVAILABLE` or `MAINTENANCE`).
+- **GoF State & `BR-017` Lock:** `CopyLifecycleService.changeStatusManually(...)` blocks transitions from/to `MANUAL_LOCKED_STATUSES` (`LOANED`, `RESERVED`) and forbids manual `LOST -> AVAILABLE` when `hasClosedLostLoan(barcode)` is true (`BR-017`).
+
 <!-- landscape:start -->
-<h3>SSD-1 — Authentication, Role Redirect &amp; RBAC (<code>LMS-003</code>, <code>UC-02</code>, <code>UC-10</code>, <code>BR-001</code>, <code>BR-011</code>)</h3>
-
-![SSD-1 LMS-003 Login and RBAC](../../03-design/images/ssd-lms-003-login-rbac.svg)
-<!-- landscape:end -->
-
-<!-- landscape:start -->
-<h3>SSD-2 — Catalog Search, Filtering &amp; Book Detail (<code>LMS-004</code>, <code>UC-01</code>)</h3>
-
-![SSD-2 LMS-004 Catalog Search and Book Detail](../../03-design/images/ssd-lms-004-catalog-search.svg)
-<!-- landscape:end -->
-
-<!-- landscape:start -->
-<h3>SSD-3 — Librarian Book CRUD &amp; Safe Delete Guard (<code>LMS-005a</code>, <code>UC-03</code>)</h3>
-
-![SSD-3 LMS-005a Librarian Book CRUD](../../03-design/images/ssd-lms-005a-book-crud.svg)
-<!-- landscape:end -->
-
-<!-- landscape:start -->
-<h3>SSD-4 — Copy Registration &amp; GoF Lifecycle Transitions (<code>LMS-005b</code>, <code>UC-03</code>, <code>BR-017</code>)</h3>
-
-![SSD-4 LMS-005b Copy Registration and Lifecycle](../../03-design/images/ssd-lms-005b-copy-lifecycle.svg)
-<!-- landscape:end -->
-
-## 2.3 Sprint 1 Design Class Diagrams (DCD — White-Box Layered Design)
-
-Full class notes & state matrix: [`docs/03-design/SPRINT1_DCD.md`](../../03-design/SPRINT1_DCD.md). Three focused white-box Design Class Diagrams document the exact Java classes, signatures, JPA multiplicities, Spring Security components, and GoF `BookCopyState` hierarchy implemented under `src/main/java/edu/adu/lms/**`.
-
-<!-- landscape:start -->
+<h2>2.3 Sprint 1 Design Class Diagrams (DCD — White-Box Layered Design)</h2>
+<p>Full class notes &amp; state transition matrix: <code>docs/03-design/SPRINT1_DCD.md</code>. Three focused white-box Design Class Diagrams document the exact Java classes, signatures, JPA multiplicities, Spring Security components, and GoF <code>BookCopyState</code> hierarchy implemented under <code>src/main/java/edu/adu/lms/**</code>.</p>
 <h3>DCD-1 — Domain Model, Credentials &amp; JPA Repositories (<code>edu.adu.lms.domain</code>, <code>domain.enums</code>, <code>repository</code>)</h3>
 
-![DCD-1 Domain and Persistence](../../03-design/images/dcd-1-domain-persistence.svg)
+<img src="../../03-design/images/dcd-1-domain-persistence.svg" alt="DCD-1 Domain and Persistence" style="max-height: 132mm;">
 <!-- landscape:end -->
 
 <!-- landscape:start -->
 <h3>DCD-2a — Web Controllers, Application Services &amp; Spring Security (<code>web</code>, <code>catalog</code>, <code>admin</code>, <code>security</code>)</h3>
 
-![DCD-2a Web Application and Security](../../03-design/images/dcd-2a-web-application-security.svg)
+<img src="../../03-design/images/dcd-2a-web-application-security.svg" alt="DCD-2a Web Application and Security" style="max-height: 148mm;">
 <!-- landscape:end -->
 
 <!-- landscape:start -->
 <h3>DCD-2b — GoF State Pattern (<code>BookCopyState</code>) &amp; <code>CopyLifecycleService</code> (<code>BR-017</code>)</h3>
 
-![DCD-2b GoF BookCopyState Pattern](../../03-design/images/dcd-2b-gof-book-copy-state.svg)
+<img src="../../03-design/images/dcd-2b-gof-book-copy-state.svg" alt="DCD-2b GoF BookCopyState Pattern" style="max-height: 148mm;">
 <!-- landscape:end -->
 
 ## 2.4 Automated Verification Evidence (Executed `2026-12-08`, Re-Verified `2026-12-12`)
@@ -196,14 +204,12 @@ Full retrospective: [`docs/04-sprints/sprint-1/RETROSPECTIVE.md`](RETROSPECTIVE.
 | `ACT-S2-05` | Trello Process | Execute `2026-12-09`–`10` Free-plan public audit and archive `trello-start.png` **before** pulling the first Sprint 2 card. | Omer Faruk Kuş | `2026-12-09` & Sprint 2 Kickoff |
 | `ACT-S2-06` | `RISK-H01` QA | Calibrate Sprint 2 human-hour schedule with PO (`0.144` ratio) and retain pre-HW04 cross-model audit. | Both (PO + SM) | Sprint 2 Planning & Pre-HW04 |
 
-## 5.3 Live Trello Closure State (`2026-12-08`)
-
-Read-only verification of [`https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board`](https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board) confirmed `permissionLevel: public`, **`0` cards** in `Sprint 1 (Dec 1–15)`, **`0` cards** in `In Progress`, **`8` cards** in `Done` (`HW01`, `HW02`, and all `6` Sprint 1 stories `LMS-001`..`LMS-005` + `LMS-008`), and **`30/30` checklist items** checked. Only `docs/04-sprints/sprint-1/images/trello-end.png` was archived at Sprint 1 close (`trello-start.png` and `trello-mid.png` were not archived).
-
 <!-- landscape:start -->
+<h2>5.3 Live Trello Closure State (<code>2026-12-08</code>)</h2>
+<p>Read-only verification of <a href="https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board"><code>https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board</code></a> confirmed <code>permissionLevel: public</code>, <strong>0</strong> cards in <code>Sprint 1 (Dec 1–15)</code>, <strong>0</strong> cards in <code>In Progress</code>, <strong>8</strong> cards in <code>Done</code> (<code>HW01</code>, <code>HW02</code>, and all <code>6</code> Sprint 1 stories <code>LMS-001</code>..<code>LMS-005</code> + <code>LMS-008</code>), and <strong>30/30</strong> checklist items checked. Only <code>docs/04-sprints/sprint-1/images/trello-end.png</code> was archived at Sprint 1 close.</p>
 <h3>Sprint 1 Closure Trello Snapshot (<code>2026-12-08</code>)</h3>
 
-![CSE305 LMS Sprint Board — Sprint 1 Closure (2026-12-08)](images/trello-end.png)
+<img src="images/trello-end.png" alt="CSE305 LMS Sprint Board — Sprint 1 Closure (2026-12-08)" style="max-height: 132mm;">
 <!-- landscape:end -->
 
 ---

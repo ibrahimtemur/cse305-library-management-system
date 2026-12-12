@@ -1,33 +1,34 @@
 %% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
 %% Student No(s)#: 231805033, 231805026
 %% General Comments: Black-box System Sequence Diagram for LMS-003 Authentication, Role Redirect, RBAC, and Suspension Guards (UC-02, UC-10, BR-001, BR-011).
+%%{init: {'sequence': {'actorMargin': 340, 'width': 175, 'height': 48, 'boxMargin': 10, 'boxTextMargin': 8, 'noteMargin': 10, 'messageMargin': 38, 'mirrorActors': true, 'actorFontSize': 13, 'messageFontSize': 12, 'noteFontSize': 11, 'wrap': false}}}%%
 sequenceDiagram
     autonumber
     actor User as User (Librarian / Member)
     participant System as :System (ADU LMS)
 
-    User->>+System: openLoginPage() [GET /login]
+    User->>+System: openLoginPage()<br/>[GET /login]
     System-->>-User: loginForm (_csrf token)
 
-    User->>+System: submitCredentials(identifier, password, _csrf) [POST /login]
-    Note right of System: LmsUserDetailsService resolves Librarian<br/>or Member + BCrypt hash via AccountCredential
+    User->>+System: submitCredentials(id, password, _csrf)<br/>[POST /login]
+    Note over User,System: LmsUserDetailsService verifies Librarian or Member<br/>BCrypt hash via AccountCredential
 
     alt Valid Librarian (ROLE_LIBRARIAN)
-        System-->>User: redirect("/admin/dashboard") -> HTTP 200 Librarian Dashboard
-    else Valid Active Member (ROLE_MEMBER, status = ACTIVE)
-        System-->>User: redirect("/me/account") -> HTTP 200 Member Portal
-    else Valid Suspended Member (ROLE_MEMBER, status = SUSPENDED)
-        System-->>User: redirect("/me/account") -> Read-only Portal (BR-011)
-        User->>System: requestCirculationAction() [GET/POST /me/loans/** or /me/reservations/**]
-        System-->>User: HTTP 403 Forbidden (MemberCirculationGuard blocks SUSPENDED)
-    else Invalid Identifier or Password Mismatch
-        System-->>-User: redirect("/login?error") -> Invalid credentials alert
+        System-->>User: redirect /admin/dashboard (HTTP 200)
+    else Active Member (ROLE_MEMBER, ACTIVE)
+        System-->>User: redirect /me/account (HTTP 200)
+    else Suspended Member (ROLE_MEMBER, SUSPENDED)
+        System-->>User: redirect /me/account (BR-011 read-only)
+        User->>System: requestCirculation()<br/>[GET/POST /me/loans/**, /me/reservations/**]
+        System-->>User: HTTP 403 (MemberCirculationGuard)
+    else Invalid Credentials
+        System-->>-User: redirect /login?error
     end
 
-    opt Unauthorized Role Access (RBAC Guard — BR-001)
-        User->>+System: requestStaffEndpoint()<br/>[GET /admin/**, /desk/**, /h2-console/** as ROLE_MEMBER]
+    opt Unauthorized Role (RBAC — BR-001)
+        User->>+System: requestStaffEndpoint()<br/>[GET /admin/**, /desk/**, /h2-console/**]
         System-->>-User: HTTP 403 Forbidden (SecurityConfig)
     end
 
-    User->>+System: logout(_csrf) [POST /logout]
-    System-->>-User: invalidateSession(), clear JSESSIONID -> redirect("/login?logout")
+    User->>+System: logout(_csrf)<br/>[POST /logout]
+    System-->>-User: clear JSESSIONID -> /login?logout
