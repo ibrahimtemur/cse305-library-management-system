@@ -1,0 +1,38 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: Black-box System Sequence Diagram for LMS-005a Librarian Book CRUD and Safe Delete Guard (UC-03).
+%%{init: {'sequence': {'actorMargin': 340, 'width': 175, 'height': 48, 'boxMargin': 10, 'boxTextMargin': 8, 'noteMargin': 10, 'messageMargin': 38, 'mirrorActors': true, 'actorFontSize': 13, 'messageFontSize': 12, 'noteFontSize': 11, 'wrap': false}}}%%
+sequenceDiagram
+    autonumber
+    actor Librarian as Librarian (ROLE_LIBRARIAN)
+    participant System as :System (ADU LMS)
+
+    Note over Librarian,System: 1. Create New Bibliographic Title
+    Librarian->>+System: openCreateBookForm()<br/>[GET /admin/books/new]
+    System-->>-Librarian: empty BookForm + categories + _csrf
+
+    Librarian->>+System: createBook(bookForm, _csrf)<br/>[POST /admin/books]
+    alt Valid Form & Unique ISBN-13
+        System-->>Librarian: save Book -> redirect .../copies
+    else Validation / InvalidIsbn / DuplicateIsbn
+        System-->>-Librarian: render admin/book-form with errors
+    end
+
+    Note over Librarian,System: 2. Update Existing Book Metadata
+    Librarian->>+System: openEditBookForm(isbn13)<br/>[GET /admin/books/{isbn13}/edit]
+    System-->>-Librarian: populated BookForm (or 404)
+
+    Librarian->>+System: updateBook(isbn13, bookForm, _csrf)<br/>[POST /admin/books/{isbn13}]
+    alt Valid BookForm
+        System-->>Librarian: update Book -> redirect /catalog/{isbn13}
+    else Validation Error
+        System-->>-Librarian: render admin/book-form with errors
+    end
+
+    Note over Librarian,System: 3. Delete Book with Safe Integrity Guard
+    Librarian->>+System: deleteBook(isbn13, _csrf)<br/>[POST /admin/books/{isbn13}/delete]
+    alt No Loans, Reservations or Copies
+        System-->>Librarian: delete Book -> redirect /catalog
+    else Linked Records (BookDeletionNotAllowed)
+        System-->>-Librarian: redirect /catalog/{isbn13} + flashError
+    end

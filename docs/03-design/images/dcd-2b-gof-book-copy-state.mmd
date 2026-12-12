@@ -1,0 +1,102 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: White-box Design Class Diagram DCD-2b detailing the GoF State Pattern (BookCopyState) and CopyLifecycleService BR-017 Guards.
+classDiagram
+    direction TB
+
+    class CopyLifecycleService {
+        +Set~BookCopyStatus~ MANUAL_INITIAL_STATUSES$
+        +Set~BookCopyStatus~ MANUAL_LOCKED_STATUSES$
+        -BookRepository bookRepository
+        -BookCopyRepository bookCopyRepository
+        -LoanRepository loanRepository
+        +registerCopy(String isbn13, String barcode, BookCopyStatus initialStatus) BookCopy
+        +changeStatus(String barcode, BookCopyStatus targetStatus) BookCopy
+        +changeStatusManually(String isbn13, String barcode, BookCopyStatus targetStatus) BookCopy
+        +hasClosedLostLoan(String barcode) boolean
+        +allowedManualTargetsForCopy(String barcode, BookCopyStatus currentStatus) Set~BookCopyStatus~
+        +allowedManualTargets(BookCopyStatus currentStatus) Set~BookCopyStatus~
+    }
+
+    class BookCopy {
+        -Long id
+        -String barcode
+        -Book book
+        -BookCopyStatus status
+        +currentState() BookCopyState
+        +transitionTo(BookCopyStatus targetStatus) void
+    }
+
+    class BookCopyStates {
+        -Map~BookCopyStatus, BookCopyState~ REGISTRY$
+        +of(BookCopyStatus status)$ BookCopyState
+    }
+
+    class BookCopyState {
+        <<interface>>
+        +status() BookCopyStatus
+        +allowedTargets() Set~BookCopyStatus~
+        +canTransitionTo(BookCopyStatus target) boolean
+        +transition(BookCopy copy, BookCopyStatus target) BookCopyStatus
+    }
+
+    class AvailableState {
+        -Set~BookCopyStatus~ ALLOWED$
+        +status() BookCopyStatus
+        +allowedTargets() Set~BookCopyStatus~
+    }
+    class LoanedState {
+        -Set~BookCopyStatus~ ALLOWED$
+        +status() BookCopyStatus
+        +allowedTargets() Set~BookCopyStatus~
+    }
+    class ReservedState {
+        -Set~BookCopyStatus~ ALLOWED$
+        +status() BookCopyStatus
+        +allowedTargets() Set~BookCopyStatus~
+    }
+    class MaintenanceState {
+        -Set~BookCopyStatus~ ALLOWED$
+        +status() BookCopyStatus
+        +allowedTargets() Set~BookCopyStatus~
+    }
+    class LostState {
+        -Set~BookCopyStatus~ ALLOWED$
+        +status() BookCopyStatus
+        +allowedTargets() Set~BookCopyStatus~
+    }
+
+    class IllegalCopyTransitionException {
+        <<RuntimeException>>
+        +IllegalCopyTransitionException(String barcode, BookCopyStatus from, BookCopyStatus to)
+        +IllegalCopyTransitionException(String message)
+    }
+
+    class BookCopyStatus {
+        <<enumeration>>
+        AVAILABLE
+        LOANED
+        RESERVED
+        MAINTENANCE
+        LOST
+    }
+
+    note for AvailableState "ALLOWED: LOANED, RESERVED, MAINTENANCE, LOST"
+    note for LoanedState "ALLOWED: AVAILABLE, RESERVED, LOST"
+    note for ReservedState "ALLOWED: LOANED, AVAILABLE, LOST"
+    note for MaintenanceState "ALLOWED: AVAILABLE, LOST"
+    note for LostState "ALLOWED: AVAILABLE (blocked by BR-017 if closed LOST loan exists)"
+
+    CopyLifecycleService --> BookCopy : transitions via transitionTo
+    CopyLifecycleService ..> BookCopyStates : queries allowedTargets
+    CopyLifecycleService ..> IllegalCopyTransitionException : throws on BR-017 / lock guard
+    BookCopy --> BookCopyStatus : holds
+    BookCopy ..> BookCopyStates : currentState()
+    BookCopy --> BookCopyState : delegates transition()
+    BookCopyStates o--> BookCopyState : caches singletons
+    BookCopyState <|.. AvailableState
+    BookCopyState <|.. LoanedState
+    BookCopyState <|.. ReservedState
+    BookCopyState <|.. MaintenanceState
+    BookCopyState <|.. LostState
+    BookCopyState ..> IllegalCopyTransitionException : throws on illegal target

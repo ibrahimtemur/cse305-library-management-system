@@ -13,17 +13,18 @@
 | **Instructor** | Assoc. Prof. Dr. Fatih Soygazi |
 | **Project** | Library Management System (LMS) |
 | **Team & Scrum roles** | **Ibrahim Temur** (`231805033`) — Product Owner · **Omer Faruk Kuş** (`231805026`) — Scrum Master (both: Developer, Architect, QA, Reviewer) |
-| **Document version** | `1.0` |
-| **Document date** | 2026-12-08 |
+| **Document version** | `1.1` |
+| **Document date** | 2026-12-12 |
 | **Submission** | HW03 — Option B: Agile Process (Sprint #1), due **Tuesday 2026-12-15** |
 | **Archive** | `cse305_hw03_231805033_231805026.zip` (created with `.\tools\package.ps1 03` / `python3 tools/package.py 03`) |
 | **GitHub repository** | [`https://github.com/ibrahimtemur/cse305-library-management-system`](https://github.com/ibrahimtemur/cse305-library-management-system) |
 | **Trello Sprint Board** | [`https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board`](https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board) |
+| **Public Live Demo** | [`https://cse305-library-management-system.onrender.com`](https://cse305-library-management-system.onrender.com) *(Render Docker Free Tier — [`LIVE_DEMO.md`](LIVE_DEMO.md), `DEC-32`)* |
 
 > [!NOTE]
-> **How to read this document.** This consolidated report summarizes the complete **HW03 Option B (Agile Process — Sprint #1)** delivery and links to the authoritative repository artifacts: [`SPRINT_BACKLOG.md`](SPRINT_BACKLOG.md), [`REVIEW.md`](REVIEW.md), [`RETROSPECTIVE.md`](RETROSPECTIVE.md), [`SPIKE_LMS-008.md`](../../03-design/SPIKE_LMS-008.md) (`DEC-31`), [`UI_GUIDE.md`](../../03-design/ui/UI_GUIDE.md), [`TRELLO_BOARD.md`](../../02-inception/TRELLO_BOARD.md) (§7), [`README.md`](../../../README.md), and [`data/README.md`](../../../data/README.md). Every metric, commit hash, and test count below is verified against automated tool outputs (`.\mvnw.cmd test`, `tools/data/tests`, `tools/agile/validate_backlog.py`, and Git history).
+> **How to read this document.** This consolidated report summarizes the complete **HW03 Option B (Agile Process — Sprint #1)** delivery and links to the authoritative repository artifacts: [`SPRINT_BACKLOG.md`](SPRINT_BACKLOG.md), [`REVIEW.md`](REVIEW.md), [`RETROSPECTIVE.md`](RETROSPECTIVE.md), [`LIVE_DEMO.md`](LIVE_DEMO.md), [`SPRINT1_SSD.md`](../../03-design/SPRINT1_SSD.md), [`SPRINT1_DCD.md`](../../03-design/SPRINT1_DCD.md), [`SPIKE_LMS-008.md`](../../03-design/SPIKE_LMS-008.md) (`DEC-31`), [`UI_GUIDE.md`](../../03-design/ui/UI_GUIDE.md), [`TRELLO_BOARD.md`](../../02-inception/TRELLO_BOARD.md) (§7), [`README.md`](../../../README.md), and [`data/README.md`](../../../data/README.md). Every metric, commit hash, class signature, and test count below is verified against the actual codebase (`src/main/java`), automated tool outputs (`.\mvnw.cmd test`, `tools/data/tests`, `tools/agile/validate_backlog.py`), and Git history.
 
-**Contents:** [Part 1 — Sprint 1 Executive Summary & Backlog Delivery](#part-1--sprint-1-executive-summary-backlog-delivery) · [Part 2 — Working Software Increment, Architecture & Automated Test Evidence](#part-2--working-software-increment-architecture-automated-test-evidence) · [Part 3 — Design Spike LMS-008 Summary (DEC-31)](#part-3--design-spike-lms-008-summary-dec-31) · [Part 4 — Independent QA, Security & Process Review Summary](#part-4--independent-qa-security-process-review-summary) · [Part 5 — Sprint 1 Retrospective & Trello Closure Evidence](#part-5--sprint-1-retrospective-trello-closure-evidence) · [Part 6 — Offline Run Guide & Synthetic Demo Login Reference](#part-6--offline-run-guide-synthetic-demo-login-reference) · [Revision History](#revision-history)
+**Contents:** [Part 1 — Sprint 1 Executive Summary & Backlog Delivery](#part-1--sprint-1-executive-summary-backlog-delivery) · [Part 2 — Working Software Increment, UML Diagrams & Automated Test Evidence](#part-2--working-software-increment-uml-diagrams-automated-test-evidence) · [Part 3 — Design Spike LMS-008 Summary (DEC-31)](#part-3--design-spike-lms-008-summary-dec-31) · [Part 4 — Independent QA, Security & Process Review Summary](#part-4--independent-qa-security-process-review-summary) · [Part 5 — Sprint 1 Retrospective & Trello Closure Evidence](#part-5--sprint-1-retrospective-trello-closure-evidence) · [Part 6 — Offline Run Guide, Synthetic Demo Login & Public Live Demo](#part-6--offline-run-guide-synthetic-demo-login-public-live-demo) · [Revision History](#revision-history)
 
 ---
 
@@ -57,7 +58,7 @@ Under architectural decision **`DEC-25`**, the team executed **HW03 Option B (Ag
 
 ---
 
-# Part 2 — Working Software Increment, Architecture & Automated Test Evidence
+# Part 2 — Working Software Increment, UML Diagrams & Automated Test Evidence
 
 ## 2.1 Implemented Vertical Slice (`src/` — `74` Main Java Classes, `13` Thymeleaf Templates)
 
@@ -71,23 +72,81 @@ Under architectural decision **`DEC-25`**, the team executed **HW03 Option B (Ag
    - Stored BCrypt (`$2a$10$...`) hashes in a separate `account_credentials` table (`63` synthetic accounts seeded at `@Order(20)` after `@Order(10)` `SeedStartupRunner`), keeping `Librarian`, `Member`, and `data/seed/*.json` free of password fields (`NFR-008`, `OPEN-05`).
    - Enforced Spring Security 6 form login (`/login`), CSRF-protected `POST /logout` and all `7` application POST forms, RBAC (`/admin/**` and `/desk/**` -> `ROLE_LIBRARIAN`, `/me/**` -> `ROLE_MEMBER`, `/catalog/**` -> authenticated roles, `/h2-console/**` -> `ROLE_LIBRARIAN` only), and `MemberCirculationGuard` (`BR-011` login-allowed + `403` block on circulation routes for `SUSPENDED` members).
 4. **`LMS-004` Catalog Search & Book Detail (`edu.adu.lms.catalog`, `CatalogController`):**
-   - Delivered partial case-insensitive search (`BookSpecifications`) over `title`, `authors` (`EXISTS` subquery), and `isbn13` (including hyphenated/spaced ISBN-13 normalization via `REV-S1-005`), category and availability filters (`ALL`, `AVAILABLE_ONLY`, `REFERENCE_ONLY`), server pagination, and batch author/copy-count queries preventing `N+1` queries under `spring.jpa.open-in-view=false`.
-   - Rendered full bibliographic metadata, all `5` copy status badges, and `REFERENCE ONLY - NOT FOR LOAN` banners (`BR-014`).
+   - Delivered partial case-insensitive search (`BookSpecifications`) over `title`, `authors` (`EXISTS` subquery), and `isbn13` (normalized via `REV-S1-005`), category/availability filters (`ALL`, `AVAILABLE_ONLY`, `REFERENCE_ONLY`), server pagination, batch author/copy-count queries (`open-in-view=false`), all `5` copy status badges, and `REFERENCE ONLY` banners (`BR-014`).
 5. **`LMS-005` Book CRUD, Copy Registration & GoF State Lifecycle (`DEC-30`, `edu.adu.lms.domain.state`, `edu.adu.lms.admin`, `BookAdminController`):**
-   - Implemented stateless GoF **State** pattern (`BookCopyState`: `AvailableState`, `LoanedState`, `ReservedState`, `MaintenanceState`, `LostState`, `BookCopyStates`) covering the `5x5` transition matrix (`BookCopy.transitionTo`), `Isbn13Validator`, safe physical delete guards against copies/loans/reservations, unique `LMS-COPY-*` registration, and `BR-017` protection against unlocking `LOST` copies linked to closed `LOST` loans (`REV-S1-001`).
-6. **Stitch MCP UI-First Design & Offline Assets (`DEC-26`, `NFR-004`):**
-   - Designed `22` desktop prototypes (`docs/03-design/ui/sprint-{1,2,3}/`) under the unified `ADU LMS Academic Blue & Teal` palette (`UI_GUIDE.md`) before Thymeleaf implementation; implemented `13` templates + local `static/css/lms.css` + inline SVGs with `0` external CDN dependencies.
+   - Implemented stateless GoF **State** (`BookCopyState`: `AvailableState`, `LoanedState`, `ReservedState`, `MaintenanceState`, `LostState`, `BookCopyStates`; `BookCopy.transitionTo`), `Isbn13Validator`, safe physical delete guards, `LMS-COPY-*` registration, and `BR-017` protection blocking manual `LOST -> AVAILABLE` on closed `LOST` loans (`REV-S1-001`).
+6. **Stitch MCP UI-First Design & Offline Assets (`DEC-26`, `NFR-004`):** `22` desktop prototypes (`docs/03-design/ui/sprint-{1,2,3}/`, `UI_GUIDE.md`) designed before coding; `13` Thymeleaf templates + `lms.css` + inline SVGs (`0` external CDNs).
 
-## 2.2 Automated Verification Evidence (Executed `2026-12-08`)
+<div style="page-break-before: always;"></div>
 
-| Verification Suite / Check | Command Executed | Exact Verified Result | Verdict |
+## 2.2 Sprint 1 System Sequence Diagrams (SSD — Black-Box Operations)
+
+Full traceability & operation contracts: [`docs/03-design/SPRINT1_SSD.md`](../../03-design/SPRINT1_SSD.md). Four black-box System Sequence Diagrams map Sprint 1 user-facing flows (`LMS-003`..`LMS-005`) to frozen HW02 use cases (`UC-01`, `UC-02`, `UC-03`, `UC-10`) and business rules (`BR-001`, `BR-011`, `BR-017`).
+
+### SSD-1 — Authentication, Role Redirect & RBAC (`LMS-003`, `UC-02`, `UC-10`, `BR-001`, `BR-011`)
+
+<img src="../../03-design/images/ssd-lms-003-login-rbac.svg" alt="SSD-1 LMS-003 Login and RBAC" style="max-height: 168mm;">
+
+- **Role Landing & BCrypt:** `LmsUserDetailsService` authenticates against `AccountCredential` BCrypt hashes and redirects librarians to `/admin/dashboard` and members to `/me/account` (`RoleBasedAuthSuccessHandler`).
+- **RBAC & `BR-011` Guard:** `SecurityConfig` blocks member access to `/admin/**`, `/desk/**`, and `/h2-console/**` (`403`), while `MemberCirculationGuard` keeps `SUSPENDED` members read-only (`403` on `/me/loans/**` and `/me/reservations/**`).
+
+<div style="page-break-before: always;"></div>
+
+### SSD-2 — Catalog Search, Filtering & Book Detail (`LMS-004`, `UC-01`)
+
+<img src="../../03-design/images/ssd-lms-004-catalog-search.svg" alt="SSD-2 LMS-004 Catalog Search and Book Detail" style="max-height: 168mm;">
+
+- **Dynamic Query & Normalization:** `CatalogSearchCriteria.of(...)` normalizes `q`, `category`, `availability` (`ALL`, `AVAILABLE_ONLY`, `REFERENCE_ONLY`), `page`, and `size` (`10`/`25`/`50`) for `BookSpecifications`.
+- **Detail & Missing Title:** `GET /catalog/{isbn13}` returns `BookDetail` (bibliographic metadata, per-status copy counts, `CopyItem[]`), or `404 Not Found` (`BookNotFoundException`).
+
+<div style="page-break-before: always;"></div>
+
+### SSD-3 — Librarian Book CRUD & Safe Delete Guard (`LMS-005a`, `UC-03`)
+
+<img src="../../03-design/images/ssd-lms-005a-book-crud.svg" alt="SSD-3 LMS-005a Librarian Book CRUD" style="max-height: 185mm;">
+
+- **ISBN-13 & Form Validation:** Creation and updates (`ROLE_LIBRARIAN` + CSRF) validate checksum-checked ISBN-13 (`Isbn13Validator`), 1–5 authors (`<= 128` chars), and unique ISBNs (`DuplicateIsbnException`).
+- **Integrity Delete Guard:** `BookAdminService.delete(isbn13)` throws `BookDeletionNotAllowedException` whenever active loans, historical loans, reservations, or physical copies exist.
+
+<div style="page-break-before: always;"></div>
+
+### SSD-4 — Copy Registration & GoF Lifecycle Transitions (`LMS-005b`, `UC-03`, `BR-017`)
+
+<img src="../../03-design/images/ssd-lms-005b-copy-lifecycle.svg" alt="SSD-4 LMS-005b Copy Registration and Lifecycle" style="max-height: 180mm;">
+
+- **Barcode & Initial State Guard:** New copies require `^LMS-COPY-\d{4,8}$` barcodes and initial status in `MANUAL_INITIAL_STATUSES` (`AVAILABLE` or `MAINTENANCE`).
+- **GoF State & `BR-017` Lock:** `CopyLifecycleService.changeStatusManually(...)` blocks transitions from/to `MANUAL_LOCKED_STATUSES` (`LOANED`, `RESERVED`) and forbids manual `LOST -> AVAILABLE` when `hasClosedLostLoan(barcode)` is true (`BR-017`).
+
+<!-- landscape:start -->
+<h2>2.3 Sprint 1 Design Class Diagrams (DCD — White-Box Layered Design)</h2>
+<p>Full class notes &amp; state transition matrix: <code>docs/03-design/SPRINT1_DCD.md</code>. Three focused white-box Design Class Diagrams document the exact Java classes, signatures, JPA multiplicities, Spring Security components, and GoF <code>BookCopyState</code> hierarchy implemented under <code>src/main/java/edu/adu/lms/**</code>.</p>
+<h3>DCD-1 — Domain Model, Credentials &amp; JPA Repositories (<code>edu.adu.lms.domain</code>, <code>domain.enums</code>, <code>repository</code>)</h3>
+
+<img src="../../03-design/images/dcd-1-domain-persistence.svg" alt="DCD-1 Domain and Persistence" style="max-height: 132mm;">
+<!-- landscape:end -->
+
+<!-- landscape:start -->
+<h3>DCD-2a — Web Controllers, Application Services &amp; Spring Security (<code>web</code>, <code>catalog</code>, <code>admin</code>, <code>security</code>)</h3>
+
+<img src="../../03-design/images/dcd-2a-web-application-security.svg" alt="DCD-2a Web Application and Security" style="max-height: 148mm;">
+<!-- landscape:end -->
+
+<!-- landscape:start -->
+<h3>DCD-2b — GoF State Pattern (<code>BookCopyState</code>) &amp; <code>CopyLifecycleService</code> (<code>BR-017</code>)</h3>
+
+<img src="../../03-design/images/dcd-2b-gof-book-copy-state.svg" alt="DCD-2b GoF BookCopyState Pattern" style="max-height: 148mm;">
+<!-- landscape:end -->
+
+## 2.4 Automated Verification Evidence (Executed `2026-12-08`, Re-Verified `2026-12-12`)
+
+| Verification Suite / Check | Command Executed | Exact Verified Result (`2026-12-12`) | Verdict |
 |---|---|---|---|
-| **Maven JUnit 5 Suite** (`31` test classes) | `.\mvnw.cmd test` | `Tests run: 132, Failures: 0, Errors: 0, Skipped: 0` (`BUILD SUCCESS`, `28.936 s`) | **PASS** |
-| **Python Seed v2 Validation Suite** | `python -m unittest discover -s tools/data/tests` | `Ran 80 tests in 0.571s` — `OK` | **PASS** |
+| **Maven JUnit 5 Suite** (`31` test classes) | `.\mvnw.cmd test` | `Tests run: 132, Failures: 0, Errors: 0, Skipped: 0` (`BUILD SUCCESS`, `01:26 min`) | **PASS** |
+| **Python Seed v2 Validation Suite** | `python -m unittest discover -s tools/data/tests` | `Ran 80 tests in 0.844s` — `OK` | **PASS** |
 | **Backlog, Capacity, Dependency & Seed Cross-Check** | `python tools/agile/validate_backlog.py` | `21` stories (`88` pts, `90.0` human h, `173.0` classic h), `105` tasks, `Mismatches: none` · `OVERALL: PASS` | **PASS** |
 | **Untracked Runtime H2 Database Guard** | `git ls-files data/db` | Empty output (`0` tracked database files) | **PASS** |
-| **Mandatory CSE305 3-Line Header Audit** | Tracked non-JSON/non-wrapper text scan | `220/220` checked files carry exact header (`0` missing) | **PASS** |
-| **Offline Asset / External CDN Scan (`NFR-004`)** | Regex scan over `src/main/resources/{templates,static}/**` | `0` external `http://` / `https://` / `@import` URLs | **PASS** |
+| **Mandatory CSE305 3-Line Header Audit** | Non-JSON/non-wrapper tracked + `docs/03-design` scan | `234/234` checked files carry exact header (`0` missing) | **PASS** |
+| **Offline Asset / External CDN Scan (`NFR-004`)** | `src`/`href`/`url` scan over `templates/**` & `static/**` | `0` external `http://` / `https://` / `@import` asset URLs | **PASS** |
 
 ---
 
@@ -145,19 +204,17 @@ Full retrospective: [`docs/04-sprints/sprint-1/RETROSPECTIVE.md`](RETROSPECTIVE.
 | `ACT-S2-05` | Trello Process | Execute `2026-12-09`–`10` Free-plan public audit and archive `trello-start.png` **before** pulling the first Sprint 2 card. | Omer Faruk Kuş | `2026-12-09` & Sprint 2 Kickoff |
 | `ACT-S2-06` | `RISK-H01` QA | Calibrate Sprint 2 human-hour schedule with PO (`0.144` ratio) and retain pre-HW04 cross-model audit. | Both (PO + SM) | Sprint 2 Planning & Pre-HW04 |
 
-## 5.3 Live Trello Closure State (`2026-12-08`)
-
-Read-only verification of [`https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board`](https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board) confirmed `permissionLevel: public`, **`0` cards** in `Sprint 1 (Dec 1–15)`, **`0` cards** in `In Progress`, **`8` cards** in `Done` (`HW01`, `HW02`, and all `6` Sprint 1 stories `LMS-001`..`LMS-005` + `LMS-008`), and **`30/30` checklist items** checked. Only `docs/04-sprints/sprint-1/images/trello-end.png` was archived at Sprint 1 close (`trello-start.png` and `trello-mid.png` were not archived).
-
 <!-- landscape:start -->
+<h2>5.3 Live Trello Closure State (<code>2026-12-08</code>)</h2>
+<p>Read-only verification of <a href="https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board"><code>https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board</code></a> confirmed <code>permissionLevel: public</code>, <strong>0</strong> cards in <code>Sprint 1 (Dec 1–15)</code>, <strong>0</strong> cards in <code>In Progress</code>, <strong>8</strong> cards in <code>Done</code> (<code>HW01</code>, <code>HW02</code>, and all <code>6</code> Sprint 1 stories <code>LMS-001</code>..<code>LMS-005</code> + <code>LMS-008</code>), and <strong>30/30</strong> checklist items checked. Only <code>docs/04-sprints/sprint-1/images/trello-end.png</code> was archived at Sprint 1 close.</p>
 <h3>Sprint 1 Closure Trello Snapshot (<code>2026-12-08</code>)</h3>
 
-![CSE305 LMS Sprint Board — Sprint 1 Closure (2026-12-08)](images/trello-end.png)
+<img src="images/trello-end.png" alt="CSE305 LMS Sprint Board — Sprint 1 Closure (2026-12-08)" style="max-height: 132mm;">
 <!-- landscape:end -->
 
 ---
 
-# Part 6 — Offline Run Guide & Synthetic Demo Login Reference
+# Part 6 — Offline Run Guide, Synthetic Demo Login & Public Live Demo
 
 ## 6.1 Build, Test & Run Commands (100% Offline)
 
@@ -191,6 +248,19 @@ Login accepts case-insensitive `username`/`email` (librarians) or `memberId`/`em
 | `ROLE_MEMBER` (`ACADEMIC_STAFF`) | `SYN-STF-0001`..`0010` (`10`) | `FacultyPass2025!` | `SYN-STF-0001` | Quota `7` books (`BR-002`), `30`-day loan duration |
 | `ROLE_MEMBER` (`ADMINISTRATIVE_STAFF`) | `SYN-ADM-0001`..`0010` (`10`) | `AdminStaffPass2025!` | `SYN-ADM-0001` | Quota `3` books (`BR-002`), `30`-day loan duration |
 
+## 6.3 Public Live Demo (Render Docker Deployment — `DEC-32`)
+
+Full live demo guide & endpoint verification log: [`docs/04-sprints/sprint-1/LIVE_DEMO.md`](LIVE_DEMO.md) (recorded under `DEC-32` after Vercel Container Runtime beta failed with `"Container service must specify an entrypoint"`).
+
+- **Public Demo URL:** [`https://cse305-library-management-system.onrender.com`](https://cse305-library-management-system.onrender.com)
+- **Container & Runtime Setup:** Built via the multi-stage root [`Dockerfile`](../../../Dockerfile) (Maven 3.9 + Eclipse Temurin 17 JRE, copying `data/seed` into `/app/data/seed`) and [`.dockerignore`](../../../.dockerignore), listening on `-Dserver.port=${PORT:-8080}` with `-XX:MaxRAMPercentage=75 -XX:+UseSerialGC -XX:TieredStopAtLevel=1`.
+- **Ephemeral In-Memory H2 & Security Hardening:** Runs on `SPRING_DATASOURCE_URL=jdbc:h2:mem:lms;DB_CLOSE_DELAY=-1` with **`SPRING_H2_CONSOLE_ENABLED=false`** (so `/h2-console` returns `HTTP 404` even for an authenticated librarian).
+- **Preloaded Seed v2 & Auth Baseline (`data/seed/*.json`):** `782` books, `1,706` physical copies, `60` members, `3` librarians, `164` loans, `47` fines, `22` reservations, and `63` synthetic BCrypt login credentials (use the §6.2 accounts above).
+- **Known Render Free-Tier Limits:**
+  1. **Idle Sleep & Cold Start:** Render Free Web Services spin down after ~15 minutes of inactivity and require ~1–2 minutes to cold-boot, ingest Seed v2, and hash `63` BCrypt accounts (mitigated during Sprint 1 review via a 5-minute UptimeRobot ping on `/login`).
+  2. **Non-Persistent Data:** Changes made in the live demo live only in RAM and reset to the Seed v2 baseline on every restart or redeploy.
+  3. **Branch-Tracking Note:** The Render service currently deploys the identical Sprint 1 codebase from branch `chore/vercel-deploy` (merged into `develop` at `19160c5`); once `hw03-v3` is approved and promoted to `main`, Render can be manually switched to track `main`.
+
 ---
 
 # Revision History
@@ -198,3 +268,4 @@ Login accepts case-insensitive `username`/`email` (librarians) or `memberId`/`em
 | Version | Date | Authors | Notes |
 |---|---|---|---|
 | `1.0` | `2026-12-08` | Ibrahim Temur (`231805033`), Omer Faruk Kuş (`231805026`) | Initial consolidated HW03 Option B report uniting Sprint 1 backlog, working increment & test evidence (`132/132` JUnit 5, `80/80` Python), `LMS-008` design spike (`DEC-31`), independent review (`REVIEW.md`), retrospective (`RETROSPECTIVE.md`), Trello closure snapshot (`trello-end.png`), and offline run/demo login reference. |
+| `1.1` | `2026-12-12` | Ibrahim Temur (`231805033`), Omer Faruk Kuş (`231805026`) | Added 4 Sprint 1 UML System Sequence Diagrams (`SPRINT1_SSD.md`), 3 Design Class Diagrams (`SPRINT1_DCD.md`), and the Render Public Live Demo section (`LIVE_DEMO.md`, `DEC-32`) in preparation for `hw03-v3` final package parity. |

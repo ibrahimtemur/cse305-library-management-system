@@ -1,0 +1,145 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: White-box Design Class Diagram DCD-2a covering Spring MVC Controllers, Application Services, Catalog Specifications, and Spring Security RBAC.
+classDiagram
+    direction LR
+
+    class AuthController {
+        +loginPage(Authentication)
+        +rootRedirect(Authentication)
+    }
+    class RoleLandingController {
+        +librarianDashboard(LmsUserPrincipal, Model)
+        +memberAccount(LmsUserPrincipal, Model)
+    }
+    class CatalogController {
+        -CatalogService catalogService
+        +listCatalog(principal, q, category, availability, page, size)
+        +showBookDetail(principal, isbn13, Model)
+    }
+    class BookAdminController {
+        -BookAdminService bookAdminService
+        -CopyLifecycleService copyLifecycleService
+        -CatalogService catalogService
+        +showCreateForm() / createBook(BookForm)
+        +showEditForm(isbn13) / updateBook(isbn13, BookForm)
+        +deleteBook(isbn13)
+        +showCopyManagement(isbn13)
+        +registerCopy(isbn13, barcode) / changeCopyStatus(isbn13, barcode)
+    }
+
+    class CatalogService {
+        -BookRepository bookRepository
+        -BookCopyRepository bookCopyRepository
+        +search(CatalogSearchCriteria) Page~BookSummary~
+        +getDetail(String isbn13) BookDetail
+        +listCategories() List~String~
+        +getCatalogStats() CatalogStats
+    }
+    class BookSpecifications {
+        +fromCriteria(CatalogSearchCriteria)$ Specification~Book~
+        +matchesText(String)$ Specification~Book~
+        +inCategory(String)$ Specification~Book~
+        +withAvailability(AvailabilityFilter)$ Specification~Book~
+    }
+    class BookAdminService {
+        -BookRepository bookRepository
+        -BookCopyRepository bookCopyRepository
+        -LoanRepository loanRepository
+        -ReservationRepository reservationRepository
+        +create(BookForm) Book
+        +update(String, BookForm) Book
+        +delete(String) void
+        +getBookOrThrow(String) Book
+    }
+    class Isbn13Validator {
+        +normalize(String)$ String
+        +isValid(String)$ boolean
+        +validateAndNormalize(String)$ String
+    }
+    class CopyLifecycleService {
+        +registerCopy(isbn13, barcode, status) BookCopy
+        +changeStatusManually(isbn13, barcode, status) BookCopy
+        +hasClosedLostLoan(barcode) boolean
+        +allowedManualTargetsForCopy(barcode, status) Set
+    }
+
+    class SecurityConfig {
+        +passwordEncoder() PasswordEncoder
+        +securityFilterChain(HttpSecurity, ...) SecurityFilterChain
+    }
+    class LmsUserDetailsService {
+        -LibrarianRepository librarianRepository
+        -MemberRepository memberRepository
+        -AccountCredentialRepository accountCredentialRepository
+        +loadUserByUsername(String) UserDetails
+    }
+    class LmsUserPrincipal {
+        -String principalKey
+        -AccountType accountType
+        -String role
+        -MemberStatus memberStatus
+        +forLibrarian(Librarian, String)$
+        +forMember(Member, String)$
+        +isSuspended() boolean
+        +canPerformCirculationActions() boolean
+    }
+    class RoleBasedAuthSuccessHandler {
+        +onAuthenticationSuccess(req, res, auth) void
+    }
+    class MemberCirculationGuard {
+        +canBorrow(MemberStatus) boolean
+        +canRenew(MemberStatus) boolean
+        +canReserve(MemberStatus) boolean
+        +activeMemberAuthorizationManager() AuthorizationManager
+    }
+
+    class CatalogSearchCriteria {
+        <<record>>
+        +String query
+        +String category
+        +AvailabilityFilter availability
+        +int page
+        +int size
+    }
+    class BookForm {
+        -String isbn13
+        -String title
+        -String authorsText
+        -String category
+        -boolean referenceOnly
+        +fromBook(Book)$
+        +parseAuthors() / parseSubjects()
+    }
+    class BookSummary {
+        <<record>>
+    }
+    class BookDetail {
+        <<record>>
+    }
+    class CatalogStats {
+        <<record>>
+    }
+
+    AuthController ..> RoleBasedAuthSuccessHandler
+    RoleLandingController ..> LmsUserPrincipal
+    CatalogController --> CatalogService
+    BookAdminController --> BookAdminService
+    BookAdminController --> CopyLifecycleService
+    BookAdminController --> CatalogService
+    BookAdminController ..> BookForm
+
+    CatalogService ..> BookSpecifications
+    CatalogService ..> CatalogSearchCriteria
+    CatalogService ..> BookSummary
+    CatalogService ..> BookDetail
+    CatalogService ..> CatalogStats
+
+    BookAdminService ..> Isbn13Validator
+    BookAdminService ..> BookForm
+
+    SecurityConfig ..> RoleBasedAuthSuccessHandler
+    SecurityConfig ..> MemberCirculationGuard
+    SecurityConfig ..> LmsUserDetailsService : uses
+    LmsUserDetailsService ..> LmsUserPrincipal : creates
+    MemberCirculationGuard ..> LmsUserPrincipal : checks isSuspended

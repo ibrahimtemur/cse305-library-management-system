@@ -1,0 +1,190 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: White-box Design Class Diagram DCD-1 covering JPA Domain Entities, Enums, AccountCredential, and Spring Data Repositories.
+classDiagram
+    direction LR
+
+    class Book {
+        -Long id
+        -String isbn13
+        -String title
+        -String subtitle
+        -List~String~ authors
+        -String category
+        -List~String~ subjects
+        -Integer firstPublishYear
+        -boolean referenceOnly
+    }
+    class BookCopy {
+        -Long id
+        -String barcode
+        -Book book
+        -BookCopyStatus status
+        +currentState() BookCopyState
+        +transitionTo(BookCopyStatus) void
+    }
+    class Member {
+        -Long id
+        -String memberId
+        -String firstName
+        -String lastName
+        -String email
+        -MemberType memberType
+        -MemberStatus status
+        -String department
+        -LocalDate registeredOn
+    }
+    class Librarian {
+        -Long id
+        -String username
+        -String displayName
+        -String email
+        -String role
+    }
+    class Loan {
+        -Long id
+        -String loanId
+        -Member member
+        -BookCopy bookCopy
+        -LocalDate checkoutDate
+        -LocalDate dueDate
+        -LocalDate returnDate
+        -LoanStatus status
+        -Integer renewalCount
+        -BigDecimal appraisedValue
+        -String activeCopyBarcode
+        ~syncActiveCopyBarcode() void
+        +getCompensationAmount() BigDecimal
+    }
+    class Fine {
+        -Long id
+        -String fineId
+        -Loan loan
+        -Librarian settledBy
+        -Integer overdueDays
+        -BigDecimal amount
+        -String currency
+        -FineStatus status
+        -LocalDate assessedOn
+        -LocalDate settledOn
+    }
+    class Reservation {
+        -Long id
+        -String reservationId
+        -Member member
+        -Book book
+        -BookCopy readyCopy
+        -Integer queuePosition
+        -ReservationStatus status
+        -LocalDate createdOn
+        -LocalDate readyOn
+        -LocalDate holdUntil
+    }
+    class AccountCredential {
+        -Long id
+        -String principalKey
+        -AccountType accountType
+        -String passwordHash
+    }
+
+    class BookCopyStatus {
+        <<enumeration>>
+        AVAILABLE, LOANED, RESERVED,
+        MAINTENANCE, LOST
+    }
+    class LoanStatus {
+        <<enumeration>>
+        ACTIVE, RETURNED, LOST
+    }
+    class FineStatus {
+        <<enumeration>>
+        UNPAID, PAID, WAIVED
+    }
+    class MemberStatus {
+        <<enumeration>>
+        ACTIVE, SUSPENDED
+    }
+    class MemberType {
+        <<enumeration>>
+        STUDENT, ACADEMIC_STAFF,
+        ADMINISTRATIVE_STAFF
+    }
+    class ReservationStatus {
+        <<enumeration>>
+        WAITING, READY
+    }
+    class AccountType {
+        <<enumeration>>
+        LIBRARIAN, MEMBER
+    }
+
+    class BookRepository {
+        <<interface>>
+        +findByIsbn13(String)
+        +findDistinctCategories()
+        +findAllByIdInWithAuthors(List)
+    }
+    class BookCopyRepository {
+        <<interface>>
+        +findByBarcode(String)
+        +findByBookIsbn13OrderByBarcodeAsc(String)
+        +countCopiesByBookIdsAndStatus(List)
+    }
+    class LoanRepository {
+        <<interface>>
+        +findByLoanId(String)
+        +existsByBookCopyBarcodeAndStatus(String, LoanStatus)
+        +existsByBookCopyBookIsbn13(String)
+    }
+    class MemberRepository {
+        <<interface>>
+        +findByMemberIdIgnoreCase(String)
+        +findByEmailIgnoreCase(String)
+    }
+    class LibrarianRepository {
+        <<interface>>
+        +findByUsernameIgnoreCase(String)
+        +findByEmailIgnoreCase(String)
+    }
+    class FineRepository {
+        <<interface>>
+        +findByFineId(String)
+        +findByLoanLoanId(String)
+    }
+    class ReservationRepository {
+        <<interface>>
+        +findByReservationId(String)
+        +existsByBookIsbn13(String)
+    }
+    class AccountCredentialRepository {
+        <<interface>>
+        +findByPrincipalKey(String)
+    }
+
+    Book "1" -- "0..*" BookCopy : copies
+    Member "1" -- "0..*" Loan : borrows
+    BookCopy "1" -- "0..*" Loan : loaned in
+    Loan "1" -- "0..1" Fine : incurs
+    Librarian "0..1" -- "0..*" Fine : settledBy
+    Member "1" -- "0..*" Reservation : places
+    Book "1" -- "0..*" Reservation : reserved title
+    BookCopy "0..1" -- "0..1" Reservation : readyCopy
+
+    BookCopy --> BookCopyStatus
+    Loan --> LoanStatus
+    Fine --> FineStatus
+    Member --> MemberStatus
+    Member --> MemberType
+    Reservation --> ReservationStatus
+    AccountCredential --> AccountType
+    AccountCredential ..> Librarian : principalKey
+    AccountCredential ..> Member : principalKey
+
+    BookRepository ..> Book
+    BookCopyRepository ..> BookCopy
+    LoanRepository ..> Loan
+    MemberRepository ..> Member
+    LibrarianRepository ..> Librarian
+    FineRepository ..> Fine
+    ReservationRepository ..> Reservation
+    AccountCredentialRepository ..> AccountCredential
