@@ -1,0 +1,23 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: Black-box System Sequence Diagram for LMS-004 Catalog Search, Filtering, Pagination, and Book Detail (UC-01).
+sequenceDiagram
+    autonumber
+    actor User as Authenticated User (Librarian / Member)
+    participant System as :System (ADU LMS)
+
+    User->>+System: openCatalog() [GET /catalog]
+    System-->>-User: CatalogPage(page=0, size=10, categories, CatalogStats)
+
+    opt Search, Filter & Page Size Selection
+        User->>+System: searchCatalog(q, category, availability, page, size) [GET /catalog]
+        Note right of System: CatalogSearchCriteria normalizes inputs,<br/>availability in [ALL, AVAILABLE_ONLY, REFERENCE_ONLY],<br/>BookSpecifications executes dynamic JPA query
+        System-->>-User: Page<BookSummary> + active filter state + CatalogStats
+    end
+
+    User->>+System: openBookDetail(isbn13) [GET /catalog/{isbn13}]
+    alt Book Exists for isbn13
+        System-->>User: BookDetail(metadata, totalCopies, availableCopies, statusCounts, CopyItem[])
+    else Unknown or Blank isbn13 (BookNotFoundException)
+        System-->>-User: HTTP 404 Not Found
+    end

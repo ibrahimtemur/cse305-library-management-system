@@ -1,0 +1,33 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: Black-box System Sequence Diagram for LMS-003 Authentication, Role Redirect, RBAC, and Suspension Guards (UC-02, UC-10, BR-001, BR-011).
+sequenceDiagram
+    autonumber
+    actor User as User (Librarian / Member)
+    participant System as :System (ADU LMS)
+
+    User->>+System: openLoginPage() [GET /login]
+    System-->>-User: loginForm (_csrf token)
+
+    User->>+System: submitCredentials(identifier, password, _csrf) [POST /login]
+    Note right of System: LmsUserDetailsService resolves Librarian<br/>or Member + BCrypt hash via AccountCredential
+
+    alt Valid Librarian (ROLE_LIBRARIAN)
+        System-->>User: redirect("/admin/dashboard") -> HTTP 200 Librarian Dashboard
+    else Valid Active Member (ROLE_MEMBER, status = ACTIVE)
+        System-->>User: redirect("/me/account") -> HTTP 200 Member Portal
+    else Valid Suspended Member (ROLE_MEMBER, status = SUSPENDED)
+        System-->>User: redirect("/me/account") -> Read-only Portal (BR-011)
+        User->>System: requestCirculationAction() [GET/POST /me/loans/** or /me/reservations/**]
+        System-->>User: HTTP 403 Forbidden (MemberCirculationGuard blocks SUSPENDED)
+    else Invalid Identifier or Password Mismatch
+        System-->>-User: redirect("/login?error") -> Invalid credentials alert
+    end
+
+    opt Unauthorized Role Access (RBAC Guard — BR-001)
+        User->>+System: requestStaffEndpoint()<br/>[GET /admin/**, /desk/**, /h2-console/** as ROLE_MEMBER]
+        System-->>-User: HTTP 403 Forbidden (SecurityConfig)
+    end
+
+    User->>+System: logout(_csrf) [POST /logout]
+    System-->>-User: invalidateSession(), clear JSESSIONID -> redirect("/login?logout")

@@ -1,0 +1,29 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: Black-box System Sequence Diagram for LMS-005b Copy Registration and GoF State Lifecycle Transitions with BR-017 Guard (UC-03, BR-017).
+sequenceDiagram
+    autonumber
+    actor Librarian as Librarian (ROLE_LIBRARIAN)
+    participant System as :System (ADU LMS)
+
+    Librarian->>+System: openCopyManagement(isbn13)<br/>[GET /admin/books/{isbn13}/copies]
+    Note right of System: Computes allowedManualTargetsForCopy(barcode, status)<br/>excluding LOANED/RESERVED and BR-017 closed-LOST locks
+    System-->>-Librarian: BookDetail.copies + allowed targets + lostLoanLockedBarcodes
+
+    Note over Librarian,System: 1. Register Physical Copy
+    Librarian->>+System: registerCopy(isbn13, barcode, initialStatus, _csrf)<br/>[POST /admin/books/{isbn13}/copies]
+    alt Valid LMS-COPY-XXXX, Unique & initialStatus in [AVAILABLE, MAINTENANCE]
+        System-->>Librarian: persist BookCopy -> redirect("/admin/books/{isbn13}/copies")<br/>+ flashSuccess
+    else InvalidBarcode / DuplicateBarcode / Disallowed Initial Status
+        System-->>-Librarian: redirect("/admin/books/{isbn13}/copies") + flashError
+    end
+
+    Note over Librarian,System: 2. Manual Copy Lifecycle Transition (GoF BookCopyState + BR-017)
+    Librarian->>+System: changeCopyStatus(isbn13, barcode, targetStatus, _csrf)<br/>[POST /admin/books/{isbn13}/copies/{barcode}/status]
+    alt Copy is LOST with Closed LOST Loan (hasClosedLostLoan == true — BR-017)
+        System-->>Librarian: reject IllegalCopyTransitionException -> redirect + flashError
+    else Copy or Target in MANUAL_LOCKED_STATUSES or Illegal GoF Transition
+        System-->>Librarian: reject IllegalCopyTransitionException -> redirect + flashError
+    else Legal Manual Transition via BookCopyState.transition(copy, targetStatus)
+        System-->>-Librarian: update BookCopy.status -> redirect("/admin/books/{isbn13}/copies")<br/>+ flashSuccess
+    end
