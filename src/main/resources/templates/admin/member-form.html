@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Librarian member registration, profile update, and BR-011 suspension control view (LMS-006).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head(${mode == 'edit' ? 'Edit Member' : 'Register Member'})}"></head>
+<body>
+<div th:replace="~{layout/base :: layout(${mode == 'edit' ? 'Edit Member' : 'Register Member'}, 'members', 'LIBRARIAN', ~{::section})}">
+    <section class="stack-lg">
+        <div class="breadcrumb-bar">
+            <div class="breadcrumb-trail">
+                <a class="breadcrumb-link" th:href="@{/admin/members}">← Back to Library Members</a>
+                <span>·</span>
+                <span>Members</span>
+                <th:block th:if="${mode == 'edit'}">
+                    <span>/</span>
+                    <span class="mono" th:text="${member.memberId}">SYN-STU-0001</span>
+                </th:block>
+                <span>/</span>
+                <strong th:text="${mode == 'edit' ? 'Edit Profile' : 'Register Member'}">Register Member</strong>
+            </div>
+        </div>
+
+        <div class="page-header-card">
+            <div>
+                <div class="page-title-row">
+                    <h1 class="page-title"
+                        th:text="${mode == 'edit' ? ('Edit Member: ' + member.firstName + ' ' + member.lastName) : 'Register Synthetic Member'}">
+                        Register Synthetic Member
+                    </h1>
+                    <th:block th:if="${mode == 'edit'}">
+                        <span th:replace="~{fragments/status-badge :: badge(${member.status})}">ACTIVE</span>
+                    </th:block>
+                    <th:block th:if="${mode == 'create'}">
+                        <span class="badge badge-info">Create (LMS-006)</span>
+                    </th:block>
+                </div>
+                <p style="margin: 6px 0 0; font-size: 13px; color: var(--color-text-secondary);">
+                    <th:block th:if="${mode == 'edit'}">
+                        Registered on <span class="mono" th:text="${member.registeredOn}">2026-10-22</span> · Member ID is immutable (FR-007).
+                    </th:block>
+                    <th:block th:if="${mode == 'create'}">
+                        New synthetic patrons start as ACTIVE with type-specific quotas (BR-002: 3 / 7 / 3) and BCrypt demo credentials (BR-018).
+                    </th:block>
+                </p>
+            </div>
+        </div>
+
+        <div class="member-layout-grid" th:classappend="${mode == 'create'} ? ' single-col'">
+            <div class="card">
+                <form method="post"
+                      th:object="${memberForm}"
+                      th:action="${mode == 'edit'} ? @{/admin/members/{id}(id=${member.id})} : @{/admin/members}"
+                      class="form-stack">
+
+                    <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-error" role="alert">
+                        <div th:each="err : ${#fields.globalErrors()}" th:text="${err}">Form error</div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div>
+                            <label class="field-label" for="memberId">Synthetic Member ID *</label>
+                            <input id="memberId"
+                                   class="form-control mono"
+                                   type="text"
+                                   th:field="*{memberId}"
+                                   th:readonly="${mode == 'edit'}"
+                                   placeholder="SYN-STU-0099"/>
+                            <span class="field-hint"
+                                  th:text="${mode == 'edit' ? 'Immutable after registration (FR-007).' : 'Format: SYN-STU-#### (Student), SYN-STF-#### (Academic), SYN-ADM-#### (Admin Staff).'}">Hint</span>
+                            <div class="field-error" th:if="${#fields.hasErrors('memberId')}" th:errors="*{memberId}">Member ID error</div>
+                        </div>
+
+                        <div>
+                            <label class="field-label" for="memberType">Member Type &amp; Quota *</label>
+                            <select id="memberType" class="form-select" th:field="*{memberType}">
+                                <option th:value="STUDENT">STUDENT — Max 3 books · 30 days</option>
+                                <option th:value="ACADEMIC_STAFF">ACADEMIC_STAFF — Max 7 books · 30 days</option>
+                                <option th:value="ADMINISTRATIVE_STAFF">ADMINISTRATIVE_STAFF — Max 3 books · 30 days</option>
+                            </select>
+                            <div class="field-error" th:if="${#fields.hasErrors('memberType')}" th:errors="*{memberType}">Member type error</div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div>
+                            <label class="field-label" for="firstName">First Name *</label>
+                            <input id="firstName"
+                                   class="form-control"
+                                   type="text"
+                                   th:field="*{firstName}"
+                                   maxlength="100"
+                                   placeholder="Deniz"/>
+                            <div class="field-error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}">First name error</div>
+                        </div>
+
+                        <div>
+                            <label class="field-label" for="lastName">Last Name *</label>
+                            <input id="lastName"
+                                   class="form-control"
+                                   type="text"
+                                   th:field="*{lastName}"
+                                   maxlength="100"
+                                   placeholder="Aydın"/>
+                            <div class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}">Last name error</div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div>
+                            <label class="field-label" for="email">Synthetic Institutional Email *</label>
+                            <input id="email"
+                                   class="form-control mono"
+                                   type="text"
+                                   th:field="*{email}"
+                                   maxlength="150"
+                                   placeholder="syn-stu-0099@synthetic.lms.local"/>
+                            <span class="field-hint">Must end with <code>@synthetic.lms.local</code> (BR-018, no real personal data).</span>
+                            <div class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email error</div>
+                        </div>
+
+                        <div>
+                            <label class="field-label" for="department">Department / Unit *</label>
+                            <input id="department"
+                                   class="form-control"
+                                   type="text"
+                                   th:field="*{department}"
+                                   maxlength="120"
+                                   placeholder="Computer Engineering"/>
+                            <div class="field-error" th:if="${#fields.hasErrors('department')}" th:errors="*{department}">Department error</div>
+                        </div>
+                    </div>
+
+                    <th:block th:if="${mode == 'create'}">
+                        <div class="policy-note-card">
+                            <strong>Initial Demo Credential Provisioning (OPEN-05 / LMS-003):</strong>
+                            A BCrypt-hashed credential is automatically created in <code>account_credentials</code> using the role's synthetic demo password:
+                            <div style="margin-top: 6px; font-size: 12px;" class="mono">
+                                STUDENT: <strong th:text="${studentPassword}">StudentPass2025!</strong> ·
+                                ACADEMIC_STAFF: <strong th:text="${facultyPassword}">FacultyPass2025!</strong> ·
+                                ADMINISTRATIVE_STAFF: <strong th:text="${adminStaffPassword}">AdminStaffPass2025!</strong>
+                            </div>
+                        </div>
+                    </th:block>
+
+                    <div class="form-actions-end">
+                        <a class="btn-secondary" th:href="@{/admin/members}">Cancel</a>
+                        <button class="btn-primary" type="submit"
+                                th:text="${mode == 'edit' ? 'Save Changes' : 'Register Member'}">Register Member</button>
+                    </div>
+                </form>
+            </div>
+
+            <th:block th:if="${mode == 'edit'}">
+                <div class="card stack-md">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                        <h2 style="margin: 0; font-size: 17px;">Status &amp; Suspension Control</h2>
+                        <span class="badge badge-neutral">BR-011</span>
+                    </div>
+
+                    <div class="meta-item">
+                        <div class="meta-label">Current Status</div>
+                        <div class="meta-value" style="display: flex; align-items: center; gap: 8px;">
+                            <span th:replace="~{fragments/status-badge :: badge(${member.status})}">ACTIVE</span>
+                            <span style="font-size: 12px; font-weight: 500; color: var(--color-text-secondary);"
+                                  th:text="${member.memberType.name() == 'ACADEMIC_STAFF' ? 'Quota: 7 books' : 'Quota: 3 books'}">Quota: 3 books</span>
+                        </div>
+                    </div>
+
+                    <p style="margin: 0; font-size: 13px; color: var(--color-text-secondary); line-height: 1.5;">
+                        Suspending a member immediately blocks new borrowing, renewing, and reserving (even on already-open sessions), while keeping login and read-only <code>/me/account</code> access available. Existing loans and reservations remain untouched.
+                    </p>
+
+                    <th:block th:if="${member.status.name() == 'ACTIVE'}">
+                        <form method="post" th:action="@{/admin/members/{id}/suspend(id=${member.id})}" style="margin: 0;">
+                            <input type="hidden" name="returnTo" th:value="@{/admin/members/{id}/edit(id=${member.id})}"/>
+                            <button class="btn-danger-outline" style="width: 100%;" type="submit">Suspend Member</button>
+                        </form>
+                    </th:block>
+
+                    <th:block th:if="${member.status.name() == 'SUSPENDED'}">
+                        <form method="post" th:action="@{/admin/members/{id}/reactivate(id=${member.id})}" style="margin: 0;">
+                            <input type="hidden" name="returnTo" th:value="@{/admin/members/{id}/edit(id=${member.id})}"/>
+                            <button class="btn-primary" style="width: 100%;" type="submit">Reactivate Member</button>
+                        </form>
+                    </th:block>
+
+                    <div class="lock-note">
+                        Note: Fine settlement &amp; automatic unpaid-fine unblock checks arrive in Sprint 3 (LMS-011).
+                    </div>
+                </div>
+            </th:block>
+        </div>
+    </section>
+</div>
+</body>
+</html>
