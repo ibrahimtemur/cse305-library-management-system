@@ -508,3 +508,32 @@ body.sidebar-drawer-open { overflow: hidden; }
 @media (max-width: 1023px) {
     .fines-kpi-grid { grid-template-columns: 1fr; }
 }
+
+/* Desk Return (LMS-010) */
+.return-lookup-form {
+    display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap;
+}
+.return-dates-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+    padding-top: 8px; border-top: 1px solid var(--color-border);
+}
+.return-fine-box {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--color-border);
+}
+.return-fine-box.is-overdue { background: var(--color-danger-bg); border-color: rgba(220,38,38,0.28); }
+.return-fine-box.is-ontime { background: var(--color-success-bg); border-color: rgba(22,163,74,0.28); }
+.return-fine-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    font-size: 13px; color: var(--color-text-primary);
+}
+.return-fine-total {
+    font-size: 24px; font-weight: 800; color: var(--color-text-primary);
+    padding-top: 6px; border-top: 1px solid rgba(15,23,42,0.12);
+}
+.return-wait-note { font-size: 12px; color: var(--color-text-secondary); margin: 0; line-height: 1.45; }
+
+@media (max-width: 767px) {
+    .return-dates-grid { grid-template-columns: 1fr; }
+    .return-lookup-form { align-items: stretch; flex-direction: column; }
+}
