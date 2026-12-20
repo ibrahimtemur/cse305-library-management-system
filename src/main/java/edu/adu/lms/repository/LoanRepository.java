@@ -52,6 +52,21 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
             @Param("status") LoanStatus status
     );
 
+    @Query("""
+            SELECT l
+            FROM Loan l
+            JOIN FETCH l.member
+            JOIN FETCH l.bookCopy bc
+            JOIN FETCH bc.book
+            WHERE l.status = :status
+              AND l.dueDate < :today
+            ORDER BY l.dueDate ASC, l.loanId ASC
+            """)
+    List<Loan> findOverdueLoansWithDetails(
+            @Param("status") LoanStatus status,
+            @Param("today") LocalDate today
+    );
+
     @Query("SELECT l.loanId FROM Loan l")
     List<String> findAllLoanIds();
 }

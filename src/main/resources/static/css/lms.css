@@ -481,3 +481,30 @@ body.sidebar-drawer-open { overflow: hidden; }
     .checkout-workspace-grid { grid-template-columns: 1fr; }
     .checkout-receipt-grid { grid-template-columns: 1fr; }
 }
+
+/* Overdue Loans & Fines Console (LMS-009) */
+.fines-kpi-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+}
+.fines-kpi-card { display: flex; flex-direction: column; gap: 6px; }
+.fines-kpi-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-secondary); }
+.fines-kpi-value { font-size: 28px; font-weight: 800; color: var(--color-text-primary); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.fines-kpi-unit { font-size: 14px; font-weight: 700; color: var(--color-text-secondary); }
+.fines-kpi-sub { font-size: 12px; color: var(--color-text-secondary); }
+.fines-toolbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.fines-tab-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.fines-tab {
+    display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 9999px;
+    border: 1px solid var(--color-border); background: var(--color-bg-low);
+    color: var(--color-text-secondary); font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.fines-tab:hover { background: var(--color-bg-high); color: var(--color-text-primary); }
+.fines-tab.active { background: var(--color-primary); color: #FFFFFF; border-color: var(--color-primary); }
+.fines-scope-note { font-size: 12px; color: var(--color-text-secondary); }
+.fines-drift-tag { color: var(--color-warning-text, #92400E); font-weight: 600; }
+
+@media (max-width: 1023px) {
+    .fines-kpi-grid { grid-template-columns: 1fr; }
+}
