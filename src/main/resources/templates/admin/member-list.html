@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Librarian member directory view with search, type/status filtering, and quick suspend/reactivate actions (LMS-006).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Library Members')}"></head>
+<body>
+<div th:replace="~{layout/base :: layout('Library Members', 'members', 'LIBRARIAN', ~{::section})}">
+    <section class="stack-lg">
+        <div class="page-header-card">
+            <div>
+                <div class="page-title-row">
+                    <h1 class="page-title">Library Members</h1>
+                    <span class="badge badge-info">LMS-006</span>
+                </div>
+                <p style="margin: 6px 0 0; font-size: 13px; color: var(--color-text-secondary);">
+                    Register synthetic patrons, update profiles, and manage BR-011 circulation suspensions.
+                </p>
+                <div class="metric-chips">
+                    <span class="metric-chip metric-chip-primary">
+                        <span th:text="${stats.total}">60</span> Total
+                    </span>
+                    <span class="metric-chip">
+                        <span th:text="${stats.active}">55</span> Active
+                    </span>
+                    <span class="metric-chip">
+                        <span th:text="${stats.suspended}">5</span> Suspended
+                    </span>
+                </div>
+            </div>
+            <div class="action-group">
+                <a class="btn-primary" th:href="@{/admin/members/new}">+ Register Member</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <form method="get" th:action="@{/admin/members}" class="member-filter-grid">
+                <div>
+                    <label class="field-label" for="q">Search Member</label>
+                    <input id="q"
+                           name="q"
+                           type="text"
+                           class="form-control"
+                           th:value="${q}"
+                           placeholder="ID, name, email, or department..."/>
+                </div>
+                <div>
+                    <label class="field-label" for="type">Member Type</label>
+                    <select id="type" name="type" class="form-select">
+                        <option value="">All Types</option>
+                        <option th:each="t : ${memberTypes}"
+                                th:value="${t}"
+                                th:selected="${selectedType == t}"
+                                th:text="${t}">STUDENT</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label" for="status">Status</label>
+                    <select id="status" name="status" class="form-select">
+                        <option value="">All Statuses</option>
+                        <option th:each="s : ${memberStatuses}"
+                                th:value="${s}"
+                                th:selected="${selectedStatus == s}"
+                                th:text="${s}">ACTIVE</option>
+                    </select>
+                </div>
+                <div class="action-group" style="align-self: end;">
+                    <button class="btn-primary" type="submit">Apply</button>
+                    <a class="btn-secondary" th:href="@{/admin/members}">Clear</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="card" style="padding: 0; overflow: hidden;">
+            <th:block th:if="${membersPage.totalElements == 0}">
+                <div class="empty-state">
+                    <h2>No members found</h2>
+                    <p>No synthetic patron records match your current search or filter criteria.</p>
+                    <a class="btn-secondary" th:href="@{/admin/members}">Reset Filters</a>
+                </div>
+            </th:block>
+
+            <th:block th:if="${membersPage.totalElements > 0}">
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th>Member ID &amp; Patron</th>
+                            <th>Department</th>
+                            <th>Type &amp; Quota</th>
+                            <th>Registered</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="m : ${membersPage.content}">
+                            <td>
+                                <div style="font-weight: 700; color: var(--color-text-primary);"
+                                     th:text="${m.firstName + ' ' + m.lastName}">Full Name</div>
+                                <div class="mono" style="font-size: 12px; color: var(--color-primary); font-weight: 600;"
+                                     th:text="${m.memberId}">SYN-STU-0001</div>
+                                <div style="font-size: 12px; color: var(--color-text-secondary);"
+                                     th:text="${m.email}">syn-stu-0001@synthetic.lms.local</div>
+                            </td>
+                            <td th:text="${m.department}">Computer Engineering</td>
+                            <td>
+                                <div>
+                                    <span th:replace="~{fragments/status-badge :: badge(${m.memberType})}">STUDENT</span>
+                                </div>
+                                <div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 4px;"
+                                     th:text="${m.memberType.name() == 'ACADEMIC_STAFF' ? 'Max 7 books · 30 days' : 'Max 3 books · 30 days'}">
+                                    Max 3 books · 30 days
+                                </div>
+                            </td>
+                            <td class="mono" style="font-size: 12px;" th:text="${m.registeredOn}">2026-10-22</td>
+                            <td>
+                                <span th:replace="~{fragments/status-badge :: badge(${m.status})}">ACTIVE</span>
+                            </td>
+                            <td>
+                                <div class="action-group">
+                                    <a class="btn-secondary btn-sm"
+                                       th:href="@{/admin/members/{id}/edit(id=${m.id})}">Edit</a>
+                                    <th:block th:if="${m.status.name() == 'ACTIVE'}">
+                                        <form method="post"
+                                              th:action="@{/admin/members/{id}/suspend(id=${m.id})}"
+                                              style="margin: 0;">
+                                            <button class="btn-danger-outline btn-sm" type="submit">Suspend</button>
+                                        </form>
+                                    </th:block>
+                                    <th:block th:if="${m.status.name() == 'SUSPENDED'}">
+                                        <form method="post"
+                                              th:action="@{/admin/members/{id}/reactivate(id=${m.id})}"
+                                              style="margin: 0;">
+                                            <button class="btn-primary btn-sm" type="submit">Reactivate</button>
+                                        </form>
+                                    </th:block>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination-bar">
+                    <span>
+                        Showing
+                        <strong th:text="${membersPage.number * membersPage.size + 1}">1</strong>–<strong
+                            th:text="${membersPage.number * membersPage.size + membersPage.numberOfElements}">20</strong>
+                        of <strong th:text="${membersPage.totalElements}">60</strong> members
+                    </span>
+                    <div class="pagination-controls" th:if="${membersPage.totalPages > 1}">
+                        <a class="page-btn"
+                           th:classappend="${membersPage.first} ? ' disabled'"
+                           th:href="@{/admin/members(q=${q},type=${selectedType},status=${selectedStatus},page=${membersPage.number - 1},size=${membersPage.size})}">Prev</a>
+                        <span class="mono" style="font-size: 12px;">
+                            Page <span th:text="${membersPage.number + 1}">1</span> / <span th:text="${membersPage.totalPages}">3</span>
+                        </span>
+                        <a class="page-btn"
+                           th:classappend="${membersPage.last} ? ' disabled'"
+                           th:href="@{/admin/members(q=${q},type=${selectedType},status=${selectedStatus},page=${membersPage.number + 1},size=${membersPage.size})}">Next</a>
+                    </div>
+                </div>
+            </th:block>
+        </div>
+
+        <div class="policy-note-card">
+            <strong>Confirmed ADU Lending Policy (BR-002, BR-003, BR-008, BR-011, BR-018):</strong>
+            Student and Administrative Staff quota: <strong>3 books</strong> · Academic Staff quota: <strong>7 books</strong> · Loan period: <strong>30 days</strong> for all member types · Overdue fine: <strong>0.25 TRY/day</strong> (uncapped). All accounts use synthetic <code>@synthetic.lms.local</code> addresses. Suspended members may log in and view <code>/me/account</code>, while circulation actions remain blocked.
+        </div>
+    </section>
+</div>
+</body>
+</html>

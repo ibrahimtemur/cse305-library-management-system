@@ -370,3 +370,25 @@ body {
 @media (max-width: 767px) {
     .form-grid-2, .copy-register-grid { grid-template-columns: 1fr; }
 }
+
+/* Member Management (LMS-006) */
+.stack-md { display: flex; flex-direction: column; gap: 14px; }
+.member-filter-grid {
+    display: grid; grid-template-columns: minmax(220px, 2fr) minmax(150px, 1fr) minmax(140px, 1fr) auto;
+    gap: 12px; align-items: end;
+}
+.member-layout-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 20px; align-items: start; }
+.member-layout-grid.single-col { grid-template-columns: 1fr; }
+.table-scroll { width: 100%; overflow-x: auto; }
+.policy-note-card {
+    background: var(--color-bg-low); border: 1px solid var(--color-border); border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius-md); padding: 12px 16px; font-size: 13px; color: var(--color-text-secondary); line-height: 1.5;
+}
+
+@media (max-width: 1023px) {
+    .member-filter-grid { grid-template-columns: 1fr 1fr; }
+    .member-layout-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+    .member-filter-grid { grid-template-columns: 1fr; }
+}

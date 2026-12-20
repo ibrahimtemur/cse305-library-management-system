@@ -64,8 +64,13 @@ class MemberAdminControllerTest {
         mockMvc.perform(get("/admin/members").session(session))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Library Members")))
-                .andExpect(content().string(containsString("SYN-STU-0001")))
+                .andExpect(content().string(containsString("SYN-ADM-0001")))
                 .andExpect(content().string(not(containsString("Add Book (LMS-005)"))));
+
+        mockMvc.perform(get("/admin/members").session(session)
+                        .param("q", "SYN-STU-0001"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("SYN-STU-0001")));
 
         mockMvc.perform(get("/admin/members").session(session)
                         .param("status", "SUSPENDED"))
