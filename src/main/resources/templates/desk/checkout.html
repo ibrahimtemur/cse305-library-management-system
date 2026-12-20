@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Offline Stitch-aligned librarian desk checkout screen enforcing BR-002..BR-017 rules (LMS-007).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Desk Checkout')}"></head>
+<body>
+<div th:replace="~{layout/base :: layout('Desk Checkout', 'checkout', 'LIBRARIAN', ~{::section})}">
+    <section class="stack-lg">
+        <div class="page-header-card">
+            <div>
+                <div class="page-title-row">
+                    <h1 class="page-title">Desk Checkout</h1>
+                    <span class="badge badge-info">Circulation Desk</span>
+                </div>
+                <p class="checkout-subtitle">
+                    Verify borrower eligibility, copy availability, and lending policy before issuing a 30-day loan (BR-003).
+                </p>
+            </div>
+            <div class="checkout-session-chip">
+                <span>Standard Period: <strong>30 Days</strong></span>
+            </div>
+        </div>
+
+        <div class="policy-note-card" role="note">
+            <strong>Policy Enforcement · Rule BR-016:</strong>
+            Personal university ID card required — proxy borrowing on behalf of another person is strictly prohibited.
+        </div>
+
+        <th:block th:if="${lastReceipt != null}">
+            <div class="card checkout-receipt-card" role="status">
+                <div class="checkout-receipt-header">
+                    <div>
+                        <span class="badge badge-success">Checkout Confirmed</span>
+                        <h2 class="checkout-section-title" style="margin-top: 8px;">
+                            Receipt <span class="mono" th:text="${lastReceipt.loanId()}">LOAN-0165</span>
+                        </h2>
+                    </div>
+                    <div class="checkout-due-pill">
+                        <span class="checkout-due-label">Calculated Due Date</span>
+                        <strong class="mono" th:text="${lastReceipt.dueDate()}">2027-01-19</strong>
+                    </div>
+                </div>
+                <div class="checkout-receipt-grid">
+                    <div>
+                        <span class="checkout-meta-label">Borrower</span>
+                        <div class="checkout-meta-value">
+                            <span th:text="${lastReceipt.memberFullName()}">Test Member</span>
+                            (<span class="mono" th:text="${lastReceipt.memberId()}">SYN-STU-0003</span>)
+                        </div>
+                    </div>
+                    <div>
+                        <span class="checkout-meta-label">Issued Copy</span>
+                        <div class="checkout-meta-value">
+                            <span class="mono" th:text="${lastReceipt.copyBarcode()}">LMS-COPY-1001</span>
+                            — <span th:text="${lastReceipt.bookTitle()}">Book Title</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="checkout-meta-label">Checkout Date</span>
+                        <div class="checkout-meta-value mono" th:text="${lastReceipt.checkoutDate()}">2026-12-20</div>
+                    </div>
+                </div>
+            </div>
+        </th:block>
+
+        <th:block th:if="${violations != null and !#lists.isEmpty(violations)}">
+            <div class="card checkout-violation-card" role="alert">
+                <div class="checkout-card-header">
+                    <h2 class="checkout-section-title" style="color: var(--color-danger-text);">
+                        Eligibility Violations (<span th:text="${#lists.size(violations)}">1</span>)
+                    </h2>
+                    <span class="badge badge-danger">Blocked</span>
+                </div>
+                <ul class="checkout-violation-list">
+                    <li th:each="v : ${violations}" class="checkout-violation-item">
+                        <span class="badge badge-danger mono" th:text="${v.code()}">CODE</span>
+                        <span th:text="${v.message()}">Violation message</span>
+                    </li>
+                </ul>
+            </div>
+        </th:block>
+
+        <div class="checkout-workspace-grid">
+            <div class="card stack-md">
+                <div class="checkout-card-header">
+                    <div>
+                        <span class="checkout-step-tag">Step 1 &amp; 2</span>
+                        <h2 class="checkout-section-title">Identify Borrower &amp; Scan Copy</h2>
+                    </div>
+                    <span class="badge badge-neutral">Keyboard / Barcode Ready</span>
+                </div>
+
+                <form method="get" th:action="@{/desk/checkout}" class="stack-md">
+                    <div class="form-grid-2">
+                        <div>
+                            <label class="field-label" for="lookup-memberId">Member ID / University Card</label>
+                            <input id="lookup-memberId"
+                                   name="memberId"
+                                   type="text"
+                                   maxlength="32"
+                                   class="form-control mono"
+                                   th:value="${checkoutForm.memberId}"
+                                   placeholder="SYN-STU-0003"
+                                   autocomplete="off"/>
+                            <span class="field-hint">Example: SYN-STU-0003, SYN-STF-0001</span>
+                        </div>
+                        <div>
+                            <label class="field-label" for="lookup-barcode">Copy Barcode</label>
+                            <input id="lookup-barcode"
+                                   name="barcode"
+                                   type="text"
+                                   maxlength="32"
+                                   class="form-control mono"
+                                   th:value="${checkoutForm.barcode}"
+                                   placeholder="LMS-COPY-1001"
+                                   autocomplete="off"/>
+                            <span class="field-hint">Example: LMS-COPY-1001</span>
+                        </div>
+                    </div>
+                    <div class="checkout-actions-row">
+                        <button type="submit" class="btn-outline">Check Eligibility</button>
+                        <a class="btn-outline" th:href="@{/desk/checkout}">Clear</a>
+                    </div>
+                </form>
+
+                <hr class="checkout-divider"/>
+
+                <form method="post" th:action="@{/desk/checkout}" th:object="${checkoutForm}" class="stack-md">
+                    <h3 class="checkout-subsection-title">Confirm Checkout Transaction</h3>
+                    <div class="form-grid-2">
+                        <div>
+                            <label class="field-label" for="memberId">Member ID *</label>
+                            <input id="memberId"
+                                   th:field="*{memberId}"
+                                   type="text"
+                                   maxlength="32"
+                                   class="form-control mono"
+                                   placeholder="SYN-STU-0003"
+                                   autocomplete="off"/>
+                            <div class="field-error" th:if="${#fields.hasErrors('memberId')}" th:errors="*{memberId}">Error</div>
+                        </div>
+                        <div>
+                            <label class="field-label" for="barcode">Copy Barcode *</label>
+                            <input id="barcode"
+                                   th:field="*{barcode}"
+                                   type="text"
+                                   maxlength="32"
+                                   class="form-control mono"
+                                   placeholder="LMS-COPY-1001"
+                                   autocomplete="off"/>
+                            <div class="field-error" th:if="${#fields.hasErrors('barcode')}" th:errors="*{barcode}">Error</div>
+                        </div>
+                    </div>
+                    <p class="checkout-hint-note">
+                        All eligibility, quota, overdue, fine, cooldown, referenceOnly, and copy-state checks are re-verified atomically on submit (NFR-003).
+                    </p>
+                    <div class="form-actions-end">
+                        <button type="submit" class="btn-primary">Confirm Checkout</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="stack-md">
+                <div class="card stack-md">
+                    <div class="checkout-card-header">
+                        <h2 class="checkout-section-title">01 · Borrower Summary</h2>
+                        <th:block th:if="${preview != null and preview.member != null}">
+                            <span th:replace="~{fragments/status-badge :: badge(${preview.member.status})}">ACTIVE</span>
+                        </th:block>
+                    </div>
+
+                    <th:block th:if="${preview == null or preview.member == null}">
+                        <p class="checkout-empty-note">
+                            <th:block th:if="${preview != null and preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).MEMBER_NOT_FOUND)}">
+                                No borrower matched <span class="mono" th:text="${preview.memberId}">SYN-XXX-9999</span>.
+                            </th:block>
+                            <th:block th:if="${preview == null or !preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).MEMBER_NOT_FOUND)}">
+                                Enter a Member ID and click Check Eligibility to inspect live status, quota, overdue loans, and fines.
+                            </th:block>
+                        </p>
+                    </th:block>
+
+                    <th:block th:if="${preview != null and preview.member != null}">
+                        <div class="checkout-entity-box">
+                            <div class="checkout-entity-name"
+                                 th:text="${preview.member.firstName + ' ' + preview.member.lastName}">
+                                Tutkucan Ergül
+                            </div>
+                            <div class="checkout-entity-meta">
+                                <span class="mono" th:text="${preview.member.memberId}">SYN-STU-0003</span>
+                                ·
+                                <span th:text="${preview.member.memberType}">STUDENT</span>
+                                ·
+                                <span th:text="${preview.member.department}">Chemistry</span>
+                            </div>
+                        </div>
+                        <ul class="checkout-check-list">
+                            <li class="checkout-check-row">
+                                <span>Member Status (BR-011)</span>
+                                <th:block th:if="${!preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).MEMBER_SUSPENDED)}">
+                                    <span class="badge badge-success">Pass</span>
+                                </th:block>
+                                <th:block th:if="${preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).MEMBER_SUSPENDED)}">
+                                    <span class="badge badge-danger">Blocked</span>
+                                </th:block>
+                            </li>
+                            <li class="checkout-check-row">
+                                <span>Quota (BR-002): <strong class="mono" th:text="${preview.activeLoanCount + ' / ' + preview.quotaLimit}">0 / 3</strong></span>
+                                <th:block th:if="${!preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).QUOTA_EXCEEDED)}">
+                                    <span class="badge badge-success">Pass</span>
+                                </th:block>
+                                <th:block th:if="${preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).QUOTA_EXCEEDED)}">
+                                    <span class="badge badge-danger">Full</span>
+                                </th:block>
+                            </li>
+                            <li class="checkout-check-row">
+                                <span>Overdue Loans: <strong class="mono" th:text="${preview.overdueLoanCount}">0</strong></span>
+                                <th:block th:if="${preview.overdueLoanCount == 0}">
+                                    <span class="badge badge-success">Pass</span>
+                                </th:block>
+                                <th:block th:if="${preview.overdueLoanCount > 0}">
+                                    <span class="badge badge-danger">Blocked</span>
+                                </th:block>
+                            </li>
+                            <li class="checkout-check-row">
+                                <span>Unpaid Fines: <strong class="mono" th:text="${preview.unpaidFineTotal + ' TRY'}">0.00 TRY</strong></span>
+                                <th:block th:if="${!preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).UNPAID_FINE)}">
+                                    <span class="badge badge-success">Pass</span>
+                                </th:block>
+                                <th:block th:if="${preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).UNPAID_FINE)}">
+                                    <span class="badge badge-danger">Blocked</span>
+                                </th:block>
+                            </li>
+                        </ul>
+                    </th:block>
+                </div>
+
+                <div class="card stack-md">
+                    <div class="checkout-card-header">
+                        <h2 class="checkout-section-title">02 · Copy &amp; Policy Checks</h2>
+                        <th:block th:if="${preview != null and preview.copy != null}">
+                            <span th:replace="~{fragments/status-badge :: badge(${preview.copy.status})}">AVAILABLE</span>
+                        </th:block>
+                    </div>
+
+                    <th:block th:if="${preview == null or preview.copy == null}">
+                        <p class="checkout-empty-note">
+                            <th:block th:if="${preview != null and preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).COPY_NOT_FOUND)}">
+                                No copy matched barcode <span class="mono" th:text="${preview.barcode}">LMS-COPY-9999</span>.
+                            </th:block>
+                            <th:block th:if="${preview == null or !preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).COPY_NOT_FOUND)}">
+                                Scan or enter a copy barcode to check reference status, availability, and 30-day cooldown.
+                            </th:block>
+                        </p>
+                    </th:block>
+
+                    <th:block th:if="${preview != null and preview.copy != null}">
+                        <div class="checkout-entity-box">
+                            <div class="checkout-entity-name" th:text="${preview.copy.book.title}">Book Title</div>
+                            <div class="checkout-entity-meta">
+                                ISBN: <span class="mono" th:text="${preview.copy.book.isbn13}">9780000000000</span>
+                                ·
+                                Copy: <span class="mono" th:text="${preview.copy.barcode}">LMS-COPY-1001</span>
+                            </div>
+                        </div>
+                        <ul class="checkout-check-list">
+                            <li class="checkout-check-row">
+                                <span>Not Reference Only (BR-014)</span>
+                                <th:block th:if="${!preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).REFERENCE_ONLY)}">
+                                    <span class="badge badge-success">Pass</span>
+                                </th:block>
+                                <th:block th:if="${preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).REFERENCE_ONLY)}">
+                                    <span class="badge badge-danger">Reference</span>
+                                </th:block>
+                            </li>
+                            <li class="checkout-check-row">
+                                <span>Copy Available (BR-013 / BR-017)</span>
+                                <th:block th:if="${!preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).COPY_NOT_AVAILABLE) and !preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).ACTIVE_LOAN_EXISTS)}">
+                                    <span class="badge badge-success">Pass</span>
+                                </th:block>
+                                <th:block th:if="${preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).COPY_NOT_AVAILABLE) or preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).ACTIVE_LOAN_EXISTS)}">
+                                    <span class="badge badge-danger">Unavailable</span>
+                                </th:block>
+                            </li>
+                            <li class="checkout-check-row">
+                                <span>30-Day Cooldown (BR-006)</span>
+                                <th:block th:if="${!preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).COOLDOWN_ACTIVE)}">
+                                    <span class="badge badge-success">Pass</span>
+                                </th:block>
+                                <th:block th:if="${preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).COOLDOWN_ACTIVE)}">
+                                    <span class="badge badge-danger">Active</span>
+                                </th:block>
+                            </li>
+                        </ul>
+
+                        <div class="checkout-terms-box">
+                            <div>
+                                <span class="checkout-meta-label">Standard Loan Period (BR-003)</span>
+                                <div class="checkout-meta-value">30 Calendar Days</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <span class="checkout-meta-label">Calculated Due Date</span>
+                                <div class="checkout-due-date mono" th:text="${preview.dueDate}">2027-01-19</div>
+                            </div>
+                        </div>
+                    </th:block>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

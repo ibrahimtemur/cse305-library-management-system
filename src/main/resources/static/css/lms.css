@@ -416,3 +416,68 @@ body.sidebar-drawer-open { overflow: hidden; }
 @media (max-width: 767px) {
     .member-filter-grid { grid-template-columns: 1fr; }
 }
+
+/* Desk Checkout (LMS-007) */
+.checkout-subtitle { margin: 6px 0 0; font-size: 13px; color: var(--color-text-secondary); }
+.checkout-session-chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+    border-radius: 9999px; background: var(--color-bg-low); border: 1px solid var(--color-border);
+    font-size: 12px; color: var(--color-text-secondary); white-space: nowrap;
+}
+.checkout-workspace-grid {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start;
+}
+.checkout-card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.checkout-step-tag {
+    display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--color-primary); margin-bottom: 2px;
+}
+.checkout-section-title { margin: 0; font-size: 16px; font-weight: 700; color: var(--color-text-primary); }
+.checkout-subsection-title { margin: 0; font-size: 14px; font-weight: 700; color: var(--color-text-primary); }
+.checkout-actions-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.checkout-divider { border: none; border-top: 1px solid var(--color-border); margin: 4px 0; }
+.checkout-hint-note { margin: 0; font-size: 12px; color: var(--color-text-secondary); line-height: 1.45; }
+.checkout-empty-note { margin: 0; font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+.checkout-entity-box {
+    background: var(--color-bg-low); border: 1px solid var(--color-border);
+    border-radius: var(--radius-md); padding: 12px 14px;
+}
+.checkout-entity-name { font-size: 15px; font-weight: 700; color: var(--color-text-primary); word-break: break-word; }
+.checkout-entity-meta { margin-top: 4px; font-size: 12px; color: var(--color-text-secondary); word-break: break-word; }
+.checkout-check-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.checkout-check-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 8px 10px; border: 1px solid var(--color-border); border-radius: var(--radius-md);
+    font-size: 13px; color: var(--color-text-primary); flex-wrap: wrap;
+}
+.checkout-terms-box {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 12px 14px; border-radius: var(--radius-md);
+    background: var(--color-info-bg); border: 1px solid rgba(37,99,235,0.2);
+}
+.checkout-due-date { font-size: 16px; font-weight: 700; color: var(--color-primary-deep); }
+.checkout-meta-label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--color-text-secondary); }
+.checkout-meta-value { margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--color-text-primary); }
+.checkout-violation-card { border-color: rgba(220,38,38,0.35); background: #FFFDFD; }
+.checkout-violation-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.checkout-violation-item {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 8px 10px; border-radius: var(--radius-md); background: var(--color-danger-bg);
+    font-size: 13px; color: var(--color-danger-text);
+}
+.checkout-receipt-card { border-color: rgba(22,163,74,0.35); background: #F9FEFB; }
+.checkout-receipt-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.checkout-receipt-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 12px;
+    padding-top: 12px; border-top: 1px solid rgba(22,163,74,0.2);
+}
+.checkout-due-pill {
+    padding: 8px 12px; border-radius: var(--radius-md); background: var(--color-success-bg);
+    border: 1px solid rgba(22,163,74,0.25); text-align: right;
+}
+.checkout-due-label { display: block; font-size: 11px; color: var(--color-success-text); font-weight: 600; }
+
+@media (max-width: 1023px) {
+    .checkout-workspace-grid { grid-template-columns: 1fr; }
+    .checkout-receipt-grid { grid-template-columns: 1fr; }
+}
