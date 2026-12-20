@@ -25,4 +25,6 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     Optional<Reservation> findByReadyCopyBarcode(String barcode);
 
     boolean existsByBookIsbn13(String isbn13);
+
+    long countByBookIsbn13AndStatus(String isbn13, ReservationStatus status);
 }
