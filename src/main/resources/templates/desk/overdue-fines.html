@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Offline Stitch-aligned librarian overdue loans and uncapped fine ledger screen (LMS-009).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Fines & Overdue')}"></head>
+<body>
+<div th:replace="~{layout/base :: layout('Fines & Overdue', 'fines', 'LIBRARIAN', ~{::section})}">
+    <section class="stack-lg">
+        <div class="page-header-card">
+            <div>
+                <div class="page-title-row">
+                    <h1 class="page-title">Overdue Loans &amp; Fines</h1>
+                    <span class="badge badge-info">BR-007 · BR-008 · BR-009</span>
+                </div>
+                <p class="checkout-subtitle">
+                    Deterministic overdue day tracking and uncapped fine ledger as of
+                    <strong class="mono" th:text="${ledger.asOfDate()}">2026-12-20</strong>.
+                    Reads compute live accruals without modifying the database.
+                </p>
+            </div>
+            <form method="post" th:action="@{/desk/fines/sync}" style="margin: 0;">
+                <button class="btn-action" type="submit">Sync Overdue Fines</button>
+            </form>
+        </div>
+
+        <div class="policy-note-card" role="note">
+            <strong>Statutory Fine Policy (Rules BR-007, BR-008, BR-009, BR-010):</strong>
+            Accrual rate is <strong>0.25 TRY</strong> per overdue calendar day with
+            <strong>zero grace period</strong> and <strong>no upper cap</strong>.
+            Each loan has at most one fine record (updated in place when <code>UNPAID</code>;
+            <code>PAID</code>, <code>WAIVED</code>, and frozen <code>LOST</code> records are never modified).
+            Fine payment and waiver settlement actions arrive in Sprint 3 (<strong>LMS-011</strong>).
+        </div>
+
+        <div class="fines-kpi-grid">
+            <div class="card fines-kpi-card">
+                <span class="fines-kpi-label">Active Overdue Loans</span>
+                <div class="fines-kpi-value mono" th:text="${ledger.activeOverdueCount()}">15</div>
+                <span class="fines-kpi-sub">ACTIVE loans strictly past due date (BR-007)</span>
+            </div>
+            <div class="card fines-kpi-card">
+                <span class="fines-kpi-label">Unpaid Fine Records</span>
+                <div class="fines-kpi-value mono" th:text="${ledger.unpaidFineCount()}">26</div>
+                <span class="fines-kpi-sub">
+                    Out of <span th:text="${ledger.allFineCount()}">47</span> total persisted fine records
+                </span>
+            </div>
+            <div class="card fines-kpi-card">
+                <span class="fines-kpi-label">Total Unpaid Balance (TRY)</span>
+                <div class="fines-kpi-value mono">
+                    <span th:text="${ledger.totalUnpaidAmount().toPlainString()}">187.50</span>
+                    <span class="fines-kpi-unit">TRY</span>
+                </div>
+                <span class="fines-kpi-sub">
+                    Uncapped live accrual
+                    <th:block th:if="${ledger.pendingSyncCount() > 0}">
+                        · <strong th:text="${ledger.pendingSyncCount()}">0</strong> loan(s) awaiting sync
+                    </th:block>
+                </span>
+            </div>
+        </div>
+
+        <div class="card stack-md">
+            <div class="fines-toolbar">
+                <nav class="fines-tab-group" aria-label="Filter fines by status">
+                    <a class="fines-tab"
+                       th:classappend="${selectedStatus == 'ALL'} ? ' active'"
+                       th:href="@{/desk/fines}">
+                        All (<span th:text="${ledger.allFineCount()}">47</span>)
+                    </a>
+                    <a class="fines-tab"
+                       th:classappend="${selectedStatus == 'UNPAID'} ? ' active'"
+                       th:href="@{/desk/fines(status='UNPAID')}">
+                        UNPAID (<span th:text="${ledger.unpaidFineCount()}">26</span>)
+                    </a>
+                    <a class="fines-tab"
+                       th:classappend="${selectedStatus == 'PAID'} ? ' active'"
+                       th:href="@{/desk/fines(status='PAID')}">
+                        PAID (<span th:text="${ledger.paidFineCount()}">16</span>)
+                    </a>
+                    <a class="fines-tab"
+                       th:classappend="${selectedStatus == 'WAIVED'} ? ' active'"
+                       th:href="@{/desk/fines(status='WAIVED')}">
+                        WAIVED (<span th:text="${ledger.waivedFineCount()}">5</span>)
+                    </a>
+                </nav>
+                <span class="fines-scope-note">
+                    Batch reminders, CSV export, and settlement actions are planned for Sprint 3.
+                </span>
+            </div>
+
+            <th:block th:if="${#lists.isEmpty(ledger.fines())}">
+                <div class="empty-state">
+                    <h2>No fine records match this filter</h2>
+                    <p>Select another status tab or run <strong>Sync Overdue Fines</strong> after loans become overdue.</p>
+                </div>
+            </th:block>
+
+            <th:block th:if="${!#lists.isEmpty(ledger.fines())}">
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th>Fine / Loan</th>
+                            <th>Member</th>
+                            <th>Book &amp; Copy</th>
+                            <th>Due Date</th>
+                            <th>Overdue Days</th>
+                            <th>Accrued Fine (TRY)</th>
+                            <th>Status</th>
+                            <th>Settlement</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="row : ${ledger.fines()}">
+                            <td>
+                                <div class="mono" style="font-weight: 700;" th:text="${row.fineId()}">FINE-0047</div>
+                                <div class="book-subtitle mono">
+                                    <span th:text="${row.loanId()}">LOAN-0129</span> ·
+                                    <span th:text="${row.loanStatus()}">ACTIVE</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div style="font-weight: 600;" th:text="${row.memberFullName()}">Member Name</div>
+                                <div class="book-subtitle mono">
+                                    <span th:text="${row.memberId()}">SYN-STU-0001</span> ·
+                                    <span th:text="${row.memberType()}">STUDENT</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div style="font-weight: 600;" th:text="${row.bookTitle()}">Book Title</div>
+                                <div class="book-subtitle">
+                                    <span th:text="${row.bookAuthors()}">Author</span> ·
+                                    <span class="mono" th:text="${row.copyBarcode()}">LMS-COPY-1001</span>
+                                </div>
+                            </td>
+                            <td class="mono" th:text="${row.dueDate()}">2026-10-21</td>
+                            <td>
+                                <strong class="mono" th:text="${row.overdueDays()} + ' day(s)'">1 day(s)</strong>
+                                <th:block th:if="${row.liveAccrualDrift()}">
+                                    <div class="book-subtitle fines-drift-tag">Live preview (sync pending)</div>
+                                </th:block>
+                            </td>
+                            <td>
+                                <div class="mono" style="font-weight: 700;"
+                                     th:text="${row.amount().toPlainString()} + ' ' + ${row.currency()}">0.25 TRY</div>
+                                <div class="book-subtitle mono"
+                                     th:text="${row.overdueDays()} + ' × 0.25 TRY'">1 × 0.25 TRY</div>
+                            </td>
+                            <td>
+                                <span th:replace="~{fragments/status-badge :: badge(${row.status()})}">UNPAID</span>
+                            </td>
+                            <td>
+                                <th:block th:if="${row.status().name() == 'UNPAID'}">
+                                    <span class="badge badge-neutral">Sprint 3 (LMS-011)</span>
+                                    <div class="book-subtitle mono">
+                                        Assessed <span th:text="${row.assessedOn()}">2026-10-22</span>
+                                    </div>
+                                </th:block>
+                                <th:block th:if="${row.status().name() != 'UNPAID'}">
+                                    <div class="mono" style="font-size: 12px;"
+                                         th:text="${row.settledOn() != null ? 'Settled ' + row.settledOn() : 'Settled'}">Settled</div>
+                                    <th:block th:if="${row.settledByUsername() != null}">
+                                        <div class="book-subtitle mono">
+                                            by <span th:text="${row.settledByUsername()}">syn-lib-0001</span>
+                                        </div>
+                                    </th:block>
+                                </th:block>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </th:block>
+        </div>
+
+        <div class="card stack-md">
+            <div class="checkout-card-header">
+                <div>
+                    <span class="checkout-step-tag">Live Read-Only Preview</span>
+                    <h2 class="checkout-section-title">
+                        Active Overdue Loans (<span th:text="${ledger.activeOverdueCount()}">15</span>)
+                    </h2>
+                </div>
+                <span class="badge badge-neutral">Excludes LOST &amp; RETURNED</span>
+            </div>
+
+            <th:block th:if="${#lists.isEmpty(ledger.activeOverdueLoans())}">
+                <p class="checkout-empty-note">No ACTIVE loans are currently past their due date.</p>
+            </th:block>
+
+            <th:block th:if="${!#lists.isEmpty(ledger.activeOverdueLoans())}">
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th>Loan ID</th>
+                            <th>Member</th>
+                            <th>Book &amp; Copy</th>
+                            <th>Due Date</th>
+                            <th>Overdue Days</th>
+                            <th>Accrued Fine</th>
+                            <th>Sync State</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="item : ${ledger.activeOverdueLoans()}">
+                            <td class="mono" style="font-weight: 700;" th:text="${item.loanId()}">LOAN-0090</td>
+                            <td>
+                                <span th:text="${item.memberFullName()}">Member Name</span>
+                                <div class="book-subtitle mono" th:text="${item.memberId()}">SYN-STU-0001</div>
+                            </td>
+                            <td>
+                                <span th:text="${item.bookTitle()}">Book Title</span>
+                                <div class="book-subtitle mono" th:text="${item.copyBarcode()}">LMS-COPY-1001</div>
+                            </td>
+                            <td class="mono" th:text="${item.dueDate()}">2026-07-24</td>
+                            <td class="mono" th:text="${item.overdueDays()} + ' day(s)'">90 day(s)</td>
+                            <td class="mono" style="font-weight: 700;"
+                                th:text="${item.accruedAmount().toPlainString()} + ' ' + ${item.currency()}">22.50 TRY</td>
+                            <td>
+                                <th:block th:if="${item.syncNeeded()}">
+                                    <span class="badge badge-warning">Sync Needed</span>
+                                </th:block>
+                                <th:block th:if="${!item.syncNeeded()}">
+                                    <span class="badge badge-success mono"
+                                          th:text="${item.existingFineId() != null ? 'Synced · ' + item.existingFineId() : 'Synced'}">Synced</span>
+                                </th:block>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </th:block>
+        </div>
+    </section>
+</div>
+</body>
+</html>

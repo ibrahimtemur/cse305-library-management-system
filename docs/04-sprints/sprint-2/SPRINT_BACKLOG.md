@@ -52,7 +52,7 @@ All `5` Sprint 2 Must stories (**`22 pts`**, `46.0` classic h, `24.5` frozen pla
 |---|---|---|---:|---:|---:|---:|---:|---|---|---|---|---|---|
 | `LMS-006` | Member registration, profile update and suspension | Must | 3 | 6.0 | 3.5 | 1.5 | 2 | Ibrahim Temur | Omer Faruk Kuş | `Done` *(1.0 h actual)* | `LMS-003` | [member-list](../../03-design/ui/sprint-2/LMS-006-member-list.html) · [member-form-suspension](../../03-design/ui/sprint-2/LMS-006-member-form-suspension.html) | `feat/lms-006-member-management` |
 | `LMS-007` | Checkout with eligibility, cooldown and referenceOnly enforcement | Must | 8 | 18.0 | 9.0 | 4.5 | 4 | Ibrahim Temur | Omer Faruk Kuş | `Done` *(1.5 h actual)* | `LMS-005`, `LMS-006` | [desk-checkout](../../03-design/ui/sprint-2/LMS-007-desk-checkout.html) | `feature/lms-007-checkout` |
-| `LMS-009` | Overdue detection and uncapped fine calculation | Must | 3 | 6.0 | 3.5 | 1.5 | 2 | Omer Faruk Kuş | Ibrahim Temur | `To Do` | `LMS-001` | [overdue-fines](../../03-design/ui/sprint-2/LMS-009-overdue-fines.html) *(ref; core `FineCalculator`)* | `feature/lms-009-overdue-fines` |
+| `LMS-009` | Overdue detection and uncapped fine calculation | Must | 3 | 6.0 | 3.5 | 1.5 | 2 | Omer Faruk Kuş | Ibrahim Temur | `Done` *(`1.0 h` actual)* | `LMS-001` | [overdue-fines](../../03-design/ui/sprint-2/LMS-009-overdue-fines.html) *(ref; core `FineCalculator`)* | `feature/lms-009-overdue-fines` |
 | `LMS-010` | Return of a copy (copy to AVAILABLE only) | Must | 3 | 6.0 | 3.5 | 1.5 | 2 | Omer Faruk Kuş | Ibrahim Temur | `To Do` | `LMS-007`, `LMS-009` | [desk-return](../../03-design/ui/sprint-2/LMS-010-desk-return.html) | `feature/lms-010-return` |
 | `LMS-013` | Member self-service portal and librarian member inspection | Must | 5 | 10.0 | 5.0 | 2.5 | 3 | Omer Faruk Kuş | Ibrahim Temur | `To Do` | `LMS-007`, `LMS-009`, `LMS-010` | [my-account](../../03-design/ui/sprint-2/LMS-013-my-account.html) · [librarian-member-inspection](../../03-design/ui/sprint-2/LMS-013-librarian-member-inspection.html) | `feature/lms-013-self-service` |
 | **Total** | **`5` Sprint 2 Must Stories** | **Must** | **`22`** | **`46.0`** | **`24.5`** | **`11.5`** | **`13`** | **`11 pts` Ibrahim / `11 pts` Omer** | **Cross-reviewed** | **`2` `Done` (`2.5 h` actual) / `3` `To Do`** | — | **`7` Sprint 2 screens** | **Per-story branches** |
@@ -154,10 +154,10 @@ All `26` frozen tasks below match [`docs/02-inception/TASKS.md`](../../02-incept
 | `T-007-4` | `LMS-007` | Review rule enforcement | Review | 1.5 | Omer Faruk Kuş | `Done` *(joint review approved)* | 0.2 |
 | `T-007-5` | `LMS-007` | Manual desk test | Manual test | 1.0 | Omer Faruk Kuş | `Done` *(`/browser` smoke test on in-memory H2 passed)* | 0.2 |
 | `T-007-6` | `LMS-007` | Update AI log | Docs and AI log | 0.5 | Ibrahim Temur | `Done` *(approved)* | 0.1 |
-| `T-009-1` | `LMS-009` | Write fine boundary tests first (0, 1, 2000 days) | TDD tests | 1.5 | Omer Faruk Kuş | `To Do` | — |
-| `T-009-2` | `LMS-009` | Steer agent: FineCalculator | Implementation (steer agent) | 0.5 | Omer Faruk Kuş | `To Do` | — |
-| `T-009-3` | `LMS-009` | Review arithmetic and end-date rules | Review | 1.0 | Ibrahim Temur | `To Do` | — |
-| `T-009-4` | `LMS-009` | Update AI log | Docs and AI log | 0.5 | Omer Faruk Kuş | `To Do` | — |
+| `T-009-1` | `LMS-009` | Write fine boundary tests first (0, 1, 2000 days) | TDD tests | 1.5 | Omer Faruk Kuş | `Done` *(`c3c7784`)* | 0.3 |
+| `T-009-2` | `LMS-009` | Steer agent: FineCalculator | Implementation (steer agent) | 0.5 | Omer Faruk Kuş | `Done` *(`8000598`)* | 0.3 |
+| `T-009-3` | `LMS-009` | Review arithmetic and end-date rules | Review | 1.0 | Ibrahim Temur | `Done` *(`214/214` JUnit + smoke passed)* | 0.3 |
+| `T-009-4` | `LMS-009` | Update AI log | Docs and AI log | 0.5 | Omer Faruk Kuş | `Done` *(approved)* | 0.1 |
 | `T-010-1` | `LMS-010` | Stitch return screen | Stitch design | 0.5 | Omer Faruk Kuş | `To Do` *(prototype ready)* | — |
 | `T-010-2` | `LMS-010` | Write return tests first | TDD tests | 1.0 | Omer Faruk Kuş | `To Do` | — |
 | `T-010-3` | `LMS-010` | Steer agent: return service | Implementation (steer agent) | 1.0 | Omer Faruk Kuş | `To Do` | — |
@@ -206,10 +206,10 @@ Because Sprint 1 achieved `actual / classic = 7.5 / 52.0 = 0.144`, the PO adopte
 | ID | Source | Action Item | Owner | Target Story / Milestone | Verification Criteria |
 |---|---|---|---|---|---|
 | `ACT-S2-01` | `REV-S1-003` | Make `MemberCirculationGuard` fail-closed (`AuthorizationDecision(false)`) for non-`LmsUserPrincipal` and enforce live `MemberRepository` status check (no forced logout per `BR-011`). | Ibrahim Temur | Sprint 2 (`LMS-006`, `LMS-007`) | **Done (`LMS-006` + `LMS-007`):** `MemberCirculationGuardLiveStatusTest` + `/browser` verified fail-closed & live mid-session `403` while `/me/account` stays readable (`b338a5b`); `CheckoutService` reuses live `MemberCirculationGuard.canBorrow` (`2f6876b`, verified by `CheckoutServiceTest` & `/browser`). |
-| `ACT-S2-02` | `REV-S1-004` | Wire working `/admin/members` route + fix stale sidebar label (`LMS-006`), implement offline `< 1024px` mobile sidebar drawer (`T-006-6`), and wire Sprint 2 desk routes (`/desk/checkout`, `/desk/return`, `/desk/fines`). | Ibrahim Temur / Omer Faruk Kuş | Sprint 2 (`LMS-006`, `LMS-007`, `LMS-010`) | **In Progress (`LMS-006` + `LMS-007` done):** `/admin/members`, `Add Book` label cleanup, and `T-006-6` offline `390px` mobile drawer verified (`1d75d33`, `0` CDNs); `/desk/checkout` route & active sidebar highlight verified (`2f6876b`, MockMvc & `/browser`). `/desk/return` and `/desk/fines` follow in `LMS-010`/`LMS-009`. |
+| `ACT-S2-02` | `REV-S1-004` | Wire working `/admin/members` route + fix stale sidebar label (`LMS-006`), implement offline `< 1024px` mobile sidebar drawer (`T-006-6`), and wire Sprint 2 desk routes (`/desk/checkout`, `/desk/return`, `/desk/fines`). | Ibrahim Temur / Omer Faruk Kuş | Sprint 2 (`LMS-006`, `LMS-007`, `LMS-010`) | **In Progress (`LMS-006`, `LMS-007`, `LMS-009` merged):** `/admin/members`, `Add Book` label cleanup, and `T-006-6` offline `390px` mobile drawer verified (`1d75d33`, `0` CDNs); `/desk/checkout` verified (`2f6876b`); `/desk/fines` verified & merged (`8000598`). `/desk/return` follows in `LMS-010`. |
 | `ACT-S2-03` | `REV-S1-007` | Add offline Thymeleaf error shell (`templates/error.html` or `error/{403,404}.html`) matching `layout/base.html` and `lms.css`. | Ibrahim Temur | Sprint 2 UI Polish (`LMS-013`) | `403`, `404`, and `400` responses render ADU LMS styled error pages in MockMvc + browser checks. **UI Polish Follow-Up (`LMS-007` smoke observation):** also fix pre-existing `390px` mobile `navbar` horizontal overflow (`identity-pill` + `Logout` button / brand subtitle wrapping) during `LMS-013` UI polish. |
 | `ACT-S2-04` | `LMS-008` (`DEC-31`) | Apply Option A3 (`LostCompensation` + `CompensationStatus`), Option B3 (extended `ReservationStatus` + `Notification` + `open_member_book_key`), and update `EnumValuesTest` (`18 -> 21`). | Omer Faruk Kuş / Ibrahim Temur | **Sprint 3 carry-forward** (`LMS-016`, `LMS-017`, `LMS-012`) | Tracked as deferred to Sprint 3; `RETROSPECTIVE.md` will confirm no premature schema drift occurred in Sprint 2. |
-| `ACT-S2-05` | Sprint 1 Trello Process | Audit Trello Free-plan public visibility and capture `trello-start.png` **before** moving the first Sprint 2 card to `In Progress`, then `trello-mid.png` and `trello-end.png`. | Omer Faruk Kuş / Ibrahim Temur | `2026-12-20` kickoff, midpoint & close | All 3 snapshots committed under `docs/04-sprints/sprint-2/images/` with distinct SHA-256 hashes; `trello-start.png` verified unauthenticated on `2026-12-20`. |
+| `ACT-S2-05` | Sprint 1 Trello Process | Audit Trello Free-plan public visibility and capture `trello-start.png` **before** moving the first Sprint 2 card to `In Progress`, then `trello-mid.png` and `trello-end.png`. | Omer Faruk Kuş / Ibrahim Temur | `2026-12-20` kickoff, midpoint & close | All 3 snapshots committed under `docs/04-sprints/sprint-2/images/` with distinct SHA-256 hashes; `trello-start.png` verified unauthenticated on `2026-12-20`, and `trello-mid.png` (`3560x3100`, `720,695` B, SHA-256 `01CE4297...`) captured unauthenticated at 50% midpoint (`482576b`). |
 | `ACT-S2-06` | `RISK-H01` Calibration & QA | Record PO-calibrated schedule (`0.25 × classic = 11.5 h`) without mutating frozen HW02 files, enforce input-length/state boundary checks in initial story TDD, and retain pre-HW04 cross-model read-only audit (`REVIEW.md`). | Both (PO + SM) | Sprint 2 Planning & Pre-HW04 Review | Sprint 2 backlog records calibrated schedule; pre-HW04 `REVIEW.md` reports `0` unaddressed High/Medium findings. |
 
 ---
@@ -220,7 +220,7 @@ Initialized at **`22/22` story points remaining** on `2026-12-20` (`9` daily int
 
 | Day | Date | Weekday | Ideal Remaining (pts) | Actual Remaining (pts) | Closed Story (pts) | Notes |
 |---:|---|---|---:|---:|---|---|
-| 0 | `2026-12-20` | Sun | `22.0` | `11` | `LMS-006` (`3 pts`), `LMS-007` (`8 pts`) | Sprint 2 kickoff (`docs/sprint-2-planning`, `trello-start.png`) + `LMS-006` (`1.0 h`) & `LMS-007` (`1.5 h`) closed (`22 -> 19 -> 11 pts`, `50%` midpoint) |
+| 0 | `2026-12-20` | Sun | `22.0` | `8` | `LMS-006` (`3 pts`), `LMS-007` (`8 pts`), `LMS-009` (`3 pts`) | Sprint 2 kickoff (`docs/sprint-2-planning`, `trello-start.png`), `trello-mid.png` (`3560x3100` at 50%), and `LMS-006` (`1.0 h`) + `LMS-007` (`1.5 h`) + `LMS-009` (`1.0 h`) closed (`22 -> 19 -> 11 -> 8 pts`) |
 | 1 | `2026-12-21` | Mon | `19.6` | — | — | Pending |
 | 2 | `2026-12-22` | Tue | `17.1` | — | — | Pending |
 | 3 | `2026-12-23` | Wed | `14.7` | — | — | Pending |
@@ -241,7 +241,7 @@ Initialized at **`22/22` story points remaining** on `2026-12-20` (`9` daily int
 - **Kickoff Board State (`2026-12-20`):** `Sprint 1 (Dec 1–15)`: `0` | `Sprint 2 (Dec 15–29)`: `5` (`LMS-006`, `LMS-007`, `LMS-009`, `LMS-010`, `LMS-013`) | `Sprint 3 Commit (Dec 29–Jan 12)`: `4` | `Sprint 3 Stretch`: `6` | `In Progress`: `0` | `Done`: `8` (`HW01`, `HW02`, and `6` Sprint 1 stories).
 - **Snapshot Archive (`docs/04-sprints/sprint-2/images/`):**
   - `trello-start.png` — Captured `2026-12-20` (unauthenticated public view, before moving any Sprint 2 card).
-  - `trello-mid.png` — Target `2026-12-24`–`25` (midpoint, after `LMS-006`/`LMS-007` or `LMS-009`).
+  - `trello-mid.png` — Captured `2026-12-20` (`3560x3100` px, `720,695` B, SHA-256 `01CE4297...`, unauthenticated CDP view at 50% midpoint with all 6 lists visible).
   - `trello-end.png` — Target `2026-12-28`–`29` (all `5/5` Sprint 2 stories in `Done`).
 - **Card Close Comment Format:** Record completion date, owner, reviewer, planned vs. actual human hours, and `develop` merge commit hash before moving a card to `Done`.
 
