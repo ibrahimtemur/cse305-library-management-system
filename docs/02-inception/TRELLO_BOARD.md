@@ -161,3 +161,20 @@ To demonstrate granular task tracking within Trello, story `LMS-001` contains th
 - **Archived Snapshot:** [`docs/04-sprints/sprint-2/images/trello-start.png`](../04-sprints/sprint-2/images/trello-start.png) (`164,589` bytes, SHA-256 `E763B9ADF4FCEDB5DACFB8AA8EA510F68B91F600C1971039E66344208F019CE5`, distinct from Sprint 1 `trello-end.png`). Midpoint (`trello-mid.png`) and closure (`trello-end.png`) snapshots remain scheduled for `ACT-S2-05`.
 
 ![CSE305 LMS Sprint Board — Sprint 2 Start (2026-12-20)](../04-sprints/sprint-2/images/trello-start.png)
+
+---
+
+## 9. Sprint 2 Midpoint Snapshot (2026-12-20 — 50%)
+
+- **Midpoint Milestone (`ACT-S2-05` — PASSED `2026-12-20`):** Captured logged-out, read-only against the public board [`https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board`](https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board) **after** `LMS-006` (`3 pts`) and `LMS-007` (`8 pts`) reached `Done` (`11 / 22 pts = 50%` completed, `11 pts` remaining) and **before** moving `LMS-009` to `In Progress`.
+- **Capture Quality & Geometry:** Headless Chrome CDP capture at `1780x1550` CSS viewport with `deviceScaleFactor: 2` (`3560x3100` actual pixels), cookie and board-info overlays dismissed prior to capture, zero horizontal or vertical clipping across all `6` lists (`x=12..1704`, `y=128..1392`), OCR confidence `94.0%`.
+- **Verified Live Board State (`2026-12-20`, `23` cards total across `6` lists):**
+  - **`Sprint 1 (Dec 1–15)`:** `0` cards.
+  - **`Sprint 2 (Dec 15–29)`:** `3` cards remaining (`LMS-009`, `LMS-010`, `LMS-013`; `11 pts`).
+  - **`Sprint 3 Commit (Dec 29–Jan 12)`:** `4` cards (`LMS-017`, `LMS-011`, `LMS-012`, `LMS-015`).
+  - **`Sprint 3 Stretch`:** `6` cards (`LMS-014`, `LMS-016`, `LMS-021`, `LMS-018`, `LMS-019`, `LMS-020`).
+  - **`In Progress`:** `0` cards active.
+  - **`Done`:** `10` cards (`HW01`, `HW02`, `LMS-001` [`4/4`], `LMS-002` [`5/5`], `LMS-003` [`6/6`], `LMS-004` [`5/5`], `LMS-005` [`6/6`], `LMS-008` [`4/4`], `LMS-006` [`6/6`], and `LMS-007` [`6/6`]).
+- **Archived Snapshot:** [`docs/04-sprints/sprint-2/images/trello-mid.png`](../04-sprints/sprint-2/images/trello-mid.png) (`3560x3100` px, `720,695` bytes, SHA-256 `01CE4297C6AD796F54343779ACD153C6563EB670F2B0F87C5ECAB46997C50EC2`, distinct from `trello-start.png`). Closure snapshot (`trello-end.png`) remains scheduled for Sprint 2 completion.
+
+![CSE305 LMS Sprint Board — Sprint 2 Midpoint (2026-12-20, 50%)](../04-sprints/sprint-2/images/trello-mid.png)
