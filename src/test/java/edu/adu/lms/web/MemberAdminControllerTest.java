@@ -103,7 +103,13 @@ class MemberAdminControllerTest {
                         .param("department", "Computer Engineering"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/admin/members"))
-                .andExpect(flash().attributeExists("successMessage"));
+                .andExpect(flash().attributeExists("flashSuccess"));
+
+        mockMvc.perform(get("/admin/members").session(librarian)
+                        .flashAttr("flashSuccess", "Member SYN-STU-0950 registered as ACTIVE. Assigned synthetic demo password: StudentPass2025!"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("alert-success")))
+                .andExpect(content().string(containsString("StudentPass2025!")));
 
         mockMvc.perform(post("/login").with(csrf())
                         .param("username", "SYN-STU-0950")
@@ -185,11 +191,13 @@ class MemberAdminControllerTest {
         assertThat(updated.getDepartment()).isEqualTo("Software Engineering");
 
         mockMvc.perform(post("/admin/members/" + member.getId() + "/suspend").session(librarian).with(csrf()))
-                .andExpect(status().is3xxRedirection());
+                .andExpect(status().is3xxRedirection())
+                .andExpect(flash().attributeExists("flashSuccess"));
         assertThat(memberRepository.findById(member.getId()).orElseThrow().getStatus()).isEqualTo(MemberStatus.SUSPENDED);
 
         mockMvc.perform(post("/admin/members/" + member.getId() + "/reactivate").session(librarian).with(csrf()))
-                .andExpect(status().is3xxRedirection());
+                .andExpect(status().is3xxRedirection())
+                .andExpect(flash().attributeExists("flashSuccess"));
         assertThat(memberRepository.findById(member.getId()).orElseThrow().getStatus()).isEqualTo(MemberStatus.ACTIVE);
 
         mockMvc.perform(post("/admin/members/" + member.getId() + "/suspend").session(librarian))

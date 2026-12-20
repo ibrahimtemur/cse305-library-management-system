@@ -91,7 +91,7 @@ public class MemberAdminController {
             Member created = memberAdminService.register(form);
             String initialPassword = memberAdminService.initialDemoPasswordFor(created.getMemberType());
             redirectAttributes.addFlashAttribute(
-                    "successMessage",
+                    "flashSuccess",
                     "Member " + created.getMemberId() + " registered as ACTIVE (quota: "
                             + MemberAdminService.quotaFor(created.getMemberType())
                             + "). Assigned synthetic demo password: " + initialPassword
@@ -132,7 +132,7 @@ public class MemberAdminController {
         try {
             Member updated = memberAdminService.update(id, form);
             redirectAttributes.addFlashAttribute(
-                    "successMessage",
+                    "flashSuccess",
                     "Member profile updated for " + updated.getMemberId() + "."
             );
             return "redirect:/admin/members";
@@ -154,11 +154,11 @@ public class MemberAdminController {
         try {
             Member suspended = memberAdminService.suspend(id);
             redirectAttributes.addFlashAttribute(
-                    "successMessage",
+                    "flashSuccess",
                     "Member " + suspended.getMemberId() + " has been SUSPENDED (BR-011 circulation block active)."
             );
         } catch (IllegalMemberStatusException ex) {
-            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+            redirectAttributes.addFlashAttribute("flashError", ex.getMessage());
         }
         return "redirect:" + safeReturnTo(returnTo);
     }
@@ -172,11 +172,11 @@ public class MemberAdminController {
         try {
             Member reactivated = memberAdminService.reactivate(id);
             redirectAttributes.addFlashAttribute(
-                    "successMessage",
+                    "flashSuccess",
                     "Member " + reactivated.getMemberId() + " has been reactivated (status: ACTIVE)."
             );
         } catch (IllegalMemberStatusException ex) {
-            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+            redirectAttributes.addFlashAttribute("flashError", ex.getMessage());
         }
         return "redirect:" + safeReturnTo(returnTo);
     }
