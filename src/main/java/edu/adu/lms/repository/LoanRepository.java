@@ -8,7 +8,10 @@ package edu.adu.lms.repository;
 import edu.adu.lms.domain.Loan;
 import edu.adu.lms.domain.enums.LoanStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -27,4 +30,28 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
     boolean existsByBookCopyBookIsbn13(String isbn13);
 
     boolean existsByBookCopyBookIsbn13AndStatus(String isbn13, LoanStatus status);
+
+    long countByMemberMemberIdAndStatus(String memberId, LoanStatus status);
+
+    boolean existsByMemberMemberIdAndStatusAndDueDateBefore(String memberId, LoanStatus status, LocalDate date);
+
+    long countByMemberMemberIdAndStatusAndDueDateBefore(String memberId, LoanStatus status, LocalDate date);
+
+    @Query("""
+            SELECT MAX(l.returnDate)
+            FROM Loan l
+            WHERE l.member.memberId = :memberId
+              AND l.bookCopy.book.isbn13 = :isbn13
+              AND l.status = :status
+              AND l.renewalCount >= 1
+              AND l.returnDate IS NOT NULL
+            """)
+    Optional<LocalDate> findLatestRenewedReturnDate(
+            @Param("memberId") String memberId,
+            @Param("isbn13") String isbn13,
+            @Param("status") LoanStatus status
+    );
+
+    @Query("SELECT l.loanId FROM Loan l")
+    List<String> findAllLoanIds();
 }
