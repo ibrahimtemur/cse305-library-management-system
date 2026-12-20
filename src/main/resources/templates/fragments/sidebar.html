@@ -6,14 +6,23 @@
 -->
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
-<aside th:fragment="sidebar(activeNav)" class="sidebar" aria-label="Librarian Navigation">
+<aside th:fragment="sidebar(activeNav)" id="librarian-sidebar" class="sidebar" aria-label="Librarian Navigation">
     <div>
         <div class="sidebar-brand">
             <div class="brand-mark">ADU</div>
-            <div>
+            <div style="flex: 1;">
                 <div class="brand-title" style="color: #FFFFFF;">ADÜ LIBRARY</div>
                 <div class="brand-subtitle" style="color: #CBD5E1;">Librarian Console</div>
             </div>
+            <button type="button"
+                    class="sidebar-close-btn"
+                    id="sidebar-close"
+                    aria-label="Close navigation menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
         </div>
         <nav class="sidebar-nav">
             <a class="sidebar-link" th:classappend="${activeNav == 'dashboard'} ? ' active'" th:href="@{/admin/dashboard}">Dashboard</a>
