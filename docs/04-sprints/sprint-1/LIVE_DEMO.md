@@ -11,6 +11,9 @@
 - **Container Build:** Root [`Dockerfile`](../../../Dockerfile) (multi-stage Maven 3.9 + Eclipse Temurin 17 JRE build, copying `data/seed` into `/app/data/seed`) + [`.dockerignore`](../../../.dockerignore)
 - **Verified Date:** `2026-12-11`
 
+> [!NOTE]
+> **Update (`2026-12-20`):** The Render live demo service (`https://cse305-library-management-system.onrender.com`) now tracks **`main`** directly. The temporary branches `chore/vercel-deploy` and `submission-archives` were retired on GitHub in favor of **GitHub Releases** for archived assignment deliverables. The Sprint 1 verification details below are preserved as historical evidence from `2026-12-11`.
+
 ---
 
 ## 1. Runtime Configuration & Startup Baseline

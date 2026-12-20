@@ -144,3 +144,20 @@ To demonstrate granular task tracking within Trello, story `LMS-001` contains th
 - **Archived Snapshot:** Only `docs/04-sprints/sprint-1/images/trello-end.png` was captured and archived on `2026-12-08` (`trello-start.png` and `trello-mid.png` were not archived during the rapid 8-day execution window; capturing `trello-start.png` at Sprint 2 kickoff is logged as action item `ACT-S2-05` in [`docs/04-sprints/sprint-1/RETROSPECTIVE.md`](../04-sprints/sprint-1/RETROSPECTIVE.md)).
 
 ![CSE305 LMS Sprint Board — Sprint 1 Closure (2026-12-08)](../04-sprints/sprint-1/images/trello-end.png)
+
+---
+
+## 8. Sprint 2 Start Snapshot (2026-12-20)
+
+- **Sprint 2 Window:** `2026-12-15` – `2026-12-29` (active execution starting `2026-12-20`; official HW04 Option B due date: `2026-12-29 23:59`).
+- **Unauthenticated Public Visibility Audit (`ACT-S2-05` — PASSED `2026-12-20`):** Opened [`https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board`](https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board) in a clean unauthenticated browser session (no Trello login, no blocking wall). Confirmed Free-plan public read-only visibility (`Herkese açık` / Public).
+- **Verified Live Board State (`2026-12-20`, `23` cards total across `6` lists):**
+  - **`Sprint 1 (Dec 1–15)`:** `0` cards remaining.
+  - **`Sprint 2 (Dec 15–29)`:** `5` cards (`LMS-006`, `LMS-007`, `LMS-009`, `LMS-010`, `LMS-013`; **`22 pts`**, `24.5` frozen planned human h / `11.5` PO-calibrated h).
+  - **`Sprint 3 Commit (Dec 29–Jan 12)`:** `4` cards (`LMS-017`, `LMS-011`, `LMS-012`, `LMS-015`).
+  - **`Sprint 3 Stretch`:** `6` cards (`LMS-014`, `LMS-016`, `LMS-021`, `LMS-018`, `LMS-019`, `LMS-020`).
+  - **`In Progress`:** `0` cards active (no Sprint 2 card moved yet).
+  - **`Done`:** `8` cards (`HW01` and `HW02` milestones plus `LMS-001`..`LMS-005` and `LMS-008`; scrolled past the right edge of the left-aligned `1920x1080` unauthenticated capture below).
+- **Archived Snapshot:** [`docs/04-sprints/sprint-2/images/trello-start.png`](../04-sprints/sprint-2/images/trello-start.png) (`164,589` bytes, SHA-256 `E763B9ADF4FCEDB5DACFB8AA8EA510F68B91F600C1971039E66344208F019CE5`, distinct from Sprint 1 `trello-end.png`). Midpoint (`trello-mid.png`) and closure (`trello-end.png`) snapshots remain scheduled for `ACT-S2-05`.
+
+![CSE305 LMS Sprint Board — Sprint 2 Start (2026-12-20)](../04-sprints/sprint-2/images/trello-start.png)
