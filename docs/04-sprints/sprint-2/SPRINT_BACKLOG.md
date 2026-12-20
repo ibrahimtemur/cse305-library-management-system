@@ -50,12 +50,12 @@ All `5` Sprint 2 Must stories (**`22 pts`**, `46.0` classic h, `24.5` frozen pla
 
 | ID | Title | MoSCoW | Pts | Classic h | Planned Human h | PO Calibrated h | Agent Sessions | Owner | Reviewer | Status | Depends on | Stitch UI Reference | Per-Story Branch (from `develop`) |
 |---|---|---|---:|---:|---:|---:|---:|---|---|---|---|---|---|
-| `LMS-006` | Member registration, profile update and suspension | Must | 3 | 6.0 | 3.5 | 1.5 | 2 | Ibrahim Temur | Omer Faruk Kuş | `In Progress (Pending Merge Review)` | `LMS-003` | [member-list](../../03-design/ui/sprint-2/LMS-006-member-list.html) · [member-form-suspension](../../03-design/ui/sprint-2/LMS-006-member-form-suspension.html) | `feat/lms-006-member-management` |
+| `LMS-006` | Member registration, profile update and suspension | Must | 3 | 6.0 | 3.5 | 1.5 | 2 | Ibrahim Temur | Omer Faruk Kuş | `Done` *(1.0 h actual)* | `LMS-003` | [member-list](../../03-design/ui/sprint-2/LMS-006-member-list.html) · [member-form-suspension](../../03-design/ui/sprint-2/LMS-006-member-form-suspension.html) | `feat/lms-006-member-management` |
 | `LMS-007` | Checkout with eligibility, cooldown and referenceOnly enforcement | Must | 8 | 18.0 | 9.0 | 4.5 | 4 | Ibrahim Temur | Omer Faruk Kuş | `To Do` | `LMS-005`, `LMS-006` | [desk-checkout](../../03-design/ui/sprint-2/LMS-007-desk-checkout.html) | `feature/lms-007-checkout` |
 | `LMS-009` | Overdue detection and uncapped fine calculation | Must | 3 | 6.0 | 3.5 | 1.5 | 2 | Omer Faruk Kuş | Ibrahim Temur | `To Do` | `LMS-001` | [overdue-fines](../../03-design/ui/sprint-2/LMS-009-overdue-fines.html) *(ref; core `FineCalculator`)* | `feature/lms-009-overdue-fines` |
 | `LMS-010` | Return of a copy (copy to AVAILABLE only) | Must | 3 | 6.0 | 3.5 | 1.5 | 2 | Omer Faruk Kuş | Ibrahim Temur | `To Do` | `LMS-007`, `LMS-009` | [desk-return](../../03-design/ui/sprint-2/LMS-010-desk-return.html) | `feature/lms-010-return` |
 | `LMS-013` | Member self-service portal and librarian member inspection | Must | 5 | 10.0 | 5.0 | 2.5 | 3 | Omer Faruk Kuş | Ibrahim Temur | `To Do` | `LMS-007`, `LMS-009`, `LMS-010` | [my-account](../../03-design/ui/sprint-2/LMS-013-my-account.html) · [librarian-member-inspection](../../03-design/ui/sprint-2/LMS-013-librarian-member-inspection.html) | `feature/lms-013-self-service` |
-| **Total** | **`5` Sprint 2 Must Stories** | **Must** | **`22`** | **`46.0`** | **`24.5`** | **`11.5`** | **`13`** | **`11 pts` Ibrahim / `11 pts` Omer** | **Cross-reviewed** | **`1` `In Progress` / `4` `To Do`** | — | **`7` Sprint 2 screens** | **Per-story branches** |
+| **Total** | **`5` Sprint 2 Must Stories** | **Must** | **`22`** | **`46.0`** | **`24.5`** | **`11.5`** | **`13`** | **`11 pts` Ibrahim / `11 pts` Omer** | **Cross-reviewed** | **`1` `Done` (`1.0 h` actual) / `4` `To Do`** | — | **`7` Sprint 2 screens** | **Per-story branches** |
 
 ### Velocity Justification (Using Sprint 1 Delivered Velocity)
 - **Sprint 1 Measured Velocity:** Committed `26` story points (`6` Must stories) → Delivered **`26` story points (`100%`)**, **`0` deferred**, in **`7.5 h` actual human effort** vs. `28.5 h` planned (`-73.7%` variance; **`RISK-H01` ratio = `7.5 / 52.0 = 0.144`**, well below the `0.45` re-plan trigger in `SPRINT_PLAN.md` §3).
@@ -143,11 +143,11 @@ All `26` frozen tasks below match [`docs/02-inception/TASKS.md`](../../02-incept
 
 | Task | Story | Task description | Type | Planned human h | Assignee | Status | Actual h |
 |---|---|---|---|---:|---|---|---:|
-| `T-006-1` | `LMS-006` | Stitch member form | Stitch design | 0.5 | Ibrahim Temur | `Done` *(prototype verified)* | — |
-| `T-006-2` | `LMS-006` | Write member tests first | TDD tests | 1.0 | Ibrahim Temur | `Done` *(`40b8c3e`)* | — |
-| `T-006-3` | `LMS-006` | Steer agent: member CRUD and suspension | Implementation (steer agent) | 1.0 | Ibrahim Temur | `Done` *(`b338a5b`, `f0b4077`)* | — |
-| `T-006-4` | `LMS-006` | Manual test | Manual test | 0.5 | Omer Faruk Kuş | `Done` *(`/browser` smoke test verified; peer sign-off pending)* | — |
-| `T-006-5` | `LMS-006` | Update AI log | Docs and AI log | 0.5 | Ibrahim Temur | `Done` *(pending review)* | — |
+| `T-006-1` | `LMS-006` | Stitch member form | Stitch design | 0.5 | Ibrahim Temur | `Done` *(prototype verified)* | 0.1 |
+| `T-006-2` | `LMS-006` | Write member tests first | TDD tests | 1.0 | Ibrahim Temur | `Done` *(`40b8c3e`)* | 0.2 |
+| `T-006-3` | `LMS-006` | Steer agent: member CRUD and suspension | Implementation (steer agent) | 1.0 | Ibrahim Temur | `Done` *(`b338a5b`, `f0b4077`)* | 0.3 |
+| `T-006-4` | `LMS-006` | Manual test | Manual test | 0.5 | Omer Faruk Kuş | `Done` *(`/browser` smoke test & joint review verified)* | 0.1 |
+| `T-006-5` | `LMS-006` | Update AI log | Docs and AI log | 0.5 | Ibrahim Temur | `Done` *(approved)* | 0.1 |
 | `T-007-1` | `LMS-007` | Stitch checkout desk screen | Stitch design | 1.0 | Ibrahim Temur | `To Do` *(prototype ready)* | — |
 | `T-007-2` | `LMS-007` | Write quota, cooldown, referenceOnly boundary tests first | TDD tests | 2.5 | Ibrahim Temur | `To Do` | — |
 | `T-007-3` | `LMS-007` | Steer agent: checkout service and controller | Implementation (steer agent) | 2.5 | Ibrahim Temur | `To Do` | — |
@@ -173,7 +173,7 @@ All `26` frozen tasks below match [`docs/02-inception/TASKS.md`](../../02-incept
 **Additional Carry-Over Task (Outside Frozen HW02 `26`-Task Baseline):**
 | Task | Story / Action | Task description | Type | Calibrated h | Assignee | Status | Actual h |
 |---|---|---|---|---:|---|---|---:|
-| `T-006-6` | `LMS-006` / `ACT-S2-02` | Implement offline `< 1024px` mobile sidebar drawer toggle (`UI_GUIDE.md` §5, zero external CDNs, separate `feat:` commit) | Implementation (carry-over) | 0.5 | Ibrahim Temur | `Done` *(`1d75d33`)* | — |
+| `T-006-6` | `LMS-006` / `ACT-S2-02` | Implement offline `< 1024px` mobile sidebar drawer toggle (`UI_GUIDE.md` §5, zero external CDNs, separate `feat:` commit) | Implementation (carry-over) | 0.5 | Ibrahim Temur | `Done` *(`1d75d33`)* | 0.2 |
 
 ### Workload Balance Summary (`26` Frozen Tasks)
 | Team Member | Owned Stories | Story Pts / Planned h / Calibrated h | Assigned Frozen Tasks | Frozen Task Hours | Extra Carry-Over |
@@ -205,8 +205,8 @@ Because Sprint 1 achieved `actual / classic = 7.5 / 52.0 = 0.144`, the PO adopte
 
 | ID | Source | Action Item | Owner | Target Story / Milestone | Verification Criteria |
 |---|---|---|---|---|---|
-| `ACT-S2-01` | `REV-S1-003` | Make `MemberCirculationGuard` fail-closed (`AuthorizationDecision(false)`) for non-`LmsUserPrincipal` and enforce live `MemberRepository` status check (no forced logout per `BR-011`). | Ibrahim Temur | Sprint 2 (`LMS-006`, `LMS-007`) | Integration test proves a member suspended mid-session gets `403` on circulation endpoints immediately while still reading `/me/account`. |
-| `ACT-S2-02` | `REV-S1-004` | Wire working `/admin/members` route + fix stale sidebar label (`LMS-006`), implement offline `< 1024px` mobile sidebar drawer (`T-006-6`), and wire Sprint 2 desk routes (`/desk/checkout`, `/desk/return`, `/desk/fines`). | Ibrahim Temur / Omer Faruk Kuş | Sprint 2 (`LMS-006`, `LMS-007`, `LMS-010`) | Mobile `390px` browser check confirms drawer opens/closes with `0` external CDNs; all Sprint 2 sidebar links return valid pages. |
+| `ACT-S2-01` | `REV-S1-003` | Make `MemberCirculationGuard` fail-closed (`AuthorizationDecision(false)`) for non-`LmsUserPrincipal` and enforce live `MemberRepository` status check (no forced logout per `BR-011`). | Ibrahim Temur | Sprint 2 (`LMS-006`, `LMS-007`) | **Done (`LMS-006`):** `MemberCirculationGuardLiveStatusTest` + `/browser` verified fail-closed & live mid-session `403` while `/me/account` stays readable (`b338a5b`); desk checkout regression follows in `LMS-007`. |
+| `ACT-S2-02` | `REV-S1-004` | Wire working `/admin/members` route + fix stale sidebar label (`LMS-006`), implement offline `< 1024px` mobile sidebar drawer (`T-006-6`), and wire Sprint 2 desk routes (`/desk/checkout`, `/desk/return`, `/desk/fines`). | Ibrahim Temur / Omer Faruk Kuş | Sprint 2 (`LMS-006`, `LMS-007`, `LMS-010`) | **In Progress (`LMS-006` done):** `/admin/members`, `Add Book` label cleanup, and `T-006-6` offline `390px` mobile drawer verified (`1d75d33`, `0` CDNs); desk routes follow in `LMS-007`/`LMS-010`. |
 | `ACT-S2-03` | `REV-S1-007` | Add offline Thymeleaf error shell (`templates/error.html` or `error/{403,404}.html`) matching `layout/base.html` and `lms.css`. | Ibrahim Temur | Sprint 2 UI Polish (`LMS-007` / `LMS-013`) | `403`, `404`, and `400` responses render ADU LMS styled error pages in MockMvc + browser checks. |
 | `ACT-S2-04` | `LMS-008` (`DEC-31`) | Apply Option A3 (`LostCompensation` + `CompensationStatus`), Option B3 (extended `ReservationStatus` + `Notification` + `open_member_book_key`), and update `EnumValuesTest` (`18 -> 21`). | Omer Faruk Kuş / Ibrahim Temur | **Sprint 3 carry-forward** (`LMS-016`, `LMS-017`, `LMS-012`) | Tracked as deferred to Sprint 3; `RETROSPECTIVE.md` will confirm no premature schema drift occurred in Sprint 2. |
 | `ACT-S2-05` | Sprint 1 Trello Process | Audit Trello Free-plan public visibility and capture `trello-start.png` **before** moving the first Sprint 2 card to `In Progress`, then `trello-mid.png` and `trello-end.png`. | Omer Faruk Kuş / Ibrahim Temur | `2026-12-20` kickoff, midpoint & close | All 3 snapshots committed under `docs/04-sprints/sprint-2/images/` with distinct SHA-256 hashes; `trello-start.png` verified unauthenticated on `2026-12-20`. |
@@ -220,7 +220,7 @@ Initialized at **`22/22` story points remaining** on `2026-12-20` (`9` daily int
 
 | Day | Date | Weekday | Ideal Remaining (pts) | Actual Remaining (pts) | Closed Story (pts) | Notes |
 |---:|---|---|---:|---:|---|---|
-| 0 | `2026-12-20` | Sun | `22.0` | `22` | — | Sprint 2 kickoff (`docs/sprint-2-planning`); `trello-start.png` archived |
+| 0 | `2026-12-20` | Sun | `22.0` | `19` | `LMS-006` (`3 pts`) | Sprint 2 kickoff (`docs/sprint-2-planning`, `trello-start.png`) + `LMS-006` closed (`22 -> 19 pts`, `1.0 h` actual) |
 | 1 | `2026-12-21` | Mon | `19.6` | — | — | Pending |
 | 2 | `2026-12-22` | Tue | `17.1` | — | — | Pending |
 | 3 | `2026-12-23` | Wed | `14.7` | — | — | Pending |
