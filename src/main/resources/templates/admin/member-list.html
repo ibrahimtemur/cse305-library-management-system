@@ -121,6 +121,8 @@
                             </td>
                             <td>
                                 <div class="action-group">
+                                    <a class="btn-outline btn-sm"
+                                       th:href="@{/admin/members/{id}(id=${m.id})}">Inspect</a>
                                     <a class="btn-secondary btn-sm"
                                        th:href="@{/admin/members/{id}/edit(id=${m.id})}">Edit</a>
                                     <th:block th:if="${m.status.name() == 'ACTIVE'}">

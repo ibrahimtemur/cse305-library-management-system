@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Librarian read-only member circulation profile view (/admin/members/{id}) (LMS-013 AC-f).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Member Circulation Profile')}"></head>
+<body>
+<div th:replace="~{layout/base :: layout('Member Circulation Profile', 'members', 'LIBRARIAN', ~{::section})}">
+    <section class="stack-lg">
+        <div class="breadcrumb-bar">
+            <div class="breadcrumb-trail">
+                <a class="breadcrumb-link" th:href="@{/admin/members}">Members</a>
+                <span>/</span>
+                <span class="mono" th:text="${account.memberId}">SYN-STU-0001</span>
+            </div>
+            <div class="action-group">
+                <a class="btn-secondary btn-sm" th:href="@{/admin/members}">Back to Directory</a>
+                <a class="btn-primary btn-sm" th:href="@{/admin/members/{id}/edit(id=${account.id})}">Edit Profile</a>
+            </div>
+        </div>
+
+        <th:block th:replace="~{fragments/account-sections :: suspensionBanner(${account})}"></th:block>
+        <div th:replace="~{fragments/account-sections :: profileSummary(${account}, true)}"></div>
+        <section th:replace="~{fragments/account-sections :: activeLoansSection(${account}, true)}"></section>
+        <section th:replace="~{fragments/account-sections :: cooldownsSection(${account})}"></section>
+        <section th:replace="~{fragments/account-sections :: finesSection(${account}, true)}"></section>
+        <section th:replace="~{fragments/account-sections :: reservationsSection(${account})}"></section>
+        <section th:replace="~{fragments/account-sections :: loanHistorySection(${account})}"></section>
+    </section>
+</div>
+</body>
+</html>

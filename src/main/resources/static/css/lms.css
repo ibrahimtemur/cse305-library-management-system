@@ -537,3 +537,71 @@ body.sidebar-drawer-open { overflow: hidden; }
     .return-dates-grid { grid-template-columns: 1fr; }
     .return-lookup-form { align-items: stretch; flex-direction: column; }
 }
+
+/* Member Self-Service Portal & Librarian Inspection (LMS-013) */
+.account-profile-header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;
+}
+.account-profile-id { min-width: 0; flex: 1; }
+.account-title { margin: 0; font-size: 24px; color: var(--color-text-primary); word-break: break-word; }
+.account-meta-line {
+    margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--color-text-secondary); word-break: break-word;
+}
+.account-id-chip {
+    padding: 2px 8px; border-radius: 6px; background: var(--color-bg-low);
+    color: var(--color-primary); font-weight: 700; font-size: 12px;
+}
+.account-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.account-kpi-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px;
+}
+.account-kpi-card {
+    display: flex; flex-direction: column; gap: 4px; padding: 14px;
+    border-radius: var(--radius-md); background: var(--color-bg-page); border: 1px solid var(--color-border);
+}
+.account-kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-secondary); }
+.account-kpi-value { font-size: 22px; font-weight: 800; color: var(--color-text-primary); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.account-kpi-sub { font-size: 12px; color: var(--color-text-secondary); }
+.account-blocks-card { border-color: rgba(220,38,38,0.35); background: #FFFDFD; }
+.account-section-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.account-section-title { margin: 0; font-size: 17px; font-weight: 700; color: var(--color-text-primary); }
+.account-section-sub { margin: 4px 0 0; font-size: 12px; color: var(--color-text-secondary); }
+.account-block-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.account-block-item {
+    padding: 9px 12px; border-radius: var(--radius-md);
+    background: var(--color-danger-bg); color: var(--color-danger-text); font-size: 13px; font-weight: 600;
+}
+.account-card-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+    padding: 18px 20px; border-bottom: 1px solid var(--color-border);
+}
+.account-card-foot {
+    padding: 11px 20px; border-top: 1px solid var(--color-border);
+    background: var(--color-bg-page); font-size: 12px; color: var(--color-text-secondary); line-height: 1.45;
+}
+.account-empty { padding: 20px; font-size: 13px; color: var(--color-text-secondary); }
+.account-book-link { font-weight: 600; color: var(--color-primary); text-decoration: none; }
+.account-book-link:hover { text-decoration: underline; }
+.account-sub-mono { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; }
+.account-sub-danger { font-size: 11px; color: var(--color-danger-text); font-weight: 600; margin-top: 2px; }
+.account-muted { color: var(--color-text-muted); }
+.text-danger { color: var(--color-danger-text); }
+.account-fine-total-chip {
+    display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 9999px;
+    font-size: 12px; font-weight: 700; background: var(--color-success-bg); color: var(--color-success-text);
+    border: 1px solid rgba(22,163,74,0.25); white-space: nowrap;
+}
+.account-fine-total-chip.is-unpaid {
+    background: var(--color-danger-bg); color: var(--color-danger-text); border-color: rgba(220,38,38,0.25);
+}
+
+@media (max-width: 1023px) {
+    .account-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+    .account-kpi-grid { grid-template-columns: 1fr; }
+    .account-card-head { padding: 14px 16px; }
+    .account-card-foot { padding: 10px 16px; }
+    .account-title { font-size: 20px; }
+}

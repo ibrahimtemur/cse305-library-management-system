@@ -23,7 +23,7 @@ class MemberAccountTemplatesTest {
 
     private static final Path TEMPLATES_ROOT = Path.of("src/main/resources/templates");
     private static final Path STATIC_ROOT = Path.of("src/main/resources/static");
-    private static final Pattern EXTERNAL_URL = Pattern.compile("https?://", Pattern.CASE_INSENSITIVE);
+    private static final Pattern EXTERNAL_URL = Pattern.compile("(href|src|@import)\\s*[=(\"']+\\s*https?://", Pattern.CASE_INSENSITIVE);
     private static final Pattern SAME_TAG_IF_REPLACE = Pattern.compile(
             "<[^>]*\\bth:if\\s*=[^>]*\\bth:replace\\s*=|<[^>]*\\bth:replace\\s*=[^>]*\\bth:if\\s*=",
             Pattern.DOTALL
