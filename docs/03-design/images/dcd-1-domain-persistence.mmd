@@ -1,6 +1,6 @@
 %% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
 %% Student No(s)#: 231805033, 231805026
-%% General Comments: White-box Design Class Diagram DCD-1 covering JPA Domain Entities, Enums, AccountCredential, and Spring Data Repositories.
+%% General Comments: White-box Design Class Diagram DCD-1 (Sprint 1+2 Increment) covering JPA Domain Entities, Enums, AccountCredential, and Spring Data Repositories.
 classDiagram
     direction LR
 
@@ -51,6 +51,8 @@ classDiagram
         -LocalDate returnDate
         -LoanStatus status
         -Integer renewalCount
+        -LocalDate renewedOn
+        -LocalDate lostReportedOn
         -BigDecimal appraisedValue
         -String activeCopyBarcode
         ~syncActiveCopyBarcode() void
@@ -121,6 +123,8 @@ classDiagram
     class BookRepository {
         <<interface>>
         +findByIsbn13(String)
+        +existsByIsbn13(String)
+        +countByReferenceOnlyTrue()
         +findDistinctCategories()
         +findAllByIdInWithAuthors(List)
     }
@@ -128,18 +132,30 @@ classDiagram
         <<interface>>
         +findByBarcode(String)
         +findByBookIsbn13OrderByBarcodeAsc(String)
+        +countByStatus(BookCopyStatus)
         +countCopiesByBookIdsAndStatus(List)
     }
     class LoanRepository {
         <<interface>>
         +findByLoanId(String)
-        +existsByBookCopyBarcodeAndStatus(String, LoanStatus)
-        +existsByBookCopyBookIsbn13(String)
+        +findByBookCopyBarcodeAndStatus(String, LoanStatus)
+        +countByMemberMemberIdAndStatus(String, LoanStatus)
+        +existsByMemberMemberIdAndStatusAndDueDateBefore(...)
+        +countByMemberMemberIdAndStatusAndDueDateBefore(...)
+        +findLatestRenewedReturnDate(...)
+        +findOverdueLoansWithDetails(...)
+        +findByMemberIdWithDetails(String)
+        +findAllLoanIds()
     }
     class MemberRepository {
         <<interface>>
+        <<JpaSpecificationExecutor>>
         +findByMemberIdIgnoreCase(String)
         +findByEmailIgnoreCase(String)
+        +existsByMemberIdIgnoreCase(String)
+        +existsByEmailIgnoreCase(String)
+        +existsByEmailIgnoreCaseAndIdNot(String, Long)
+        +countByStatus(MemberStatus)
     }
     class LibrarianRepository {
         <<interface>>
@@ -150,15 +166,22 @@ classDiagram
         <<interface>>
         +findByFineId(String)
         +findByLoanLoanId(String)
+        +findByLoanMemberMemberIdAndStatus(String, FineStatus)
+        +findAllWithDetails()
+        +findByMemberIdWithDetails(String)
+        +findAllFineIds()
     }
     class ReservationRepository {
         <<interface>>
         +findByReservationId(String)
         +existsByBookIsbn13(String)
+        +findByMemberIdWithDetails(String)
+        +countByBookIsbn13AndStatus(String, ReservationStatus)
     }
     class AccountCredentialRepository {
         <<interface>>
         +findByPrincipalKey(String)
+        +existsByPrincipalKey(String)
     }
 
     Book "1" -- "0..*" BookCopy : copies

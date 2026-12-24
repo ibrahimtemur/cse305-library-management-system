@@ -1,0 +1,164 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: White-box Design Class Diagram DCD-3b covering Sprint 2 Transactional Desk Checkout and Return Services, Controllers, Policies, and DTOs (LMS-007, LMS-010).
+classDiagram
+    direction LR
+
+    class CirculationDeskController {
+        -CheckoutService checkoutService
+        +showCheckout(memberId, barcode, Model) String
+        +submitCheckout(CheckoutRequest, Model, RedirectAttributes) String
+    }
+    class ReturnController {
+        -ReturnService returnService
+        +showReturn(barcode, Model) String
+        +submitReturn(ReturnRequest, Model, RedirectAttributes) String
+    }
+
+    class CheckoutService {
+        -MemberRepository memberRepository
+        -BookCopyRepository bookCopyRepository
+        -LoanRepository loanRepository
+        -FineRepository fineRepository
+        -MemberCirculationGuard memberCirculationGuard
+        -CopyLifecycleService copyLifecycleService
+        -Clock clock
+        +evaluate(String rawMemberId, String rawBarcode) EligibilityReport
+        +checkout(String rawMemberId, String rawBarcode) CheckoutResult
+    }
+    class ReturnService {
+        +int MAX_BARCODE_LENGTH$
+        -BookCopyRepository bookCopyRepository
+        -LoanRepository loanRepository
+        -FineRepository fineRepository
+        -ReservationRepository reservationRepository
+        -CopyLifecycleService copyLifecycleService
+        -OverdueFineService overdueFineService
+        -Clock clock
+        +normalizeBarcode(String raw)$ String
+        +preview(String rawBarcode) ReturnPreview
+        +processReturn(String rawBarcode) ReturnResult
+    }
+
+    class LoanPolicy {
+        +int STANDARD_LOAN_DAYS$
+        +int COOLDOWN_DAYS$
+        +maxLoansFor(MemberType)$ int
+    }
+
+    class CheckoutRequest {
+        -String memberId
+        -String barcode
+    }
+    class CheckoutResult {
+        <<record>>
+        +String loanId
+        +String memberId
+        +String copyBarcode
+        +LocalDate checkoutDate
+        +LocalDate dueDate
+    }
+    class EligibilityReport {
+        -long activeLoanCount
+        -int quotaLimit
+        -long overdueLoanCount
+        -BigDecimal unpaidFineTotal
+        -List~CheckoutViolation~ violations
+        +isEligible() boolean
+        +hasViolation(CheckoutViolationCode) boolean
+    }
+    class CheckoutViolation {
+        <<record>>
+        +CheckoutViolationCode code
+        +String message
+    }
+    class CheckoutViolationCode {
+        <<enumeration>>
+        MEMBER_NOT_FOUND, MEMBER_SUSPENDED
+        OVERDUE_LOAN, UNPAID_FINE, QUOTA_EXCEEDED
+        COPY_NOT_FOUND, REFERENCE_ONLY
+        COPY_NOT_AVAILABLE, ACTIVE_LOAN_EXISTS
+        COOLDOWN_ACTIVE
+    }
+    class CheckoutRejectedException {
+        <<RuntimeException>>
+        -List~CheckoutViolation~ violations
+    }
+
+    class ReturnRequest {
+        -String barcode
+    }
+    class ReturnPreview {
+        <<record>>
+        +boolean eligible
+        +ReturnRejectionCode rejectionCode
+        +String loanId
+        +int overdueDays
+        +BigDecimal accruedFineAmount
+        +long waitingReservationCount
+    }
+    class ReturnResult {
+        <<record>>
+        +String loanId
+        +String copyBarcode
+        +LocalDate returnDate
+        +int overdueDays
+        +boolean fineAssessed
+        +BigDecimal fineAmount
+        +FineStatus fineStatus
+    }
+    class ReturnRejectionCode {
+        <<enumeration>>
+        INVALID_BARCODE
+        COPY_NOT_FOUND
+        COPY_NOT_LOANED
+        NO_ACTIVE_LOAN
+    }
+    class ReturnRejectedException {
+        <<RuntimeException>>
+        -ReturnRejectionCode code
+    }
+
+    class CopyLifecycleService {
+        +changeStatus(String, BookCopyStatus) BookCopy
+    }
+    class OverdueFineService {
+        +assess(Loan, LocalDate) Optional~Fine~
+    }
+    class MemberCirculationGuard {
+        +canBorrow(MemberStatus) boolean
+    }
+    class Repositories {
+        <<Spring Data JPA>>
+        MemberRepository
+        BookCopyRepository
+        LoanRepository
+        FineRepository
+        ReservationRepository
+    }
+
+    CirculationDeskController --> CheckoutService
+    CirculationDeskController ..> CheckoutRequest
+    ReturnController --> ReturnService
+    ReturnController ..> ReturnRequest
+
+    CheckoutService ..> LoanPolicy
+    CheckoutService ..> EligibilityReport
+    CheckoutService ..> CheckoutResult
+    CheckoutService ..> CheckoutRejectedException : throws
+    CheckoutService --> MemberCirculationGuard
+    CheckoutService --> CopyLifecycleService : AVAILABLE -> LOANED
+    CheckoutService --> Repositories
+
+    EligibilityReport o-- CheckoutViolation
+    CheckoutViolation --> CheckoutViolationCode
+    CheckoutRejectedException o-- CheckoutViolation
+
+    ReturnService ..> ReturnPreview
+    ReturnService ..> ReturnResult
+    ReturnService ..> ReturnRejectedException : throws
+    ReturnService --> CopyLifecycleService : LOANED -> AVAILABLE
+    ReturnService --> OverdueFineService : atomic fine on late return
+    ReturnService --> Repositories
+    ReturnPreview --> ReturnRejectionCode
+    ReturnRejectedException --> ReturnRejectionCode
