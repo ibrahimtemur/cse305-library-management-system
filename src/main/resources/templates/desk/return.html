@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Offline Stitch-aligned librarian desk return screen restoring copies to AVAILABLE only in Sprint 2 (LMS-010).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Desk Return')}"></head>
+<body>
+<div th:replace="~{layout/base :: layout('Desk Return', 'return', 'LIBRARIAN', ~{::section})}">
+    <section class="stack-lg">
+        <div class="page-header-card">
+            <div>
+                <div class="page-title-row">
+                    <h1 class="page-title">Desk Return</h1>
+                    <span class="badge badge-info">Circulation Desk</span>
+                </div>
+                <p class="checkout-subtitle">
+                    Scan or enter a returned copy barcode to close its active loan, restore <code>AVAILABLE</code> status, and assess any overdue fine (BR-007, BR-008, BR-017).
+                </p>
+            </div>
+            <div class="checkout-session-chip">
+                <span>Sprint 2 Behavior: <strong>LOANED → AVAILABLE</strong></span>
+            </div>
+        </div>
+
+        <th:block th:if="${lastReceipt != null}">
+            <div class="card checkout-receipt-card" role="status">
+                <div class="checkout-receipt-header">
+                    <div>
+                        <span class="badge badge-success">Return Confirmed</span>
+                        <h2 class="checkout-section-title" style="margin-top: 8px;">
+                            Receipt <span class="mono" th:text="${lastReceipt.loanId()}">LOAN-0090</span>
+                        </h2>
+                    </div>
+                    <div class="checkout-due-pill">
+                        <span class="checkout-due-label">Copy Status</span>
+                        <strong class="mono">AVAILABLE</strong>
+                    </div>
+                </div>
+                <div class="checkout-receipt-grid">
+                    <div>
+                        <span class="checkout-meta-label">Returned Copy</span>
+                        <div class="checkout-meta-value">
+                            <span class="mono" th:text="${lastReceipt.copyBarcode()}">LMS-COPY-1128</span>
+                            — <span th:text="${lastReceipt.bookTitle()}">Book Title</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="checkout-meta-label">Borrower</span>
+                        <div class="checkout-meta-value">
+                            <span th:text="${lastReceipt.memberFullName()}">Member Name</span>
+                            (<span class="mono" th:text="${lastReceipt.memberId()}">SYN-STU-0001</span>)
+                        </div>
+                    </div>
+                    <div>
+                        <span class="checkout-meta-label">Return / Fine Result</span>
+                        <div class="checkout-meta-value mono">
+                            <th:block th:if="${lastReceipt.fineAssessed()}">
+                                <span th:text="${lastReceipt.fineId()} + ' · ' + ${lastReceipt.fineAmount().toPlainString()} + ' ' + ${lastReceipt.currency()} + ' (' + ${lastReceipt.fineStatus()} + ')'">FINE-0033 · 22.50 TRY (UNPAID)</span>
+                            </th:block>
+                            <th:block th:if="${!lastReceipt.fineAssessed()}">
+                                On time · No fine accrued
+                            </th:block>
+                        </div>
+                    </div>
+                </div>
+                <th:block th:if="${lastReceipt.waitingReservationCount() > 0}">
+                    <p class="return-wait-note" style="margin-top: 12px;">
+                        Informational notice: <strong th:text="${lastReceipt.waitingReservationCount()}">1</strong>
+                        <code>WAITING</code> reservation(s) exist for this title. In Sprint 2 the copy remains
+                        <code>AVAILABLE</code>; automatic hold promotion (<code>RESERVED</code>) arrives in Sprint 3 (<strong>LMS-017</strong>).
+                    </p>
+                </th:block>
+            </div>
+        </th:block>
+
+        <div class="card stack-md">
+            <div class="checkout-card-header">
+                <div>
+                    <span class="checkout-step-tag">Step 1</span>
+                    <h2 class="checkout-section-title">Copy Barcode Lookup</h2>
+                </div>
+                <span class="badge badge-neutral">Keyboard / Barcode Ready</span>
+            </div>
+
+            <form method="get" th:action="@{/desk/return}" class="return-lookup-form">
+                <div class="form-group" style="margin: 0; flex: 1;">
+                    <label for="barcode-input" class="form-label">Copy Barcode</label>
+                    <input id="barcode-input"
+                           name="barcode"
+                           type="text"
+                           class="form-control mono"
+                           maxlength="32"
+                           autocomplete="off"
+                           placeholder="e.g. LMS-COPY-1019"
+                           th:value="${returnForm.barcode}"/>
+                </div>
+                <button type="submit" class="btn-action">Lookup Active Loan</button>
+                <a class="btn-secondary" th:href="@{/desk/return}">Clear</a>
+            </form>
+        </div>
+
+        <th:block th:if="${preview != null and !preview.eligible()}">
+            <div class="card checkout-violation-card" role="alert">
+                <div class="checkout-card-header">
+                    <h2 class="checkout-section-title" style="color: var(--color-danger-text);">
+                        Cannot Process Return
+                    </h2>
+                    <span class="badge badge-danger mono" th:text="${preview.rejectionCode()}">COPY_NOT_LOANED</span>
+                </div>
+                <p style="margin: 10px 0 0; color: var(--color-danger-text); font-size: 14px;"
+                   th:text="${preview.rejectionMessage()}">Rejection reason</p>
+            </div>
+        </th:block>
+
+        <th:block th:if="${preview != null and preview.eligible()}">
+            <div class="checkout-workspace-grid">
+                <div class="card stack-md">
+                    <div class="checkout-card-header">
+                        <div>
+                            <span class="checkout-step-tag">Active Loan Summary</span>
+                            <h2 class="checkout-section-title">
+                                <span class="mono" th:text="${preview.copyBarcode()}">LMS-COPY-1019</span>
+                            </h2>
+                        </div>
+                        <span th:replace="~{fragments/status-badge :: badge(${preview.currentCopyStatus()})}">LOANED</span>
+                    </div>
+
+                    <div class="checkout-entity-box">
+                        <div class="checkout-entity-name" th:text="${preview.bookTitle()}">Book Title</div>
+                        <div class="checkout-entity-meta">
+                            <span th:text="${preview.bookAuthors()}">Authors</span> ·
+                            ISBN <span class="mono" th:text="${preview.bookIsbn13()}">9780000000000</span>
+                        </div>
+                    </div>
+
+                    <div class="checkout-entity-box">
+                        <div class="checkout-entity-name" th:text="${preview.memberFullName()}">Borrower Name</div>
+                        <div class="checkout-entity-meta mono">
+                            <span th:text="${preview.memberId()}">SYN-STU-0001</span> ·
+                            <span th:text="${preview.memberType()}">STUDENT</span> ·
+                            Loan <span th:text="${preview.loanId()}">LOAN-0093</span>
+                        </div>
+                    </div>
+
+                    <div class="return-dates-grid">
+                        <div>
+                            <span class="checkout-meta-label">Checkout Date</span>
+                            <div class="checkout-meta-value mono" th:text="${preview.checkoutDate()}">2026-07-07</div>
+                        </div>
+                        <div>
+                            <span class="checkout-meta-label">Due Date</span>
+                            <div class="checkout-meta-value mono" th:text="${preview.dueDate()}">2026-08-06</div>
+                        </div>
+                        <div>
+                            <span class="checkout-meta-label">Return Date</span>
+                            <div class="checkout-meta-value mono" th:text="${preview.returnDate()}">2026-12-20</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card stack-md">
+                    <div class="checkout-card-header">
+                        <div>
+                            <span class="checkout-step-tag">Step 2 · Assessment</span>
+                            <h2 class="checkout-section-title">Overdue &amp; Fine Calculation</h2>
+                        </div>
+                        <th:block th:if="${preview.overdueDays() > 0}">
+                            <span class="badge badge-danger">OVERDUE</span>
+                        </th:block>
+                        <th:block th:if="${preview.overdueDays() == 0}">
+                            <span class="badge badge-success">ON TIME</span>
+                        </th:block>
+                    </div>
+
+                    <th:block th:if="${preview.overdueDays() > 0}">
+                        <div class="return-fine-box is-overdue">
+                            <div class="return-fine-row">
+                                <span>Overdue Days (zero grace — BR-007)</span>
+                                <strong class="mono" th:text="${preview.overdueDays()} + ' day(s)'">1 day(s)</strong>
+                            </div>
+                            <div class="return-fine-row">
+                                <span>Tariff (BR-008, BR-009 uncapped)</span>
+                                <strong class="mono">0.25 TRY / day</strong>
+                            </div>
+                            <div class="return-fine-total mono">
+                                <span th:text="${preview.accruedFineAmount().toPlainString()} + ' ' + ${preview.currency()}">0.25 TRY</span>
+                            </div>
+                            <div class="checkout-hint-note">
+                                <th:block th:if="${preview.existingFineId() == null}">
+                                    Will be created atomically as <code>UNPAID</code>; settlement arrives in Sprint 3 (<strong>LMS-011</strong>).
+                                </th:block>
+                                <th:block th:if="${preview.existingFineId() != null and preview.existingFineStatus().name() == 'UNPAID'}">
+                                    Updates existing fine <code th:text="${preview.existingFineId()}">FINE-0034</code> in place (no duplicate — BR-010).
+                                </th:block>
+                                <th:block th:if="${preview.existingFineId() != null and preview.existingFineStatus().name() != 'UNPAID'}">
+                                    Existing settled fine <code th:text="${preview.existingFineId()}">FINE-0001</code>
+                                    (<span th:text="${preview.existingFineStatus()}">PAID</span>) will be preserved unchanged.
+                                </th:block>
+                            </div>
+                        </div>
+                    </th:block>
+
+                    <th:block th:if="${preview.overdueDays() == 0}">
+                        <div class="return-fine-box is-ontime">
+                            <div class="return-fine-row">
+                                <span>Overdue Days</span>
+                                <strong class="mono">0 day(s)</strong>
+                            </div>
+                            <div class="return-fine-total mono">0.00 TRY</div>
+                            <div class="checkout-hint-note">Returned on or before due date — no fine will be created.</div>
+                        </div>
+                    </th:block>
+
+                    <div class="policy-note-card" role="note">
+                        <strong>Return Transition Preview:</strong>
+                        Copy <code th:text="${preview.copyBarcode()}">LMS-COPY-1019</code> will transition
+                        <code>LOANED → AVAILABLE</code>.
+                        <th:block th:if="${preview.waitingReservationCount() > 0}">
+                            <div class="return-wait-note" style="margin-top: 6px;">
+                                Note: <strong th:text="${preview.waitingReservationCount()}">1</strong>
+                                <code>WAITING</code> reservation(s) exist for this title; reservations remain
+                                <code>WAITING</code> in Sprint 2 (hold promotion belongs to Sprint 3 <strong>LMS-017</strong>).
+                            </div>
+                        </th:block>
+                    </div>
+
+                    <form method="post" th:action="@{/desk/return}" style="margin: 0;">
+                        <input type="hidden" name="barcode" th:value="${preview.copyBarcode()}"/>
+                        <button type="submit" class="btn-action" style="width: 100%; justify-content: center;">
+                            Confirm Book Return
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </th:block>
+    </section>
+</div>
+</body>
+</html>

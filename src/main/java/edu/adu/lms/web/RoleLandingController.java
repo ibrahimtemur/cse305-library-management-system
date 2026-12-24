@@ -1,7 +1,7 @@
 /*
  * Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
  * Student No(s)#: 231805033, 231805026
- * General Comments: Placeholder landing routes per role for LMS-003 post-login verification (LMS-004/005 come later).
+ * General Comments: Role landing route for librarian dashboard; member self-service moved to MemberAccountController (LMS-003, LMS-013).
  */
 package edu.adu.lms.web;
 
@@ -19,12 +19,5 @@ public class RoleLandingController {
         model.addAttribute("principal", principal);
         model.addAttribute("activeNav", "dashboard");
         return "admin/dashboard-placeholder";
-    }
-
-    @GetMapping("/me/account")
-    public String memberAccount(@AuthenticationPrincipal LmsUserPrincipal principal, Model model) {
-        model.addAttribute("principal", principal);
-        model.addAttribute("activeNav", "account");
-        return "member/account-placeholder";
     }
 }

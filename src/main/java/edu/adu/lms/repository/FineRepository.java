@@ -8,6 +8,8 @@ package edu.adu.lms.repository;
 import edu.adu.lms.domain.Fine;
 import edu.adu.lms.domain.enums.FineStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Optional;
@@ -21,4 +23,31 @@ public interface FineRepository extends JpaRepository<Fine, Long> {
     List<Fine> findByLoanMemberMemberIdAndStatus(String memberId, FineStatus status);
 
     List<Fine> findByStatus(FineStatus status);
+
+    @Query("""
+            SELECT f
+            FROM Fine f
+            JOIN FETCH f.loan l
+            JOIN FETCH l.member
+            JOIN FETCH l.bookCopy bc
+            JOIN FETCH bc.book
+            LEFT JOIN FETCH f.settledBy
+            ORDER BY f.assessedOn DESC, f.fineId DESC
+            """)
+    List<Fine> findAllWithDetails();
+
+    @Query("""
+            SELECT f
+            FROM Fine f
+            JOIN FETCH f.loan l
+            JOIN FETCH l.bookCopy bc
+            JOIN FETCH bc.book
+            LEFT JOIN FETCH f.settledBy
+            WHERE l.member.memberId = :memberId
+            ORDER BY f.assessedOn DESC, f.fineId DESC
+            """)
+    List<Fine> findByMemberIdWithDetails(@Param("memberId") String memberId);
+
+    @Query("SELECT f.fineId FROM Fine f")
+    List<String> findAllFineIds();
 }

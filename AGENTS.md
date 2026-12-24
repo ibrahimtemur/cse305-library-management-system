@@ -125,7 +125,7 @@ Both team members work in the **same remote Linux VM workspace** (Antigravity pr
   - **HW02 — Week 7 (Nov 10):** `cse305_hw02_231805033_231805026.zip` — Inception: Vision, System Context, Use Cases, Glossary, Business Rules, Themes, Epics, User Stories, Tasks, Sprint Planning, Product Backlog, PSI, MVP (`docs/02-inception/`)
   - **Weeks 8–9 (Nov 17–28):** Midterm Exam Weeks (reduced capacity buffer)
   - **HW03 — Week 11 (Dec 8):** `cse305_hw03_231805033_231805026.zip` — Elaboration (Use case diagram, System sequence diagram, Class diagram, TDD/Git/Maven plan) & **Sprint 1** (`docs/03-design/`, `docs/04-sprints/sprint-1/`, `src/`)
-  - **HW04 — Week 13 (Dec 22):** `cse305_hw04_231805033_231805026.zip` — Construction & **Sprint 2** (`docs/04-sprints/sprint-2/`, `src/`)
+  - **HW04 — Week 13 (Dec 29, 23:59 — extended from Dec 22; Sprint 2 window: Dec 15–29):** `cse305_hw04_231805033_231805026.zip` — Construction & **Sprint 2** (`docs/04-sprints/sprint-2/`, `src/`)
   - **HW05 — Week 15 (Jan 5):** `cse305_hw05_231805033_231805026.zip` — Transition & **MVP Final Release** (`docs/04-sprints/sprint-3/`, `src/`)
 - **Individual ADUZEM Upload Rule:** Remind the user when packaging an assignment that **both team members (Ibrahim Temur and Omer Faruk Kuş) must upload the generated `.zip` file individually from their own personal ADUZEM accounts**.
 

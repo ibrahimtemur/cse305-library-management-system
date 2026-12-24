@@ -144,3 +144,54 @@ To demonstrate granular task tracking within Trello, story `LMS-001` contains th
 - **Archived Snapshot:** Only `docs/04-sprints/sprint-1/images/trello-end.png` was captured and archived on `2026-12-08` (`trello-start.png` and `trello-mid.png` were not archived during the rapid 8-day execution window; capturing `trello-start.png` at Sprint 2 kickoff is logged as action item `ACT-S2-05` in [`docs/04-sprints/sprint-1/RETROSPECTIVE.md`](../04-sprints/sprint-1/RETROSPECTIVE.md)).
 
 ![CSE305 LMS Sprint Board — Sprint 1 Closure (2026-12-08)](../04-sprints/sprint-1/images/trello-end.png)
+
+---
+
+## 8. Sprint 2 Start Snapshot (2026-12-20)
+
+- **Sprint 2 Window:** `2026-12-15` – `2026-12-29` (active execution starting `2026-12-20`; official HW04 Option B due date: `2026-12-29 23:59`).
+- **Unauthenticated Public Visibility Audit (`ACT-S2-05` — PASSED `2026-12-20`):** Opened [`https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board`](https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board) in a clean unauthenticated browser session (no Trello login, no blocking wall). Confirmed Free-plan public read-only visibility (`Herkese açık` / Public).
+- **Verified Live Board State (`2026-12-20`, `23` cards total across `6` lists):**
+  - **`Sprint 1 (Dec 1–15)`:** `0` cards remaining.
+  - **`Sprint 2 (Dec 15–29)`:** `5` cards (`LMS-006`, `LMS-007`, `LMS-009`, `LMS-010`, `LMS-013`; **`22 pts`**, `24.5` frozen planned human h / `11.5` PO-calibrated h).
+  - **`Sprint 3 Commit (Dec 29–Jan 12)`:** `4` cards (`LMS-017`, `LMS-011`, `LMS-012`, `LMS-015`).
+  - **`Sprint 3 Stretch`:** `6` cards (`LMS-014`, `LMS-016`, `LMS-021`, `LMS-018`, `LMS-019`, `LMS-020`).
+  - **`In Progress`:** `0` cards active (no Sprint 2 card moved yet).
+  - **`Done`:** `8` cards (`HW01` and `HW02` milestones plus `LMS-001`..`LMS-005` and `LMS-008`; scrolled past the right edge of the left-aligned `1920x1080` unauthenticated capture below).
+- **Archived Snapshot:** [`docs/04-sprints/sprint-2/images/trello-start.png`](../04-sprints/sprint-2/images/trello-start.png) (`164,589` bytes, SHA-256 `E763B9ADF4FCEDB5DACFB8AA8EA510F68B91F600C1971039E66344208F019CE5`, distinct from Sprint 1 `trello-end.png`). Midpoint (`trello-mid.png`) and closure (`trello-end.png`) snapshots remain scheduled for `ACT-S2-05`.
+
+![CSE305 LMS Sprint Board — Sprint 2 Start (2026-12-20)](../04-sprints/sprint-2/images/trello-start.png)
+
+---
+
+## 9. Sprint 2 Midpoint Snapshot (2026-12-20 — 50%)
+
+- **Midpoint Milestone (`ACT-S2-05` — PASSED `2026-12-20`):** Captured logged-out, read-only against the public board [`https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board`](https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board) **after** `LMS-006` (`3 pts`) and `LMS-007` (`8 pts`) reached `Done` (`11 / 22 pts = 50%` completed, `11 pts` remaining) and **before** moving `LMS-009` to `In Progress`.
+- **Capture Quality & Geometry:** Headless Chrome CDP capture at `1780x1550` CSS viewport with `deviceScaleFactor: 2` (`3560x3100` actual pixels), cookie and board-info overlays dismissed prior to capture, zero horizontal or vertical clipping across all `6` lists (`x=12..1704`, `y=128..1392`), OCR confidence `94.0%`.
+- **Verified Live Board State (`2026-12-20`, `23` cards total across `6` lists):**
+  - **`Sprint 1 (Dec 1–15)`:** `0` cards.
+  - **`Sprint 2 (Dec 15–29)`:** `3` cards remaining (`LMS-009`, `LMS-010`, `LMS-013`; `11 pts`).
+  - **`Sprint 3 Commit (Dec 29–Jan 12)`:** `4` cards (`LMS-017`, `LMS-011`, `LMS-012`, `LMS-015`).
+  - **`Sprint 3 Stretch`:** `6` cards (`LMS-014`, `LMS-016`, `LMS-021`, `LMS-018`, `LMS-019`, `LMS-020`).
+  - **`In Progress`:** `0` cards active.
+  - **`Done`:** `10` cards (`HW01`, `HW02`, `LMS-001` [`4/4`], `LMS-002` [`5/5`], `LMS-003` [`6/6`], `LMS-004` [`5/5`], `LMS-005` [`6/6`], `LMS-008` [`4/4`], `LMS-006` [`6/6`], and `LMS-007` [`6/6`]).
+- **Archived Snapshot:** [`docs/04-sprints/sprint-2/images/trello-mid.png`](../04-sprints/sprint-2/images/trello-mid.png) (`3560x3100` px, `720,695` bytes, SHA-256 `01CE4297C6AD796F54343779ACD153C6563EB670F2B0F87C5ECAB46997C50EC2`, distinct from `trello-start.png`). Closure snapshot (`trello-end.png`) remains scheduled for Sprint 2 completion.
+
+![CSE305 LMS Sprint Board — Sprint 2 Midpoint (2026-12-20, 50%)](../04-sprints/sprint-2/images/trello-mid.png)
+
+---
+
+## 10. Sprint 2 Closure Snapshot (2026-12-24)
+
+- **Closure Milestone (`ACT-S2-05` — PASSED `2026-12-24`):** Captured logged-out, read-only against the public board [`https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board`](https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board) after all `5/5` Sprint 2 Must stories (`22/22 pts`, `27/27` checklist items) reached `Done` (`5` days ahead of the `2026-12-29 23:59` HW04 deadline).
+- **Capture Quality & Geometry:** Headless Chrome CDP capture (`--lang=en-US`) at `1920x1150` CSS viewport with `deviceScaleFactor: 2` (`3840x2300` actual pixels, `scrollW = 1920`), cookie banners and *"About this board"* popover dismissed prior to capture, and the **`Done` column scrolled to its bottom** (`scrollTop = 586`, `scrollHeight = 1544`, `clientHeight = 958`) so all `5` completed Sprint 2 cards (`LMS-006`, `LMS-007`, `LMS-009`, `LMS-010`, and `LMS-013`) plus empty `Sprint 2 (0)` and `In Progress (0)` columns remain clearly visible. OCR confidence **`94.8%`**.
+- **Verified Live Board State (Public JSON API + DOM, `2026-12-24`, `23` cards total across `6` lists):**
+  - **`Sprint 1 (Dec 1–15)`:** `0` cards.
+  - **`Sprint 2 (Dec 15–29)`:** `0` cards.
+  - **`Sprint 3 Commit (Dec 29–Jan 12)`:** `4` cards (`LMS-017`, `LMS-011`, `LMS-012`, `LMS-015`).
+  - **`Sprint 3 Stretch`:** `6` cards (`LMS-014`, `LMS-016`, `LMS-021`, `LMS-018`, `LMS-019`, `LMS-020`).
+  - **`In Progress`:** `0` cards active.
+  - **`Done`:** **`13` cards** (`HW01`, `HW02`, Sprint 1 `LMS-001` [`4/4`], `LMS-002` [`5/5`], `LMS-003` [`6/6`], `LMS-004` [`5/5`], `LMS-005` [`6/6`], `LMS-008` [`4/4`], and Sprint 2 **`LMS-006` [`6/6`]**, **`LMS-007` [`6/6`]**, **`LMS-009` [`4/4`]**, **`LMS-010` [`5/5`]**, **`LMS-013` [`6/6`]** — **`27/27`** Sprint 2 / **`57/57`** Sprint 1+2 checklist items checked).
+- **Archived Snapshot:** [`docs/04-sprints/sprint-2/images/trello-end.png`](../04-sprints/sprint-2/images/trello-end.png) (`3840x2300` px, `503,193` bytes, SHA-256 `6CB66CEB68BB1EBE225A72AAC3C9F521F835A19AB9BF1C218233A1417C714246`, distinct from `trello-start.png` [`E763B9AD...`] and `trello-mid.png` [`01CE4297...`]).
+
+![CSE305 LMS Sprint Board — Sprint 2 Closure (2026-12-24)](../04-sprints/sprint-2/images/trello-end.png)

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Shared read-only account sections reused by member self-service (/me/account) and librarian inspection (/admin/members/{id}) (LMS-013).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<th:block th:fragment="suspensionBanner(account)">
+    <div th:if="${account.suspended}" class="alert alert-error" role="alert">
+        <span>
+            <strong>Account Suspended (BR-011):</strong>
+            Account status is <strong class="mono">SUSPENDED</strong>.
+            Login and account viewing remain available, while borrowing, renewing, and reserving stay blocked.
+        </span>
+    </div>
+</th:block>
+
+<div th:fragment="profileSummary(account, librarianView)" class="stack-md">
+    <div class="card">
+        <div class="account-profile-header">
+            <div class="account-profile-id">
+                <h1 class="account-title" th:text="${account.fullName}">Member Name</h1>
+                <div class="account-meta-line">
+                    <span class="mono account-id-chip" th:text="${account.memberId}">SYN-STU-0001</span>
+                    <span th:text="${account.department}">Computer Engineering</span>
+                    <span>·</span>
+                    <span class="mono account-email" th:text="${account.email}">syn-stu-0001@synthetic.lms.local</span>
+                    <span>·</span>
+                    <span>Registered <strong class="mono" th:text="${account.registeredOn}">2025-01-10</strong></span>
+                </div>
+            </div>
+            <div class="account-badges">
+                <span th:replace="~{fragments/status-badge :: badge(${account.memberType})}">STUDENT</span>
+                <span th:replace="~{fragments/status-badge :: badge(${account.status})}">ACTIVE</span>
+            </div>
+        </div>
+
+        <div class="account-kpi-grid">
+            <div class="account-kpi-card">
+                <span class="account-kpi-label">Loan Quota Used (BR-002)</span>
+                <span class="account-kpi-value mono"
+                      th:text="${account.activeLoanCount + ' / ' + account.quotaLimit}">0 / 3</span>
+                <span class="account-kpi-sub"
+                      th:text="${account.overdueLoanCount > 0 ? account.overdueLoanCount + ' overdue loan(s)' : '30-day standard loan term'}">
+                    30-day standard loan term
+                </span>
+            </div>
+            <div class="account-kpi-card">
+                <span class="account-kpi-label">Unpaid Fine Balance (BR-010)</span>
+                <span class="account-kpi-value mono"
+                      th:classappend="${account.unpaidFineTotal.signum() > 0} ? ' text-danger'"
+                      th:text="${#numbers.formatDecimal(account.unpaidFineTotal, 1, 2) + ' TRY'}">0.00 TRY</span>
+                <span class="account-kpi-sub"
+                      th:text="${account.unpaidFineCount + ' unpaid record(s) · 0.25 TRY/day'}">
+                    0 unpaid record(s)
+                </span>
+            </div>
+            <div class="account-kpi-card">
+                <span class="account-kpi-label">30-Day Cooldowns (BR-006)</span>
+                <span class="account-kpi-value mono" th:text="${account.activeCooldownCount}">0</span>
+                <span class="account-kpi-sub">Active post-renewal waits</span>
+            </div>
+            <div class="account-kpi-card">
+                <span class="account-kpi-label">Reservations (Read-Only)</span>
+                <span class="account-kpi-value mono" th:text="${account.activeReservationCount}">0</span>
+                <span class="account-kpi-sub">WAITING &amp; READY holds</span>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${!account.circulationBlocks.isEmpty()}" class="card account-blocks-card">
+        <div class="account-section-head">
+            <h2 class="account-section-title">Active Circulation Blocks</h2>
+            <span class="badge badge-danger">Blocked</span>
+        </div>
+        <ul class="account-block-list">
+            <li th:each="blockMsg : ${account.circulationBlocks}" class="account-block-item" th:text="${blockMsg}">
+                Block reason
+            </li>
+        </ul>
+    </div>
+
+    <div th:if="${librarianView and account.circulationBlocks.isEmpty()}" class="policy-note-card">
+        <strong>Circulation Standing:</strong> Eligible to borrow up to
+        <strong th:text="${account.quotaLimit}">3</strong> books (no active suspension, overdue loans, unpaid fines, or full-quota block).
+    </div>
+</div>
+
+<section th:fragment="activeLoansSection(account, librarianView)" class="card table-card">
+    <div class="account-card-head">
+        <div>
+            <h2 class="account-section-title">Active Loans</h2>
+            <p class="account-section-sub">
+                Currently borrowed copies with live overdue calculation (BR-007, 0.25 TRY/day uncapped, BR-008/BR-009).
+            </p>
+        </div>
+        <span class="badge badge-info" th:text="${account.activeLoanCount + ' Active'}">0 Active</span>
+    </div>
+
+    <div th:if="${account.activeLoans.isEmpty()}" class="account-empty">
+        No active loans on this account.
+    </div>
+
+    <div th:if="${!account.activeLoans.isEmpty()}" class="table-scroll">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Loan ID</th>
+                <th>Book Title &amp; Copy</th>
+                <th>Checkout</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Accrued Fine Preview</th>
+                <th>Renewals</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="loan : ${account.activeLoans}">
+                <td class="mono" th:text="${loan.loanId}">LOAN-0001</td>
+                <td>
+                    <a class="account-book-link"
+                       th:href="@{/catalog/{isbn13}(isbn13=${loan.isbn13})}"
+                       th:text="${loan.bookTitle}">Book Title</a>
+                    <div class="mono account-sub-mono" th:text="${loan.copyBarcode}">LMS-COPY-0001</div>
+                </td>
+                <td class="mono" th:text="${loan.checkoutDate}">2026-11-01</td>
+                <td class="mono"
+                    th:classappend="${loan.overdue} ? ' text-danger'"
+                    th:text="${loan.dueDate}">2026-12-01</td>
+                <td>
+                    <th:block th:if="${loan.overdue}">
+                        <span th:replace="~{fragments/status-badge :: badge('OVERDUE')}">OVERDUE</span>
+                        <div class="account-sub-danger" th:text="${loan.overdueDays + ' day(s) late'}">1 day(s) late</div>
+                    </th:block>
+                    <th:block th:if="${!loan.overdue}">
+                        <span th:replace="~{fragments/status-badge :: badge('ACTIVE')}">ACTIVE</span>
+                    </th:block>
+                </td>
+                <td class="mono"
+                    th:classappend="${loan.overdue} ? ' text-danger'"
+                    th:text="${#numbers.formatDecimal(loan.accruedFineAmount, 1, 2) + ' ' + loan.currency}">0.00 TRY</td>
+                <td class="mono" th:text="${loan.renewalCount}">0</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="account-card-foot">
+        Self-service loan renewals are planned for Sprint 3 (<strong>LMS-014</strong>). In Sprint 2, visit the circulation desk for returns.
+    </div>
+</section>
+
+<section th:fragment="cooldownsSection(account)" class="card table-card">
+    <div class="account-card-head">
+        <div>
+            <h2 class="account-section-title">30-Day Post-Renewal Cooldowns (BR-006)</h2>
+            <p class="account-section-sub">
+                Titles returned after at least one renewal cannot be re-borrowed until 30 days after the return date.
+            </p>
+        </div>
+        <span class="badge badge-warning" th:text="${account.activeCooldownCount + ' Active'}">0 Active</span>
+    </div>
+
+    <div th:if="${account.activeCooldowns.isEmpty()}" class="account-empty">
+        No active post-renewal cooldowns.
+    </div>
+
+    <div th:if="${!account.activeCooldowns.isEmpty()}" class="table-scroll">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Book Title &amp; Copy</th>
+                <th>Returned On</th>
+                <th>First Re-Borrow Date</th>
+                <th>Days Remaining</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="cd : ${account.activeCooldowns}">
+                <td>
+                    <a class="account-book-link"
+                       th:href="@{/catalog/{isbn13}(isbn13=${cd.isbn13})}"
+                       th:text="${cd.bookTitle}">Book Title</a>
+                    <div class="mono account-sub-mono" th:text="${cd.copyBarcode}">LMS-COPY-0001</div>
+                </td>
+                <td class="mono" th:text="${cd.returnedOn}">2026-12-01</td>
+                <td class="mono" style="font-weight: 700;" th:text="${cd.firstAllowedBorrowDate}">2026-12-31</td>
+                <td>
+                    <span class="badge badge-warning mono" th:text="${cd.daysRemaining + ' day(s)'}">7 day(s)</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section th:fragment="finesSection(account, librarianView)" class="card table-card">
+    <div class="account-card-head">
+        <div>
+            <h2 class="account-section-title">Fines &amp; Balance (BR-010)</h2>
+            <p class="account-section-sub">
+                All assessed fines across <span class="mono">UNPAID</span>, <span class="mono">PAID</span>, and <span class="mono">WAIVED</span> statuses.
+            </p>
+        </div>
+        <span class="account-fine-total-chip mono"
+              th:classappend="${account.unpaidFineTotal.signum() > 0} ? ' is-unpaid'"
+              th:text="'Unpaid: ' + ${#numbers.formatDecimal(account.unpaidFineTotal, 1, 2)} + ' TRY'">
+            Unpaid: 0.00 TRY
+        </span>
+    </div>
+
+    <div th:if="${account.fines.isEmpty()}" class="account-empty">
+        No fines recorded on this account.
+    </div>
+
+    <div th:if="${!account.fines.isEmpty()}" class="table-scroll">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Fine ID</th>
+                <th>Loan &amp; Book</th>
+                <th>Overdue Days</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Assessed</th>
+                <th>Settled</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="fine : ${account.fines}">
+                <td class="mono" th:text="${fine.fineId}">FINE-0001</td>
+                <td>
+                    <div style="font-weight: 600;" th:text="${fine.bookTitle}">Book Title</div>
+                    <div class="mono account-sub-mono" th:text="${fine.loanId + ' · ' + fine.copyBarcode}">LOAN-0001 · LMS-COPY-0001</div>
+                </td>
+                <td class="mono" th:text="${fine.overdueDays}">0</td>
+                <td class="mono" style="font-weight: 700;"
+                    th:text="${#numbers.formatDecimal(fine.amount, 1, 2) + ' ' + fine.currency}">0.00 TRY</td>
+                <td>
+                    <span th:replace="~{fragments/status-badge :: badge(${fine.status})}">UNPAID</span>
+                </td>
+                <td class="mono" th:text="${fine.assessedOn}">2026-10-22</td>
+                <td class="mono">
+                    <span th:if="${fine.settledOn != null}" th:text="${fine.settledOn}">2026-10-25</span>
+                    <span th:if="${fine.settledOn == null}" class="account-muted">—</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="account-card-foot">
+        Fine payment and waiver workflows are scheduled for Sprint 3 (<strong>LMS-011</strong>). Unpaid fines block new checkouts at the desk.
+    </div>
+</section>
+
+<section th:fragment="reservationsSection(account)" class="card table-card">
+    <div class="account-card-head">
+        <div>
+            <h2 class="account-section-title">Reservations &amp; Holds (Read-Only)</h2>
+            <p class="account-section-sub">
+                Current <span class="mono">READY</span> holds and <span class="mono">WAITING</span> queue positions.
+            </p>
+        </div>
+        <span class="badge badge-neutral" th:text="${account.activeReservationCount + ' Open'}">0 Open</span>
+    </div>
+
+    <div th:if="${account.reservations.isEmpty()}" class="account-empty">
+        No active reservations or holds on this account.
+    </div>
+
+    <div th:if="${!account.reservations.isEmpty()}" class="table-scroll">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Reservation ID</th>
+                <th>Book Title</th>
+                <th>Status</th>
+                <th>Queue Pos.</th>
+                <th>Created</th>
+                <th>Ready Copy</th>
+                <th>Ready On</th>
+                <th>Hold Until</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="res : ${account.reservations}">
+                <td class="mono" th:text="${res.reservationId}">RES-0001</td>
+                <td>
+                    <a class="account-book-link"
+                       th:href="@{/catalog/{isbn13}(isbn13=${res.isbn13})}"
+                       th:text="${res.bookTitle}">Book Title</a>
+                    <div class="mono account-sub-mono" th:text="${res.isbn13}">9780000000000</div>
+                </td>
+                <td>
+                    <span th:replace="~{fragments/status-badge :: badge(${res.status})}">WAITING</span>
+                </td>
+                <td class="mono" th:text="${res.queuePosition != null ? '#' + res.queuePosition : '—'}">#1</td>
+                <td class="mono" th:text="${res.createdOn}">2026-10-13</td>
+                <td class="mono" th:text="${res.readyCopyBarcode != null ? res.readyCopyBarcode : '—'}">—</td>
+                <td class="mono" th:text="${res.readyOn != null ? res.readyOn : '—'}">—</td>
+                <td class="mono" th:text="${res.holdUntil != null ? res.holdUntil : '—'}">—</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="account-card-foot">
+        Reservation cancellation, hold expiry, and in-app notifications arrive in Sprint 3 (<strong>LMS-012</strong> &amp; <strong>LMS-017</strong>).
+    </div>
+</section>
+
+<section th:fragment="loanHistorySection(account)" class="card table-card">
+    <div class="account-card-head">
+        <div>
+            <h2 class="account-section-title">Loan History</h2>
+            <p class="account-section-sub">
+                Closed <span class="mono">RETURNED</span> and <span class="mono">LOST</span> loans ordered newest first.
+            </p>
+        </div>
+        <span class="badge badge-neutral" th:text="${#lists.size(account.loanHistory) + ' Closed'}">0 Closed</span>
+    </div>
+
+    <div th:if="${account.loanHistory.isEmpty()}" class="account-empty">
+        No closed loan history yet.
+    </div>
+
+    <div th:if="${!account.loanHistory.isEmpty()}" class="table-scroll">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Loan ID</th>
+                <th>Book Title &amp; Copy</th>
+                <th>Checkout</th>
+                <th>Due Date</th>
+                <th>Closed Date</th>
+                <th>Status</th>
+                <th>Renewals</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="h : ${account.loanHistory}">
+                <td class="mono" th:text="${h.loanId}">LOAN-0010</td>
+                <td>
+                    <a class="account-book-link"
+                       th:href="@{/catalog/{isbn13}(isbn13=${h.isbn13})}"
+                       th:text="${h.bookTitle}">Book Title</a>
+                    <div class="mono account-sub-mono" th:text="${h.copyBarcode}">LMS-COPY-0010</div>
+                </td>
+                <td class="mono" th:text="${h.checkoutDate}">2026-01-13</td>
+                <td class="mono" th:text="${h.dueDate}">2026-02-12</td>
+                <td class="mono" th:text="${h.closedDate}">2026-02-16</td>
+                <td>
+                    <span th:replace="~{fragments/status-badge :: badge(${h.status})}">RETURNED</span>
+                </td>
+                <td class="mono" th:text="${h.renewalCount}">0</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="account-card-foot">
+        Lost-copy reporting and replacement compensation workflows arrive in Sprint 3 (<strong>LMS-016</strong>).
+    </div>
+</section>
+
+</body>
+</html>

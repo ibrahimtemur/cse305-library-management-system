@@ -1,0 +1,23 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: Black-box System Sequence Diagram for LMS-009 Deterministic Overdue Detection, Uncapped Fine Engine, and Ledger Sync (UC-07, BR-007..BR-010, BR-015).
+%%{init: {'sequence': {'actorMargin': 320, 'width': 180, 'height': 48, 'boxMargin': 10, 'boxTextMargin': 8, 'noteMargin': 10, 'messageMargin': 36, 'mirrorActors': true, 'actorFontSize': 13, 'messageFontSize': 11.5, 'noteFontSize': 10.5, 'wrap': false}}}%%
+sequenceDiagram
+    autonumber
+    actor Lib as Librarian (ROLE_LIBRARIAN)
+    participant System as :System (ADU LMS)
+
+    Lib->>+System: openFineLedger(statusFilter)<br/>[GET /desk/fines?status=ALL|UNPAID|PAID|WAIVED]
+    Note over Lib,System: FineCalculator computes deterministic accrual:<br/>rate = 0.25 TRY/day (no grace, uncapped — BR-008/BR-009)<br/>endDate = lostReportedOn > returnDate > today (BR-007/BR-015)
+    System-->>-Lib: FineLedgerView (activeOverdueLoans, fines, liveAccrualDrift, totals)
+
+    opt Synchronize persisted UNPAID fines with live accrual
+        Lib->>+System: syncOverdueFines(_csrf)<br/>[POST /desk/fines/sync]
+        Note over Lib,System: Idempotent OverdueFineService.syncActiveOverdue():<br/>creates missing UNPAID Fine (unique loan_id, BR-010)<br/>updates drifted UNPAID rows in place
+        alt ACTIVE overdue loan has no Fine or drifted UNPAID Fine
+            System-->>Lib: create/update UNPAID Fine rows
+        else Fine already PAID, WAIVED, or loan closed as LOST (BR-015)
+            System-->>Lib: leave frozen / skip settled row
+        end
+        System-->>-Lib: redirect /desk/fines (FineSyncResult: created, updated, unchanged, skippedSettled)
+    end

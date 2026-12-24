@@ -10,6 +10,19 @@
 <header th:fragment="navbar(activeNav, unreadHoldCount)" class="top-header">
     <div class="top-header-inner">
         <div class="brand-group">
+            <button type="button"
+                    class="sidebar-toggle-btn"
+                    id="sidebar-toggle"
+                    sec:authorize="hasRole('LIBRARIAN')"
+                    aria-label="Toggle navigation menu"
+                    aria-controls="librarian-sidebar"
+                    aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
             <div class="brand-mark">ADU</div>
             <div>
                 <div class="brand-title">ADÜ LIBRARY</div>
@@ -27,7 +40,7 @@
                sec:authorize="hasRole('LIBRARIAN')">Dashboard</a>
         </nav>
 
-        <div style="display: flex; align-items: center; gap: 10px;">
+        <div class="navbar-actions">
             <span class="identity-pill mono" sec:authorize="isAuthenticated()" sec:authentication="name">user</span>
             <form method="post" th:action="@{/logout}" sec:authorize="isAuthenticated()" style="margin: 0;">
                 <button class="btn-outline" type="submit">Logout</button>

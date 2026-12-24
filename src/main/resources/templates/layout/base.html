@@ -15,6 +15,8 @@
 <div th:fragment="layout(title, activeNav, roleShell, content)" class="app-shell">
     <th:block th:if="${roleShell == 'LIBRARIAN'}">
         <aside th:replace="~{fragments/sidebar :: sidebar(${activeNav})}"></aside>
+        <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+        <script defer th:src="@{/js/sidebar.js}"></script>
     </th:block>
     <div class="shell-main">
         <header th:replace="~{fragments/navbar :: navbar(${activeNav}, 0)}"></header>
@@ -24,7 +26,7 @@
         </main>
         <footer class="page-footer">
             <div class="page-footer-inner">
-                <span>© 2025 Aydın Adnan Menderes University · Library &amp; Documentation Dept.</span>
+                <span>© 2026 Aydın Adnan Menderes University · Library &amp; Documentation Dept.</span>
                 <span>CSE305 Course Project · Information Systems</span>
             </div>
         </footer>

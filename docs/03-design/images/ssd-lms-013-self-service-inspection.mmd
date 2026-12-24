@@ -1,0 +1,25 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: Black-box System Sequence Diagram for LMS-013 Member Self-Service Account, Librarian Inspection, and ACT-S2-03 Custom Error Page (UC-09, BR-001, BR-002, BR-011).
+%%{init: {'sequence': {'actorMargin': 160, 'width': 170, 'height': 48, 'boxMargin': 10, 'boxTextMargin': 8, 'noteMargin': 10, 'messageMargin': 34, 'mirrorActors': true, 'actorFontSize': 13, 'messageFontSize': 11.5, 'noteFontSize': 10.5, 'wrap': false}}}%%
+sequenceDiagram
+    autonumber
+    actor Mem as Member (ROLE_MEMBER)
+    participant System as :System (ADU LMS)
+    actor Lib as Librarian (ROLE_LIBRARIAN)
+
+    Mem->>+System: openOwnAccount()<br/>[GET /me/account]
+    Note over Mem,System: Resolved strictly from @AuthenticationPrincipal<br/>(IDOR-safe: no member ID path/query parameter)
+    System-->>-Mem: MemberAccountView (activeLoans + OVERDUE preview,<br/>loanHistory, 30-day cooldowns, fines, read-only reservations)
+
+    opt Cross-role or missing-route request (ACT-S2-03)
+        Mem->>+System: requestRestrictedOrUnknownRoute()<br/>[GET /admin/members/{id} or /unknown]
+        System-->>-Mem: Offline error.html (HTTP 403 / 404, safe link to /catalog)
+    end
+
+    Lib->>+System: inspectMemberAccount(id)<br/>[GET /admin/members/{id}]
+    alt Member exists
+        System-->>Lib: MemberAccountView (memberType, quota 7/3/3,<br/>activeLoans, circulationBlocks, cooldowns, fines, reservations)
+    else Member not found
+        System-->>-Lib: Offline error.html (HTTP 404, safe link to /catalog)
+    end
