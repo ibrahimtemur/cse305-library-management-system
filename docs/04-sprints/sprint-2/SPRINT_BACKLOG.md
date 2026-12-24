@@ -46,7 +46,7 @@ Recorded on `2026-12-20` during Sprint 2 Kickoff (kept inside `SPRINT_BACKLOG.md
 
 ## 3. Selected Stories, Ownership, Velocity Justification & Verbatim Acceptance Criteria
 
-All `5` Sprint 2 Must stories (**`22 pts`**, `46.0` classic h, `24.5` frozen planned human h, **`11.5` PO-calibrated h**, `13` agent sessions) remain `To Do` on Trello (`Sprint 2 (Dec 15–29)`).
+All `5` Sprint 2 Must stories (**`22 pts`**, `46.0` classic h, `24.5` frozen planned human h, **`11.5` PO-calibrated h**, `13` agent sessions) are **`Done`** on Trello (`Sprint 2 (Dec 15–29)`) and merged into `develop` (**`6.0 h`** actual human effort).
 
 | ID | Title | MoSCoW | Pts | Classic h | Planned Human h | PO Calibrated h | Agent Sessions | Owner | Reviewer | Status | Depends on | Stitch UI Reference | Per-Story Branch (from `develop`) |
 |---|---|---|---:|---:|---:|---:|---:|---|---|---|---|---|---|
