@@ -209,14 +209,14 @@ Because Sprint 1 achieved `actual / classic = 7.5 / 52.0 = 0.144`, the PO adopte
 | `ACT-S2-02` | `REV-S1-004` | Wire working `/admin/members` route + fix stale sidebar label (`LMS-006`), implement offline `< 1024px` mobile sidebar drawer (`T-006-6`), and wire Sprint 2 desk routes (`/desk/checkout`, `/desk/return`, `/desk/fines`). | Ibrahim Temur / Omer Faruk Kuş | Sprint 2 (`LMS-006`, `LMS-007`, `LMS-010`) | **Done (`LMS-006`, `LMS-007`, `LMS-009`, `LMS-010` merged):** `/admin/members`, `Add Book` label cleanup, `T-006-6` offline `390px` mobile drawer (`1d75d33`, `0` CDNs), `/desk/checkout` (`2f6876b`), `/desk/fines` (`8000598`), and `/desk/return` (`b657d61`) all verified and merged into `develop`. |
 | `ACT-S2-03` | `REV-S1-007` | Add offline Thymeleaf error shell (`templates/error.html` or `error/{403,404}.html`) matching `layout/base.html` and `lms.css`. | Ibrahim Temur / Omer Faruk Kuş | Sprint 2 UI Polish (`LMS-013`) | **Done (`LMS-013` merged into `develop` — `bd08c05`, `f4cd0da`, `59730b2`):** offline `templates/error.html` (`server.error.include-stacktrace=never`, `include-message=never`, `whitelabel.enabled=false`; verified `403`, `404`, and anonymous `/error` in `CustomErrorPageTest` + `/browser`), `390px` mobile `navbar` overflow fix (`.brand-title` & `.identity-pill` hidden `< 640px`; `39.43px` gap between `Dashboard` and `Logout`, `0` horizontal scroll, `0` CDNs), and footer copyright year updated to `© 2026`. |
 | `ACT-S2-04` | `LMS-008` (`DEC-31`) | Apply Option A3 (`LostCompensation` + `CompensationStatus`), Option B3 (extended `ReservationStatus` + `Notification` + `open_member_book_key`), and update `EnumValuesTest` (`18 -> 21`). | Omer Faruk Kuş / Ibrahim Temur | **Sprint 3 carry-forward** (`LMS-016`, `LMS-017`, `LMS-012`) | Tracked as deferred to Sprint 3; `RETROSPECTIVE.md` will confirm no premature schema drift occurred in Sprint 2. |
-| `ACT-S2-05` | Sprint 1 Trello Process | Audit Trello Free-plan public visibility and capture `trello-start.png` **before** moving the first Sprint 2 card to `In Progress`, then `trello-mid.png` and `trello-end.png`. | Omer Faruk Kuş / Ibrahim Temur | `2026-12-20` kickoff, midpoint & close | All 3 snapshots committed under `docs/04-sprints/sprint-2/images/` with distinct SHA-256 hashes; `trello-start.png` verified unauthenticated on `2026-12-20`, and `trello-mid.png` (`3560x3100`, `720,695` B, SHA-256 `01CE4297...`) captured unauthenticated at 50% midpoint (`482576b`). |
-| `ACT-S2-06` | `RISK-H01` Calibration & QA | Record PO-calibrated schedule (`0.25 × classic = 11.5 h`) without mutating frozen HW02 files, enforce input-length/state boundary checks in initial story TDD, and retain pre-HW04 cross-model read-only audit (`REVIEW.md`). | Both (PO + SM) | Sprint 2 Planning & Pre-HW04 Review | Sprint 2 backlog records calibrated schedule; pre-HW04 `REVIEW.md` reports `0` unaddressed High/Medium findings. |
+| `ACT-S2-05` | Sprint 1 Trello Process | Audit Trello Free-plan public visibility and capture `trello-start.png` **before** moving the first Sprint 2 card to `In Progress`, then `trello-mid.png` and `trello-end.png`. | Omer Faruk Kuş / Ibrahim Temur | `2026-12-20` kickoff, midpoint & `2026-12-24` close | **Done (`3/3` snapshots):** `trello-start.png` (`164,589` B, SHA-256 `E763B9AD...`), `trello-mid.png` (`3560x3100`, `720,695` B, SHA-256 `01CE4297...`), and `trello-end.png` (`3840x2300`, `503,193` B, SHA-256 `6CB66CEB...`, `Done` scrolled to bottom showing `LMS-006`..`LMS-013`, `TRELLO_BOARD.md` §8–§10). |
+| `ACT-S2-06` | `RISK-H01` Calibration & QA | Record PO-calibrated schedule (`0.25 × classic = 11.5 h`) without mutating frozen HW02 files, enforce input-length/state boundary checks in initial story TDD, and retain pre-HW04 cross-model read-only audit (`REVIEW.md`). | Both (PO + SM) | Sprint 2 Planning & Pre-HW04 Review | **Done (`2026-12-24`):** Calibrated `11.5 h` schedule recorded (`RISK-H01 = 0.130`; cumulative `0.138`); cross-model `REVIEW.md` merged (`60683aa`), `REV-S2-001` (`Medium`) + `003`/`005`/`006` fixed (`c8dcb19`), `REV-S2-007` resolved on `docs/sprint-2-closure`, `RETROSPECTIVE.md` complete. |
 
 ---
 
 ## 7. Daily Sprint 2 Burndown Log (`2026-12-20` – `2026-12-29`)
 
-Initialized at **`22/22` story points remaining** on `2026-12-20` (`9` daily intervals from `Day 0` to `Day 9`; linear ideal remaining = `22.0 - 22.0 × (day / 9)`). Update this table whenever a story moves to `Done`; plot the final HW04 **Burndown Chart** from these rows before packaging.
+Initialized at **`22/22` story points remaining** on `2026-12-20` (`9` daily intervals from `Day 0` to `Day 9`; linear ideal remaining = `22.0 - 22.0 × (day / 9)`). Plotted offline by [`tools/agile/make_burndown.py`](../../../tools/agile/make_burndown.py) → [`images/sprint-2-burndown.svg`](images/sprint-2-burndown.svg) / [`.png`](images/sprint-2-burndown.png).
 
 | Day | Date | Weekday | Ideal Remaining (pts) | Actual Remaining (pts) | Closed Story (pts) | Notes |
 |---:|---|---|---:|---:|---|---|
@@ -242,18 +242,18 @@ Initialized at **`22/22` story points remaining** on `2026-12-20` (`9` daily int
 - **Snapshot Archive (`docs/04-sprints/sprint-2/images/`):**
   - `trello-start.png` — Captured `2026-12-20` (unauthenticated public view, before moving any Sprint 2 card).
   - `trello-mid.png` — Captured `2026-12-20` (`3560x3100` px, `720,695` B, SHA-256 `01CE4297...`, unauthenticated CDP view at 50% midpoint with all 6 lists visible).
-  - `trello-end.png` — Target `2026-12-28`–`29` (all `5/5` Sprint 2 stories in `Done`).
+  - `trello-end.png` — Captured `2026-12-24` (`3840x2300` px, `503,193` B, SHA-256 `6CB66CEB...`, unauthenticated CDP `--lang=en-US`, `Done` scrolled to bottom showing `LMS-006`..`LMS-013`, `0` in `Sprint 2` & `In Progress`).
 - **Card Close Comment Format:** Record completion date, owner, reviewer, planned vs. actual human hours, and `develop` merge commit hash before moving a card to `Done`.
 
 ### HW04 Option B Deliverable Checklist (Before Packaging)
-- [ ] All `5/5` Sprint 2 Must stories merged to `develop` with passing JUnit 5 tests covering every AC.
-- [ ] `ACT-S2-01`..`ACT-S2-03`, `ACT-S2-05`, `ACT-S2-06` verified (`ACT-S2-04` explicitly documented as Sprint 3 carry-forward).
-- [ ] **Sprint 2 SSDs:** One main-scenario black-box SSD per Sprint 2 story (`LMS-006`, `LMS-007`, `LMS-009`, `LMS-010`, `LMS-013`) under `docs/03-design/`.
-- [ ] **Updated Increment DCD:** Combined Sprint 1 + Sprint 2 Design Class Diagram reflecting new member/circulation/fine/portal classes.
-- [ ] **Sprint 2 Burndown Chart** rendered from §7 daily log.
-- [ ] **Trello Snapshots:** `trello-start.png`, `trello-mid.png`, and `trello-end.png` archived.
-- [ ] **Sprint 2 Review (`REVIEW.md`)** (cross-model read-only audit) & **Retrospective (`RETROSPECTIVE.md`)** reporting exact status of `ACT-S2-01`..`ACT-S2-06`.
-- [ ] Consolidated HW04 report/PDF & `dist/cse305_hw04_231805033_231805026.zip` verified offline.
+- [x] All `5/5` Sprint 2 Must stories merged to `develop` with passing JUnit 5 tests covering every AC (`269/269` passing).
+- [x] `ACT-S2-01`..`ACT-S2-03`, `ACT-S2-05`, `ACT-S2-06` verified (`ACT-S2-04` explicitly documented as Sprint 3 carry-forward).
+- [x] **Sprint 2 SSDs:** One main-scenario black-box SSD per Sprint 2 story (`LMS-006`, `LMS-007`, `LMS-009`, `LMS-010`, `LMS-013`) under `docs/03-design/SPRINT2_SSD.md`.
+- [x] **Updated Increment DCD:** Combined Sprint 1 + Sprint 2 Design Class Diagram (`6` views) under `docs/03-design/SPRINT2_DCD.md`.
+- [x] **Sprint 2 Burndown Chart** rendered from §7 daily log (`images/sprint-2-burndown.{svg,png}`).
+- [x] **Trello Snapshots:** `trello-start.png`, `trello-mid.png`, and `trello-end.png` archived.
+- [x] **Sprint 2 Review (`REVIEW.md`)** (cross-model read-only audit) & **Retrospective (`RETROSPECTIVE.md`)** reporting exact status of `ACT-S2-01`..`ACT-S2-06`.
+- [x] Consolidated HW04 report/PDF (`HW04_Sprint2.pdf`) & `dist/cse305_hw04_231805033_231805026.zip` verified offline (`Step A` ready for human review before release merge/tag).
 
 ### Definition of Done (DoD)
 - `.\mvnw.cmd test`, `python -m unittest discover -s tools/data/tests`, and `python tools/agile/validate_backlog.py` pass.
@@ -267,6 +267,6 @@ Initialized at **`22/22` story points remaining** on `2026-12-20` (`9` daily int
 | Date | Milestone | Owner |
 |---|---|---|
 | `2026-12-20` | Sprint 2 Kickoff, `docs/sprint-2-planning`, fresh `trello-start.png`, burndown baseline (`22/22 pts`) | Ibrahim Temur / Both |
-| `2026-12-20` – `2026-12-27` | Story execution (`LMS-006` → `LMS-007`; parallel `LMS-009`; `LMS-010` → `LMS-013`), `ACT-S2-01`..`03`, midpoint `trello-mid.png` (`~Dec 24–25`) | Ibrahim & Omer |
-| `2026-12-27` – `2026-12-28` | Sprint 2 SSDs + updated Sprint 1+2 DCD, cross-model `REVIEW.md` + fixes, `RETROSPECTIVE.md`, Burndown Chart, `trello-end.png`, HW04 PDF & ZIP | Both |
+| `2026-12-20` – `2026-12-24` | Story execution (`LMS-006` → `LMS-007`; parallel `LMS-009`; `LMS-010` → `LMS-013`), `ACT-S2-01`..`03`, midpoint `trello-mid.png` (50%), cross-model `REVIEW.md` + TDD fixes (`c8dcb19`) | Ibrahim & Omer |
+| `2026-12-24` | Closure (`docs/sprint-2-closure`): 5 Sprint 2 SSDs + 6 Sprint 1+2 DCDs, Burndown Chart, `trello-end.png`, `RETROSPECTIVE.md`, `HW04_Sprint2.pdf`, and test ZIP (5 days early) | Omer Faruk Kuş (SM) |
 | **`2026-12-29 23:59`** | **HW04 Submission Deadline:** Individual ADUZEM upload of `cse305_hw04_231805033_231805026.zip` by **both** Ibrahim Temur and Omer Faruk Kuş | Both individually |
