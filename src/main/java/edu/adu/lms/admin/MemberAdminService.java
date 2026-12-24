@@ -115,7 +115,7 @@ public class MemberAdminService {
     }
 
     /**
-     * Updates mutable member profile fields while keeping memberId, status, and registeredOn immutable (FR-007).
+     * Updates mutable member profile fields while keeping memberId, memberType, status, and registeredOn immutable (FR-007).
      */
     @Transactional
     public Member update(Long id, MemberForm form) {
@@ -124,6 +124,9 @@ public class MemberAdminService {
         }
         Member member = getMemberOrThrow(id);
         MemberType type = requireMemberType(form.getMemberType());
+        if (type != member.getMemberType()) {
+            throw new InvalidMemberTypeChangeException(member.getMemberId(), member.getMemberType(), type);
+        }
         String firstName = requireBoundedText(form.getFirstName(), MemberForm.MAX_NAME_LENGTH, "First name");
         String lastName = requireBoundedText(form.getLastName(), MemberForm.MAX_NAME_LENGTH, "Last name");
         String department = requireBoundedText(form.getDepartment(), MemberForm.MAX_DEPARTMENT_LENGTH, "Department");
@@ -136,7 +139,6 @@ public class MemberAdminService {
         member.setFirstName(firstName);
         member.setLastName(lastName);
         member.setEmail(email);
-        member.setMemberType(type);
         member.setDepartment(department);
         return memberRepository.saveAndFlush(member);
     }

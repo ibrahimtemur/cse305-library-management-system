@@ -266,14 +266,17 @@ class MemberAdminControllerTest {
     void revS2003ListMembersIgnoresInvalidEnumParamsAndClampsOutOfRangePage() throws Exception {
         MockHttpSession librarian = loginAsLibrarian();
 
-        mockMvc.perform(get("/admin/members").session(librarian)
+        MvcResult invalidFilterResult = mockMvc.perform(get("/admin/members").session(librarian)
                         .param("type", "BOGUS")
                         .param("status", "NOPE"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("admin/member-list"))
                 .andExpect(model().attribute("selectedType", nullValue()))
                 .andExpect(model().attribute("selectedStatus", nullValue()))
-                .andExpect(content().string(containsString("SYN-STU-0001")));
+                .andExpect(content().string(containsString("SYN-STF-0010")))
+                .andReturn();
+        Page<Member> unfilteredPage = (Page<Member>) invalidFilterResult.getModelAndView().getModel().get("membersPage");
+        assertThat(unfilteredPage.getTotalElements()).isEqualTo(60L);
 
         MvcResult highPageResult = mockMvc.perform(get("/admin/members").session(librarian)
                         .param("page", "9999")

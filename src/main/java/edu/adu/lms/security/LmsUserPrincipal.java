@@ -110,18 +110,6 @@ public class LmsUserPrincipal implements UserDetails {
         return accountType == AccountType.LIBRARIAN;
     }
 
-    public boolean isMember() {
-        return accountType == AccountType.MEMBER;
-    }
-
-    public boolean isSuspended() {
-        return accountType == AccountType.MEMBER && memberStatus == MemberStatus.SUSPENDED;
-    }
-
-    public boolean canPerformCirculationActions() {
-        return isLibrarian() || (isMember() && memberStatus == MemberStatus.ACTIVE);
-    }
-
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority(role));
