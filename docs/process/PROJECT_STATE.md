@@ -5,12 +5,12 @@
 -->
 # Project State — CSE305 Library Management System
 
-- **Last Updated:** 2026-12-20
+- **Last Updated:** 2026-12-24
 - **Active Team Member:** Omer Faruk Kuş (`231805026` — Scrum Master)
 - **Team Members:** Ibrahim Temur (`231805033` — Product Owner) & Omer Faruk Kuş (`231805026` — Scrum Master)
-- **Active Branch:** `develop` *(post-`LMS-010` merge; Render tracks `main` directly)*
+- **Active Branch:** `feature/lms-013-self-service` *(from `develop` `d8a76b7`, awaiting merge approval; Render tracks `main` directly)*
 - **Repository:** `https://github.com/ibrahimtemur/cse305-library-management-system` (Public)
-- **Current Phase:** **HW04 Option B — Sprint 2 Active (Due `2026-12-29 23:59`, Window `2026-12-15`–`2026-12-29`)** — `4/5` Sprint 2 stories `Done` (`LMS-006`, `LMS-007`, `LMS-009`, `LMS-010`; `17/22 pts` completed, `5 pts` remaining, `4.5 h` actual; `trello-mid.png` archived `3560x3100`; `241/241` JUnit 5 tests, `80/80` Python seed tests, `validate_backlog.py` `OVERALL: PASS`) → Next: `LMS-013` (`feature/lms-013-self-service`).
+- **Current Phase:** **HW04 Option B — Sprint 2 Active (Due `2026-12-29 23:59`, Window `2026-12-15`–`2026-12-29`)** — `4/5` Sprint 2 stories `Done` (`LMS-006`, `LMS-007`, `LMS-009`, `LMS-010`; `17/22 pts` merged, `4.5 h` actual) + **`LMS-013` (`5 pts`) & `ACT-S2-03` implemented & verified on `feature/lms-013-self-service` (awaiting `develop` merge approval; `264/264` JUnit 5 tests, `80/80` Python seed tests, `validate_backlog.py` `OVERALL: PASS`)**.
 
 ---
 
@@ -81,7 +81,7 @@
    - **Capacity Risk (`RISK-H01`):** Sprint 1 `actual human hours / classic effort = 7.5 / 52.0 = 0.144` (`<= 0.45` re-plan trigger in `SPRINT_PLAN.md` §3); no Sprint 2/3 scope reduction needed.
 3. **Current Work Item — HW04 Option B: Agile Process — Sprint #2 (Due `2026-12-29 23:59`, Window `2026-12-15` – `2026-12-29`, Active `2026-12-20` – `2026-12-29`):**
    - **Committed Scope (`22 pts`, `5` Must stories, `46.0` classic h, `24.5` frozen planned h, `11.5` PO-calibrated h):** `LMS-006` (`3 pts`, Ibrahim), `LMS-007` (`8 pts`, Ibrahim), `LMS-009` (`3 pts`, Omer), `LMS-010` (`3 pts`, Omer), `LMS-013` (`5 pts`, Omer), plus carry-overs `ACT-S2-01`..`ACT-S2-03`, `T-006-6` (offline `< 1024px` mobile sidebar drawer), `ACT-S2-05` (Trello `start`/`mid`/`end` snapshots), and `ACT-S2-06` (calibrated schedule + pre-HW04 cross-model `REVIEW.md`).
-   - **Next Step:** `LMS-006` (`3 pts`, `1.0 h` actual) and `LMS-007` (`8 pts`, `1.5 h` actual) are `Done` and merged into `develop` (`11/22 pts` remaining, `50%` midpoint; `186/186` JUnit 5 tests). Next up: capture `trello-mid.png` at the 50% midpoint, then start `LMS-009` (`feature/lms-009-overdue-fines`).
+   - **Next Step:** `LMS-006`, `LMS-007`, `LMS-009`, and `LMS-010` are `Done` and merged into `develop` (`17/22 pts` merged, `4.5 h` actual; `trello-mid.png` archived). `LMS-013` (`5 pts`, `T-013-1..6`) and `ACT-S2-03` (offline `templates/error.html` + `390px` mobile navbar overflow fix) are implemented and verified on `feature/lms-013-self-service` (`264/264` JUnit 5 tests, `80/80` Python seed tests, `validate_backlog.py` `OVERALL: PASS`, `/browser` desktop `1440px` + mobile `390px` smoke verified with `39.43px` librarian header gap, `0` JS errors, `0` external CDNs) — awaiting `develop` merge approval.
    - **HW04 Artifacts Remaining Before `2026-12-29 23:59`:** `trello-mid.png`, `trello-end.png`, Sprint 2 SSDs (`5` stories), updated Sprint 1+2 Increment DCD, Burndown Chart (from `SPRINT_BACKLOG.md` §7), Sprint 2 `REVIEW.md`, `RETROSPECTIVE.md` (reporting `ACT-S2-01`..`ACT-S2-06`), and `cse305_hw04_231805033_231805026.zip`.
 4. **Current Technical Baseline Exiting Sprint 1 (`develop`):**
    - Maven test suite has **`132` JUnit 5 tests** across `31` test classes passing (`0` failures, `0` errors), alongside `80` passing Python `unittest` seed checks (`tools/data/tests/`) and `OVERALL: PASS` on `tools/agile/validate_backlog.py`.
