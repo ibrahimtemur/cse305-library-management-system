@@ -63,7 +63,7 @@ Under **`DEC-24`**, all frozen HW02 files under `docs/02-inception/*` (including
 
 | Refinement Item | Decision Applied in Sprint 2 |
 |---|---|
-| `LMS-006` PO Kickoff Decisions | Synthetic ID `^SYN-(STU|STF|ADM)-\d{4}$`, `@synthetic.lms.local` (`BR-018`), BCrypt credential from `DemoAuthProperties.passwordFor(memberType)`, immutable `memberId` and `memberType` (`REV-S2-001`), librarian-only reactivation (fine settlement deferred to Sprint 3 `LMS-011`). |
+| `LMS-006` PO Kickoff Decisions | Synthetic ID `^SYN-(STU\|STF\|ADM)-\d{4}$`, `@synthetic.lms.local` (`BR-018`), BCrypt credential from `DemoAuthProperties.passwordFor(memberType)`, immutable `memberId` and `memberType` (`REV-S2-001`), librarian-only reactivation (fine settlement deferred to Sprint 3 `LMS-011`). |
 | `ACT-S2-01` Live Suspension Guard | No forced session logout (`BR-011` keeps `/me/account` readable); `MemberCirculationGuard` performs live `MemberRepository` DB lookup and fails closed for non-`LmsUserPrincipal`. |
 | `ACT-S2-02` & `ACT-S2-03` Carry-Overs | Offline `< 1024px` mobile sidebar drawer (`T-006-6`, `1d75d33`), working `/admin/members` & `/desk/**` links, offline custom `templates/error.html` (`403`/`404`), and `390px` mobile navbar polish (`bd08c05`, `f4cd0da`, `59730b2`). |
 | `ACT-S2-04` (`DEC-31` `LMS-008`) | Intentionally **carried to Sprint 3** (`LMS-016`, `LMS-017`, `LMS-012`); frozen HW01 schema (`7` entities, `6` enums / `18` values) preserved with zero premature drift. |
@@ -265,4 +265,4 @@ python tools/agile/make_burndown.py               # Regenerates sprint-2-burndow
 
 | Version | Date | Author(s) | Summary |
 |---|---|---|---|
-| `1.0` | `2026-12-24` | Omer Faruk Kuş (`231805026`, SM) | Initial consolidated HW04 Option B Sprint 2 report (`docs/sprint-2-closure`, `Step A` pending human review before release merge/tag `hw04-final`). |
+| `1.0` | `2026-12-24` | Omer Faruk Kuş (`231805026`, SM) | Final HW04 Option B Sprint 2 release (`hw04-final`); reviewed by Ibrahim Temur & Omer Faruk Kus. |

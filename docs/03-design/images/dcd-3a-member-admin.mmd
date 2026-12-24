@@ -95,7 +95,7 @@ classDiagram
         <<IllegalArgumentException>>
     }
 
-    note for MemberAdminService "BR-018: ^SYN-(STU|STF|ADM)-\\d{4}$\n@synthetic.lms.local\nREV-S2-001: memberType immutable on update"
+    note for MemberAdminService "BR-018: ^SYN-(STU|STF|ADM)-\\d{4}$<br/>@synthetic.lms.local<br/>REV-S2-001: memberType immutable on update"
 
     MemberAdminController --> MemberAdminService
     MemberAdminController --> MemberAccountService : inspectMember (LMS-013)

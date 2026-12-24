@@ -115,8 +115,8 @@ classDiagram
         <<record>>
     }
 
-    note for SecurityConfig "/admin/** & /desk/** -> ROLE_LIBRARIAN\n/me/loans/** & /me/reservations/** -> live guard\n/me/** -> ROLE_MEMBER"
-    note for MemberCirculationGuard "ACT-S2-01: live DB lookup\nfail-closed for non-LmsUserPrincipal"
+    note for SecurityConfig "/admin/** & /desk/** -> ROLE_LIBRARIAN<br/>/me/loans/** & /me/reservations/** -> live guard<br/>/me/** -> ROLE_MEMBER"
+    note for MemberCirculationGuard "ACT-S2-01: live DB lookup<br/>fail-closed for non-LmsUserPrincipal"
 
     AuthController ..> RoleBasedAuthSuccessHandler
     RoleLandingController ..> LmsUserPrincipal

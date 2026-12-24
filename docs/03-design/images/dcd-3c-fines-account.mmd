@@ -128,8 +128,8 @@ classDiagram
         <<interface>>
     }
 
-    note for FineCalculator "0.25 TRY/day, scale 2 HALF_UP\nNo grace, no cap (BR-008/009)\nendDate: lostReportedOn > returnDate > today"
-    note for MemberAccountController "IDOR-safe: resolved strictly\nfrom @AuthenticationPrincipal"
+    note for FineCalculator "0.25 TRY/day, scale 2 HALF_UP<br/>No grace, no cap (BR-008/009)<br/>endDate: lostReportedOn > returnDate > today"
+    note for MemberAccountController "IDOR-safe: resolved strictly<br/>from @AuthenticationPrincipal"
 
     FinesController --> OverdueFineService
     OverdueFineService ..> FineCalculator
