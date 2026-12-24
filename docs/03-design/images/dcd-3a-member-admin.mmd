@@ -1,0 +1,117 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: White-box Design Class Diagram DCD-3a covering Sprint 2 Member Management, Specifications, Credentials, and Domain Exceptions (LMS-006, REV-S2-001, REV-S2-003).
+classDiagram
+    direction LR
+
+    class MemberAdminController {
+        -MemberAdminService memberAdminService
+        -MemberAccountService memberAccountService
+        +listMembers(q, type, status, page, size, Model) String
+        +showCreateForm(Model) String
+        +createMember(MemberForm, BindingResult, Model, RedirectAttributes) String
+        +inspectMember(Long id, Model) String
+        +showEditForm(Long id, Model) String
+        +updateMember(Long id, MemberForm, BindingResult, Model, RedirectAttributes) String
+        +suspendMember(Long id, RedirectAttributes) String
+        +reactivateMember(Long id, RedirectAttributes) String
+    }
+
+    class MemberAdminService {
+        +String SYNTHETIC_EMAIL_DOMAIN$
+        -MemberRepository memberRepository
+        -AccountCredentialRepository accountCredentialRepository
+        -PasswordEncoder passwordEncoder
+        -DemoAuthProperties demoAuthProperties
+        -Clock clock
+        +search(String, MemberType, MemberStatus, Pageable) Page~Member~
+        +getStats() MemberStats
+        +getMemberOrThrow(Long id) Member
+        +register(MemberForm) Member
+        +update(Long id, MemberForm) Member
+        +suspend(Long id) Member
+        +reactivate(Long id) Member
+        +quotaFor(MemberType)$ int
+        +initialDemoPasswordFor(MemberType) String
+    }
+
+    class MemberForm {
+        -String memberId
+        -String firstName
+        -String lastName
+        -String email
+        -MemberType memberType
+        -String department
+        +fromMember(Member)$ MemberForm
+    }
+    class MemberSpecifications {
+        +fromFilters(String, MemberType, MemberStatus)$ Specification~Member~
+        +matchesText(String)$ Specification~Member~
+        +hasType(MemberType)$ Specification~Member~
+        +hasStatus(MemberStatus)$ Specification~Member~
+    }
+    class MemberStats {
+        <<record>>
+        +long total
+        +long active
+        +long suspended
+    }
+
+    class MemberAccountService {
+        +loadById(Long id) MemberAccountView
+    }
+    class MemberRepository {
+        <<interface>>
+    }
+    class AccountCredentialRepository {
+        <<interface>>
+    }
+    class DemoAuthProperties {
+        +passwordFor(MemberType) String
+    }
+    class PasswordEncoder {
+        <<interface>>
+    }
+
+    class MemberNotFoundException {
+        <<RuntimeException>>
+    }
+    class DuplicateMemberIdException {
+        <<RuntimeException>>
+    }
+    class DuplicateEmailException {
+        <<RuntimeException>>
+    }
+    class InvalidMemberIdException {
+        <<RuntimeException>>
+    }
+    class NonSyntheticEmailException {
+        <<RuntimeException>>
+    }
+    class IllegalMemberStatusException {
+        <<RuntimeException>>
+    }
+    class InvalidMemberTypeChangeException {
+        <<IllegalArgumentException>>
+    }
+
+    note for MemberAdminService "BR-018: ^SYN-(STU|STF|ADM)-\\d{4}$\n@synthetic.lms.local\nREV-S2-001: memberType immutable on update"
+
+    MemberAdminController --> MemberAdminService
+    MemberAdminController --> MemberAccountService : inspectMember (LMS-013)
+    MemberAdminController ..> MemberForm
+    MemberAdminService ..> MemberSpecifications
+    MemberAdminService ..> MemberStats
+    MemberAdminService ..> MemberForm
+    MemberAdminService --> MemberRepository
+    MemberAdminService --> AccountCredentialRepository
+    MemberAdminService --> DemoAuthProperties
+    MemberAdminService --> PasswordEncoder
+
+    MemberAdminService ..> MemberNotFoundException : throws
+    MemberAdminService ..> DuplicateMemberIdException : throws
+    MemberAdminService ..> DuplicateEmailException : throws
+    MemberAdminService ..> InvalidMemberIdException : throws
+    MemberAdminService ..> NonSyntheticEmailException : throws
+    MemberAdminService ..> IllegalMemberStatusException : throws
+    MemberAdminService ..> InvalidMemberTypeChangeException : throws

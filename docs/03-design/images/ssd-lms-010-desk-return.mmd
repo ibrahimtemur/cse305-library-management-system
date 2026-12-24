@@ -1,0 +1,24 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: Black-box System Sequence Diagram for LMS-010 Transactional Desk Return and Atomic Fine Assessment (UC-06, BR-007..BR-010).
+%%{init: {'sequence': {'actorMargin': 320, 'width': 180, 'height': 48, 'boxMargin': 10, 'boxTextMargin': 8, 'noteMargin': 10, 'messageMargin': 36, 'mirrorActors': true, 'actorFontSize': 13, 'messageFontSize': 11.5, 'noteFontSize': 10.5, 'wrap': false}}}%%
+sequenceDiagram
+    autonumber
+    actor Lib as Librarian (ROLE_LIBRARIAN)
+    participant System as :System (ADU LMS)
+
+    Lib->>+System: previewReturn(barcode)<br/>[GET /desk/return?barcode=...]
+    System-->>-Lib: ReturnPreview (copy, loan, overdueDays, accruedFine, waitingCount)
+
+    Lib->>+System: submitReturn(barcode, _csrf)<br/>[POST /desk/return]
+    Note over Lib,System: Server re-validates barcode & loan state inside @Transactional
+
+    alt INVALID_BARCODE, COPY_NOT_FOUND, COPY_NOT_LOANED, or NO_ACTIVE_LOAN
+        System-->>Lib: throw ReturnRejectedException (no DB write)<br/>render /desk/return with ReturnRejectionCode message
+    else On-time return (returnDate <= dueDate)
+        Note over Lib,System: Loan -> RETURNED, activeCopyBarcode = null<br/>GoF CopyLifecycleService: LOANED -> AVAILABLE<br/>(WAITING reservations untouched until Sprint 3 LMS-017)
+        System-->>Lib: redirect /desk/return (flashSuccess + ReturnResult, fineAssessed=false)
+    else Overdue return (returnDate > dueDate)
+        Note over Lib,System: Loan -> RETURNED, activeCopyBarcode = null<br/>GoF CopyLifecycleService: LOANED -> AVAILABLE<br/>Atomic OverdueFineService.assess(): 1 UNPAID Fine (0.25 TRY/day, uncapped)
+        System-->>-Lib: redirect /desk/return (flashSuccess + ReturnResult, fineAssessed=true)
+    end

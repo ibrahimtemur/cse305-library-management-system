@@ -1,8 +1,15 @@
 %% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
 %% Student No(s)#: 231805033, 231805026
-%% General Comments: White-box Design Class Diagram DCD-2b detailing the GoF State Pattern (BookCopyState) and CopyLifecycleService BR-017 Guards.
+%% General Comments: White-box Design Class Diagram DCD-2b (Sprint 1+2 Increment) detailing the GoF State Pattern (BookCopyState), CopyLifecycleService, and Sprint 2 Circulation Callers.
 classDiagram
     direction TB
+
+    class CheckoutService {
+        +checkout(String rawMemberId, String rawBarcode) CheckoutResult
+    }
+    class ReturnService {
+        +processReturn(String rawBarcode) ReturnResult
+    }
 
     class CopyLifecycleService {
         +Set~BookCopyStatus~ MANUAL_INITIAL_STATUSES$
@@ -87,6 +94,8 @@ classDiagram
     note for MaintenanceState "ALLOWED: AVAILABLE, LOST"
     note for LostState "ALLOWED: AVAILABLE (blocked by BR-017 if closed LOST loan exists)"
 
+    CheckoutService --> CopyLifecycleService : AVAILABLE -> LOANED (LMS-007)
+    ReturnService --> CopyLifecycleService : LOANED -> AVAILABLE (LMS-010)
     CopyLifecycleService --> BookCopy : transitions via transitionTo
     CopyLifecycleService ..> BookCopyStates : queries allowedTargets
     CopyLifecycleService ..> IllegalCopyTransitionException : throws on BR-017 / lock guard

@@ -1,0 +1,155 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: White-box Design Class Diagram DCD-3c covering Sprint 2 Deterministic Overdue/Fine Engine and Member Self-Service Account View (LMS-009, LMS-013).
+classDiagram
+    direction LR
+
+    class FinesController {
+        -OverdueFineService overdueFineService
+        +listFines(status, Model) String
+        +syncOverdueFines(RedirectAttributes) String
+    }
+    class OverdueFineService {
+        -LoanRepository loanRepository
+        -FineRepository fineRepository
+        -Clock clock
+        +preview(Loan) FineAssessment
+        +preview(Loan, LocalDate) FineAssessment
+        +listOverdueActive() List~OverdueLoanView~
+        +ledger(FineStatus) FineLedgerView
+        +assess(Loan, LocalDate) Optional~Fine~
+        +syncActiveOverdue() FineSyncResult
+    }
+    class FineCalculator {
+        +BigDecimal DAILY_FINE_RATE$
+        +String CURRENCY$
+        +effectiveEndDate(Loan, LocalDate)$ LocalDate
+        +overdueDays(LocalDate, LocalDate)$ int
+        +calculateAmount(int overdueDays)$ BigDecimal
+        +assess(Loan, LocalDate)$ FineAssessment
+    }
+    class FineAssessment {
+        <<record>>
+        +LocalDate effectiveEndDate
+        +int overdueDays
+        +BigDecimal amount
+        +String currency
+        +boolean overdue
+    }
+    class FineLedgerView {
+        <<record>>
+        +LocalDate asOfDate
+        +String activeFilter
+        +long activeOverdueCount
+        +BigDecimal totalUnpaidAmount
+        +long pendingSyncCount
+        +List~OverdueLoanView~ activeOverdueLoans
+        +List~FineLedgerRow~ fines
+    }
+    class FineLedgerRow {
+        <<record>>
+        +String fineId
+        +String loanId
+        +int overdueDays
+        +BigDecimal amount
+        +FineStatus status
+        +boolean liveAccrualDrift
+    }
+    class OverdueLoanView {
+        <<record>>
+        +String loanId
+        +int overdueDays
+        +BigDecimal accruedAmount
+        +String existingFineId
+        +boolean syncNeeded
+    }
+    class FineSyncResult {
+        <<record>>
+        +int created
+        +int updated
+        +int unchanged
+        +int skippedSettled
+    }
+
+    class MemberAccountController {
+        -MemberAccountService memberAccountService
+        +memberAccount(LmsUserPrincipal, Model) String
+    }
+    class MemberAccountService {
+        -MemberRepository memberRepository
+        -LoanRepository loanRepository
+        -FineRepository fineRepository
+        -ReservationRepository reservationRepository
+        -Clock clock
+        +loadByMemberId(String memberId) MemberAccountView
+        +loadById(Long id) MemberAccountView
+    }
+    class MemberAccountView {
+        <<record>>
+        +String memberId
+        +MemberType memberType
+        +MemberStatus status
+        +int quotaLimit
+        +BigDecimal unpaidFineTotal
+        +boolean eligibleToBorrow
+        +List~String~ circulationBlocks
+        +List~ActiveLoanRow~ activeLoans
+        +List~LoanHistoryRow~ loanHistory
+        +List~CooldownRow~ activeCooldowns
+        +List~FineRow~ fines
+        +List~ReservationRow~ reservations
+    }
+    class ActiveLoanRow {
+        <<record>>
+    }
+    class LoanHistoryRow {
+        <<record>>
+    }
+    class CooldownRow {
+        <<record>>
+    }
+    class FineRow {
+        <<record>>
+    }
+    class ReservationRow {
+        <<record>>
+    }
+
+    class LoanRepository {
+        <<interface>>
+    }
+    class FineRepository {
+        <<interface>>
+    }
+    class MemberRepository {
+        <<interface>>
+    }
+    class ReservationRepository {
+        <<interface>>
+    }
+
+    note for FineCalculator "0.25 TRY/day, scale 2 HALF_UP\nNo grace, no cap (BR-008/009)\nendDate: lostReportedOn > returnDate > today"
+    note for MemberAccountController "IDOR-safe: resolved strictly\nfrom @AuthenticationPrincipal"
+
+    FinesController --> OverdueFineService
+    OverdueFineService ..> FineCalculator
+    OverdueFineService ..> FineAssessment
+    OverdueFineService ..> FineLedgerView
+    OverdueFineService ..> FineSyncResult
+    OverdueFineService --> LoanRepository
+    OverdueFineService --> FineRepository
+    FineLedgerView o-- OverdueLoanView
+    FineLedgerView o-- FineLedgerRow
+
+    MemberAccountController --> MemberAccountService
+    MemberAccountService ..> FineCalculator : live overdue preview
+    MemberAccountService ..> MemberAccountView
+    MemberAccountService --> MemberRepository
+    MemberAccountService --> LoanRepository
+    MemberAccountService --> FineRepository
+    MemberAccountService --> ReservationRepository
+    MemberAccountView o-- ActiveLoanRow
+    MemberAccountView o-- LoanHistoryRow
+    MemberAccountView o-- CooldownRow
+    MemberAccountView o-- FineRow
+    MemberAccountView o-- ReservationRow

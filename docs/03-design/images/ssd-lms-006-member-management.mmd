@@ -1,0 +1,42 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: Black-box System Sequence Diagram for LMS-006 Synthetic Member Management and ACT-S2-01 Live Suspension Guard (UC-04, BR-011, BR-018, REV-S2-001).
+%%{init: {'sequence': {'actorMargin': 160, 'width': 170, 'height': 48, 'boxMargin': 10, 'boxTextMargin': 8, 'noteMargin': 10, 'messageMargin': 34, 'mirrorActors': true, 'actorFontSize': 13, 'messageFontSize': 11.5, 'noteFontSize': 10.5, 'wrap': false}}}%%
+sequenceDiagram
+    autonumber
+    actor Lib as Librarian (ROLE_LIBRARIAN)
+    participant System as :System (ADU LMS)
+    actor Mem as Member (Active Session)
+
+    Lib->>+System: listMembers(q, type, status, page)<br/>[GET /admin/members]
+    System-->>-Lib: memberPage + MemberStats (total, active, suspended)
+
+    Lib->>+System: registerMember(form, _csrf)<br/>[POST /admin/members]
+    alt Valid synthetic ID (^SYN-(STU|STF|ADM)-\d{4}$) & @synthetic.lms.local (BR-018)
+        System-->>Lib: create ACTIVE Member + BCrypt AccountCredential<br/>redirect /admin/members/{id} (flashSuccess)
+    else Invalid format, non-synthetic email, or duplicate ID/email
+        System-->>-Lib: inline validation error (HTTP 200 form)
+    end
+
+    Lib->>+System: updateMember(id, form, _csrf)<br/>[POST /admin/members/{id}]
+    alt Profile fields valid, memberId and memberType unchanged
+        System-->>Lib: persist updated name/email/department -> redirect /admin/members/{id}
+    else Attempted memberType change (REV-S2-001) or duplicate/non-synthetic email
+        System-->>-Lib: InvalidMemberTypeChangeException / email error (existing type restored)
+    end
+
+    Lib->>+System: suspendMember(id, _csrf)<br/>[POST /admin/members/{id}/suspend]
+    alt Currently ACTIVE
+        System-->>-Lib: status = SUSPENDED -> redirect /admin/members/{id} (flashSuccess)
+    else Already SUSPENDED
+        System-->>Lib: IllegalMemberStatusException -> flashError
+    end
+
+    Note over Mem,System: ACT-S2-01: Live DB Member.status check in MemberCirculationGuard<br/>(fail-closed for non-LmsUserPrincipal)
+    Mem->>+System: requestCirculation()<br/>[GET/POST /me/loans/**, /me/reservations/**]
+    System-->>-Mem: HTTP 403 Forbidden (BR-011 immediate block)
+    Mem->>+System: viewOwnAccount()<br/>[GET /me/account]
+    System-->>-Mem: HTTP 200 read-only account view
+
+    Lib->>+System: reactivateMember(id, _csrf)<br/>[POST /admin/members/{id}/reactivate]
+    System-->>-Lib: status = ACTIVE -> redirect /admin/members/{id}

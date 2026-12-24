@@ -1,6 +1,6 @@
 %% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
 %% Student No(s)#: 231805033, 231805026
-%% General Comments: White-box Design Class Diagram DCD-2a covering Spring MVC Controllers, Application Services, Catalog Specifications, and Spring Security RBAC.
+%% General Comments: White-box Design Class Diagram DCD-2a (Sprint 1+2 Increment) covering Web/Catalog/Book Admin Controllers, Services, and ACT-S2-01 Live Security RBAC.
 classDiagram
     direction LR
 
@@ -10,7 +10,6 @@ classDiagram
     }
     class RoleLandingController {
         +librarianDashboard(LmsUserPrincipal, Model)
-        +memberAccount(LmsUserPrincipal, Model)
     }
     class CatalogController {
         -CatalogService catalogService
@@ -21,10 +20,8 @@ classDiagram
         -BookAdminService bookAdminService
         -CopyLifecycleService copyLifecycleService
         -CatalogService catalogService
-        +showCreateForm() / createBook(BookForm)
-        +showEditForm(isbn13) / updateBook(isbn13, BookForm)
+        +createBook(BookForm) / updateBook(isbn13, BookForm)
         +deleteBook(isbn13)
-        +showCopyManagement(isbn13)
         +registerCopy(isbn13, barcode) / changeCopyStatus(isbn13, barcode)
     }
 
@@ -59,9 +56,9 @@ classDiagram
     }
     class CopyLifecycleService {
         +registerCopy(isbn13, barcode, status) BookCopy
+        +changeStatus(barcode, targetStatus) BookCopy
         +changeStatusManually(isbn13, barcode, status) BookCopy
         +hasClosedLostLoan(barcode) boolean
-        +allowedManualTargetsForCopy(barcode, status) Set
     }
 
     class SecurityConfig {
@@ -78,38 +75,35 @@ classDiagram
         -String principalKey
         -AccountType accountType
         -String role
+        -MemberType memberType
         -MemberStatus memberStatus
         +forLibrarian(Librarian, String)$
         +forMember(Member, String)$
-        +isSuspended() boolean
-        +canPerformCirculationActions() boolean
+        +isLibrarian() boolean
     }
     class RoleBasedAuthSuccessHandler {
         +onAuthenticationSuccess(req, res, auth) void
     }
     class MemberCirculationGuard {
+        -MemberRepository memberRepository
         +canBorrow(MemberStatus) boolean
         +canRenew(MemberStatus) boolean
         +canReserve(MemberStatus) boolean
         +activeMemberAuthorizationManager() AuthorizationManager
     }
+    class MemberRepository {
+        <<interface>>
+        +findByMemberIdIgnoreCase(String)
+    }
 
     class CatalogSearchCriteria {
         <<record>>
-        +String query
-        +String category
-        +AvailabilityFilter availability
-        +int page
-        +int size
     }
     class BookForm {
         -String isbn13
         -String title
-        -String authorsText
-        -String category
         -boolean referenceOnly
         +fromBook(Book)$
-        +parseAuthors() / parseSubjects()
     }
     class BookSummary {
         <<record>>
@@ -120,6 +114,9 @@ classDiagram
     class CatalogStats {
         <<record>>
     }
+
+    note for SecurityConfig "/admin/** & /desk/** -> ROLE_LIBRARIAN\n/me/loans/** & /me/reservations/** -> live guard\n/me/** -> ROLE_MEMBER"
+    note for MemberCirculationGuard "ACT-S2-01: live DB lookup\nfail-closed for non-LmsUserPrincipal"
 
     AuthController ..> RoleBasedAuthSuccessHandler
     RoleLandingController ..> LmsUserPrincipal
@@ -142,4 +139,5 @@ classDiagram
     SecurityConfig ..> MemberCirculationGuard
     SecurityConfig ..> LmsUserDetailsService : uses
     LmsUserDetailsService ..> LmsUserPrincipal : creates
-    MemberCirculationGuard ..> LmsUserPrincipal : checks isSuspended
+    MemberCirculationGuard --> MemberRepository : live status check (ACT-S2-01)
+    MemberCirculationGuard ..> LmsUserPrincipal : reads principalKey
