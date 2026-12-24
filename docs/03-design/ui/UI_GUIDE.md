@@ -9,7 +9,7 @@
 - **Authors:** Ibrahim Temur (`231805033` — Product Owner & UI Designer), Omer Faruk Kuş (`231805026` — Scrum Master)
 - **Design Tool:** Stitch MCP (`projects/4814545891036590926`, Design System `assets/4525695073997977435` — *ADU LMS Academic Blue & Teal*)
 - **Target Architecture:** Spring Boot 3.5.16 + Spring MVC + Thymeleaf (server-rendered HTML5 + reusable `th:replace` fragments)
-- **Status:** UI prototypes exported and documented; Sprint 1 Thymeleaf views (`LMS-003`, `LMS-004`, `LMS-005`) implemented offline with `lms.css` (`NFR-004`); Sprint 2–3 views scheduled for upcoming sprints
+- **Status:** UI prototypes exported and documented; Sprint 1 (`LMS-003`, `LMS-004`, `LMS-005`) and Sprint 2 (`LMS-006`, `LMS-007`, `LMS-009`, `LMS-010`, `LMS-013`, plus offline `< 1024px` drawer and custom `error.html`) Thymeleaf views implemented offline with `lms.css` and `sidebar.js` (`NFR-004`); Sprint 3 views scheduled for Sprint 3
 
 ---
 
@@ -43,7 +43,7 @@ The ADU Library Management System UI is designed around an **academic minimal, h
 | 9 | Circulation Desk Return | `LMS-010` | S2 | Must | Librarian | `GET /desk/return` | [HTML](sprint-2/LMS-010-desk-return.html) · [PNG](sprint-2/LMS-010-desk-return.png) |
 | 10 | Overdue Loans & Fines List | `LMS-009` | S2 | Must | Librarian | `GET /desk/fines` | [HTML](sprint-2/LMS-009-overdue-fines.html) · [PNG](sprint-2/LMS-009-overdue-fines.png) |
 | 11 | Member Self-Service ("My Account") | `LMS-013` | S2 | Must | Member | `GET /me/account` | [HTML](sprint-2/LMS-013-my-account.html) · [PNG](sprint-2/LMS-013-my-account.png) |
-| 12 | Librarian Member Inspection | `LMS-013` | S2 | Must | Librarian | `GET /admin/members/{memberId}` | [HTML](sprint-2/LMS-013-librarian-member-inspection.html) · [PNG](sprint-2/LMS-013-librarian-member-inspection.png) |
+| 12 | Librarian Member Inspection | `LMS-013` | S2 | Must | Librarian | `GET /admin/members/{id}` | [HTML](sprint-2/LMS-013-librarian-member-inspection.html) · [PNG](sprint-2/LMS-013-librarian-member-inspection.png) |
 | 13 | Reservations & FIFO Queue | `LMS-017`, `LMS-012` | S3: commit | Should | Librarian | `GET /desk/reservations` | [HTML](sprint-3/LMS-017-LMS-012-reservations-queue.html) · [PNG](sprint-3/LMS-017-LMS-012-reservations-queue.png) |
 | 14 | Member Hold-Ready Notifications | `LMS-017` | S3: commit | Should | Member | `GET /me/notifications` | [HTML](sprint-3/LMS-017-hold-notifications.html) · [PNG](sprint-3/LMS-017-hold-notifications.png) |
 | 15 | Desk Fine Payment & Waiver | `LMS-011` | S3: commit | Should | Librarian | `GET /desk/fines/{fineId}/settle` | [HTML](sprint-3/LMS-011-fine-settlement.html) · [PNG](sprint-3/LMS-011-fine-settlement.png) |

@@ -287,10 +287,13 @@
                             </li>
                             <li class="checkout-check-row">
                                 <span>30-Day Cooldown (BR-006)</span>
-                                <th:block th:if="${!preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).COOLDOWN_ACTIVE)}">
+                                <th:block th:if="${preview.member == null}">
+                                    <span class="badge badge-neutral">Pending member lookup</span>
+                                </th:block>
+                                <th:block th:if="${preview.member != null and !preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).COOLDOWN_ACTIVE)}">
                                     <span class="badge badge-success">Pass</span>
                                 </th:block>
-                                <th:block th:if="${preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).COOLDOWN_ACTIVE)}">
+                                <th:block th:if="${preview.member != null and preview.hasViolation(T(edu.adu.lms.circulation.CheckoutViolationCode).COOLDOWN_ACTIVE)}">
                                     <span class="badge badge-danger">Active</span>
                                 </th:block>
                             </li>

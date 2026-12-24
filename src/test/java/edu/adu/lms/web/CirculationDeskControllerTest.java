@@ -168,4 +168,28 @@ class CirculationDeskControllerTest {
 
         assertThat(loanRepository.count()).isEqualTo(beforeLoans);
     }
+
+    @Test
+    @DisplayName("REV-S2-006: Barcode-only / unknown-member preview shows neutral Pending member lookup badge for cooldown")
+    void revS2006BarcodeOnlyPreviewShowsPendingMemberLookupForCooldown() throws Exception {
+        MockHttpSession session = librarianSession();
+
+        String html = mockMvc.perform(get("/desk/checkout")
+                        .session(session)
+                        .param("memberId", "SYN-XXX-9999")
+                        .param("barcode", "LMS-COPY-1001"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("desk/checkout"))
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+
+        int cooldownIdx = html.indexOf("30-Day Cooldown (BR-006)");
+        assertThat(cooldownIdx).isGreaterThan(0);
+        int rowEndIdx = html.indexOf("</li>", cooldownIdx);
+        String cooldownRow = html.substring(cooldownIdx, rowEndIdx);
+        assertThat(cooldownRow).contains("Pending member lookup");
+        assertThat(cooldownRow).contains("badge-neutral");
+        assertThat(cooldownRow).doesNotContain(">Pass<");
+    }
 }

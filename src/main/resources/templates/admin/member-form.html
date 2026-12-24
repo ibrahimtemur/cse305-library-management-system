@@ -75,11 +75,19 @@
 
                         <div>
                             <label class="field-label" for="memberType">Member Type &amp; Quota *</label>
-                            <select id="memberType" class="form-select" th:field="*{memberType}">
+                            <select id="memberType"
+                                    class="form-select"
+                                    th:field="*{memberType}"
+                                    th:disabled="${mode == 'edit'}">
                                 <option th:value="STUDENT">STUDENT — Max 3 books · 30 days</option>
                                 <option th:value="ACADEMIC_STAFF">ACADEMIC_STAFF — Max 7 books · 30 days</option>
                                 <option th:value="ADMINISTRATIVE_STAFF">ADMINISTRATIVE_STAFF — Max 3 books · 30 days</option>
                             </select>
+                            <th:block th:if="${mode == 'edit'}">
+                                <input type="hidden" name="memberType" th:value="${member.memberType}"/>
+                            </th:block>
+                            <span class="field-hint"
+                                  th:text="${mode == 'edit' ? 'Immutable after registration (matches member ID prefix).' : 'Determines borrowing quota (BR-002: 3 / 7 / 3) and required member ID prefix.'}">Hint</span>
                             <div class="field-error" th:if="${#fields.hasErrors('memberType')}" th:errors="*{memberType}">Member type error</div>
                         </div>
                     </div>

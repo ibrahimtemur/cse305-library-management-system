@@ -9,6 +9,7 @@ import edu.adu.lms.admin.DuplicateEmailException;
 import edu.adu.lms.admin.DuplicateMemberIdException;
 import edu.adu.lms.admin.IllegalMemberStatusException;
 import edu.adu.lms.admin.InvalidMemberIdException;
+import edu.adu.lms.admin.InvalidMemberTypeChangeException;
 import edu.adu.lms.admin.MemberAdminService;
 import edu.adu.lms.admin.MemberForm;
 import edu.adu.lms.admin.NonSyntheticEmailException;
@@ -20,7 +21,6 @@ import edu.adu.lms.domain.enums.MemberType;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -32,6 +32,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.util.Locale;
 
 @Controller
 @RequestMapping("/admin/members")
@@ -53,16 +55,22 @@ public class MemberAdminController {
     @GetMapping
     public String listMembers(
             @RequestParam(name = "q", required = false) String query,
-            @RequestParam(name = "type", required = false) MemberType type,
-            @RequestParam(name = "status", required = false) MemberStatus status,
+            @RequestParam(name = "type", required = false) String rawType,
+            @RequestParam(name = "status", required = false) String rawStatus,
             @RequestParam(name = "page", defaultValue = "0") int page,
             @RequestParam(name = "size", defaultValue = "20") int size,
             Model model
     ) {
+        MemberType type = parseMemberType(rawType);
+        MemberStatus status = parseMemberStatus(rawStatus);
         int safePage = Math.max(page, 0);
         int safeSize = Math.min(Math.max(size, 5), 50);
-        Pageable pageable = PageRequest.of(safePage, safeSize, Sort.by(Sort.Direction.ASC, "memberId"));
-        Page<Member> membersPage = memberAdminService.search(query, type, status, pageable);
+        Sort sort = Sort.by(Sort.Direction.ASC, "memberId");
+        Page<Member> membersPage = memberAdminService.search(query, type, status, PageRequest.of(safePage, safeSize, sort));
+        if (membersPage.getTotalPages() > 0 && safePage >= membersPage.getTotalPages()) {
+            safePage = membersPage.getTotalPages() - 1;
+            membersPage = memberAdminService.search(query, type, status, PageRequest.of(safePage, safeSize, sort));
+        }
 
         model.addAttribute("membersPage", membersPage);
         model.addAttribute("stats", memberAdminService.getStats());
@@ -141,6 +149,9 @@ public class MemberAdminController {
         Member existing = memberAdminService.getMemberOrThrow(id);
         form.setMemberId(existing.getMemberId());
         if (bindingResult.hasErrors()) {
+            if (form.getMemberType() == null) {
+                form.setMemberType(existing.getMemberType());
+            }
             populateFormModel(model, "edit", existing, form);
             return "admin/member-form";
         }
@@ -151,6 +162,9 @@ public class MemberAdminController {
                     "Member profile updated for " + updated.getMemberId() + "."
             );
             return "redirect:/admin/members";
+        } catch (InvalidMemberTypeChangeException ex) {
+            form.setMemberType(existing.getMemberType());
+            bindingResult.rejectValue("memberType", "memberType.immutable", ex.getMessage());
         } catch (DuplicateEmailException | NonSyntheticEmailException ex) {
             bindingResult.rejectValue("email", "email.invalid", ex.getMessage());
         } catch (IllegalArgumentException ex) {
@@ -205,6 +219,29 @@ public class MemberAdminController {
         model.addAttribute("facultyPassword", memberAdminService.initialDemoPasswordFor(MemberType.ACADEMIC_STAFF));
         model.addAttribute("adminStaffPassword", memberAdminService.initialDemoPasswordFor(MemberType.ADMINISTRATIVE_STAFF));
         model.addAttribute("activeNav", "members");
+    }
+
+    private static MemberType parseMemberType(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return null;
+        }
+        return switch (raw.trim().toUpperCase(Locale.ROOT)) {
+            case "STUDENT" -> MemberType.STUDENT;
+            case "ACADEMIC_STAFF" -> MemberType.ACADEMIC_STAFF;
+            case "ADMINISTRATIVE_STAFF" -> MemberType.ADMINISTRATIVE_STAFF;
+            default -> null;
+        };
+    }
+
+    private static MemberStatus parseMemberStatus(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return null;
+        }
+        return switch (raw.trim().toUpperCase(Locale.ROOT)) {
+            case "ACTIVE" -> MemberStatus.ACTIVE;
+            case "SUSPENDED" -> MemberStatus.SUSPENDED;
+            default -> null;
+        };
     }
 
     private static String safeReturnTo(String returnTo) {
