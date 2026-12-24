@@ -7,12 +7,14 @@ package edu.adu.lms.web;
 
 import edu.adu.lms.domain.Member;
 import edu.adu.lms.domain.enums.MemberStatus;
+import edu.adu.lms.domain.enums.MemberType;
 import edu.adu.lms.repository.MemberRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.Page;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -21,14 +23,17 @@ import org.springframework.transaction.annotation.Transactional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.authenticated;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
 @SpringBootTest(properties = {
         "lms.seed.enabled=true",
@@ -202,5 +207,98 @@ class MemberAdminControllerTest {
 
         mockMvc.perform(post("/admin/members/" + member.getId() + "/suspend").session(librarian))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @DisplayName("REV-S2-001: Edit form disables memberType select with hidden fallback while create form remains editable")
+    void revS2001EditFormLocksMemberTypeWithHiddenInputAndCreateRemainsEditable() throws Exception {
+        MockHttpSession librarian = loginAsLibrarian();
+        Member member = memberRepository.findByMemberId("SYN-STU-0001").orElseThrow();
+
+        String editHtml = mockMvc.perform(get("/admin/members/" + member.getId() + "/edit").session(librarian))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+
+        assertThat(editHtml).containsPattern("<select[^>]*id=\"memberType\"[^>]*disabled");
+        assertThat(editHtml).contains("<input type=\"hidden\" name=\"memberType\" value=\"STUDENT\"/>");
+
+        String createHtml = mockMvc.perform(get("/admin/members/new").session(librarian))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+
+        assertThat(createHtml).contains("<select id=\"memberType\"");
+        assertThat(createHtml).doesNotContainPattern("<select[^>]*id=\"memberType\"[^>]*disabled");
+    }
+
+    @Test
+    @DisplayName("REV-S2-001: POST /admin/members/{id} with tampered memberType returns 200 field error and preserves type")
+    void revS2001PostUpdateWithTamperedMemberTypeReturns200FieldErrorAndPreservesType() throws Exception {
+        MockHttpSession librarian = loginAsLibrarian();
+        Member member = memberRepository.findByMemberId("SYN-STU-0001").orElseThrow();
+
+        String html = mockMvc.perform(post("/admin/members/" + member.getId()).session(librarian).with(csrf())
+                        .param("memberId", member.getMemberId())
+                        .param("firstName", member.getFirstName())
+                        .param("lastName", member.getLastName())
+                        .param("email", member.getEmail())
+                        .param("memberType", "ACADEMIC_STAFF")
+                        .param("department", "Physics"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("admin/member-form"))
+                .andExpect(model().attributeHasFieldErrors("memberForm", "memberType"))
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+
+        Member reloaded = memberRepository.findById(member.getId()).orElseThrow();
+        assertThat(reloaded.getMemberType()).isEqualTo(MemberType.STUDENT);
+        assertThat(reloaded.getDepartment()).isEqualTo(member.getDepartment());
+        assertThat(html).contains("<input type=\"hidden\" name=\"memberType\" value=\"STUDENT\"/>");
+    }
+
+    @Test
+    @DisplayName("REV-S2-003: GET /admin/members ignores invalid enum filters and clamps out-of-range page bounds")
+    @SuppressWarnings("unchecked")
+    void revS2003ListMembersIgnoresInvalidEnumParamsAndClampsOutOfRangePage() throws Exception {
+        MockHttpSession librarian = loginAsLibrarian();
+
+        mockMvc.perform(get("/admin/members").session(librarian)
+                        .param("type", "BOGUS")
+                        .param("status", "NOPE"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("admin/member-list"))
+                .andExpect(model().attribute("selectedType", nullValue()))
+                .andExpect(model().attribute("selectedStatus", nullValue()))
+                .andExpect(content().string(containsString("SYN-STU-0001")));
+
+        MvcResult highPageResult = mockMvc.perform(get("/admin/members").session(librarian)
+                        .param("page", "9999")
+                        .param("size", "20"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("admin/member-list"))
+                .andExpect(content().string(not(containsString("Page 10000 /"))))
+                .andReturn();
+
+        Page<Member> clampedPage = (Page<Member>) highPageResult.getModelAndView().getModel().get("membersPage");
+        assertThat(clampedPage.getTotalPages()).isGreaterThan(0);
+        assertThat(clampedPage.getNumber()).isEqualTo(clampedPage.getTotalPages() - 1);
+        assertThat(clampedPage.getNumberOfElements()).isGreaterThan(0);
+        int start = clampedPage.getNumber() * clampedPage.getSize() + 1;
+        int end = clampedPage.getNumber() * clampedPage.getSize() + clampedPage.getNumberOfElements();
+        assertThat(start).isLessThanOrEqualTo(end);
+
+        MvcResult negPageResult = mockMvc.perform(get("/admin/members").session(librarian)
+                        .param("page", "-1")
+                        .param("size", "20"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("admin/member-list"))
+                .andReturn();
+
+        Page<Member> firstPage = (Page<Member>) negPageResult.getModelAndView().getModel().get("membersPage");
+        assertThat(firstPage.getNumber()).isEqualTo(0);
     }
 }

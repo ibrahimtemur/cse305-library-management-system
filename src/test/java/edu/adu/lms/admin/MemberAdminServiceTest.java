@@ -243,4 +243,23 @@ class MemberAdminServiceTest {
         assertThat(reactivated.getStatus()).isEqualTo(MemberStatus.ACTIVE);
         assertThat(memberRepository.findById(member.getId()).orElseThrow().getStatus()).isEqualTo(MemberStatus.ACTIVE);
     }
+
+    @Test
+    @DisplayName("REV-S2-001: Updating a member profile rejects changing immutable memberType")
+    void revS2001UpdateRejectsChangingMemberType() {
+        Member student = memberAdminService.register(
+                validForm("SYN-STU-0140", "syn-stu-0140@synthetic.lms.local", MemberType.STUDENT));
+
+        MemberForm tampered = validForm("SYN-STU-0140", "syn-stu-0140@synthetic.lms.local", MemberType.ACADEMIC_STAFF);
+        tampered.setFirstName("Attempted");
+
+        assertThatThrownBy(() -> memberAdminService.update(student.getId(), tampered))
+                .isInstanceOf(InvalidMemberTypeChangeException.class)
+                .hasMessageContaining("STUDENT")
+                .hasMessageContaining("ACADEMIC_STAFF");
+
+        Member persisted = memberRepository.findById(student.getId()).orElseThrow();
+        assertThat(persisted.getMemberType()).isEqualTo(MemberType.STUDENT);
+        assertThat(persisted.getFirstName()).isEqualTo("Deniz");
+    }
 }
