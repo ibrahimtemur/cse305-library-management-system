@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Member self-service portal (/me/account) showing own loans, history, cooldowns, fines, and read-only reservations (LMS-013).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('My Account')}"></head>
+<body>
+<div th:replace="~{layout/base :: layout('My Account', 'account', 'MEMBER', ~{::section})}">
+    <section class="stack-lg">
+        <div class="breadcrumb-bar">
+            <div class="breadcrumb-trail">
+                <a class="breadcrumb-link" th:href="@{/catalog}">Catalog</a>
+                <span>/</span>
+                <span>My Account</span>
+            </div>
+            <a class="btn-outline btn-sm" th:href="@{/catalog}">Browse Catalog</a>
+        </div>
+
+        <th:block th:replace="~{fragments/account-sections :: suspensionBanner(${account})}"></th:block>
+        <div th:replace="~{fragments/account-sections :: profileSummary(${account}, false)}"></div>
+        <section th:replace="~{fragments/account-sections :: activeLoansSection(${account}, false)}"></section>
+        <section th:replace="~{fragments/account-sections :: cooldownsSection(${account})}"></section>
+        <section th:replace="~{fragments/account-sections :: finesSection(${account}, false)}"></section>
+        <section th:replace="~{fragments/account-sections :: reservationsSection(${account})}"></section>
+        <section th:replace="~{fragments/account-sections :: loanHistorySection(${account})}"></section>
+    </section>
+</div>
+</body>
+</html>

@@ -12,6 +12,8 @@ import edu.adu.lms.admin.InvalidMemberIdException;
 import edu.adu.lms.admin.MemberAdminService;
 import edu.adu.lms.admin.MemberForm;
 import edu.adu.lms.admin.NonSyntheticEmailException;
+import edu.adu.lms.circulation.MemberAccountService;
+import edu.adu.lms.circulation.MemberAccountView;
 import edu.adu.lms.domain.Member;
 import edu.adu.lms.domain.enums.MemberStatus;
 import edu.adu.lms.domain.enums.MemberType;
@@ -38,9 +40,14 @@ public class MemberAdminController {
     private static final int DEFAULT_PAGE_SIZE = 20;
 
     private final MemberAdminService memberAdminService;
+    private final MemberAccountService memberAccountService;
 
-    public MemberAdminController(MemberAdminService memberAdminService) {
+    public MemberAdminController(
+            MemberAdminService memberAdminService,
+            MemberAccountService memberAccountService
+    ) {
         this.memberAdminService = memberAdminService;
+        this.memberAccountService = memberAccountService;
     }
 
     @GetMapping
@@ -106,6 +113,14 @@ public class MemberAdminController {
         }
         populateFormModel(model, "create", null, form);
         return "admin/member-form";
+    }
+
+    @GetMapping("/{id}")
+    public String inspectMember(@PathVariable("id") Long id, Model model) {
+        MemberAccountView account = memberAccountService.loadById(id);
+        model.addAttribute("account", account);
+        model.addAttribute("activeNav", "members");
+        return "admin/member-detail";
     }
 
     @GetMapping("/{id}/edit")
