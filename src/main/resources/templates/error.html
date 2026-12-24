@@ -11,9 +11,9 @@
 <div class="app-shell">
     <div class="shell-main">
         <header th:replace="~{fragments/navbar :: navbar('', 0)}"></header>
-        <main class="shell-content" th:with="httpStatus=${status != null ? status : 500}">
+        <main class="shell-content" th:with="httpStatus=${status != null and status != 999 ? status : 500}">
             <section class="card error-page-card" role="alert">
-                <div class="error-code mono" th:text="${httpStatus}">404</div>
+                <div class="error-code mono" th:text="${status != null and status != 999 ? status : 'Error'}">404</div>
                 <h1 class="error-title"
                     th:text="${httpStatus == 403} ? 'Access Denied' : (${httpStatus == 404} ? 'Page Not Found' : (${httpStatus == 400} ? 'Bad Request' : 'Something Went Wrong'))">
                     Page Not Found

@@ -98,7 +98,7 @@ body {
 /* Buttons, Pills & Badges */
 .btn-primary {
     width: 100%; background: var(--color-primary); color: #FFFFFF; border: none; border-radius: var(--radius-md);
-    padding: 12px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+    padding: 12px 16px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none;
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 }
 .btn-primary:hover { background: var(--color-primary-hover); }
@@ -239,6 +239,7 @@ body.sidebar-drawer-open { overflow: hidden; }
 }
 @media (max-width: 639px) {
     .identity-pill { display: none; }
+    .brand-title { display: none; }
 }
 
 /* Catalog Search & Book Detail (LMS-004) */
@@ -558,9 +559,10 @@ body.sidebar-drawer-open { overflow: hidden; }
 .account-profile-id { min-width: 0; flex: 1; }
 .account-title { margin: 0; font-size: 24px; color: var(--color-text-primary); word-break: break-word; }
 .account-meta-line {
-    margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-    font-size: 13px; color: var(--color-text-secondary); word-break: break-word;
+    margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+    font-size: 13px; color: var(--color-text-secondary);
 }
+.account-email { overflow-wrap: anywhere; }
 .account-id-chip {
     padding: 2px 8px; border-radius: 6px; background: var(--color-bg-low);
     color: var(--color-primary); font-weight: 700; font-size: 12px;
@@ -613,6 +615,7 @@ body.sidebar-drawer-open { overflow: hidden; }
     .account-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
+    .account-profile-header { flex-direction: column; gap: 10px; }
     .account-kpi-grid { grid-template-columns: 1fr; }
     .account-card-head { padding: 14px 16px; }
     .account-card-foot { padding: 10px 16px; }
