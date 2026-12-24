@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Offline ADU LMS custom error page handling 403, 404, 400, and 5xx responses without leaking stack traces (ACT-S2-03, REV-S1-007).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/base :: head('Error')}"></head>
+<body>
+<div class="app-shell">
+    <div class="shell-main">
+        <header th:replace="~{fragments/navbar :: navbar('', 0)}"></header>
+        <main class="shell-content" th:with="httpStatus=${status != null ? status : 500}">
+            <section class="card error-page-card" role="alert">
+                <div class="error-code mono" th:text="${httpStatus}">404</div>
+                <h1 class="error-title"
+                    th:text="${httpStatus == 403} ? 'Access Denied' : (${httpStatus == 404} ? 'Page Not Found' : (${httpStatus == 400} ? 'Bad Request' : 'Something Went Wrong'))">
+                    Page Not Found
+                </h1>
+                <p class="error-description"
+                   th:text="${httpStatus == 403} ? 'You do not have permission to view this resource. Member accounts may access only their own self-service view and the catalog.' : (${httpStatus == 404} ? 'The requested page or library record could not be found. It may have been moved or does not exist.' : (${httpStatus == 400} ? 'The request could not be processed. Please verify the entered details and try again.' : 'An unexpected error occurred while processing your request. Please try again shortly.'))">
+                    The requested page could not be found.
+                </p>
+                <div class="error-actions">
+                    <th:block sec:authorize="hasRole('LIBRARIAN')">
+                        <a class="btn-primary" th:href="@{/admin/dashboard}">Back to Dashboard</a>
+                        <a class="btn-outline" th:href="@{/catalog}">Browse Catalog</a>
+                    </th:block>
+                    <th:block sec:authorize="hasRole('MEMBER')">
+                        <a class="btn-primary" th:href="@{/me/account}">Back to My Account</a>
+                        <a class="btn-outline" th:href="@{/catalog}">Browse Catalog</a>
+                    </th:block>
+                    <th:block sec:authorize="!isAuthenticated()">
+                        <a class="btn-primary" th:href="@{/login}">Sign In</a>
+                    </th:block>
+                </div>
+                <p class="error-meta">
+                    ADU Library Management System · Offline error view (no internal diagnostics disclosed).
+                </p>
+            </section>
+        </main>
+        <footer class="page-footer">
+            <div class="page-footer-inner">
+                <span>© 2025 Aydın Adnan Menderes University · Library &amp; Documentation Dept.</span>
+                <span>CSE305 Course Project · Information Systems</span>
+            </div>
+        </footer>
+    </div>
+</div>
+</body>
+</html>
