@@ -67,13 +67,13 @@ General Comments: <one-line purpose of this file>
 
 ---
 
-## 3. Shared Computer Rule (Mandatory Start-of-Chat Check)
-Both team members work in the **same remote Linux VM workspace** (Antigravity project connected to GitHub, since DEC-20), taking turns under a shared GitHub login. (Before DEC-20 this was one shared Windows 11 / PowerShell / OneDrive computer; the Windows commands remain as optional equivalents.)
-1. **At the very start of every chat session**, the agent MUST ask the user in **Turkish** who is currently at the keyboard (**Ibrahim Temur** or **Omer Faruk Kuş**).
-2. **Before making any Git commit**, run `tools/set-author.sh ibrahim` or `tools/set-author.sh omer` (Windows equivalent: `tools\set-author ibrahim` / `omer`) so that repository-local (`--local` scope only) `user.name` and `user.email` match the active student.
+## 3. Shared Computer & Role-Based Author Attribution Rule
+Both team members share the same GitHub login and workspace, rotating commits according to the active sprint's task/story ownership plan.
+1. **Never ask who is at the keyboard** at the start of a chat session or before tasks. Instead, automatically determine the active team member (**Ibrahim Temur** or **Omer Faruk Kuş**) directly from the assigned owner in the active sprint plan / distribution table (or by role when no story owner applies: Product Owner / QA Lead = Ibrahim Temur, Scrum Master / Release Manager = Omer Faruk Kuş).
+2. **Before making any Git commit**, run `tools/set-author.sh ibrahim` or `tools/set-author.sh omer` (Windows equivalent: `.\tools\set-author.ps1 ibrahim` / `omer`) so that repository-local (`--local` scope only) `user.name` and `user.email` match the assigned owner for that task/branch.
 3. **Never modify `--global` Git identity.**
 4. **Never commit under the wrong person.**
-5. Record the active team member's full name in every new entry added to `docs/process/ai-usage-log.md` and `docs/process/PROJECT_STATE.md`.
+5. Record the assigned team member's full name in every new entry added to `docs/process/ai-usage-log.md` and `docs/process/PROJECT_STATE.md`.
 
 ---
 
