@@ -46,14 +46,14 @@
 | Engineering Metric | Sprint 1 (`hw03-final`) | Sprint 2 (`hw04-final`) | Sprint 3 / `v1.0` (`07d196e`) | Change (`S1` → `v1.0`) |
 |---|---:|---:|---:|---:|
 | Main Java classes (`src/main/java`) | `74` | `113` | **`142`** | **`+68`** |
-| Test / helper Java files (`src/test/java`) | `31` | `56` | **`96`** | **`+65`** |
+| Test / helper Java files (`src/test/java`) | `31` | `56` | **`97`** | **`+66`** |
 | Thymeleaf templates | `13` | `21` | **`25`** | **`+12`** |
 | Offline static assets (`lms.css`, `sidebar.js`, `favicon.svg`) | `2` | `2` | **`3`** | **`+1`** |
-| **Pure Unit tests (Level 1 — zero Spring/H2)** | — *(mixed)* | — *(mixed)* | **`269`** (`31` classes) | Explicit ROI tier |
+| **Pure Unit tests (Level 1 — zero Spring/H2)** | — *(mixed)* | — *(mixed)* | **`280`** (`32` classes) | Explicit ROI tier |
 | **Integration / Slice tests (Level 2 — Spring/H2/MockMvc)** | — *(mixed)* | — *(mixed)* | **`243`** (`58` classes) | Explicit ROI tier |
-| **Surefire Total (`mvn.cmd -B test`)** | `132` | `269` | **`512`** (`89` classes) | **`+380` (`3.9×`)** |
+| **Surefire Total (`mvn.cmd -B test`)** | `132` | `269` | **`523`** (`90` classes) | **`+391` (`4.0×`)** |
 | **System / E2E + NFR tests (Level 3 — Selenium 4 `-Psystem`)** | `0` | `0` | **`27`** (`2` classes) | **`+27` (`ST-01`..`27`)** |
-| **Grand Total Automated Maven Tests** | `132` | `269` | **`539`** (`0` fail/err/skip) | **ROI: `269 > 243 > 27` (PASS)** |
+| **Grand Total Automated Maven Tests** | `132` | `269` | **`550`** (`0` fail/err/skip) | **ROI: `280 > 243 > 27` (PASS)** |
 | Python Seed v2 tests (`tools/data/tests/`) | `80` | `80` | **`80`** (`OK`) | Stable |
 | CSRF-protected POST forms | `7` | `18` | **`24 / 24`** (`100%`) | **`+17`** |
 | External CDN URLs (`NFR-004`) | `0` | `0` | **`0`** | Strictly offline |
@@ -74,7 +74,7 @@
 | **`ACT-S3-02`** | `REV-S2-002` (`sprint-2/REVIEW.md`) | Standardize fine KPI semantics across `/desk/fines`, `/admin/dashboard`, `/admin/reports/overdue`, and `/me/account`. | **Closed (Done)** | `17066f2` / `d9be640` / `c908308` (`LMS-011` extracted shared `FineSummaryService`), `0ce5368` / `109e2b5` (`LMS-015` & `LMS-021` unified KPIs), hardened in `80d06ba` (`REV-S3-009` single-snapshot overdue report read + `REV-S3-010` `BigDecimal` `data-testid` assertions in `ST-23`). |
 | **`ACT-S3-03`** | `REV-S2-004` (`sprint-2/REVIEW.md`) | Pre-batch `Book.authors` in `OverdueFineService.ledger` (`N+1` fix) and add thread-safe `NaturalIdGenerator` before `RES-%04d`. | **Closed (Done)** | `d9be640` / `c908308` added `BookRepository.findAllByIdInWithAuthors` (explicitly verified `times(1)` in `80d06ba` / `REV-S3-015`); `cfa95d6` / `acb2955` introduced `synchronized` `NaturalIdGenerator`, further hardened to strictly monotonic `Math.max(last, dbMax) + 1` in `cc8f748` / `80d06ba` (`REV-S3-005`). |
 | **`ACT-S3-04`** | Trello & Burndown Process | Archive unauthenticated `trello-start.png`, `trello-mid.png`, and `trello-end.png` (`~1920x1150@2x`, all 6 columns, `Done` scrolled to bottom). | **Closed (Done)** | `trello-start.png` (`7f658b6`), `trello-mid.png` (`f406599`, `14/24 pts`), and `trello-end.png` (`8fee262`, `1920×1200@2x`, `479,014 B`, SHA-256 `FAA87A50B07F60DCE9755110249E7D5123389F3461251A4BEA68C66460202AA5`, `19` cards in `Done`) archived and documented in `TRELLO_BOARD.md` §11–§13. |
-| **`ACT-S3-05`** | Release & Live Demo (`DEC-32`) | Verify Render Free Docker deployment auto-updates and passes live smoke checks immediately after `v1.0` `main` merge. | **Scheduled for Step 8** | Pending `develop` → `main` merge and `v1.0` tag in Step 8 (Render tracks `main` directly). Results will be appended to `PROJECT_STATE.md`. |
+| **`ACT-S3-05`** | Release & Live Demo (`DEC-32`) | Verify Render Free Docker deployment auto-updates and passes live smoke checks immediately after `v1.0` `main` merge. | **Closed (Done)** | Render deploy `dep-dcrdtdrrjlhs73faps40` (`main` @ `be4c673` / tag `v1.0`) reached `live` at `2026-12-31T23:04:04Z`; all smoke checks passed (`/login` `200`, unauth `/admin/dashboard` `302`, librarian `syn-lib-0001` dashboard `200` w/ `782` & `187.50`, `/desk/reservations` `200`, `/admin/reports/overdue` `200`, `/h2-console` `404`, member `SYN-STU-0001` `/me/account` & `/me/notifications` `200`, `/admin/dashboard` `403`). |
 
 ---
 
@@ -82,7 +82,7 @@
 
 ### 3.1 What Went Well
 1. **Predictable Velocity & Disciplined Scope Control (`Option X`):** Across all three sprints, the team delivered **`100%` of committed stories** (`26`, `22`, `24` pts; avg `24.0 pts/sprint`) without missing a deadline or forcing premature scope bloat. Deferring `LMS-016`/`018`/`019`/`020` (`16 pts`) kept `v1.0` cohesive and high-quality.
-2. **True ROI-Aligned Test Pyramid (`539/539` Maven + `80/80` Python):** Separating `269` fast zero-Spring pure unit tests from `243` Spring/H2 integration tests and `27` real-browser Selenium WebDriver 4 + NFR system tests achieved optimal feedback speed while measuring real latency (`ST-25` `p95` `67–92 ms`), security probes (`ST-26`), and responsive/offline hygiene (`ST-27`).
+2. **True ROI-Aligned Test Pyramid (`550/550` Maven + `80/80` Python):** Separating `280` fast zero-Spring pure unit tests from `243` Spring/H2 integration tests and `27` real-browser Selenium WebDriver 4 + NFR system tests achieved optimal feedback speed while measuring real latency (`ST-25` `p95` `67–92 ms`), security probes (`ST-26`), and responsive/offline hygiene (`ST-27`).
 3. **High-Value Two-Agent Cross-Review (Antigravity ↔ Codex `gpt-6.3-astra`):** Using an independent read-only auditor that did not author the implementation produced genuine engineering value. Codex **`gpt-6.3-astra`** (`effort: high`, `review-myc4bzwv-e52059bc`) caught **`5` High concurrency/locking/ID-generation defects** (`REV-S3-001`..`005`) and **`7` Medium business-rule/security/test-rigor defects** (`REV-S3-006`..`012`) that happy-path E2E tests alone had missed. Fixing all of them via strict Red→Green TDD (`cc8f748` → `80d06ba`) materially hardened `v1.0`.
 4. **100% Offline, Leak-Free, Reproducible Pipeline:** Every asset — `25` Thymeleaf templates, `lms.css`, `sidebar.js`, `favicon.svg`, `10` new Sprint 3 UML `.mmd`/`.svg`/`.png` diagrams, `2` chart generators, Seed v2 (`80/80`), and PDF/ZIP tooling — runs cleanly offline with zero external CDNs (`NFR-004`).
 

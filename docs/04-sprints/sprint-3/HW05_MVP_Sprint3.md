@@ -1,7 +1,7 @@
 <!--
   Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
   Student No(s)#: 231805033, 231805026
-  General Comments: Consolidated HW05 Option B submission report (Sprint 3 / MVP v1.0) uniting executive velocity summary, HW01-HW04 revisions and historical reconciliation, master test plan with 3 official testing.pdf references and 6-column ST-01..ST-27 table, v1.0 Domain/SSD/DCD diagrams, burndown/velocity charts, Trello start/mid/end snapshots, 1440px/390px UI gallery, User Manual, Skydive Demo Script, Codex REVIEW.md PASS summary, whole-project RETROSPECTIVE.md, and offline run/release guide.
+  General Comments: Complete standalone HW05 Option B submission report (Sprint 3 / MVP v1.0) uniting full 21-story Product Backlog, Sprint 3 Acceptance Criteria & Tasks, HW01-HW04 revisions, master Test Plan with 3 official testing.pdf references, ROI Pyramid (280 > 243 > 27 = 550/550), 6-column ST-01..ST-27 table, full UC-01..UC-11 & NFR-001..NFR-012 Traceability Matrix, full 29-defect Register w/ steps & fix commits, v1.0 Domain/SSD/DCD diagrams, charts, Trello start/mid/end, 1440px/390px UI gallery, step-by-step User Manual, Skydive+NVIDIA Demo Script, Codex REVIEW.md PASS, whole-project RETROSPECTIVE.md w/ ACT-S3-05 closed, and offline run/release guide.
 -->
 # HW05 — Agile Process: Sprint 3 / MVP `v1.0` Final Release
 
@@ -13,30 +13,68 @@
 | **Instructor** | Assoc. Prof. Dr. Fatih Soygazi |
 | **Project** | Library Management System (LMS) |
 | **Team & Scrum roles** | **Ibrahim Temur** (`231805033`) — Product Owner & QA Lead · **Omer Faruk Kuş** (`231805026`) — Scrum Master & Release Manager (both: Developer, Architect, QA, Reviewer) |
-| **Document version** | `1.0` |
+| **Document version** | `1.1` *(Complete standalone submission edition for `v1.0`)* |
 | **Document date** | 2027-01-01 |
 | **Submission** | HW05 — Option B: Agile Process (Transition Phase / MVP `v1.0` — Sprint #3), due **Tuesday 2027-01-12 23:59** *(extended from 2027-01-05)* |
 | **Release tag** | **`v1.0`** *(annotated Git tag & GitHub Release)* |
 | **Archive** | `cse305_hw05_231805033_231805026.zip` (created with `.\tools\package.ps1 05` / `python3 tools/package.py 05`) |
 | **GitHub repository** | [`https://github.com/ibrahimtemur/cse305-library-management-system`](https://github.com/ibrahimtemur/cse305-library-management-system) |
 | **Trello Sprint Board** | [`https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board`](https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board) |
-| **Public Live Demo** | `https://cse305-library-management-system.onrender.com` *(Render Docker Free Tier — tracks `main`, `DEC-32`)* |
+| **Public Live Demo** | [`https://cse305-library-management-system.onrender.com`](https://cse305-library-management-system.onrender.com) *(Render Docker Free Tier — tracks `main`, `DEC-32`)* |
 
 > [!NOTE]
-> **How to read this document.** This consolidated report unites the complete **HW05 Option B (Transition Phase / MVP `v1.0` — Sprint #3)** delivery and references the authoritative repository artifacts: [`SPRINT_BACKLOG.md`](SPRINT_BACKLOG.md), [`REVIEW.md`](REVIEW.md), [`RETROSPECTIVE.md`](RETROSPECTIVE.md), [`USER_MANUAL.md`](USER_MANUAL.md), [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md), [`TEST_PLAN.md`](../../05-testing/TEST_PLAN.md), [`TRACEABILITY_MATRIX.md`](../../05-testing/TRACEABILITY_MATRIX.md), [`DEFECT_REPORT.md`](../../05-testing/DEFECT_REPORT.md), [`DOMAIN_MODEL_V1.md`](../../03-design/DOMAIN_MODEL_V1.md), [`SPRINT3_SSD.md`](../../03-design/SPRINT3_SSD.md), [`SPRINT3_DCD.md`](../../03-design/SPRINT3_DCD.md), [`TRELLO_BOARD.md`](../../02-inception/TRELLO_BOARD.md) (§11–§13), [`README.md`](../../../README.md), and [`data/README.md`](../../../data/README.md). Every metric, commit hash, test count, and diagram below is verified against `src/`, automated Maven/Python test runs, and live Git/Trello state.
+> **How to read this document.** This standalone consolidated report contains every **HW05 Option B (Transition Phase / MVP `v1.0` — Sprint #3)** artifact required for grading — full 21-story Product Backlog, Sprint 3 Acceptance Criteria & Task Breakdown, Master Test Plan, System Test table (`ST-01`..`ST-27`), full Traceability Matrix (`UC-01`..`UC-11`, `NFR-001`..`NFR-012`), full 29-defect Register, updated UML diagrams, charts, Trello evidence, User Manual, Skydive+NVIDIA Demo Script, independent Codex `REVIEW.md` audit, and whole-project `RETROSPECTIVE.md` (with `ACT-S3-01`..`ACT-S3-05` all verified closed). Every metric, commit hash, test count, and diagram below matches `src/`, automated Maven/Python runs, and live Git/Trello/Render state.
 
-**Contents:** [Part 1 — Executive Summary, Velocity & MVP Scope](#part-1--executive-summary-velocity-mvp-scope) · [Part 2 — Revisions & Fixes to HW01–HW04 & Historical Reconciliation](#part-2--revisions-fixes-to-hw01-hw04-historical-reconciliation) · [Part 3 — Master Test Plan, ROI Pyramid & System Tests](#part-3--master-test-plan-roi-pyramid-system-tests) · [Part 4 — Updated `v1.0` Domain Model, SSDs & DCDs](#part-4--updated-v10-domain-model-ssds-dcds) · [Part 5 — Burndown, Velocity Chart & Trello Evidence](#part-5--burndown-velocity-chart-trello-evidence) · [Part 6 — UI Gallery, User Manual & Skydive Demo Script](#part-6--ui-gallery-user-manual-skydive-demo-script) · [Part 7 — Independent Review & Whole-Project Retrospective](#part-7--independent-review-whole-project-retrospective) · [Part 8 — Offline Run Guide, Packaging & Release](#part-8--offline-run-guide-packaging-release) · [Revision History](#revision-history)
+**Contents:** [Part 1 — Backlog, MVP Scope, Sprint Goal & Tasks](#part-1--backlog-mvp-scope-sprint-goal-tasks) · [Part 2 — Revisions & Fixes to HW01–HW04 & Historical Reconciliation](#part-2--revisions-fixes-to-hw01-hw04-historical-reconciliation) · [Part 3 — Master Test Plan, System Tests, Traceability Matrix & Defect Report](#part-3--master-test-plan-system-tests-traceability-matrix-defect-report) · [Part 4 — Updated `v1.0` Domain Model, SSDs & DCDs](#part-4--updated-v10-domain-model-ssds-dcds) · [Part 5 — Burndown, Velocity Chart & Trello Evidence](#part-5--burndown-velocity-chart-trello-evidence) · [Part 6 — UI Gallery, User Manual & Skydive Demo Script](#part-6--ui-gallery-user-manual-skydive-demo-script) · [Part 7 — Independent Review & Whole-Project Retrospective](#part-7--independent-review-whole-project-retrospective) · [Part 8 — Offline Run Guide, Packaging & Release](#part-8--offline-run-guide-packaging-release) · [Revision History](#revision-history)
 
 ---
 
-# Part 1 — Executive Summary, Velocity & MVP Scope
+# Part 1 — Backlog, MVP Scope, Sprint Goal & Tasks
 
 ## 1.1 Sprint 3 Window, Goal & `DEC-34 Option X` Scope
 
 - **Sprint 3 Window:** `2026-12-29` – `2027-01-12` *(official HW05 due date **`2027-01-12 23:59`**, extended from `2027-01-05`; all `6/6` Sprint 3 stories, ROI test pyramid, testing/UML/manual artifacts, independent Codex read-only review, TDD remediation, and consolidated PDF completed ahead of deadline)*.
-- **Sprint 3 Goal:** Deliver the complete, integrated, offline-capable **`v1.0` Minimum Viable Product (MVP+)** by implementing title-level FIFO reservations with GoF Observer hold promotion and in-app notifications (`LMS-017`), reservation cancellation and 3-day hold expiry (`LMS-012`), desk fine payment and waiver (`LMS-011`), once-only loan renewal with reserved guard (`LMS-014`), operational dashboard KPI summary cards (`LMS-015`), and actionable overdue/unpaid reports (`LMS-021`) — verified by **`539/539` Maven tests**, **`80/80` Python Seed v2 tests**, and an independent read-only audit passing with `0` Critical, `0` High, and `0` Medium findings open.
+- **Sprint 3 Goal:** Deliver the complete, integrated, offline-capable **`v1.0` Minimum Viable Product (MVP+)** by implementing title-level FIFO reservations with GoF Observer hold promotion and in-app notifications (`LMS-017`), reservation cancellation and 3-day hold expiry (`LMS-012`), desk fine payment and waiver (`LMS-011`), once-only loan renewal with reserved guard (`LMS-014`), operational dashboard KPI summary cards (`LMS-015`), and actionable overdue/unpaid reports (`LMS-021`) — verified by **`550/550` Maven tests**, **`80/80` Python Seed v2 tests**, and an independent read-only audit passing with `0` Critical, `0` High, and `0` Medium findings open.
 
-## 1.2 Sprint 3 Story-Level Delivery (`Option X = 24/24 pts`)
+## 1.2 Updated Complete Product Backlog (`LMS-001`..`LMS-021`) & MVP Scope
+
+The frozen baseline backlog (`docs/02-inception/PRODUCT_BACKLOG.md`, `88 pts`, `90.0` human h) was updated following Sprint 1 and Sprint 2 reviews. **Baseline Committed MVP** (`PSI_AND_MVP.md`) = **`64 pts` (`15` stories**: `11` Must in S1+S2 + `4` Commit Should in S3). Using our measured **`24.0 pts/sprint`** average velocity (`S1: 26`, `S2: 22`), **`DEC-34 Option X`** added `2` high-value Should stretch stories (`LMS-014` `5 pts`, `LMS-021` `3 pts`), delivering **`v1.0` MVP+ = `72 / 88 pts` (`17 / 21` stories = `81.8%`)**.
+
+<table style="font-size:7.6pt;">
+  <thead>
+    <tr>
+      <th>ID</th><th>Epic</th><th>Story</th><th>MoSCoW</th><th style="text-align:right;">Pts</th><th style="text-align:right;">Planned h</th><th>Sprint</th><th>MVP Scope</th><th>v1.0 Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>LMS-001</code></td><td>E1</td><td>Domain model and persistence skeleton</td><td>Must</td><td style="text-align:right;">3</td><td style="text-align:right;">3.5</td><td>S1</td><td>MVP Core</td><td><strong>Done</strong> (S1)</td></tr>
+    <tr><td><code>LMS-002</code></td><td>E1</td><td>Seed loader with date shifting</td><td>Must</td><td style="text-align:right;">5</td><td style="text-align:right;">5.0</td><td>S1</td><td>MVP Core</td><td><strong>Done</strong> (S1)</td></tr>
+    <tr><td><code>LMS-003</code></td><td>E2</td><td>Login/logout with BCrypt demo passwords and RBAC</td><td>Must</td><td style="text-align:right;">5</td><td style="text-align:right;">5.0</td><td>S1</td><td>MVP Core</td><td><strong>Done</strong> (S1)</td></tr>
+    <tr><td><code>LMS-004</code></td><td>E3</td><td>Catalog search and book detail</td><td>Must</td><td style="text-align:right;">3</td><td style="text-align:right;">3.5</td><td>S1</td><td>MVP Core</td><td><strong>Done</strong> (S1)</td></tr>
+    <tr><td><code>LMS-005</code></td><td>E3</td><td>Book CRUD, copy registration and copy lifecycle</td><td>Must</td><td style="text-align:right;">8</td><td style="text-align:right;">7.5</td><td>S1</td><td>MVP Core</td><td><strong>Done</strong> (S1)</td></tr>
+    <tr><td><code>LMS-008</code></td><td>E8</td><td>Design spike: compensation tracking and reservation terminal states</td><td>Must</td><td style="text-align:right;">2</td><td style="text-align:right;">4.0</td><td>S1</td><td>MVP Core</td><td><strong>Done</strong> (S1)</td></tr>
+    <tr><td><code>LMS-006</code></td><td>E4</td><td>Member registration, profile update and suspension</td><td>Must</td><td style="text-align:right;">3</td><td style="text-align:right;">3.5</td><td>S2</td><td>MVP Core</td><td><strong>Done</strong> (S2)</td></tr>
+    <tr><td><code>LMS-007</code></td><td>E5</td><td>Checkout with eligibility, cooldown and referenceOnly enforcement</td><td>Must</td><td style="text-align:right;">8</td><td style="text-align:right;">9.0</td><td>S2</td><td>MVP Core</td><td><strong>Done</strong> (S2)</td></tr>
+    <tr><td><code>LMS-009</code></td><td>E7</td><td>Overdue detection and uncapped fine calculation</td><td>Must</td><td style="text-align:right;">3</td><td style="text-align:right;">3.5</td><td>S2</td><td>MVP Core</td><td><strong>Done</strong> (S2)</td></tr>
+    <tr><td><code>LMS-010</code></td><td>E5</td><td>Return of a copy (copy to AVAILABLE only)</td><td>Must</td><td style="text-align:right;">3</td><td style="text-align:right;">3.5</td><td>S2</td><td>MVP Core</td><td><strong>Done</strong> (S2)</td></tr>
+    <tr><td><code>LMS-013</code></td><td>E2</td><td>Member self-service portal and librarian member inspection</td><td>Must</td><td style="text-align:right;">5</td><td style="text-align:right;">5.0</td><td>S2</td><td>MVP Core</td><td><strong>Done</strong> (S2)</td></tr>
+    <tr><td><code>LMS-017</code></td><td>E6</td><td>Reservation, FIFO queue, hold promotion and in-app notification</td><td>Should</td><td style="text-align:right;">8</td><td style="text-align:right;">8.5</td><td>S3</td><td>MVP Commit</td><td><strong>Done</strong> (S3)</td></tr>
+    <tr><td><code>LMS-011</code></td><td>E7</td><td>Fine payment and waiver</td><td>Should</td><td style="text-align:right;">3</td><td style="text-align:right;">3.5</td><td>S3</td><td>MVP Commit</td><td><strong>Done</strong> (S3)</td></tr>
+    <tr><td><code>LMS-012</code></td><td>E6</td><td>Reservation cancellation and hold expiry</td><td>Should</td><td style="text-align:right;">3</td><td style="text-align:right;">3.5</td><td>S3</td><td>MVP Commit</td><td><strong>Done</strong> (S3)</td></tr>
+    <tr><td><code>LMS-015</code></td><td>E9</td><td>Operational dashboard KPI summary cards (015a)</td><td>Should</td><td style="text-align:right;">2</td><td style="text-align:right;">2.0</td><td>S3</td><td>MVP Commit</td><td><strong>Done</strong> (S3)</td></tr>
+    <tr><td><code>LMS-014</code></td><td>E5</td><td>Loan renewal with reserved guard</td><td>Should</td><td style="text-align:right;">5</td><td style="text-align:right;">3.5</td><td>S3</td><td>MVP+ Stretch (IN)</td><td><strong>Done</strong> (S3)</td></tr>
+    <tr><td><code>LMS-021</code></td><td>E9</td><td>Actionable overdue loans and unpaid fines report (015b)</td><td>Should</td><td style="text-align:right;">3</td><td style="text-align:right;">3.0</td><td>S3</td><td>MVP+ Stretch (IN)</td><td><strong>Done</strong> (S3)</td></tr>
+    <tr><td><code>LMS-016</code></td><td>E8</td><td>Lost-copy process with runtime appraised value</td><td>Should</td><td style="text-align:right;">8</td><td style="text-align:right;">5.5</td><td>S3→v1.1</td><td>Excluded</td><td>Deferred (<code>v1.1</code>)</td></tr>
+    <tr><td><code>LMS-018</code></td><td>E3</td><td>Public guest catalog portal</td><td>Could</td><td style="text-align:right;">2</td><td style="text-align:right;">2.0</td><td>S3→v1.1</td><td>Excluded</td><td>Deferred (<code>v1.1</code>)</td></tr>
+    <tr><td><code>LMS-019</code></td><td>E9</td><td>CSV export of overdue and inventory reports</td><td>Could</td><td style="text-align:right;">3</td><td style="text-align:right;">2.0</td><td>S3→v1.1</td><td>Excluded</td><td>Deferred (<code>v1.1</code>)</td></tr>
+    <tr><td><code>LMS-020</code></td><td>E3</td><td>Open Library ISBN lookup helper</td><td>Could</td><td style="text-align:right;">3</td><td style="text-align:right;">3.5</td><td>S3→v1.1</td><td>Excluded</td><td>Deferred (<code>v1.1</code>)</td></tr>
+    <tr><td colspan="4"><strong>Total Backlog (`v1.0` Delivered / Deferred)</strong></td><td style="text-align:right;"><strong>88</strong></td><td style="text-align:right;"><strong>90.0</strong></td><td><strong>S1–S3</strong></td><td><strong>72 pts IN / 16 OUT</strong></td><td><strong>17 / 21 Done (81.8%)</strong></td></tr>
+  </tbody>
+</table>
+
+- **MVP Justification:** Every `Must` requirement (`FR-001`..`FR-019`) plus essential circulation completion (`LMS-017`/`012` FIFO holds, `LMS-011` settlement to unblock `BR-011` borrowers, `LMS-015`/`021` operational visibility & actionable overdue reporting, and `LMS-014` once-only loan renewal) is shipped in `v1.0`. Deferring `LMS-016` (`8 pts`) prevented pushing Sprint 3 to `32 pts` (`+33%` above `24.0` average velocity); `LMS-018`..`020` (`8 pts` Could) are optional enhancements that do not affect core offline library operations (`NFR-004`).
+
+## 1.3 Sprint 3 Story-Level Delivery, Acceptance Criteria & Task Breakdown (`Option X = 24/24 pts`)
 
 | Story | Title | Tier | MoSCoW | Pts | Classic h | Frozen Planned h | Tasks | Owner | Reviewer | Merge (`develop`) |
 |---|---|---|---|---:|---:|---:|---:|---|---|---|
@@ -48,7 +86,47 @@
 | `LMS-021` | Actionable overdue loans and unpaid fines report (`015b`) | Stretch (IN) | Should | 3 | 6.0 | 3.0 | 5/5 | Omer Faruk Kuş | Ibrahim Temur | `109e2b5` |
 | **Total** | **`6` Sprint 3 Should Stories (`6/6 Done`)** | **Option X** | **Should** | **`24`** | **`48.0`** | **`24.0`** | **`30/30`** | **`11 pts` Ibrahim / `13 pts` Omer** | **Cross-reviewed** | **Fixes @ `07d196e`** |
 
-## 1.3 Three-Sprint Velocity Justification & `RISK-H01` Check
+<table style="font-size:7.6pt;">
+  <thead>
+    <tr>
+      <th style="width:9%;">Story</th><th style="width:52%;">Acceptance Criteria (Verified in v1.0)</th><th style="width:39%;">Completed Task Breakdown (30/30 Done)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>LMS-017</code><br><em>8 pts</em></td>
+      <td><strong>AC-a (place):</strong> Zero <code>AVAILABLE</code> copies, active member w/o loan or open hold → <code>WAITING</code> next FIFO pos (<code>BR-012</code>). <strong>AC-b (preconditions):</strong> Reject if available copy exists, <code>referenceOnly</code>, <code>SUSPENDED</code>, overdue/unpaid blocks, or duplicate open loan/hold. <strong>AC-c (promotion on return):</strong> Returning copy promotes pos 1 → <code>READY</code>, copy → <code>RESERVED</code> (<code>BR-013</code>, <code>BR-017</code>). <strong>AC-d (notification):</strong> In-app <code>Notification</code> w/ 3-day pickup window; zero email/SMS (<code>CON-004</code>). <strong>AC-e (pos 1 only):</strong> Checkout of <code>RESERVED</code> copy succeeds only for pos-1 owner (<code>FULFILLED</code>). <strong>AC-f (self-service):</strong> Holds & alerts shown on <code>/me/account</code> & <code>/me/notifications</code>.</td>
+      <td><code>T-017-1</code> Stitch review (1.0 h); <code>T-017-2</code> TDD tests (2.0 h); <code>T-017-3</code> Reservation/Observer/Notification impl (2.5 h); <code>T-017-4</code> Review vs <code>LMS-008</code> (1.5 h); <code>T-017-5</code> Manual/Selenium verify (1.0 h); <code>T-017-6</code> AI log (0.5 h).</td>
+    </tr>
+    <tr>
+      <td><code>LMS-012</code><br><em>3 pts</em></td>
+      <td><strong>AC-a (cancel):</strong> Member (own only) or librarian cancels <code>WAITING</code>/<code>READY</code> → <code>CANCELLED</code>, clears <code>queuePosition</code>/<code>openMemberBookKey</code>, promotes next <code>WAITING</code> or releases copy → <code>AVAILABLE</code>, compacts queue (<code>BR-012</code>). <strong>AC-b (expiry):</strong> <code>READY</code> hold past <code>holdUntil</code> (<code>today &gt; holdUntil</code> via injected <code>Clock</code>) → <code>EXPIRED</code>, emits <code>HOLD_EXPIRED</code>, promotes next or releases copy (<code>BR-013</code>). <code>WAITING</code> never expires.</td>
+      <td><code>T-012-1</code> Stitch review (0.5 h); <code>T-012-2</code> TDD tests (1.0 h); <code>T-012-3</code> Cancel &amp; expiry service (1.0 h); <code>T-012-4</code> Manual/Selenium verify (0.5 h); <code>T-012-5</code> AI log (0.5 h).</td>
+    </tr>
+    <tr>
+      <td><code>LMS-011</code><br><em>3 pts</em></td>
+      <td><strong>AC-a (paid):</strong> <code>UNPAID</code> fine on closed (<code>RETURNED</code>/<code>LOST</code>) loan → <code>PAID</code>, <code>settledOn</code>, <code>settledBy</code> (<code>FR-025</code>, <code>BR-010</code>). <strong>AC-b (waived):</strong> → <code>WAIVED</code>, <code>settledOn</code>, <code>settledBy</code> (<code>FR-026</code>). <strong>AC-c (still active):</strong> Reject while loan is <code>ACTIVE</code> (<code>BR-010</code>). <strong>AC-d (unblock):</strong> Member unblocked once last unpaid fine settled &amp; no overdue loans remain (<code>BR-011</code>). <strong>AC-e (role):</strong> <code>ROLE_MEMBER</code> denied <code>403</code> (<code>FR-017</code>).</td>
+      <td><code>T-011-1</code> Stitch review (0.5 h); <code>T-011-2</code> TDD tests (1.0 h); <code>T-011-3</code> Pay/waive impl (1.0 h); <code>T-011-4</code> Manual/Selenium verify (0.5 h); <code>T-011-5</code> AI log (0.5 h).</td>
+    </tr>
+    <tr>
+      <td><code>LMS-014</code><br><em>5 pts</em></td>
+      <td><strong>AC-a (renew):</strong> <code>ACTIVE</code>, non-overdue, <code>renewalCount=0</code>, unblocked, unreserved → <code>renewalCount=1</code>, <code>renewedOn=today</code>, <code>dueDate=checkoutDate+60</code> (<code>BR-005</code>). <strong>AC-b (2nd renewal):</strong> Reject when <code>renewalCount &gt;= 1</code>. <strong>AC-c (blocks):</strong> Reject if overdue, <code>SUSPENDED</code>, or unpaid fine (<code>BR-004</code>, <code>BR-011</code>). <strong>AC-d (reserved guard):</strong> Reject if any open <code>WAITING</code>/<code>READY</code> hold exists on <code>isbn13</code>; allow if only terminal holds. <strong>AC-e (cooldown):</strong> Returning renewed loan triggers 30-day cooldown (<code>BR-006</code>).</td>
+      <td><code>T-014-1</code> Stitch review (0.5 h); <code>T-014-2</code> TDD tests (1.0 h); <code>T-014-3</code> Renewal service &amp; UI (1.0 h); <code>T-014-4</code> Manual/Selenium verify (0.5 h); <code>T-014-5</code> AI log (0.5 h).</td>
+    </tr>
+    <tr>
+      <td><code>LMS-015</code><br><em>2 pts</em></td>
+      <td><strong>AC-a (KPIs):</strong> Exact DB counts: titles (<code>782</code>: <code>779</code> circ, <code>3</code> ref), copies (<code>1,706</code> × 5 states), active loans (<code>59</code>: <code>15</code> overdue, <code>12</code> due-soon <code>0..3d</code>, <code>32</code> on-time), unpaid fines (<code>26</code> / <code>187.50 TRY</code> on fresh Seed v2) (<code>FR-028</code>). <strong>AC-b (role):</strong> <code>ROLE_MEMBER</code> &amp; guests denied (<code>FR-017</code>, <code>BR-001</code>).</td>
+      <td><code>T-015-1</code> Stitch review (0.5 h); <code>T-015-2</code> TDD KPI tests (0.5 h); <code>T-015-3</code> DashboardService/Controller/View (0.5 h); <code>T-015-4</code> DB count check &amp; AI log (0.5 h).</td>
+    </tr>
+    <tr>
+      <td><code>LMS-021</code><br><em>3 pts</em></td>
+      <td><strong>AC-a (report table):</strong> Overdue active loans ordered by <code>overdueDays</code> desc w/ member, title, barcode, <code>dueDate</code>, accrued fine + <code>UNPAID</code> fines table (<code>FR-029</code>). <strong>AC-b (consistency):</strong> Overdue count &amp; unpaid fine total match <code>LMS-015</code> KPIs identically. <strong>AC-c (role):</strong> <code>ROLE_MEMBER</code> denied <code>403</code> (<code>FR-017</code>).</td>
+      <td><code>T-021-1</code> Stitch review (0.5 h); <code>T-021-2</code> TDD tests (0.5 h); <code>T-021-3</code> Report service/controller/view (1.0 h); <code>T-021-4</code> KPI consistency review (0.5 h); <code>T-021-5</code> Manual/Selenium verify &amp; AI log (0.5 h).</td>
+    </tr>
+  </tbody>
+</table>
+
+## 1.4 Three-Sprint Velocity Justification & `RISK-H01` Check
 
 | Sprint | Milestone | Scope Delivered | Committed Pts | Delivered Pts | Rate | Frozen Planned h | Cumulative Pts | Share of `88`-pt Backlog |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -58,16 +136,6 @@
 | **Total / Avg** | **`v1.0` MVP+** | **`17 / 21` stories (`4` deferred to `v1.1`)** | **`72`** | **`72`** | **`100%`** | **`77.0 h`** | **`72 / 88 pts`** | **Avg: `24.0 pts / sprint`** |
 
 - **`RISK-H01` Schedule Risk (`SPRINT_PLAN.md` §3, threshold `> 0.45`):** S1 (`7.5 / 52.0 = 0.144`) and S2 (`6.0 / 46.0 = 0.130`) yielded cumulative `actual / classic = 13.5 / 98.0 = 0.138 <= 0.45`, justifying **`Option X = 24 pts`** — matching our exact `(26 + 22) / 2 = 24.0 pts/sprint` historical average velocity while protecting QA, UML, and independent review buffers.
-- **MVP Baseline vs. Delivered `v1.0`:** Committed MVP (`PSI_AND_MVP.md`) = `64 pts` (`15` stories: `11` Must + `4` S3 Commit). Delivered `v1.0` MVP+ = **`72 pts` (`17/21` stories = `81.8%`)**.
-
-## 1.4 Explicitly Deferred Stories (`v1.1` Roadmap — `16 pts`)
-
-| Story ID | Title | MoSCoW | Pts | Planned h | Rationale & Architectural Readiness |
-|---|---|---|---:|---:|---|
-| **`LMS-016`** | Lost-copy process with runtime appraised value (`UC-09`, `FR-027`) | Should | `8` | `5.5 h` | Would push Sprint 3 to `32 pts` (`+33%` above `24.0` avg velocity). `DEC-31` Option A3 (`LostCompensation`, `CompensationStatus`, `0..1` unique `loan_id`) preserved in `docs/03-design/SPIKE_LMS-008.md` for `v1.1`. |
-| **`LMS-018`** | Public guest catalog portal (`UC-01`, `FR-030`) | Could | `2` | `2.0 h` | Authenticated `ROLE_MEMBER` and `ROLE_LIBRARIAN` already cover full catalog discovery (`UC-01`). |
-| **`LMS-019`** | CSV export of overdue and inventory reports (`UC-11`, `FR-032`) | Could | `3` | `2.0 h` | Actionable on-screen reports delivered in `LMS-021`; ready to reuse single-snapshot `OperationalReportService` DTO. |
-| **`LMS-020`** | Open Library ISBN lookup helper (`UC-03`, `FR-031`) | Could | `3` | `3.5 h` | Manual offline book entry (`LMS-005`) satisfies `NFR-004`; external API helper deferred behind an optional flag. |
 
 ---
 
@@ -75,7 +143,7 @@
 
 ## 2.1 Corrections & Follow-Ups Applied to Prior Deliverables During Sprint 3
 
-Per **`DEC-24`** and **`DEC-34`**, previously submitted PDFs (`HW01`..`HW04`) and frozen `docs/02-inception/*` specifications (except appending Trello snapshots to `TRELLO_BOARD.md`) remain untouched so `tools/agile/validate_backlog.py` stays byte-exact against commit `28c40d9`. All doc corrections and deferred review items resolved in Sprint 3 are recorded below:
+Per **`DEC-24`** and **`DEC-34`**, previously submitted PDFs (`HW01`..`HW04`) and frozen `docs/02-inception/*` specifications (except appending Trello snapshots to `TRELLO_BOARD.md`) remain untouched so `tools/agile/validate_backlog.py` stays byte-exact against commit `28c40d9`. All doc corrections, UML syncs, and deferred review items resolved in Sprint 3 are recorded below:
 
 | Source Deliverable | Item / Ref | Correction / Action Applied in Sprint 3 | Commit / Evidence |
 |---|---|---|---|
@@ -85,6 +153,7 @@ Per **`DEC-24`** and **`DEC-34`**, previously submitted PDFs (`HW01`..`HW04`) an
 | **HW04 Deferred Review Item (`REV-S2-002` / `ACT-S3-02`)** | Cross-view fine KPI divergence | Extracted shared `FineSummaryService` separating persisted `UNPAID` fines from `pendingSyncDelta` across `/desk/fines`, `/admin/dashboard`, `/admin/reports/overdue`, and `/me/account`; hardened to single-snapshot read in `REV-S3-009`. | `c908308`, `109e2b5`, `80d06ba` |
 | **HW04 Deferred Review Item (`REV-S2-004` / `ACT-S3-03`)** | Lazy `Book.authors` `N+1` & ID safety | Added `BookRepository.findAllByIdInWithAuthors` batch query (verified `times(1)` in unit test) and strictly monotonic `synchronized` `NaturalIdGenerator` (`Math.max(last, dbMax) + 1`, `REV-S3-005`). | `acb2955`, `c908308`, `80d06ba` |
 | **HW03 Spike Carry-Over (`DEC-31` / `ACT-S3-01`)** | `Reservation` terminal states & `Notification` | Implemented Option B3 (`ReservationStatus`: 5 values, nullable `queue_position`, `open_member_book_key`, `Notification` + `NotificationType`), updated `EnumValuesTest` (`18 -> 21` HW01 constants; `24` total). Option A3 preserved for `v1.1`. | `acb2955` |
+| **HW05 `v1.0` Final Completeness Audit** | Standalone PDF, DCD sync, Unit gap, Demo Link | Added `LmsUserDetailsServiceUnitTest` (`11` pure Mockito runs → **`550/550` Maven**); synced `DCD-4a/4b/4c` w/ `80d06ba` lock/reserve methods; restructured `DEFECT_REPORT.md` to 6 mandatory columns w/ verified SHAs; enabled blue clickable Render Live Demo link in `export-pdf.py`; updated `DEMO_SCRIPT.md` for Skydive + NVIDIA `Alt+F9`. | `fix/hw05-final-completeness` |
 
 ## 2.2 Historical Reconciliation Across HW01–HW05 (`v1.0`)
 
@@ -94,88 +163,200 @@ Per **`DEC-24`** and **`DEC-34`**, previously submitted PDFs (`HW01`..`HW04`) an
 | **HW02** (`v1.0`) | `hw02-final` *(frozen PDF)* | UP Inception & Agile Backlog (`21` stories) | `UC-01`..`UC-11`, `FR-001`..`032`, `BR-001`..`018` | `validate_backlog.py` (`OVERALL: PASS`) | Byte-exact `88 pts` / `90.0` human h vs. `28c40d9`. Committed MVP = `64 pts` (`15` stories); expanded to **`72 pts` (`17` stories)** in `v1.0` via velocity-justified `LMS-014` & `LMS-021`. |
 | **HW03** (`v1.1`) | `hw03-v3` *(frozen PDF)* | Sprint 1 (`6/6` Must, **`26 pts`**) | `7` entities, `6` enums + `account_credentials` | `132` Maven + `80` Python | `docs/03-design/SPIKE_LMS-008.md` (`DEC-31`) prepared Option A3/B3 for Sprint 3; Render live demo deployed (`DEC-32`). |
 | **HW04** (`v1.0`) | `hw04-final` *(frozen PDF)* | Sprint 2 (`5/5` Must, **`22 pts`**) | `7` entities, `6` enums (`18` values) | `269` Maven + `80` Python | Circulation core delivered; `REV-S2-002` & `REV-S2-004` cleanly closed in Sprint 3 (`ACT-S3-02`, `ACT-S3-03`); `SPRINT2_SSD.md` UC-ID typos fixed in source (`7f658b6`). |
-| **HW05** (`v1.0`) | **`v1.0`** *(this release)* | Sprint 3 (`6/6` Option X, **`24 pts`**; **`72/88 pts`** total) | **`8` entities** (+`Notification`), **`7` enums (`24` values)** | **`539` Maven + `80` Python** | **`269` Pure Unit > `243` Integration > `27` Selenium/NFR System** (`0` fail/err/skip); Codex `REVIEW.md` **PASS** (`0` Critical/High/Medium open). |
+| **HW05** (`v1.0`) | **`v1.0`** *(this release)* | Sprint 3 (`6/6` Option X, **`24 pts`**; **`72/88 pts`** total) | **`8` entities** (+`Notification`), **`7` enums (`24` values)** | **`550` Maven + `80` Python** | **`280` Pure Unit > `243` Integration > `27` Selenium/NFR System** (`0` fail/err/skip); Codex `REVIEW.md` **PASS** (`0` Critical/High/Medium open). |
 
 - **Frozen Asset Integrity Check:** `git diff --name-only hw04-final..HEAD -- HW01*.pdf HW02*.pdf HW03*.pdf HW04*.pdf docs/01-proposal/*.pdf docs/02-inception/` returns strictly **`docs/02-inception/TRELLO_BOARD.md`** (`0` edits to frozen PDFs or inception specifications).
 
 ---
 
-# Part 3 — Master Test Plan, ROI Pyramid & System Tests
+<div style="page-break-before: always;"></div>
 
-Full specifications: [`docs/05-testing/TEST_PLAN.md`](../../05-testing/TEST_PLAN.md) · [`TRACEABILITY_MATRIX.md`](../../05-testing/TRACEABILITY_MATRIX.md) · [`DEFECT_REPORT.md`](../../05-testing/DEFECT_REPORT.md).
+# Part 3 — Master Test Plan, System Tests, Traceability Matrix & Defect Report
+
+Full repository sources: `docs/05-testing/TEST_PLAN.md`, `TRACEABILITY_MATRIX.md`, and `DEFECT_REPORT.md` — all reproduced completely in Sections 3.1–3.6 below so this PDF stands alone.
 
 ## 3.1 Theoretical Framework & Official Course References (`testing.pdf`)
 
-1. **Segue Technologies — *"The Four Levels of Software Testing"*** (`https://www.seguetech.com/the-four-levels-of-software-testing/`): Defines the four sequential levels — **Unit**, **Integration**, **System**, and **Acceptance (UAT)**. **Important:** *Regression Testing is NOT a fifth separate level*; it is a **cross-cutting test type** executed across all four levels after every feature, refactor, or bug fix.
-2. **BrowserStack — *"Differences between Functional and Non-Functional Testing"*** (`https://www.browserstack.com/guide/functional-vs-non-functional-testing`): Separates *functional* testing (*"what the system does"*: unit, integration, E2E, regression, smoke) from *non-functional* testing (*"how well it performs"*: **Performance `ST-25` / `NFR-005`**, **Security `ST-26` / `NFR-007`**, **Offline & Responsive `ST-27` / `NFR-004`**).
-3. **SoftwareTestingHelp — *"Unit Testing Vs Integration Testing Vs Functional Testing"*** (`https://www.softwaretestinghelp.com/the-difference-between-unit-integration-and-functional-testing/`): Defines the **ROI Test Pyramid** (`Unit > Integration > System`) and contrasts white-box vs. black-box testing and integration strategies. Our repository applies a **Bottom-Up incremental slice strategy**: isolated domain/policy units → JPA/service/MockMvc slices against in-memory H2 → full-stack embedded-Tomcat Selenium WebDriver 4 system tests.
+1. **Segue Technologies — *"The Four Levels of Software Testing"*** (`https://www.seguetech.com/the-four-levels-of-software-testing/`): Defines the four sequential levels — **Unit**, **Integration**, **System**, and **Acceptance (UAT)**. **Key Rule:** *Regression Testing is NOT a fifth separate level*; it is a **cross-cutting test type** executed across all four levels after every feature, refactor, or bug fix.
+2. **BrowserStack — *"Differences between Functional and Non-Functional Testing"*** (`https://www.browserstack.com/guide/functional-vs-non-functional-testing`): Separates *functional* testing (*"what the system does"*) from *non-functional* testing (*"how well it performs"*).
+3. **SoftwareTestingHelp — *"Unit Testing Vs Integration Testing Vs Functional Testing"*** (`https://www.softwaretestinghelp.com/the-difference-between-unit-integration-and-functional-testing/`): Defines the **ROI Test Pyramid** (`Unit > Integration > System`) and contrasts white-box vs. black-box techniques and integration strategies. Our repository applies a **Bottom-Up incremental slice strategy**: isolated domain/policy units → JPA/service/MockMvc slices against in-memory H2 → full-stack embedded-Tomcat Selenium WebDriver 4 system tests.
 
-## 3.2 Verified ROI Test Pyramid & Non-Functional Measurements (`07d196e`)
+| Dimension | Functional Testing *(What the system does)* | Non-Functional Testing *(How well it performs)* |
+|---|---|---|
+| **Objective** | Verify business rules (`BR-001`..`BR-018`) and observable outcomes. | Measure quality attributes under defined conditions. |
+| **Test Types** | Unit, Integration, System (E2E), **Smoke**, **Sanity**, **Regression**. | **Performance**, **Security**, **Offline/Responsive**, Load, Scalability. |
+| **Repository Examples** | `ST-01`..`ST-24` (`FunctionalFlowsSystemIT`), `280` pure unit, `243` slice tests. | `ST-25` (`NFR-005` latency), `ST-26` (`NFR-007` security), `ST-27` (`NFR-004` offline/responsive). |
+| **Tools & Metrics** | JUnit 5, Mockito, AssertJ, MockMvc, H2, Selenium (`PASS`/`FAIL`). | Selenium, CDP, Resource Timing, `HttpClient` (`p95 <= 2000 ms`, `5/5` probes, `overflow <= 1 px`, `0` CDN/JS errors). |
+
+- **Smoke & Sanity Testing Roles:** **Smoke testing** verifies each build/deployment is usable (in-memory H2 `/browser` smoke across `1440px`/`390px` and post-deploy Render live smoke checks for `/login`, `/admin/dashboard`, `/me/account`, RBAC `403`, `/h2-console` `404`). **Sanity testing** runs targeted unit/slice checks on the exact area changed before merging (e.g., `mvn.cmd -B "-Dtest=LmsUserDetailsServiceUnitTest,AuthenticationFlowIntegrationTest" test`), followed by the full regression suite.
+
+## 3.2 Test Scope, Tools, Environment, Team Ownership, Unit Strategy & Pass/Fail Criteria
+
+- **Environment:** Windows 11 Pro (`64-bit`), JDK `25` LTS compiling with **`--release 17`** (Spring Boot `3.5.16`), Apache Maven `3.9.16`, Google Chrome + Selenium WebDriver **`4.31.0`** (BOM-resolved, implicit wait `0`, explicit `WebDriverWait(10s)`, failure screenshots in `target/selenium-screenshots/`), Python `3.11.9`. Database isolation: in-memory H2 (`lms_test` for Surefire; `lms_selenium_system_it` for Failsafe w/ full Seed v2 & `63` BCrypt accounts; `./data/db/lms` never touched).
+- **Unit Testing Isolation & Boundary Strategy (`32` pure unit classes):** Comprises **`22`** classes under `edu.adu.lms.unit.*` (including `LmsUserDetailsServiceUnitTest`) + **`10`** standalone domain/validator/policy classes — **zero Spring context, zero H2**. Service tests use `@ExtendWith(MockitoExtension.class)`, `@Mock`, and `@InjectMocks` to isolate collaborators and verify valid inputs, invalid inputs, and boundary values (null/blank/whitespace inputs, `quota - 1 / quota / quota + 1`, `day 0 / day 30 / day 31`, `holdUntil` exact boundary, `renewalCount = 0 / 1`).
+
+| Responsible Team Member | Scrum Role | Primary Testing & QA Ownership |
+|---|---|---|
+| **Ibrahim Temur** (`231805033`) | Product Owner & QA Lead | Pure unit & Mockito suites (`32` classes / `280` tests), Selenium WebDriver 4 + NFR suite (`27` tests), `TEST_PLAN.md`, `TRACEABILITY_MATRIX.md`, `REVIEW.md` remediation |
+| **Omer Faruk Kuş** (`231805026`) | Scrum Master & Release Manager | Sprint 2/3 integration & controller slices, `DEFECT_REPORT.md`, `RETROSPECTIVE.md`, Trello/charts, PDF/ZIP/Render live release verification |
+
+*(Cross-review rule: each team member reviews the other member's work; AI-assisted code is always audited read-only by a separate agent.)*
+
+- **Entry Criteria:** All `6/6` Sprint 3 stories implemented via strict TDD, `25` Thymeleaf templates offline (`0` CDNs), Seed v2 & `63` BCrypt accounts loading cleanly into H2.
+- **Exit / Pass-Fail Criteria:** (1) `mvn.cmd -B test` → `100%` pass (`0` fail/err/skip); (2) `mvn.cmd -B verify -Psystem` → `27/27` pass; (3) ROI pyramid `Pure Unit > Integration > System`; (4) Python Seed v2 → `80/80` `OK`; (5) `validate_backlog.py` → `OVERALL: PASS`; (6) `ST-25` (`p95 <= 2000 ms`), `ST-26` (all `5` probes), `ST-27` (`0` CDN, `0` JS errors, overflow `<= 1 px`); (7) Independent `codex-review` `REVIEW.md` → `0` Critical/High/Medium open.
+
+## 3.3 Verified ROI Test Pyramid & Non-Functional Measurements
 
 | Testing Level / Suite | Tooling & Scope | Classes | Tests | Share | Result |
 |---|---|---:|---:|---:|---|
-| **Level 1 — Pure Unit** *(zero Spring/H2)* | JUnit 5 + Mockito + AssertJ (`edu.adu.lms.unit.*` + domain/policy/validator units) | **31** | **269** | **49.9%** | **PASS** |
-| **Level 2 — Integration / Slice** | `@SpringBootTest`, `@DataJpaTest`, `@WebMvcTest`, MockMvc, in-memory H2, rollback & security | **58** | **243** | **45.1%** | **PASS** |
-| **Level 3 — System / E2E + NFR** | Selenium WebDriver 4.31.0 (BOM) + POM + `HttpClient` + real Chrome (`-Psystem`) | **2** | **27** | **5.0%** | **PASS** |
-| **Total Automated Maven Suite** | **`mvn.cmd -B test` (`512`) + `mvn.cmd -B verify -Psystem` (`27`)** | **91** | **539** | **100%** | **`0` fail/err/skip** |
+| **Level 1 — Pure Unit** *(zero Spring/H2)* | JUnit 5 + Mockito + AssertJ (`22` `edu.adu.lms.unit.*` + `10` standalone classes) | **32** | **280** | **50.9%** | **PASS** |
+| **Level 2 — Integration / Slice** | `@SpringBootTest`, `@DataJpaTest`, `@WebMvcTest`, MockMvc, in-memory H2, rollback & security | **58** | **243** | **44.2%** | **PASS** |
+| **Level 3 — System / E2E + NFR** | Selenium WebDriver 4.31.0 (BOM) + POM + `HttpClient` + real Chrome (`-Psystem`) | **2** | **27** | **4.9%** | **PASS** |
+| **Total Automated Maven Suite** | **`mvn.cmd -B test` (`523`) + `mvn.cmd -B verify -Psystem` (`27`)** | **92** | **550** | **100%** | **`0` fail/err/skip** |
 | **Offline Seed v2 Pipeline** | `python -m unittest discover -s tools/data/tests` | `3` | **80** | — | **`OK`** |
 | **Backlog & Reconciliation Validator** | `python tools/agile/validate_backlog.py` | — | — | — | **`OVERALL: PASS`** |
 
 ```text
-          /\         Level 3: System / E2E + NFR   (27 tests,  5.0%,  2 classes)
+          /\         Level 3: System / E2E + NFR   (27 tests,  4.9%,  2 classes)
          /  \
-        /----\       Level 2: Integration / Slice (243 tests, 45.1%, 58 classes)
+        /----\       Level 2: Integration / Slice (243 tests, 44.2%, 58 classes)
        /      \
-      /--------\     Level 1: Pure Unit / Mockito (269 tests, 49.9%, 31 classes)
+      /--------\     Level 1: Pure Unit / Mockito (280 tests, 50.9%, 32 classes)
      ------------
-     ROI Pyramid Check: 269 > 243 > 27  ==>  PASS (Optimal ROI Distribution)
+     ROI Pyramid Check: 280 > 243 > 27  ==>  PASS (Optimal ROI Distribution)
 ```
 
-- **`ST-25` (`NFR-005`) Chrome Latency (`5` warmup + `20` timed loads, limit `<= 2000 ms`):** `/catalog` `median=61 ms, p95=74 ms` · `/admin/dashboard` `median=52 ms, p95=67 ms` · `/desk/fines` `median=70 ms, p95=92 ms` (**> 20× faster than target**; Step 8 pre-release rerun: `p95` `76 / 87 / 89 ms`).
+- **`ST-25` (`NFR-005`) Chrome Latency (`5` warmup + `20` timed loads, limit `<= 2000 ms`):** `/catalog` `median=61 ms, p95=74 ms` · `/admin/dashboard` `median=52 ms, p95=67 ms` · `/desk/fines` `median=70 ms, p95=92 ms` (**> 20× faster than target**; Step 8 rerun: `p95` `76 / 87 / 89 ms`).
 - **`ST-26` (`NFR-007`) Security Probes:** Unauthenticated `GET /admin/dashboard` → `302`; Member `GET` admin/desk routes → `403`; CSRF-less `POST /me/reservations` → `403`; IDOR `POST /me/loans/{otherId}/renew` → `403` (`renewalCount` unchanged); `SUSPENDED` `POST /me/reservations` → `403`.
 - **`ST-27` (`NFR-004`) Offline & Responsive:** CDP `Emulation.setDeviceMetricsOverride` (`1440×900` & `390×844`, `window.innerWidth` verified) across librarian & member routes → `0` external CDN requests, overflow `<= 1 px`, HTTP `200`, `0` `"Internal Server Error"`, `0` `SEVERE` console errors.
 
-## 3.3 System Tests Table (`ST-01`..`ST-27` — 6-Column Format)
+<div style="page-break-before: always;"></div>
 
-| ID | Use case / Story | Steps and test data | Expected result | Actual result | Status |
-|---|---|---|---|---|---|
-| `ST-01` | `UC-01` / `LMS-004` | Sign in as `syn-lib-0001` / `StaffPass2025!`; open `/catalog`; search by ISBN-13 of seeded book #0; open `/catalog/{isbn13}`. | Matching book title appears in catalog results and book detail displays full metadata and ISBN-13. | Matching book title rendered in search list and detail view loaded with exact ISBN-13. | PASS |
-| `ST-02` | `UC-01` / `LMS-004` | Sign in as `syn-lib-0001`; navigate directly to `/catalog/9999999999999`. | Custom offline `404` error page (`templates/error.html`) renders without stacktrace leakage. | Response body displayed `404` inside styled offline error layout with zero stacktrace. | PASS |
-| `ST-03` | `UC-03` / `LMS-005` | Sign in as `syn-lib-0001`; open `/admin/books/new`; submit ISBN `9781999999001`, title `Refactoring Selenium E2E`, author `Martin Fowler`, category `Computer Science`; register copy barcode `LMS-COPY-99881`. | Redirects to `/admin/books/9781999999001/copies`; copy `LMS-COPY-99881` appears and persists in H2 (`AVAILABLE`). | Redirected cleanly; `LMS-COPY-99881` displayed in table and `existsByBarcode == true`. | PASS |
-| `ST-04` | `UC-03` / `LMS-005` | Sign in as `syn-lib-0001`; open `/admin/books/new`; submit malformed ISBN `123-INVALID`, title `Bad ISBN Book`, author `Author`, category `CS`. | Validation rejects submission, displays inline `.field-error` / `.alert-error`, and keeps user on `/admin/books`. | Rejected with inline validation error; URL remained on `/admin/books`. | PASS |
-| `ST-05` | `UC-04` / `LMS-006` | Sign in as `syn-lib-0001`; create synthetic `STUDENT` `SYN-STU-9801` (`syn-stu-9801@synthetic.lms.local`); edit profile; click Suspend, then Reactivate. | Member created (`ACTIVE`); suspend persists `SUSPENDED`; reactivate restores `ACTIVE` with success banner. | Success banner displayed; H2 confirmed `SUSPENDED` then restored `ACTIVE`. | PASS |
-| `ST-06` | `UC-04` / `LMS-006` | Sign in as `syn-lib-0001`; open `/admin/members/new`; submit `SYN-STU-9802` with non-synthetic email `real.user@gmail.com` (`BR-018`). | Form rejects email with `.field-error`/`.alert-error`; member is NOT persisted. | Rejected with validation error; `existsByMemberIdIgnoreCase("SYN-STU-9802") == false`. | PASS |
-| `ST-07` | `UC-02` / `LMS-003` | Open `/login`; submit `syn-lib-0001` / `StaffPass2025!`; verify dashboard identity pill; click Sign Out (`POST /logout` w/ CSRF). | Redirects to `/admin/dashboard` showing `syn-lib-0001`; logout clears session and redirects to `/login?logout`. | Redirected to `/admin/dashboard` with `syn-lib-0001`; logout landed on `/login?logout`. | PASS |
-| `ST-08` | `UC-02` / `LMS-003` | Open `/login`; submit `syn-lib-0001` / `IncorrectPass!`. | Redirects to `/login?error` with generic message `"Invalid username or password"`. | Redirected to `/login?error` showing `"Invalid username or password"`. | PASS |
-| `ST-09` | `UC-05` / `LMS-007` | Sign in as `syn-lib-0001`; open `/desk/checkout`; preview and confirm checkout for `SYN-STU-9801` and `LMS-COPY-99881`. | Atomic loan created; copy `LMS-COPY-99881` transitions `AVAILABLE -> LOANED`. | Loan persisted; H2 verified copy status `LOANED`. | PASS |
-| `ST-10` | `UC-05` / `LMS-007` | Sign in as `syn-lib-0001`; open `/desk/checkout`; preview `SYN-STU-9801` with first seeded `referenceOnly == true` book copy (`BR-014`). | Preview blocks checkout and displays `referenceOnly` rule violation message. | Checkout preview rendered violation containing `"reference"`. | PASS |
-| `ST-11` | `UC-06` / `LMS-010` | Sign in as `syn-lib-0001`; open `/desk/return`; preview and confirm return of `LMS-COPY-99881` (no `WAITING` reservations). | Active loan closed (`RETURNED`); copy transitions `LOANED -> AVAILABLE`. | Return completed; H2 verified copy status `AVAILABLE`. | PASS |
-| `ST-12` | `UC-06` / `LMS-010` | Sign in as `syn-lib-0001`; open `/desk/return`; preview `LMS-COPY-99881` while status is already `AVAILABLE`. | Preview rejects return with message indicating copy `"cannot be returned"`. | Return preview displayed rejection text containing `"cannot be returned"`. | PASS |
-| `ST-13` | `UC-07` / `LMS-014` | Check out `LMS-COPY-99881` to `SYN-STU-9801`; sign in as `SYN-STU-9801` (`StudentPass2025!`); click Renew on `/me/account`. | Loan extended once (`renewalCount = 1`, `dueDate = checkoutDate + 60`) with `.alert-success`. | `.alert-success` rendered; H2 verified `renewalCount == 1`. | PASS |
-| `ST-14` | `UC-07` / `LMS-014` | While signed in as `SYN-STU-9801`, inspect renewed loan from `ST-13` on `/me/account` (`BR-005`). | Renew button is absent/disabled and UI displays `"Max 1 renewal used"`. | Renew form count == `0`; page displayed `"Max 1 renewal used"`. | PASS |
-| `ST-15` | `UC-08` / `LMS-017` | Create `SYN-STU-9803`; sign in as `SYN-STU-9803`; reserve fully-loaned `9781999999001`; return `LMS-COPY-99881` as `syn-lib-0001`. | Reservation created (`WAITING` pos 1); return fires GoF Observer `BookReturnedEvent`, promotes copy to `RESERVED` and reservation to `READY`. | Success banner shown; copy status transitioned to `RESERVED` upon return. | PASS |
-| `ST-16` | `UC-08` / `LMS-017` | Sign in as `SYN-STU-9801`; open `/catalog/{isbn13}` for a circulating book having `>= 1` `AVAILABLE` copy (`BR-012`). | Reservation form (`POST /me/reservations`) is NOT rendered when copies are available. | Zero `form[action$='/me/reservations']` elements rendered. | PASS |
-| `ST-17` | `UC-08` / `LMS-012` | Sign in as `SYN-STU-9803`; open `/me/notifications`; open `/me/account` and cancel the `READY` reservation on `LMS-COPY-99881`. | Notification shows `HOLD_READY`; cancelling `READY` hold releases copy back to `AVAILABLE`. | `HOLD_READY` visible on `/me/notifications`; cancel showed `.alert-success` and copy became `AVAILABLE`. | PASS |
-| `ST-18` | `UC-08` / `LMS-012` | Sign in as `syn-lib-0001`; open `/desk/reservations`; click Run Hold Expiry Check (`POST /desk/reservations/expire`). | Expiry job runs cleanly via injected `Clock` and shows `"Hold expiry check complete"`. | `.alert-success` displayed `"Hold expiry check complete"` with zero errors. | PASS |
-| `ST-19` | `UC-09` / `LMS-009`, `LMS-011` | Sign in as `syn-lib-0001`; open `/desk/fines/{fineId}/settle` for a closed-loan `UNPAID` fine; submit Pay Fine (`POST .../pay`). | Fine status transitions `UNPAID -> PAID` with `.alert-success` (`BR-010`). | `.alert-success` rendered; H2 verified fine status `PAID`. | PASS |
-| `ST-20` | `UC-09` / `LMS-011` | Sign in as `syn-lib-0001`; open `/desk/fines/{fineId}/settle` for an `ACTIVE`-loan `UNPAID` fine (`BR-010`). | Settlement UI displays `.alert-error` citing `BR-010` and hides the Pay form. | `.alert-error` cited `BR-010`; zero `form[action$='/pay']` elements rendered. | PASS |
-| `ST-21` | `UC-10` / `LMS-013` | Sign in as `SYN-STU-9801`; inspect `/me/account`. | Displays `SYN-STU-9801`, `Active Loans`, `30-Day Post-Renewal Cooldowns`, fines, and reservations. | All sections rendered with accurate personal data. | PASS |
-| `ST-22` | `UC-10` / `LMS-013` | Sign in as a seeded `SUSPENDED` member; inspect `/me/account` (`BR-011`). | Login allowed; read-only `/me/account` displays `SUSPENDED` badge and `BR-011` banner. | Page displayed both `SUSPENDED` and `BR-011` notices cleanly. | PASS |
-| `ST-23` | `UC-11` / `LMS-015`, `LMS-021` | Sign in as `syn-lib-0001`; open `/admin/dashboard` then `/admin/reports/overdue`; compare live book count, `UNPAID` fine count, and `BigDecimal` unpaid fine total via `data-testid` hooks against `FineSummaryService`. | Both pages show exact matching live repository counts (`bookRepository.count()`), `UNPAID` fine counts, and `BigDecimal` unpaid totals. | Dashboard and overdue report displayed identical live book counts, `UNPAID` counts, and `BigDecimal` unpaid totals matching `FineSummaryService` (`REV-S3-010`). | PASS |
-| `ST-24` | `UC-11` / `LMS-015`, `LMS-021` | Sign in as `SYN-STU-9801` (`ROLE_MEMBER`); navigate directly to `/admin/dashboard` and `/admin/reports/overdue`. | Both routes return custom HTTP `403` error page (`BR-001`, `FR-017`). | Both routes rendered `403` Forbidden error page. | PASS |
-| `ST-25` | `NFR-005` *(Performance)* | Sign in as `syn-lib-0001`; run `5` warmup + `20` timed Chrome `driver.get()` loads each for `/catalog`, `/admin/dashboard`, and `/desk/fines` (asserting URL + `main` rendered). | `p95 <= 2000 ms` across all three core routes (seeded H2 dataset). | `/catalog`: `median=61 ms, p95=74 ms` · `/admin/dashboard`: `median=52 ms, p95=67 ms` · `/desk/fines`: `median=70 ms, p95=92 ms` (**> 20× below** `2000 ms` limit). | PASS |
-| `ST-26` | `NFR-007` *(Security)* | Via `HttpClient` (no redirects): (1) unauth `GET /admin/dashboard`; (2) `SYN-STU-0001` `GET /admin/dashboard`, `/desk/fines`, `/admin/reports/overdue`; (3) CSRF-less `POST /me/reservations`; (4) IDOR `POST /me/loans/{otherId}/renew` with valid CSRF; (5) `SUSPENDED` member `POST /me/reservations`. | (1) `302 -> /login`; (2) `403`; (3) `403`; (4) `403` and target `renewalCount` stays `0`; (5) `403`. | All 5 security probes returned exact expected HTTP status codes (`302`, `403`, `403`, `403`, `403`) with zero state mutation. | PASS |
-| `ST-27` | `NFR-004` *(Offline & Responsive)* | Sign in as `syn-lib-0001` and `SYN-STU-0001`; visit librarian routes plus `/me/account` & `/me/notifications` using CDP `Emulation.setDeviceMetricsOverride` (`1440×900` & `390×844`, asserting `window.innerWidth`). Check Performance Resource Timing API, horizontal overflow, `HttpClient` HTTP 200 status, and `SEVERE` browser console logs. | `0` external CDN requests, overflow `<= 1 px`, HTTP `200`, `0` `"Internal Server Error"`, `0` `SEVERE` JS console logs at both viewports. | `0` external requests, overflow `<= 1 px`, HTTP `200` on all checked routes, `0` HTTP 500s, `0` `SEVERE` console logs (`REV-S3-011`). | PASS |
+## 3.4 System Tests Table (`ST-01`..`ST-27` — Mandatory 6-Column Format)
 
-## 3.4 Traceability Coverage & Cross-Sprint Defect Summary
+<table style="font-size:7.2pt; table-layout:fixed; width:100%; overflow-wrap:anywhere;">
+  <thead>
+    <tr>
+      <th style="width:6.5%; white-space:nowrap;">ID</th><th style="width:12.5%;">Use case / Story</th><th style="width:30%;">Steps and test data</th><th style="width:23.5%;">Expected result</th><th style="width:21%;">Actual result</th><th style="width:6.5%;">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>ST-01</code></td><td><code>UC-01</code> / <code>LMS-004</code></td><td>Sign in as <code>syn-lib-0001</code> / <code>StaffPass2025!</code>; open <code>/catalog</code>; search ISBN-13 of seeded book #0; open detail.</td><td>Matching title appears and detail shows full metadata and ISBN-13.</td><td>Title rendered in search list and detail loaded with exact ISBN-13.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-02</code></td><td><code>UC-01</code> / <code>LMS-004</code></td><td>Sign in as <code>syn-lib-0001</code>; open <code>/catalog/9999999999999</code>.</td><td>Custom offline <code>404</code> error page renders w/o stacktrace.</td><td>Styled offline <code>404</code> rendered with zero stacktrace.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-03</code></td><td><code>UC-03</code> / <code>LMS-005</code></td><td>Create book ISBN <code>9781999999001</code> (<code>Refactoring Selenium E2E</code>) and register copy <code>LMS-COPY-99881</code>.</td><td>Redirects to copies page; copy persists in H2 as <code>AVAILABLE</code>.</td><td>Redirected cleanly; H2 verified <code>existsByBarcode == true</code>.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-04</code></td><td><code>UC-03</code> / <code>LMS-005</code></td><td>Submit malformed ISBN <code>123-INVALID</code> on <code>/admin/books/new</code>.</td><td>Inline validation error shown; stays on <code>/admin/books</code>.</td><td>Rejected with inline error; URL remained on <code>/admin/books</code>.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-05</code></td><td><code>UC-04</code> / <code>LMS-006</code></td><td>Create synthetic <code>SYN-STU-9801</code>, edit profile, Suspend, then Reactivate.</td><td>Created <code>ACTIVE</code>; persists <code>SUSPENDED</code> then restored <code>ACTIVE</code>.</td><td>Success banner shown; H2 confirmed both transitions.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-06</code></td><td><code>UC-04</code> / <code>LMS-006</code></td><td>Submit <code>SYN-STU-9802</code> with non-synthetic email <code>real.user@gmail.com</code> (<code>BR-018</code>).</td><td>Validation rejects email; member NOT persisted.</td><td>Validation error shown; <code>existsByMemberIdIgnoreCase == false</code>.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-07</code></td><td><code>UC-02</code> / <code>LMS-003</code></td><td>Open <code>/login</code>; sign in <code>syn-lib-0001</code> / <code>StaffPass2025!</code>; click Sign Out (<code>POST /logout</code> w/ CSRF).</td><td>Redirects to <code>/admin/dashboard</code>; logout redirects to <code>/login?logout</code>.</td><td>Dashboard showed <code>syn-lib-0001</code>; logout hit <code>/login?logout</code>.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-08</code></td><td><code>UC-02</code> / <code>LMS-003</code></td><td>Open <code>/login</code>; submit <code>syn-lib-0001</code> / <code>IncorrectPass!</code>.</td><td>Redirects to <code>/login?error</code> w/ generic message.</td><td>Landed on <code>/login?error</code> showing <code>"Invalid username or password"</code>.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-09</code></td><td><code>UC-05</code> / <code>LMS-007</code></td><td>On <code>/desk/checkout</code>, preview and confirm <code>SYN-STU-9801</code> + <code>LMS-COPY-99881</code>.</td><td>Atomic loan created; copy becomes <code>LOANED</code>.</td><td>Loan persisted; H2 verified copy status <code>LOANED</code>.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-10</code></td><td><code>UC-05</code> / <code>LMS-007</code></td><td>On <code>/desk/checkout</code>, preview <code>SYN-STU-9801</code> + first seeded <code>referenceOnly</code> copy (<code>BR-014</code>).</td><td>Preview blocks checkout citing <code>referenceOnly</code> violation.</td><td>Preview rendered violation containing <code>"reference"</code>.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-11</code></td><td><code>UC-06</code> / <code>LMS-010</code></td><td>On <code>/desk/return</code>, preview and confirm return of <code>LMS-COPY-99881</code> (no queue).</td><td>Loan closed (<code>RETURNED</code>); copy transitions to <code>AVAILABLE</code>.</td><td>Return completed; H2 verified copy status <code>AVAILABLE</code>.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-12</code></td><td><code>UC-06</code> / <code>LMS-010</code></td><td>On <code>/desk/return</code>, preview <code>LMS-COPY-99881</code> while already <code>AVAILABLE</code>.</td><td>Preview rejects return (<code>"cannot be returned"</code>).</td><td>Displayed rejection text containing <code>"cannot be returned"</code>.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-13</code></td><td><code>UC-07</code> / <code>LMS-014</code></td><td>Check out <code>LMS-COPY-99881</code> to <code>SYN-STU-9801</code>; sign in as member; click Renew on <code>/me/account</code>.</td><td>Extended once (<code>renewalCount = 1</code>, <code>checkoutDate + 60</code>).</td><td><code>.alert-success</code> rendered; H2 verified <code>renewalCount == 1</code>.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-14</code></td><td><code>UC-07</code> / <code>LMS-014</code></td><td>Inspect renewed loan from <code>ST-13</code> on <code>/me/account</code> (<code>BR-005</code>).</td><td>Renew button absent/disabled; shows <code>"Max 1 renewal used"</code>.</td><td>Renew form count <code>== 0</code>; label rendered.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-15</code></td><td><code>UC-08</code> / <code>LMS-017</code></td><td>Create <code>SYN-STU-9803</code>; reserve fully-loaned <code>9781999999001</code>; return <code>LMS-COPY-99881</code>.</td><td><code>WAITING</code> pos 1; return Observer promotes copy to <code>RESERVED</code> / <code>READY</code>.</td><td>Success banner shown; H2 verified copy status <code>RESERVED</code>.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-16</code></td><td><code>UC-08</code> / <code>LMS-017</code></td><td>As <code>SYN-STU-9801</code>, open detail page of book w/ <code>&gt;= 1</code> <code>AVAILABLE</code> copy (<code>BR-012</code>).</td><td>Reservation form (<code>POST /me/reservations</code>) NOT rendered.</td><td>Zero <code>form[action$='/me/reservations']</code> elements rendered.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-17</code></td><td><code>UC-08</code> / <code>LMS-012</code></td><td>As <code>SYN-STU-9803</code>, view <code>/me/notifications</code>, then cancel <code>READY</code> hold on <code>/me/account</code>.</td><td><code>HOLD_READY</code> shown; cancel releases copy back to <code>AVAILABLE</code>.</td><td>Notification visible; cancel succeeded; copy <code>AVAILABLE</code>.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-18</code></td><td><code>UC-08</code> / <code>LMS-012</code></td><td>As <code>syn-lib-0001</code>, open <code>/desk/reservations</code>; click Run Hold Expiry Check.</td><td>Runs via injected <code>Clock</code>; shows <code>"Hold expiry check complete"</code>.</td><td><code>.alert-success</code> displayed expected text w/ zero errors.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-19</code></td><td><code>UC-09</code> / <code>LMS-009</code>, <code>011</code></td><td>Open <code>/desk/fines/{fineId}/settle</code> for closed-loan <code>UNPAID</code> fine; click Pay Fine.</td><td>Transitions <code>UNPAID -&gt; PAID</code> w/ <code>.alert-success</code> (<code>BR-010</code>).</td><td>Success banner shown; H2 verified fine status <code>PAID</code>.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-20</code></td><td><code>UC-09</code> / <code>LMS-011</code></td><td>Open <code>/desk/fines/{fineId}/settle</code> for <code>ACTIVE</code>-loan <code>UNPAID</code> fine (<code>BR-010</code>).</td><td>Error banner cites <code>BR-010</code>; hides Pay form.</td><td><code>.alert-error</code> cited <code>BR-010</code>; zero Pay forms rendered.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-21</code></td><td><code>UC-10</code> / <code>LMS-013</code></td><td>As <code>SYN-STU-9801</code>, inspect <code>/me/account</code>.</td><td>Shows profile, Active Loans, 30-Day Cooldowns, fines, holds.</td><td>All sections rendered accurately.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-22</code></td><td><code>UC-10</code> / <code>LMS-013</code></td><td>Sign in as seeded <code>SUSPENDED</code> member; inspect <code>/me/account</code> (<code>BR-011</code>).</td><td>Login allowed; read-only view displays <code>SUSPENDED</code> &amp; <code>BR-011</code> banner.</td><td>Both notices rendered cleanly.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-23</code></td><td><code>UC-11</code> / <code>LMS-015</code>, <code>021</code></td><td>Open <code>/admin/dashboard</code> and <code>/admin/reports/overdue</code>; compare live counts &amp; <code>BigDecimal</code> unpaid total via <code>data-testid</code>.</td><td>Both match <code>bookRepository.count()</code> &amp; <code>FineSummaryService</code> identically.</td><td>Exact count &amp; <code>BigDecimal</code> parity verified (<code>REV-S3-010</code>).</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-24</code></td><td><code>UC-11</code> / <code>LMS-015</code>, <code>021</code></td><td>As <code>SYN-STU-9801</code>, open <code>/admin/dashboard</code> and <code>/admin/reports/overdue</code>.</td><td>Both return custom HTTP <code>403</code> page (<code>BR-001</code>, <code>FR-017</code>).</td><td>Both rendered <code>403</code> Forbidden error page.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-25</code></td><td><code>NFR-005</code> <em>(Perf)</em></td><td><code>5</code> warmup + <code>20</code> timed Chrome loads each: <code>/catalog</code>, <code>/admin/dashboard</code>, <code>/desk/fines</code> (URL + <code>main</code> asserted).</td><td><code>p95 &lt;= 2000 ms</code> on all three routes.</td><td><code>p95 = 74 ms / 67 ms / 92 ms</code> (<strong>&gt; 20× below limit</strong>; rerun <code>76/87/89 ms</code>).</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-26</code></td><td><code>NFR-007</code> <em>(Sec)</em></td><td><code>HttpClient</code> probes: unauth admin; member admin/desk/report; missing CSRF; IDOR renew; <code>SUSPENDED</code> reserve.</td><td>HTTP <code>302</code>, <code>403</code>, <code>403</code>, <code>403</code> (no mutation), <code>403</code>.</td><td>All 5 probes returned exact expected codes; zero mutation.</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-27</code></td><td><code>NFR-004</code> <em>(Offline/Resp)</em></td><td>CDP <code>1440×900</code> &amp; <code>390×844</code> (<code>innerWidth</code> asserted) across librarian &amp; member routes + HTTP 200 + console logs.</td><td><code>0</code> CDN, overflow <code>&lt;= 1 px</code>, HTTP <code>200</code>, <code>0</code> <code>SEVERE</code> JS logs.</td><td>All checks passed with <code>0</code> CDN, <code>0</code> 500s, <code>0</code> JS errors (<code>REV-S3-011</code>).</td><td><strong>PASS</strong></td></tr>
+  </tbody>
+</table>
 
-| Metric | Coverage / Status | Details |
-|---|---|---|
-| **In-scope Stories (`v1.0`)** | **`17 / 17` (`100%`)** | `72/88 pts` implemented (`LMS-016`, `018`, `019`, `020` deferred to `v1.1`). |
-| **Use Cases (`UC-01`..`UC-11`)** | **`11 / 11` (`100%` in-scope)** | Full matrix in `docs/05-testing/TRACEABILITY_MATRIX.md`. |
-| **Functional Requirements (`FR`)** | **`28 / 28` (`100%` in-scope)** | Deferred: `FR-027`, `FR-030`, `FR-031`, `FR-032`. |
-| **Business & NFRs (`BR` / `NFR`)** | **`18 / 18` `BR` · `12 / 12` `NFR`** | Verified via unit, integration, `ST-25`/`ST-26`/`ST-27`, and Seed v2 tests. |
-| **Defects (Sprints 1–3)** | **`29` found · `28` closed · `0` open** | `0` Critical, `5` High (`5` closed), `11` Medium (`11` closed), `12` Low (`11` closed, `1` `REV-S3-014` deferred `v1.1`), `1` Info (`1` closed). |
+<!-- landscape:start -->
+<h2 id="35-full-requirements-test-traceability-matrix">3.5 Full Requirements &amp; Test Traceability Matrix</h2>
+
+<table style="font-size:7.0pt; table-layout:fixed; width:100%; word-wrap:break-word; overflow-wrap:anywhere;">
+  <thead>
+    <tr>
+      <th style="width:4.5%;">UC</th><th style="width:10.5%;">Use Case</th><th style="width:11%;"><code>FR-*</code></th><th style="width:11%;"><code>BR-*</code></th><th style="width:9.5%;">Story (Status)</th><th style="width:19%;">Pure Unit Tests (Level 1)</th><th style="width:24.5%;">Integration / Slice Tests (Level 2)</th><th style="width:10%;">System (L3)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>UC-01</code></td><td>Search &amp; Browse Catalog</td><td><code>FR-002,003,030*</code></td><td><code>BR-001,014,017</code></td><td><code>LMS-004</code> (Done), <code>LMS-018*</code></td><td><code>CatalogServiceUnitTest</code></td><td><code>BookSpecificationsTest</code>, <code>CatalogServiceTest</code>, <code>CatalogControllerSearchTest</code>, <code>CatalogControllerDetailTest</code>, <code>CatalogAccessControlTest</code></td><td><code>ST-01,02,25,27</code></td></tr>
+    <tr><td><code>UC-02</code></td><td>Log In and Log Out</td><td><code>FR-016,017</code></td><td><code>BR-001,018</code></td><td><code>LMS-003</code> (Done)</td><td><code>MemberCirculationGuardUnitTest</code>, <strong><code>LmsUserDetailsServiceUnitTest</code></strong></td><td><code>DemoCredentialSeederTest</code>, <code>AuthenticationFlowIntegrationTest</code>, <code>RbacAccessControlIntegrationTest</code>, <code>SuspendedMemberAuthIntegrationTest</code>, <code>MemberCirculationGuardLiveStatusTest</code>, <code>CustomErrorPageTest</code></td><td><code>ST-07,08,24,26</code></td></tr>
+    <tr><td><code>UC-03</code></td><td>Manage Books &amp; Copies</td><td><code>FR-001,004,005,031*</code></td><td><code>BR-001,014,017</code></td><td><code>LMS-001,005</code> (Done), <code>LMS-020*</code></td><td><code>BookAdminServiceUnitTest</code>, <code>CopyLifecycleServiceUnitTest</code>, <code>DomainBoundaryMatrixUnitTest</code>, <code>Isbn13ValidatorTest</code>, <code>BookCopyStateTest</code>, <code>EnumValuesTest</code></td><td><code>SchemaGenerationTest</code>, <code>EntityMappingTest</code>, <code>AssociationTest</code>, <code>ConstraintTest</code>, <code>SingleActiveLoanInvariantTest</code>, <code>BookAdminServiceTest</code>, <code>CopyLifecycleServiceTest</code>, <code>BookAdminControllerTest</code>, <code>BookAdminSecurityTest</code>, <code>CatalogLibrarianLinksTest</code></td><td><code>ST-03,04</code></td></tr>
+    <tr><td><code>UC-04</code></td><td>Manage Members</td><td><code>FR-006,007,008</code></td><td><code>BR-001,002,011,018</code></td><td><code>LMS-006</code> (Done)</td><td><code>MemberAdminServiceUnitTest</code>, <code>DomainBoundaryMatrixUnitTest</code></td><td><code>MemberAdminServiceTest</code>, <code>MemberSpecificationsTest</code>, <code>MemberAdminControllerTest</code>, <code>MemberAdminSecurityTest</code>, <code>MemberInspectionSecurityTest</code>, <code>MemberTemplatesTest</code>, <code>MobileSidebarDrawerTest</code></td><td><code>ST-05,06</code></td></tr>
+    <tr><td><code>UC-05</code></td><td>Borrow a Book</td><td><code>FR-005,009..011,013</code></td><td><code>BR-002,003,006,011,013,014,016,017</code></td><td><code>LMS-007</code> (Done)</td><td><code>CheckoutServiceUnitTest</code>, <code>LoanPolicyUnitTest</code>, <code>NaturalIdGeneratorUnitTest</code>, <code>DomainBoundaryMatrixUnitTest</code></td><td><code>CheckoutServiceTest</code>, <code>CirculationDeskControllerTest</code>, <code>CirculationDeskSecurityTest</code>, <code>CheckoutTemplatesTest</code>, <code>Sprint3ReviewFindingsRegressionTest</code></td><td><code>ST-09,10</code></td></tr>
+    <tr><td><code>UC-06</code></td><td>Return a Book Copy</td><td><code>FR-005,012..015,022</code></td><td><code>BR-006..010,013,017</code></td><td><code>LMS-010,017</code> (Done)</td><td><code>ReturnServiceUnitTest</code>, <code>BookReturnedEventListenerUnitTest</code>, <code>FineCalculatorTest</code></td><td><code>ReturnServiceTest</code>, <code>ReturnControllerTest</code>, <code>ReturnSecurityTest</code>, <code>ReturnTemplatesTest</code>, <code>ReservationFlowIntegrationTest</code>, <code>Sprint3ReviewFindingsRegressionTest</code></td><td><code>ST-11,12,15</code></td></tr>
+    <tr><td><code>UC-07</code></td><td>Renew Active Loan</td><td><code>FR-024</code></td><td><code>BR-003..006,011</code></td><td><code>LMS-014</code> (Done)</td><td><code>LoanRenewalServiceUnitTest</code>, <code>LoanPolicyUnitTest</code>, <code>DomainBoundaryMatrixUnitTest</code></td><td><code>LoanRenewalServiceTest</code>, <code>LoanRenewalControllerTest</code>, <code>LoanRenewalSecurityTest</code>, <code>Sprint3ReviewFindingsRegressionTest</code></td><td><code>ST-13,14,26</code></td></tr>
+    <tr><td><code>UC-08</code></td><td>Reserve / Cancel Hold</td><td><code>FR-020..023</code></td><td><code>BR-011..014</code></td><td><code>LMS-008,017,012</code> (Done)</td><td><code>ReservationServiceUnitTest</code>, <code>ReservationExpiryServiceUnitTest</code>, <code>NotificationServiceUnitTest</code>, <code>BookReturnedEventListenerUnitTest</code>, <code>NaturalIdGeneratorUnitTest</code>, <code>EnumValuesTest</code></td><td><code>ReservationFlowIntegrationTest</code>, <code>RepositoryQueryTest</code>, <code>AssociationTest</code>, <code>MemberCirculationGuardLiveStatusTest</code>, <code>Sprint3ReviewFindingsRegressionTest</code></td><td><code>ST-15..18,26,27</code></td></tr>
+    <tr><td><code>UC-09</code></td><td>Pay/Waive Fine &amp; Lost</td><td><code>FR-005,014,015,025..027*</code></td><td><code>BR-007..011,015,017</code></td><td><code>LMS-009,011</code> (Done), <code>LMS-016*</code></td><td><code>OverdueFineServiceUnitTest</code>, <code>FineSettlementServiceUnitTest</code>, <code>FineSummaryServiceUnitTest</code>, <code>FineCalculatorTest</code>, <code>DomainBoundaryMatrixUnitTest</code></td><td><code>OverdueFineServiceTest</code>, <code>FineSettlementServiceTest</code>, <code>FineSummaryServiceTest</code>, <code>FinesControllerTest</code>, <code>FineSettlementControllerTest</code>, <code>FinesSecurityTest</code>, <code>FineSettlementSecurityTest</code>, <code>FinesTemplatesTest</code>, <code>Sprint3ReviewFindingsRegressionTest</code></td><td><code>ST-19,20,25</code></td></tr>
+    <tr><td><code>UC-10</code></td><td>Member Self-Service</td><td><code>FR-008,018</code></td><td><code>BR-001,002,006,010,013</code></td><td><code>LMS-013</code> (Done)</td><td><code>MemberAccountServiceUnitTest</code>, <code>FineSummaryServiceUnitTest</code></td><td><code>MemberAccountServiceTest</code>, <code>MemberAccountControllerTest</code>, <code>MemberAccountTemplatesTest</code>, <code>MemberInspectionSecurityTest</code>, <code>SuspendedMemberAuthIntegrationTest</code></td><td><code>ST-21,22</code></td></tr>
+    <tr><td><code>UC-11</code></td><td>Dashboard &amp; Reports</td><td><code>FR-014,015,028,029,032*</code></td><td><code>BR-001,007,008,011</code></td><td><code>LMS-015,021</code> (Done), <code>LMS-019*</code></td><td><code>DashboardServiceUnitTest</code>, <code>OperationalReportServiceUnitTest</code>, <code>FineSummaryServiceUnitTest</code></td><td><code>DashboardServiceTest</code>, <code>OperationalReportServiceTest</code>, <code>DashboardAndReportControllerTest</code></td><td><code>ST-23..25,27</code></td></tr>
+    <tr><td><code>Init</code></td><td>Seed v2 Startup</td><td><code>FR-019</code></td><td><code>BR-017,018</code></td><td><code>LMS-002</code> (Done)</td><td><code>SeedDateShifterTest</code></td><td><code>SeedDataLoader{Counts,DateShift,Guard,Idempotency,Integrity,LostLoan}Test</code>, <code>LibraryManagementApplicationTests</code></td><td>All + <code>80</code> Py</td></tr>
+  </tbody>
+</table>
+<p style="font-size:7pt;"><em>*Asterisked FRs/stories are explicitly deferred to <code>v1.1</code> per <code>DEC-34</code> (<code>LMS-016</code>, <code>LMS-018</code>, <code>LMS-019</code>, <code>LMS-020</code>). Coverage: <strong>17/17</strong> in-scope stories, <strong>11/11</strong> UCs, <strong>28/28</strong> in-scope FRs, <strong>18/18</strong> BRs, <strong>12/12</strong> NFRs = <strong>100%</strong>.</em></p>
+
+### Non-Functional Requirements Traceability (`NFR-001`..`NFR-012`)
+
+<table style="font-size:7pt;">
+  <thead><tr><th>NFR</th><th>Category</th><th>Verification Evidence</th><th>Status</th><th>NFR</th><th>Category</th><th>Verification Evidence</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><code>NFR-001</code></td><td>Usability (Stitch UI)</td><td><code>22</code> Stitch prototypes + <code>UI_GUIDE.md</code></td><td><strong>PASS</strong></td><td><code>NFR-007</code></td><td>Security (RBAC/CSRF/IDOR)</td><td><code>ST-26</code>, <code>24/24</code> CSRF, <code>0</code> XSS sinks</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>NFR-002</code></td><td>Desk Efficiency</td><td><code>ST-09..12</code>, <code>ST-19..20</code>, <code>USER_MANUAL.md</code></td><td><strong>PASS</strong></td><td><code>NFR-008</code></td><td>Credential Hygiene</td><td>BCrypt <code>account_credentials</code>, <code>0</code> JSON pwd</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>NFR-003</code></td><td>ACID Integrity</td><td><code>@MockitoSpyBean</code> rollback tests, <code>BR-017</code></td><td><strong>PASS</strong></td><td><code>NFR-009</code></td><td>Synthetic Privacy</td><td><code>@synthetic.lms.local</code>, <code>test_seed_data.py</code></td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>NFR-004</code></td><td>Offline Runtime</td><td><code>ST-27</code> (<code>0</code> CDN, <code>0</code> JS err, <code>&lt;=1px</code>)</td><td><strong>PASS</strong></td><td><code>NFR-010</code></td><td>Maintainability/Patterns</td><td>GoF State/Observer, Spec, <code>DCD-4a..4d</code></td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>NFR-005</code></td><td>Latency (<code>&lt;=2000ms</code>)</td><td><code>ST-25</code> <code>p95 = 74 / 67 / 92 ms</code></td><td><strong>PASS</strong></td><td><code>NFR-011</code></td><td>Testability (TDD)</td><td><strong>550/550</strong> Maven + <strong>80/80</strong> Python</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>NFR-006</code></td><td>Startup &amp; Seed</td><td><code>&lt; 10 s</code> startup + Seed v2 idempotent</td><td><strong>PASS</strong></td><td><code>NFR-012</code></td><td>Portability / DB Safety</td><td><code>--release 17</code>, <code>data/db</code> untracked</td><td><strong>PASS</strong></td></tr>
+  </tbody>
+</table>
+<!-- landscape:end -->
+
+## 3.6 Full Cross-Sprint Defect Report (`DEF-S1-01`..`REV-S3-016`, `29` Defects)
+
+<table style="font-size:6.4pt;">
+  <thead>
+    <tr>
+      <th style="width:9%;">ID</th><th style="width:36%;">Description</th><th style="width:7%;">Severity</th><th style="width:27%;">Steps to reproduce</th><th style="width:9%;">Status</th><th style="width:12%;">Fix commit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>DEF-S1-01</code></td><td>[S1] <code>layout/base.html</code>: Thymeleaf replaced librarian sidebar before checking role; wrapped in <code>&lt;th:block th:if&gt;</code>.</td><td>Medium</td><td>Sign in as member, open <code>/catalog</code>, inspect sidebar.</td><td>Closed</td><td><code>0b53998</code></td></tr>
+    <tr><td><code>DEF-S1-02</code></td><td>[S1] <code>detail.html</code>, <code>copy-management.html</code>: same-tag <code>th:if</code>+<code>th:replace</code> showed false REFERENCE ONLY badge.</td><td>Low</td><td>Open circulating title in catalog/copy manager.</td><td>Closed</td><td><code>1433e8f</code></td></tr>
+    <tr><td><code>REV-S1-001</code></td><td>[S1] <code>CopyLifecycleService</code>: guard ignored closed <code>LOST</code> loan history; blocked per <code>BR-017</code>.</td><td>Medium</td><td>Close loan as <code>LOST</code>; submit manual <code>LOST-&gt;AVAILABLE</code>.</td><td>Closed</td><td><code>b2bd928</code>, <code>6113e2c</code>, <code>a3a4e0e</code></td></tr>
+    <tr><td><code>REV-S1-002</code></td><td>[S1] <code>BookForm</code>/<code>BookAdminService</code>: aggregate length missed <code>&gt;128</code>-char author/subject entry.</td><td>Medium</td><td>Submit book w/ 129-char author or subject; check 500.</td><td>Closed</td><td><code>6113e2c</code>, <code>a3a4e0e</code></td></tr>
+    <tr><td><code>REV-S1-003</code></td><td>[S1] <code>MemberCirculationGuard</code>: cached status survived suspension; live DB lookup added.</td><td>Low</td><td>Login active member, suspend elsewhere, attempt renew.</td><td>Closed (S2)</td><td><code>40b8c3e</code>, <code>b338a5b</code></td></tr>
+    <tr><td><code>REV-S1-004</code></td><td>[S1] <code>sidebar.js</code>/<code>lms.css</code>: missing mobile drawer toggle below <code>1024 px</code>.</td><td>Low</td><td>Open librarian dashboard at <code>390 px</code>; navigate to desk.</td><td>Closed (S2)</td><td><code>1d75d33</code></td></tr>
+    <tr><td><code>REV-S1-007</code></td><td>[S1] <code>error.html</code>/<code>application.properties</code>: Whitelabel page exposed; offline template added.</td><td>Info</td><td>Visit unknown path (<code>404</code>) and admin route as member (<code>403</code>).</td><td>Closed (S2)</td><td><code>e6a0034</code>, <code>bd08c05</code></td></tr>
+    <tr><td><code>DEF-S2-01</code></td><td>[S2] <code>lms.css</code>/<code>navbar.html</code>/<code>error.html</code>: <code>390 px</code> wrapping, underlined <code>.btn-primary</code>, bare label.</td><td>Low</td><td>At <code>390×844</code> inspect <code>/me/account</code> header &amp; <code>/error</code>.</td><td>Closed</td><td><code>f4cd0da</code></td></tr>
+    <tr><td><code>REV-S2-001</code></td><td>[S2] <code>MemberAdminService</code>/<code>form</code>: allowed changing <code>memberType</code>, breaking prefix/quota.</td><td>Medium</td><td>Edit <code>SYN-STU-0001</code>, POST staff type, inspect saved type.</td><td>Closed</td><td><code>2525b57</code>, <code>87df001</code></td></tr>
+    <tr><td><code>REV-S2-003</code></td><td>[S2] <code>MemberAdminController</code>: out-of-range page inverted range; bad enum returned <code>400</code>.</td><td>Low</td><td>Open <code>/admin/members?page=5</code> &amp; invalid status filter.</td><td>Closed</td><td><code>2525b57</code>, <code>87df001</code></td></tr>
+    <tr><td><code>REV-S2-002</code></td><td>[S2] <code>OverdueFineService</code>/<code>MemberAccountService</code>: live accrual mixed into persisted total.</td><td>Low</td><td>Advance clock 1 day w/o sync; compare <code>/desk/fines</code> vs <code>/me/account</code>.</td><td>Closed (S3)</td><td><code>17066f2</code>, <code>d9be640</code>, <code>0ce5368</code>, <code>80d06ba</code></td></tr>
+    <tr><td><code>REV-S2-004</code></td><td>[S2] <code>OverdueFineService</code>/<code>CheckoutService</code>: lazy author <code>N+1</code> &amp; unsynchronized ID scan.</td><td>Low</td><td>Log SQL on ledger; request two IDs concurrently.</td><td>Closed (S3)</td><td><code>d9be640</code>, <code>cfa95d6</code>, <code>80d06ba</code></td></tr>
+    <tr><td><code>DEF-S3-01</code></td><td>[S3] <code>favicon.svg</code>/shells: missing favicon caused Chrome <code>SEVERE</code> <code>404</code> console error.</td><td>Low</td><td>Run <code>ST-27</code> in fresh Chrome; inspect console for <code>/favicon.ico</code>.</td><td>Closed</td><td><code>59d4b35</code></td></tr>
+    <tr><td><code>DEF-S3-02</code></td><td>[S3] <code>FunctionalFlowsSystemIT</code>: <code>@DisplayName</code> transposed <code>UC-02/03/04</code> (merged w/ <code>REV-S3-013</code>).</td><td>Low</td><td>Compare <code>ST-03..08</code> labels against frozen <code>USE_CASES.md</code>.</td><td>Closed</td><td><code>80d06ba</code></td></tr>
+    <tr><td><code>REV-S3-001</code></td><td>[S3] <code>ReservationService</code>/<code>Expiry</code>: returning 2 copies promoted 2nd unusable <code>READY</code> hold.</td><td><strong>High</strong></td><td>Queue 2 members on title; return 2 copies; count <code>READY</code> holds.</td><td>Closed</td><td><code>cc8f748</code>, <code>80d06ba</code></td></tr>
+    <tr><td><code>REV-S3-002</code></td><td>[S3] Circulation services: inconsistent locks across expiry/cancel/checkout/return.</td><td><strong>High</strong></td><td>Trace SQL for concurrent expire vs cancel &amp; checkout vs return.</td><td>Closed</td><td><code>cc8f748</code>, <code>80d06ba</code></td></tr>
+    <tr><td><code>REV-S3-003</code></td><td>[S3] <code>LoanRenewalService</code>/<code>ReturnService</code>: loan loaded before book lock → stale count.</td><td><strong>High</strong></td><td>Run 2 concurrent renewals at count <code>0</code> &amp; concurrent return.</td><td>Closed</td><td><code>cc8f748</code>, <code>80d06ba</code></td></tr>
+    <tr><td><code>REV-S3-004</code></td><td>[S3] <code>FineSettlementService</code>/<code>FineRepository</code>: unlocked settlement overwrite risk.</td><td><strong>High</strong></td><td>Submit pay &amp; waive concurrently on same closed-loan fine.</td><td>Closed</td><td><code>cc8f748</code>, <code>80d06ba</code></td></tr>
+    <tr><td><code>REV-S3-005</code></td><td>[S3] <code>NaturalIdGenerator</code>: row-count shrink rolled back counter; now strictly monotonic.</td><td><strong>High</strong></td><td>Generate ID, delete highest row, request next ID, compare suffix.</td><td>Closed</td><td><code>cc8f748</code>, <code>80d06ba</code></td></tr>
+    <tr><td><code>REV-S3-006</code></td><td>[S3] <code>CheckoutService</code>/<code>ReservationService</code>: null <code>holdUntil</code>/<code>queuePosition</code> allowed.</td><td>Medium</td><td>Checkout w/ null <code>holdUntil</code> or missing hold during fulfillment.</td><td>Closed</td><td><code>cc8f748</code>, <code>80d06ba</code></td></tr>
+    <tr><td><code>REV-S3-007</code></td><td>[S3] <code>CheckoutService</code>/<code>LoanRepository</code>: barcode-only check allowed duplicate ISBN loan.</td><td>Medium</td><td>Loan 1 copy to member, then checkout 2nd copy of same ISBN.</td><td>Closed</td><td><code>cc8f748</code>, <code>80d06ba</code></td></tr>
+    <tr><td><code>REV-S3-008</code></td><td>[S3] <code>ReservationService</code>: status checked before ownership → IDOR state leak.</td><td>Medium</td><td>As other member, cancel open &amp; closed holds; compare responses.</td><td>Closed</td><td><code>cc8f748</code>, <code>80d06ba</code></td></tr>
+    <tr><td><code>REV-S3-009</code></td><td>[S3] <code>OperationalReportService</code>: dual read risked header/row divergence.</td><td>Medium</td><td>Settle fine between summary &amp; ledger reads in controlled test.</td><td>Closed</td><td><code>80d06ba</code></td></tr>
+    <tr><td><code>REV-S3-010</code></td><td>[S3] <code>FunctionalFlowsSystemIT</code>/templates: <code>ST-23</code> checked substring, not <code>BigDecimal</code>.</td><td>Medium</td><td>Alter unpaid total by 0.01 in fixture; run <code>ST-23</code>.</td><td>Closed</td><td><code>80d06ba</code></td></tr>
+    <tr><td><code>REV-S3-011</code></td><td>[S3] <code>NonFunctionalNfrSystemIT</code>: timing/viewport checks missed redirects &amp; member routes.</td><td>Medium</td><td>Run <code>ST-25</code> w/ redirect &amp; <code>ST-27</code> w/ <code>390 px</code> outer window.</td><td>Closed</td><td><code>80d06ba</code></td></tr>
+    <tr><td><code>REV-S3-012</code></td><td>[S3] <code>DeskReservationController</code>/<code>desk/reservations.html</code>: missing staff reserve-on-behalf.</td><td>Medium</td><td>Open <code>/desk/reservations</code> as librarian; attempt reserve for member.</td><td>Closed</td><td><code>80d06ba</code></td></tr>
+    <tr><td><code>REV-S3-014</code></td><td>[S3] <code>FunctionalFlowsSystemIT</code>: ordered journey tests share earlier records.</td><td>Low</td><td>Run <code>ST-09</code> alone on fresh H2 without <code>ST-03</code> &amp; <code>ST-05</code>.</td><td>Deferred</td><td>Deferred (<code>v1.1</code>)</td></tr>
+    <tr><td><code>REV-S3-015</code></td><td>[S3] Unit tests: self-derived matrix, bypassed <code>COPY_AVAILABLE</code>, unverified batching.</td><td>Low</td><td>Alter transition, allow hold on available copy, or skip batching.</td><td>Closed</td><td><code>80d06ba</code></td></tr>
+    <tr><td><code>REV-S3-016</code></td><td>[S3] <code>ReturnResult</code>/<code>LoanRenewalController</code>: omitted <code>BR-006</code> cooldown date/reminder.</td><td>Low</td><td>Renew at desk, check flash, return copy, check allowed date.</td><td>Closed</td><td><code>80d06ba</code></td></tr>
+  </tbody>
+</table>
+
+| Severity Summary (S1–S3) | Found | Closed | Open | Deferred (`v1.1`) |
+|---|---:|---:|---:|---:|
+| **Critical / High / Medium / Low / Info** | `0` / `5` / `11` / `12` / `1` | `0` / `5` / `11` / `11` / `1` | **`0`** | `1` (`REV-S3-014`) |
+| **Total** | **`29`** | **`28`** | **`0`** | **`1`** |
 
 ---
 
@@ -234,19 +415,19 @@ All nine prior black-box SSDs (`SSD-1`..`SSD-4` in `SPRINT1_SSD.md`, `SSD-5`..`S
 <img src="../../03-design/images/ssd-lms-015-021-dashboard-reports.svg" alt="SSD-14 LMS-015 and LMS-021 Dashboard and Reports" style="max-height: 175mm; width: 100%; object-fit: contain;">
 
 <!-- landscape:start -->
-<h2>4.3 Sprint 3 Design Class Diagrams (<code>DCD-4a</code>..<code>DCD-4d</code> — White-Box)</h2>
-<p>Four cohesive white-box DCDs complement the six Sprint 1+2 views (<code>DCD-1</code>..<code>DCD-3c</code> in <code>docs/03-design/SPRINT2_DCD.md</code>), documenting all <code>142</code> main Java classes in <code>v1.0</code>.</p>
-<h3>DCD-4a — <code>v1.0</code> Domain Extensions, Notifications &amp; NaturalIdGenerator (<code>ACT-S3-01</code>, <code>ACT-S3-03</code>)</h3>
+<h2>4.3 Sprint 3 Design Class Diagrams (<code>DCD-4a</code>..<code>DCD-4d</code> — White-Box, Synced w/ <code>80d06ba</code>)</h2>
+<p>Four cohesive white-box DCDs complement the six Sprint 1+2 views (<code>DCD-1</code>..<code>DCD-3c</code> in <code>docs/03-design/SPRINT2_DCD.md</code>), documenting all <code>142</code> main Java classes in <code>v1.0</code>, including post-review locking &amp; reserve-on-behalf methods (<code>REV-S3-002..007, 012</code>).</p>
+<h3>DCD-4a — <code>v1.0</code> Domain Extensions, Notifications, Scalar Lock Queries &amp; NaturalIdGenerator (<code>ACT-S3-01</code>, <code>ACT-S3-03</code>, <code>REV-S3-002/005</code>)</h3>
 <img src="../../03-design/images/dcd-4a-v1-domain-notifications.svg" alt="DCD-4a Domain Extensions and Notifications" style="max-height: 138mm;">
 <!-- landscape:end -->
 
 <!-- landscape:start -->
-<h3>DCD-4b — GoF Observer Hold Promotion &amp; Reservation Subsystem (<code>LMS-017</code>, <code>LMS-012</code>)</h3>
+<h3>DCD-4b — GoF Observer Hold Promotion &amp; Reservation Subsystem (<code>LMS-017</code>, <code>LMS-012</code>, <code>REV-S3-012</code>)</h3>
 <img src="../../03-design/images/dcd-4b-reservations-observer.svg" alt="DCD-4b Reservations and Observer" style="max-height: 148mm;">
 <!-- landscape:end -->
 
 <!-- landscape:start -->
-<h3>DCD-4c — Fine Settlement, Shared KPI Summary &amp; Loan Renewal (<code>LMS-011</code>, <code>LMS-014</code>, <code>ACT-S3-02</code>)</h3>
+<h3>DCD-4c — Fine Settlement, Shared KPI Summary &amp; Loan Renewal (<code>LMS-011</code>, <code>LMS-014</code>, <code>REV-S3-003/004/007</code>)</h3>
 <img src="../../03-design/images/dcd-4c-fines-settlement-renewal.svg" alt="DCD-4c Fine Settlement and Loan Renewal" style="max-height: 148mm;">
 <!-- landscape:end -->
 
@@ -369,8 +550,9 @@ All `25` Thymeleaf templates use exclusively local assets (`lms.css`, `sidebar.j
 
 <div style="page-break-before: always;"></div>
 
-## 6.2 User Manual Summary (`docs/04-sprints/sprint-3/USER_MANUAL.md`)
+## 6.2 Short User Manual (`docs/04-sprints/sprint-3/USER_MANUAL.md`)
 
+- **Startup (`100%` offline, `NFR-004`):** Run `.\mvnw.cmd spring-boot:run` (Java 17+ / Maven 3.9.16), then open `http://localhost:8080` (auto-seeds Seed v2 into `./data/db/lms`; delete `./data/db/` to reset cleanly).
 - **Synthetic Demo Accounts (`BR-018`, zero passwords in JSON, BCrypt in `account_credentials`):**
 
 | Role / Member Type | Example Login | Demo Password | Quota (`BR-002`) | Key Routes & Access |
@@ -381,70 +563,83 @@ All `25` Thymeleaf templates use exclusively local assets (`lms.css`, `sidebar.j
 | **Academic Staff** (`ROLE_MEMBER`) | `SYN-STF-0001` | `FacultyPass2025!` | `7` books (`30` d) | Same self-service features as Student with 7-book quota |
 | **Admin Staff** (`ROLE_MEMBER`) | `SYN-ADM-0001` | `AdminStaffPass2025!` | `3` books (`30` d) | Same self-service features as Student with 3-book quota |
 
-- **Core Business Rule Reference (`BR-001`..`BR-018`):** Quotas `7/3/3` (`BR-002`); `30`-day loans (`BR-003`); max `1` renewal (`+30` d, blocked if overdue or reserved — `BR-004`/`BR-005`); `30`-day post-renewal re-borrow cooldown (`BR-006`); zero grace period & uncapped `0.25 TRY/day` fine (`BR-007`..`BR-009`); settlement only on closed loans & live `BR-011` blocking (`BR-010`/`BR-011`); title-level FIFO holds w/ `3`-day `READY` window & in-app notifications (`BR-012`/`BR-013`, `CON-004`); non-circulating `referenceOnly` (`BR-014`); personal ID card (`BR-016`); single `ACTIVE` loan per copy (`BR-017`); 100% synthetic `@synthetic.lms.local` (`BR-018`).
+- **Step-by-Step Librarian Workflows (`ROLE_LIBRARIAN`):**
+  1. **Dashboard (`LMS-015` — `/admin/dashboard`):** View live KPIs (`782` titles [`779` circ, `3` ref], `1,706` copies across 5 states, `59` active loans, unpaid fines count & `TRY` total via `FineSummaryService`).
+  2. **Catalog & Copies (`LMS-004`, `005` — `/catalog`, `/admin/books/**`):** Search by title/author/ISBN-13; register books (`<=128`-char author/subject validation) and `LMS-COPY-*` barcodes; run legal GoF `BookCopyState` transitions (`AVAILABLE <-> MAINTENANCE`; `LOANED`/`RESERVED`/closed-`LOST` locked server-side).
+  3. **Members (`LMS-006` — `/admin/members/**`):** Register synthetic `SYN-(STU|STF|ADM)-####` (`@synthetic.lms.local`), edit profile (`memberId`/`memberType` immutable), suspend/reactivate (live `BR-011` enforcement), and inspect loans/cooldowns/fines/holds.
+  4. **Checkout & Return (`LMS-007`, `010` — `/desk/checkout`, `/desk/return`):** Preview all 10 eligibility rules simultaneously before confirming atomic 30-day checkout. On return, compute `0.25 TRY/day` uncapped fine atomically, display `firstAllowedBorrowDate` on renewed returns (`BR-006`), and publish GoF Observer `BookReturnedEvent` to promote FIFO pos 1 (`READY`, 3-day hold, in-app `HOLD_READY` alert).
+  5. **Reservations & Expiry (`LMS-017`, `012` — `/desk/reservations`):** Filter `OPEN`/`ALL` holds, place **reserve-on-behalf** (`POST /desk/reservations`), cancel holds (promoting next waiting or releasing copy), or run **Hold Expiry Check** (`Clock`-injected; `WAITING` never expires).
+  6. **Fines & Overdue Report (`LMS-009`, `011`, `021` — `/desk/fines`, `/admin/reports/overdue`):** Sync active overdue fines idempotently; Pay (`PAID`) or Waive (`WAIVED`) **closed-loan** fines only (`BR-010` hides buttons on `ACTIVE` loans); inspect overdue loans ordered by `overdueDays` desc with exact KPI parity vs. `/admin/dashboard`.
+- **Step-by-Step Member Workflows (`ROLE_MEMBER`):** View IDOR-safe **`/me/account`** (`Active Loans`, `30-Day Cooldowns`, fines, holds); **Reserve** unavailable circulating titles on `/catalog/{isbn13}`; **Renew** eligible loans once (`+30` d → `checkout + 60`, blocked if overdue/blocked/reserved); **Cancel** own holds; read/dismiss in-app hold alerts on **`/me/notifications`**.
+- **Core Business Rules (`BR-001`..`BR-018`):** Quotas `7/3/3` (`BR-002`); `30`-day loans (`BR-003`); max `1` renewal (`BR-004`/`005`); `30`-day post-renewal cooldown (`BR-006`); zero grace & uncapped `0.25 TRY/day` fine (`BR-007`..`009`); settlement only on closed loans & live `BR-011` blocking (`BR-010`/`011`); FIFO holds & `3`-day `READY` window (`BR-012`/`013`); non-circulating `referenceOnly` (`BR-014`); personal ID card (`BR-016`); single `ACTIVE` loan/copy (`BR-017`); 100% synthetic data (`BR-018`).
 
-## 6.3 Skydive Demo Script Summary (`docs/04-sprints/sprint-3/DEMO_SCRIPT.md`)
+## 6.3 Skydive + NVIDIA Recording Demo Script (`docs/04-sprints/sprint-3/DEMO_SCRIPT.md`)
 
-10-minute structured walkthrough (`10` scenes: Login → Dashboard KPIs → Catalog/`referenceOnly` → Member & Live `SUSPENDED` Guard → Checkout/Return & GoF Observer → FIFO Reservations & Expiry → Fine Settlement `BR-010` → Overdue Report parity → Member Self-Service/Renewal/`390px` → Quality Proof & `v1.1` wrap-up).
-
-- **Live Visible-Browser Selenium Showcase (verified `2027-01-01`, Chrome `148`, `2/2 PASS` in `28.089 s`):**
+- **Recording Protocol (NVIDIA App / GeForce Experience):** Press **`Alt+F9`** to start (fallback: **`Alt+Z` → Record → Start**), wait `2 s`, execute 8 deterministic scenes (**`~8:30` min**, strictly inside HW05's **`5–10 min`** window), hold **`3 s`** on final green `BUILD SUCCESS`, then press **`Alt+F9`** to stop and save (`%USERPROFILE%\Videos\NVIDIA\...`).
+- **8-Scene Flow:** (1) Login negative/happy & Dashboard KPIs → (2) Catalog, `referenceOnly` & GoF copy guard → (3) `SYN-STU-0018` `SUSPENDED` guard → (4) Checkout blocked/happy & Return Observer → (5) FIFO Reservations, reserve-on-behalf & Hold Expiry → (6) Fines `BR-010` (`FINE-0033` vs. `FINE-0032`) & Overdue Report parity → (7) Member `/me/account`, `/me/notifications`, DevTools `0` CDN & `390px` drawer → (8) **Live Visible-Browser Selenium WebDriver 4 Run** (3 tests):
 
 ```powershell
+$tests = @(
+  "st07AuthLoginLogoutHappy",
+  "st08AuthWrongPasswordRejected",
+  "st23DashboardAndReportConsistent"
+) -join "+"
 mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem `
-  "-Dselenium.headless=false" "-Dselenium.slowMoMs=500" `
-  "-Dit.test=FunctionalFlowsSystemIT#st07AuthLoginLogoutHappy+st23DashboardAndReportConsistent"
+  "-Dselenium.headless=false" "-Dselenium.slowMoMs=400" `
+  "-Dit.test=FunctionalFlowsSystemIT#$tests"
 ```
 
 ---
+
+<div style="page-break-before: always;"></div>
 
 # Part 7 — Independent Review & Whole-Project Retrospective
 
 ## 7.1 Independent Read-Only Codex Audit (`docs/04-sprints/sprint-3/REVIEW.md`)
 
-- **Auditor:** OpenAI Codex **`gpt-6.3-astra`** (`effort: high`, `sandbox: read-only`, `task_id: review-myc4bzwv-e52059bc`, `thread_id: 01a2ce25-b131-75c0-83e1-36ad1c1b73e3`, `175.5 s`, auditing `hw04-final..bdc6378` without writing any code).
+- **Auditor:** OpenAI Codex **`gpt-6.3-astra`** (`effort: high`, `sandbox: read-only`, `task_id: review-myc4bzwv-e52059bc`, `thread_id: 01a2ce25-b131-75c0-83e1-36ad1c1b73e3`, `175.5 s`, auditing `hw04-final..bdc6378` without modifying any code).
 - **Initial Findings (`5dd26ce`):** `0` Critical, **`5` High (`REV-S3-001`..`005`)**, **`7` Medium (`REV-S3-006`..`012`)**, `4` Low (`REV-S3-013`..`016`), `2` Info (`REV-S3-017`..`018`).
-- **Strict TDD Remediation (`fix/sprint-3-review-findings` → `07d196e`):** Failing regression tests (`cc8f748`) → surgical patches (`80d06ba`, `31` files) → **`539/539` Maven tests green**.
-- **Final Audit Verdict:** **`PASS — 0 Critical, 0 High, 0 Medium open`** (`REV-S3-001`..`013`, `015`, `016` **Resolved**; `REV-S3-014` Low intentionally documented as sequential E2E journey design for `v1.1`).
-
-| ID(s) | Severity | Category & Resolution Summary (`cc8f748` / `80d06ba`) | Status |
-|---|---|---|---|
-| `REV-S3-001` | **High** | Enforced single active `READY` hold per ISBN-13 across `ReservationService` & `ReservationExpiryService`; extra returned copies route to `AVAILABLE`. | **Resolved** |
-| `REV-S3-002` | **High** | Scalar `isbn13` lookup + deterministic sorted `findByIsbn13ForUpdate` book-first locking across reserve, expiry, checkout, and return. | **Resolved** |
-| `REV-S3-003` | **High** | `LoanRenewalService` resolves `isbn13`, locks `Book` first, expires overdue holds, and reloads fresh `Loan`; `ReturnService` locks `Book` first. | **Resolved** |
-| `REV-S3-004` | **High** | Added `@Lock(PESSIMISTIC_WRITE)` `FineRepository.findByFineIdForUpdate` in `FineSettlementService.settle()`. | **Resolved** |
-| `REV-S3-005` | **High** | Removed row-count shrink-reset in `NaturalIdGenerator` → strictly monotonic `Math.max(last, dbMax) + 1` inside `synchronized`. | **Resolved** |
-| `REV-S3-006`..`008` | **Medium** | Strict non-null `holdUntil` & pos-`1` checks; duplicate active `(member, isbn13)` loan guard; ownership-before-status `403` on cancel IDOR. | **Resolved** |
-| `REV-S3-009`..`012` | **Medium** | Single-snapshot overdue report read; `data-testid` `BigDecimal` KPI assertions in `ST-23`; CDP viewport & HTTP `200` checks in `ST-25`/`ST-27`; librarian `POST /desk/reservations` reserve-on-behalf (`24/24` CSRF forms). | **Resolved** |
-| `REV-S3-013`, `015`, `016` | **Low** | Fixed `ST-03..08` UC-IDs (`DEF-S3-02`); hardcoded copy matrix, `COPY_AVAILABLE` & batch-author `times(1)` assertions; `BR-006` cooldown receipt & flash notes. | **Resolved** |
-| `REV-S3-014` | **Low** | Sequential `@Order` E2E journey records accepted for `v1.0`; per-test seeding queued for `v1.1`. | **Documented (`v1.1`)** |
+- **Strict TDD Remediation (`fix/sprint-3-review-findings` → `07d196e`):** Failing regression tests (`cc8f748`) → surgical patches (`80d06ba`, `31` files) → **`550/550` Maven tests green** (incl. `LmsUserDetailsServiceUnitTest`).
+- **Final Audit Verdict:** **`PASS — 0 Critical, 0 High, 0 Medium open`** (`REV-S3-001`..`013`, `015`, `016` **Resolved**; `REV-S3-014` Low intentionally documented as sequential E2E journey design for `v1.1`). Complete defect details & fix commits are listed in §3.6.
 
 ## 7.2 Whole-Project Retrospective (`docs/04-sprints/sprint-3/RETROSPECTIVE.md`)
 
 ### Engineering Evolution (`S1` → `S2` → `S3 / v1.0`)
 
-| Engineering Metric | Sprint 1 (`hw03-final`) | Sprint 2 (`hw04-final`) | Sprint 3 / `v1.0` (`07d196e`) | Delta (`S1` → `v1.0`) |
+| Engineering Metric | Sprint 1 (`hw03-final`) | Sprint 2 (`hw04-final`) | Sprint 3 / `v1.0` (final) | Delta (`S1` → `v1.0`) |
 |---|---:|---:|---:|---:|
-| Main Java classes / Test Java files | `74` / `31` | `113` / `56` | **`142` / `96`** | `+68` / `+65` |
+| Main Java classes / Test Java files | `74` / `31` | `113` / `56` | **`142` / `97`** | `+68` / `+66` |
 | Thymeleaf templates / Offline static assets | `13` / `2` | `21` / `2` | **`25` / `3`** | `+12` / `+1` |
-| Pure Unit / Integration / System (Maven) | `132` (mixed) / `0` | `269` (mixed) / `0` | **`269` / `243` / `27` (`539`)** | **`4.1×` growth** |
+| Pure Unit / Integration / System (Maven) | `132` (mixed) / `0` | `269` (mixed) / `0` | **`280` / `243` / `27` (`550`)** | **`4.2×` growth** |
 | Python Seed v2 / CSRF forms / External CDNs | `80` / `7` / `0` | `80` / `18` / `0` | **`80` / `24` / `0`** | `100%` offline |
 | Tracked `data/db` / Missing CSE305 headers | `0` / `0` | `0` / `0` | **`0` / `0`** | `100%` compliant |
 
-<div style="page-break-before: always;"></div>
-
 ### Sprint 2 Action Items Verification (`ACT-S3-01`..`ACT-S3-05`)
 
-| ID | Action Item | Status | Commit / Evidence |
+| ID | Action Item | Status | Verified Commit / Evidence |
 |---|---|---|---|
 | **`ACT-S3-01`** | Option B3 (`ReservationStatus` 5 values, `Notification`, `EnumValuesTest` `18 -> 21`); preserve Option A3 | **Closed** *(A3 preserved)* | `cfa95d6`, `acb2955` |
 | **`ACT-S3-02`** | Shared `FineSummaryService` across `/desk/fines`, `/admin/dashboard`, `/admin/reports/overdue`, `/me/account` | **Closed** | `c908308`, `109e2b5`, `80d06ba` |
 | **`ACT-S3-03`** | Pre-batch `Book.authors` (`N+1` fix) + thread-safe monotonic `NaturalIdGenerator` | **Closed** | `c908308`, `acb2955`, `80d06ba` |
 | **`ACT-S3-04`** | Archive unauthenticated `trello-start.png`, `trello-mid.png`, `trello-end.png` | **Closed** | `7f658b6`, `f406599`, `8fee262` |
-| **`ACT-S3-05`** | Verify Render Free Docker auto-deploy (`main`) after `v1.0` merge & live smoke checks | **Step 8 Release** | Verified immediately post-tag `v1.0`; logged in `PROJECT_STATE.md` |
+| **`ACT-S3-05`** | Verify Render Free Docker auto-deploy (`main`) after `v1.0` merge & live smoke checks | **Closed (Done)** | Deploy `dep-dcrdtdrrjlhs73faps40` (`main` @ `be4c673` / `v1.0`, `live` `2026-12-31T23:04:04Z`): `/login` `200`, unauth `/admin/dashboard` `302`, librarian `syn-lib-0001` dashboard `200` (`782`, `187.50`), `/desk/reservations` `200`, `/admin/reports/overdue` `200`, `/h2-console` `404`, member `SYN-STU-0001` `/me/account` & `/me/notifications` `200`, `/admin/dashboard` `403`. |
 
-- **Key Whole-Project Lessons Learned:** (1) Always lock aggregate roots (`Book` / `Fine`) first via scalar natural-key lookups before reading mutable JPA entities; (2) separating the implementation builder from an independent read-only auditor (`Main Agent` ↔ `Codex gpt-6.3-astra`) uncovered `5` High concurrency/locking defects that happy-path tests alone missed; (3) explicit role-based `--local` author rotation, synthetic-only data (`BR-018`), and strict Red→Green TDD kept academic integrity and velocity aligned at `24.0 pts/sprint`.
+### What Went Well, What Didn't Go Well & Whole-Project Lessons Learned
+
+- **What Went Well:**
+  1. *Predictable velocity & scope discipline:* **`100%`** delivery across all 3 sprints (`26`, `22`, `24` pts; avg `24.0 pts/sprint`, `RISK-H01 = 0.138`).
+  2. *ROI-aligned test pyramid:* **`280` pure Mockito unit > `243` integration > `27` real-browser Selenium/NFR = `550/550` Maven** + `80/80` Python Seed v2.
+  3. *High-value independent cross-review:* Read-only Codex `gpt-6.3-astra` uncovered `5` High concurrency/locking defects and `7` Medium issues that happy-path E2E tests alone missed; all resolved via Red→Green TDD.
+  4. *100% offline reproducibility:* Zero external CDNs (`NFR-004`), leak-free PDFs, synced UML diagrams, and automated packaging.
+- **What Didn't Go Well & Challenges Overcome:**
+  1. *First-pass concurrency gaps:* Entities read before pessimistic write locks, multi-copy `READY` promotion, and shrink-reset in `NaturalIdGenerator` — resolved via scalar `isbn13` lookup + deterministic sorted book-first locking (`80d06ba`).
+  2. *Windows Selenium quirks:* `/favicon.ico` `404` console error (fixed by local `favicon.svg`), PowerShell quoting for `-D` flags, and CDP viewport measurement vs. `setSize`.
+  3. *UC-ID label drift (`DEF-S3-02`):* Caught and corrected by auditing directly against frozen `USE_CASES.md`.
+- **Key Lessons Learned:** Always lock aggregate roots (`Book`/`Fine`) first via scalar natural-key lookups before reading mutable JPA entities; separate the builder from the independent read-only auditor; maintain synthetic-only data (`BR-018`) and balanced `--local` Git author attribution across `Ibrahim Temur` and `Omer Faruk Kuş`.
 
 ---
+
+<div style="page-break-before: always;"></div>
 
 # Part 8 — Offline Run Guide, Packaging & Release
 
@@ -452,7 +647,7 @@ mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem `
 
 ```powershell
 .\tools\set-author.ps1 ibrahim                    # or: omer (--local only)
-mvn.cmd -B test                                   # 512/512 Surefire (269 Unit + 243 Integration)
+mvn.cmd -B test                                   # 523/523 Surefire (280 Unit + 243 Integration)
 mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem  # 27/27 Selenium/NFR
 python -m unittest discover -s tools/data/tests   # 80/80 Seed v2 OK
 python tools/agile/validate_backlog.py            # OVERALL: PASS
@@ -467,14 +662,12 @@ python tools/export-pdf.py `
 
 ## 8.2 Public Live Demo (`DEC-32` — Render Docker) & GitHub Release
 
-- **Live Demo:** `https://cse305-library-management-system.onrender.com` *(Render Free Docker Web Service tracking `main`, ephemeral in-memory H2, `/h2-console` disabled — `ACT-S3-05` verified on `v1.0` merge)*.
+- **Live Demo:** [`https://cse305-library-management-system.onrender.com`](https://cse305-library-management-system.onrender.com) *(Render Free Docker Web Service tracking `main`, ephemeral in-memory H2, `/h2-console` disabled — `ACT-S3-05` verified live)*.
 - **GitHub Release (`v1.0`):** Published from annotated tag **`v1.0`** at [`https://github.com/ibrahimtemur/cse305-library-management-system`](https://github.com/ibrahimtemur/cse305-library-management-system) attaching `cse305_hw05_231805033_231805026.zip` and `HW05_MVP_Sprint3.pdf`.
-
-> [!IMPORTANT]
-> **Individual ADUZEM Upload Reminder:** Both **Ibrahim Temur** (`231805033`) and **Omer Faruk Kuş** (`231805026`) MUST upload `cse305_hw05_231805033_231805026.zip` individually from their own personal ADUZEM accounts before **`2027-01-12 23:59`**.
 
 # Revision History
 
 | Version | Date | Author(s) | Summary |
 |---|---|---|---|
-| `1.0` | `2027-01-01` | Ibrahim Temur (`231805033`, PO & QA) · Omer Faruk Kuş (`231805026`, SM) | Final HW05 Option B — Sprint 3 / MVP `v1.0` release report (`72/88 pts`, `539/539` Maven + `80/80` Python tests, Codex `REVIEW.md` PASS, `v1.0` annotated tag). |
+| `1.0` | `2027-01-01` | Ibrahim Temur (`231805033`, PO & QA) · Omer Faruk Kuş (`231805026`, SM) | Initial HW05 Option B — Sprint 3 / MVP `v1.0` release report (`539/539` Maven + `80/80` Python). |
+| `1.1` | `2027-01-01` | Ibrahim Temur (`231805033`, PO & QA) · Omer Faruk Kuş (`231805026`, SM) | Complete standalone edition: added full 21-story Product Backlog, Sprint 3 Acceptance Criteria & Tasks, full Test Plan details, full `UC-01`..`UC-11` & `NFR-001`..`NFR-012` Traceability Matrix, full 29-defect Register w/ steps & fix commits, `LmsUserDetailsServiceUnitTest` (`550/550` Maven), synced `DCD-4a/4b/4c`, step-by-step User Manual, Skydive+NVIDIA `Alt+F9` Demo Script, `ACT-S3-05` closed w/ Render evidence, What Went Well/Didn't Go Well, and blue clickable Live Demo links. |

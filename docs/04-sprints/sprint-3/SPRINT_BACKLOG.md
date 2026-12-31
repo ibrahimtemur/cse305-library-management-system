@@ -10,7 +10,7 @@
 - **Sprint 3 Window:** `2026-12-29` – `2027-01-12` *(Official Due Date: **2027-01-12 23:59**, extended from `2027-01-05`)*
 - **Target Release Tag:** **`v1.0`** *(annotated Git tag & GitHub Release)*
 - **Scrum Team:** Ibrahim Temur (`231805033` — Product Owner & QA Lead) · Omer Faruk Kuş (`231805026` — Scrum Master & Release Manager)
-- **Status:** Complete (`6/6` stories `Done`, `24/24 pts`, `539/539` Maven + `80/80` Python tests green @ `07d196e`; independent Codex `REVIEW.md` passed with `0` Critical/High/Medium open; `HW05_MVP_Sprint3.pdf` & `v1.0` release finalized)
+- **Status:** Complete (`6/6` stories `Done`, `24/24 pts`, `550/550` Maven + `80/80` Python tests green on `fix/hw05-final-completeness`; independent Codex `REVIEW.md` passed with `0` Critical/High/Medium open; consolidated `HW05_MVP_Sprint3.pdf` & `v1.0` release finalized)
 - **PO & Chief Architect Decision:** `DEC-34` (*Option X: `24 pts` = `4` Committed Should + `2` Velocity-Justified Should Stretch*, approved with Codex `gpt-6.3-astra`)
 
 ---
@@ -117,7 +117,7 @@
 | **`ACT-S3-02`** | Standardize fine KPI semantics via shared `FineSummaryService` across `/desk/fines`, `/admin/dashboard`, `/admin/reports/overdue`, and `/me/account` (`REV-S2-002`). | Omer Faruk Kuş | Phase 2 (`LMS-011`, `LMS-015`, `LMS-021`) |
 | **`ACT-S3-03`** | Pre-batch `Book.authors` in `OverdueFineService.ledger` (`N+1` fix) and add thread-safe `NaturalIdGenerator` before `RES-%04d` (`REV-S2-004`). | Ibrahim Temur / Omer Faruk Kuş | Phases 1 & 2 |
 | **`ACT-S3-04`** | Capture unauthenticated `trello-start.png`, `trello-mid.png`, and `trello-end.png` snapshots (`~1920x1150@2x`, `--lang=en-US`, all 6 columns, `Done` scrolled to bottom). | Omer Faruk Kuş | Kickoff / Mid / Closure |
-| **`ACT-S3-05`** | Verify Render live demo (`main`) after `v1.0` merge and record evidence in `PROJECT_STATE.md`. | Both (PO + SM) | Phase 6 (`v1.0` Release) |
+| **`ACT-S3-05`** | Verify Render live demo (`main`) after `v1.0` merge and record evidence in `PROJECT_STATE.md`. | Both (PO + SM) | **Closed (Done)** — `dep-dcrdtdrrjlhs73faps40` live & smoke-verified |
 
 ---
 
