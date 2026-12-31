@@ -48,6 +48,18 @@ public interface FineRepository extends JpaRepository<Fine, Long> {
             """)
     List<Fine> findByMemberIdWithDetails(@Param("memberId") String memberId);
 
+    @Query("""
+            SELECT f
+            FROM Fine f
+            JOIN FETCH f.loan l
+            JOIN FETCH l.member
+            JOIN FETCH l.bookCopy bc
+            JOIN FETCH bc.book
+            LEFT JOIN FETCH f.settledBy
+            WHERE f.fineId = :fineId
+            """)
+    Optional<Fine> findByFineIdWithDetails(@Param("fineId") String fineId);
+
     @Query("SELECT f.fineId FROM Fine f")
     List<String> findAllFineIds();
 }

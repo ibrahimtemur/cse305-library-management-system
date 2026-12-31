@@ -27,12 +27,12 @@
         </div>
 
         <div class="policy-note-card" role="note">
-            <strong>Statutory Fine Policy (Rules BR-007, BR-008, BR-009, BR-010):</strong>
+            <strong>Statutory Fine Policy (Rules BR-007, BR-008, BR-009, BR-010, BR-011):</strong>
             Accrual rate is <strong>0.25 TRY</strong> per overdue calendar day with
             <strong>zero grace period</strong> and <strong>no upper cap</strong>.
             Each loan has at most one fine record (updated in place when <code>UNPAID</code>;
             <code>PAID</code>, <code>WAIVED</code>, and frozen <code>LOST</code> records are never modified).
-            Fine payment and waiver settlement actions arrive in Sprint 3 (<strong>LMS-011</strong>).
+            <code>UNPAID</code> fines on closed (<code>RETURNED</code> or <code>LOST</code>) loans can be paid or waived at the desk (<strong>LMS-011</strong>).
         </div>
 
         <div class="fines-kpi-grid">
@@ -88,7 +88,7 @@
                     </a>
                 </nav>
                 <span class="fines-scope-note">
-                    Batch reminders, CSV export, and settlement actions are planned for Sprint 3.
+                    Closed-loan UNPAID fines can be paid or waived via <strong>Settle</strong>.
                 </span>
             </div>
 
@@ -154,8 +154,17 @@
                                 <span th:replace="~{fragments/status-badge :: badge(${row.status()})}">UNPAID</span>
                             </td>
                             <td>
-                                <th:block th:if="${row.status().name() == 'UNPAID'}">
-                                    <span class="badge badge-neutral">Sprint 3 (LMS-011)</span>
+                                <th:block th:if="${row.status().name() == 'UNPAID' and row.loanStatus().name() != 'ACTIVE'}">
+                                    <a class="btn-outline btn-sm"
+                                       th:href="@{/desk/fines/{id}/settle(id=${row.fineId()}, returnTo='/desk/fines')}">
+                                        Settle
+                                    </a>
+                                    <div class="book-subtitle mono">
+                                        Assessed <span th:text="${row.assessedOn()}">2026-10-22</span>
+                                    </div>
+                                </th:block>
+                                <th:block th:if="${row.status().name() == 'UNPAID' and row.loanStatus().name() == 'ACTIVE'}">
+                                    <span class="badge badge-warning">Return copy first (BR-010)</span>
                                     <div class="book-subtitle mono">
                                         Assessed <span th:text="${row.assessedOn()}">2026-10-22</span>
                                     </div>
