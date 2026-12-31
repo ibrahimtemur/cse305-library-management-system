@@ -146,9 +146,9 @@ def build_burndown_svg(rows: List[BurndownRow]) -> str:
   <polyline points="{actual_pts}" fill="none" stroke="#0f766e" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
   {dots}
   <g>
-    <rect x="{sx(last_d) + 18:.1f}" y="{sy(last_v) - 62:.1f}" width="320" height="50" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
-    <text x="{sx(last_d) + 30:.1f}" y="{sy(last_v) - 41:.1f}" font-size="12" fill="#065f46" font-weight="700">0 pts remaining — 6/6 stories Done</text>
-    <text x="{sx(last_d) + 30:.1f}" y="{sy(last_v) - 23:.1f}" font-size="11" fill="#334155">LMS-017, 012, 011, 014, 015, 021 (v1.0 MVP+)</text>
+    <rect x="{min(sx(last_d) - 110, w - mr - 336):.1f}" y="{sy(last_v) - 72:.1f}" width="320" height="50" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
+    <text x="{min(sx(last_d) - 110, w - mr - 336) + 12:.1f}" y="{sy(last_v) - 51:.1f}" font-size="12" fill="#065f46" font-weight="700">0 pts remaining — 6/6 stories Done</text>
+    <text x="{min(sx(last_d) - 110, w - mr - 336) + 12:.1f}" y="{sy(last_v) - 33:.1f}" font-size="11" fill="#334155">LMS-017, 012, 011, 014, 015, 021 (v1.0 MVP+)</text>
   </g>
   <text x="28" y="{mt + ph / 2:.1f}" transform="rotate(-90 28 {mt + ph / 2:.1f})" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1e293b">Remaining Story Points (pts)</text>
   <text x="{ml + pw / 2:.1f}" y="{h - 42}" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1e293b">Sprint 3 Calendar Day (2026-12-29 to 2027-01-12)</text>
@@ -246,6 +246,7 @@ svg {{ display: block; width: {width}px; height: {height}px; }}
                 "--no-sandbox",
                 "--hide-scrollbars",
                 "--force-device-scale-factor=2",
+                f"--user-data-dir={wrapper.parent / '_chrome_chart_prof'}",
                 f"--window-size={width},{height}",
                 f"--screenshot={png_path.resolve()}",
                 wrapper.resolve().as_uri(),
@@ -258,6 +259,9 @@ svg {{ display: block; width: {width}px; height: {height}px; }}
     finally:
         if wrapper.exists():
             wrapper.unlink()
+        prof = wrapper.parent / "_chrome_chart_prof"
+        if prof.exists():
+            shutil.rmtree(prof, ignore_errors=True)
 
 
 def main() -> None:

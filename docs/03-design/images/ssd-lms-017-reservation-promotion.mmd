@@ -1,0 +1,38 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: Black-box SSD-10 for LMS-017 FIFO reservation placement, GoF Observer return promotion, notification, and pos-1 checkout fulfillment.
+sequenceDiagram
+    autonumber
+    actor M as Member (ROLE_MEMBER)
+    actor L as Librarian (ROLE_LIBRARIAN)
+    participant S as ADU LMS System
+
+    Note over M,S: Phase A - Place Title-Level FIFO Reservation (UC-08, BR-012, BR-014)
+    M->>S: POST /me/reservations (isbn13, _csrf)
+    S-->>S: Check ACTIVE, not suspended, no overdue/unpaid fine (BR-011),<br/>not referenceOnly (BR-014), 0 AVAILABLE copies, no duplicate loan/hold
+    alt Preconditions pass
+        S-->>M: 302 /catalog/{isbn13} (WAITING, queuePosition = next FIFO, RES-NNNN)
+    else Precondition rejected
+        S-->>M: 302 /catalog/{isbn13} (flashError citing violated rule)
+    end
+
+    Note over L,S: Phase B - Copy Return Triggers Hold Promotion (UC-06, BR-013, BR-017)
+    L->>S: POST /desk/return (copyBarcode, _csrf)
+    S-->>S: Close ACTIVE loan -> RETURNED, publish BookReturnedEvent (GoF Observer)
+    alt WAITING queue exists for isbn13
+        S-->>S: Promote pos 1 to READY (holdUntil = today + 3d),<br/>transition copy -> RESERVED, create in-app HOLD_READY Notification
+        S-->>L: 302 /desk/return (flashSuccess: copy held for pos-1 member)
+    else No waiting reservation
+        S-->>S: Transition copy LOANED -> AVAILABLE
+        S-->>L: 302 /desk/return (flashSuccess: copy AVAILABLE)
+    end
+
+    Note over M,S: Phase C - Pickup Checkout (UC-05, BR-013)
+    M->>S: GET /me/notifications
+    S-->>M: 200 OK (HOLD_READY message + 3-day pickup deadline)
+    L->>S: POST /desk/checkout (memberId, copyBarcode, _csrf)
+    alt Requesting member owns READY hold on copy
+        S-->>L: 302 /desk/checkout (loan ACTIVE, copy LOANED, reservation FULFILLED)
+    else Different member requests RESERVED copy
+        S-->>L: 302 /desk/checkout (rejected: COPY_NOT_AVAILABLE)
+    end

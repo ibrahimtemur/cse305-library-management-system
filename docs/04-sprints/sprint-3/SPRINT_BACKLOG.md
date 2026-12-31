@@ -147,7 +147,7 @@
 | 7 | `2027-01-05` | Tue | `12.0` | `0.0` | `LMS-015`, `LMS-021` | Phase 3 merged (`109e2b5`, `5 pts`, Omer; **`24/24 pts` closed**, `19` cards in `Done`). |
 | 8 | `2027-01-06` | Wed | `10.3` | `0.0` | — | Phase 4: `200` pure Mockito/boundary unit tests (`269` pure unit total). |
 | 9 | `2027-01-07` | Thu | `8.6` | `0.0` | — | Phase 4 merged (`fd9beba`): `27/27` Selenium WebDriver 4 + NFR (`533/533` total; `make_sprint3_charts.py` @ `f8847f4`). |
-| 10 | `2027-01-08` | Fri | `6.9` | — | — | Pending (Step 6): `docs/05-testing/`, UML, charts, `USER_MANUAL.md`, `DEMO_SCRIPT.md`, `trello-end.png`. |
+| 10 | `2027-01-08` | Fri | `6.9` | `0.0` | — | Step 6 complete: `docs/05-testing/`, `v1.0` Domain/SSD/DCD, charts, `trello-end.png`, UI screenshots, `USER_MANUAL.md`, `DEMO_SCRIPT.md`. |
 | 11 | `2027-01-09` | Sat | `5.1` | — | — | Pending (Step 7): Independent `codex-review` (`REVIEW.md`), TDD fixes & `RETROSPECTIVE.md`. |
 | 12 | `2027-01-10` | Sun | `3.4` | — | — | Pending (Step 8): `HW05_MVP_Sprint3.pdf` & Codex visual QA. |
 | 13 | `2027-01-11` | Mon | `1.7` | — | — | Pending (Step 8): `v1.0` tag, ZIP, GitHub Release & Render verify. |

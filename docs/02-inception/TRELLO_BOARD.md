@@ -229,3 +229,20 @@ To demonstrate granular task tracking within Trello, story `LMS-001` contains th
 - **Archived Snapshot:** [`docs/04-sprints/sprint-3/images/trello-mid.png`](../04-sprints/sprint-3/images/trello-mid.png) (`541,386` bytes, SHA-256 `F73E2EC070B6E7B639C9128A4BB9D7F6A7C8BB297A2045B6E013CAB90142BE07`).
 
 ![CSE305 LMS Sprint Board — Sprint 3 Midpoint (2026-12-31, 58%)](../04-sprints/sprint-3/images/trello-mid.png)
+
+---
+
+## 13. Sprint 3 Closure Snapshot (`2027-01-01` — `v1.0` MVP+ Complete)
+
+- **Closure Milestone (`ACT-S3-04` — PASSED `2027-01-01`):** Captured logged-out, read-only against the public board [`https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board`](https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board) after all **`6/6` Sprint 3 stories (`24/24 pts`, `30/30` checklist items)** reached `Done` (`19` total cards in `Done`; `72/88 pts` / `17/21` stories delivered for `v1.0`).
+- **Capture Quality & Geometry:** Unauthenticated headless Chrome CDP capture (`--lang=en-US`, standard Chrome UA, cookie/about overlays dismissed) at `1920x1200` CSS viewport with `deviceScaleFactor: 2` (`3840x2400` actual pixels, `scrollW = 1920`, `clientW = 1920`). All `6` columns fit horizontally with zero clipping, and the **`Done`** column's inner `OL` list is scrolled to its bottom (`scrollTop = 1225`, `scrollHeight = 2128`, `clientHeight = 903`), showing `LMS-010` (`5/5`), `LMS-013` (`6/6`), **`LMS-017` (`6/6`)**, **`LMS-012` (`5/5`)**, **`LMS-011` (`5/5`)**, **`LMS-014` (`5/5`)**, **`LMS-015` (`4/4`)**, and **`LMS-021` (`5/5`)** unclipped.
+- **Verified Live Board State (`2027-01-01`, `23` cards total across `6` lists):**
+  - **`Sprint 1 (Dec 1–15)`:** `0` cards.
+  - **`Sprint 2 (Dec 15–29)`:** `0` cards.
+  - **`Sprint 3 Commit (Dec 29–Jan 12)`:** `0` cards.
+  - **`Sprint 3 Stretch`:** `4` excluded cards deferred to `v1.1` (`LMS-016`, `LMS-018`, `LMS-019`, `LMS-020`; `16 pts`).
+  - **`In Progress`:** `0` cards active.
+  - **`Done`:** **`19` cards** (`HW01`, `HW02`, Sprint 1 `6` stories [`30/30`], Sprint 2 `5` stories [`27/27`], Sprint 3 `6` stories [`30/30`]: **`87/87`** total story checklist items checked).
+- **Archived Snapshot:** [`docs/04-sprints/sprint-3/images/trello-end.png`](../04-sprints/sprint-3/images/trello-end.png) (`3840x2400` px, `479,014` bytes, SHA-256 `FAA87A50B07F60DCE9755110249E7D5123389F3461251A4BEA68C66460202AA5`, distinct from `trello-start.png` [`8E72C101...`] and `trello-mid.png` [`F73E2EC0...`]).
+
+![CSE305 LMS Sprint Board — Sprint 3 Closure (2027-01-01)](../04-sprints/sprint-3/images/trello-end.png)
