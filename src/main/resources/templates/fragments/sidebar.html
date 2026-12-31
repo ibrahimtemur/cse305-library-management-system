@@ -31,7 +31,9 @@
             <a class="sidebar-link" th:classappend="${activeNav == 'members'} ? ' active'" th:href="@{/admin/members}">Members</a>
             <a class="sidebar-link" th:classappend="${activeNav == 'checkout'} ? ' active'" th:href="@{/desk/checkout}">Desk Checkout</a>
             <a class="sidebar-link" th:classappend="${activeNav == 'return'} ? ' active'" th:href="@{/desk/return}">Desk Return</a>
+            <a class="sidebar-link" th:classappend="${activeNav == 'reservations'} ? ' active'" th:href="@{/desk/reservations}">Reservations</a>
             <a class="sidebar-link" th:classappend="${activeNav == 'fines'} ? ' active'" th:href="@{/desk/fines}">Fines &amp; Overdue</a>
+            <a class="sidebar-link" th:classappend="${activeNav == 'reports'} ? ' active'" th:href="@{/admin/reports/overdue}">Overdue Report</a>
         </nav>
     </div>
     <form method="post" th:action="@{/logout}" style="margin-top: 24px;">

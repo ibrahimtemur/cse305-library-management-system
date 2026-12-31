@@ -1,24 +1,23 @@
 /*
  * Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
  * Student No(s)#: 231805033, 231805026
- * General Comments: Transactional desk return service closing ACTIVE loans, restoring AVAILABLE status, and atomically assessing overdue fines (LMS-010).
+ * General Comments: Transactional desk return service publishing BookReturnedEvent (GoF Observer) for hold promotion or AVAILABLE restoration and atomic fine assessment (LMS-010, LMS-017).
  */
 package edu.adu.lms.circulation;
 
-import edu.adu.lms.admin.CopyLifecycleService;
 import edu.adu.lms.domain.Book;
 import edu.adu.lms.domain.BookCopy;
 import edu.adu.lms.domain.Fine;
 import edu.adu.lms.domain.Loan;
 import edu.adu.lms.domain.Member;
 import edu.adu.lms.domain.enums.BookCopyStatus;
-import edu.adu.lms.domain.enums.FineStatus;
 import edu.adu.lms.domain.enums.LoanStatus;
 import edu.adu.lms.domain.enums.ReservationStatus;
 import edu.adu.lms.repository.BookCopyRepository;
 import edu.adu.lms.repository.FineRepository;
 import edu.adu.lms.repository.LoanRepository;
 import edu.adu.lms.repository.ReservationRepository;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,8 +37,8 @@ public class ReturnService {
     private final LoanRepository loanRepository;
     private final FineRepository fineRepository;
     private final ReservationRepository reservationRepository;
-    private final CopyLifecycleService copyLifecycleService;
     private final OverdueFineService overdueFineService;
+    private final ApplicationEventPublisher eventPublisher;
     private final Clock clock;
 
     public ReturnService(
@@ -47,16 +46,16 @@ public class ReturnService {
             LoanRepository loanRepository,
             FineRepository fineRepository,
             ReservationRepository reservationRepository,
-            CopyLifecycleService copyLifecycleService,
             OverdueFineService overdueFineService,
+            ApplicationEventPublisher eventPublisher,
             Clock clock
     ) {
         this.bookCopyRepository = bookCopyRepository;
         this.loanRepository = loanRepository;
         this.fineRepository = fineRepository;
         this.reservationRepository = reservationRepository;
-        this.copyLifecycleService = copyLifecycleService;
         this.overdueFineService = overdueFineService;
+        this.eventPublisher = eventPublisher;
         this.clock = clock;
     }
 
@@ -173,13 +172,20 @@ public class ReturnService {
         loan.setStatus(LoanStatus.RETURNED);
         loanRepository.saveAndFlush(loan);
 
-        copyLifecycleService.changeStatus(copy.getBarcode(), BookCopyStatus.AVAILABLE);
+        Book book = copy.getBook();
+        long waitingBefore = reservationRepository.countByBookIsbn13AndStatus(book.getIsbn13(), ReservationStatus.WAITING);
+
+        // Publish BookReturnedEvent synchronously inside the same transaction (GoF Observer, DEC-31 / LMS-017).
+        BookReturnedEvent returnedEvent = new BookReturnedEvent(book.getIsbn13(), copy.getBarcode(), today);
+        eventPublisher.publishEvent(returnedEvent);
 
         Optional<Fine> assessedFineOpt = overdueFineService.assess(loan, today);
         FineAssessment assessment = overdueFineService.preview(loan, today);
-        Book book = copy.getBook();
         Member member = loan.getMember();
-        long waitingCount = reservationRepository.countByBookIsbn13AndStatus(book.getIsbn13(), ReservationStatus.WAITING);
+
+        BookCopyStatus resultingStatus = returnedEvent.isPromotedToHold()
+                ? BookCopyStatus.RESERVED
+                : BookCopyStatus.AVAILABLE;
 
         return new ReturnResult(
                 loan.getLoanId(),
@@ -197,7 +203,11 @@ public class ReturnService {
                 assessedFineOpt.map(Fine::getAmount).orElse(BigDecimal.ZERO.setScale(2)),
                 assessedFineOpt.map(Fine::getStatus).orElse(null),
                 FineCalculator.CURRENCY,
-                waitingCount
+                waitingBefore,
+                resultingStatus,
+                returnedEvent.getPromotedReservationId(),
+                returnedEvent.getPromotedMemberId(),
+                returnedEvent.getHoldUntil()
         );
     }
 

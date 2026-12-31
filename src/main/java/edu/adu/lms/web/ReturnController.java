@@ -62,8 +62,16 @@ public class ReturnController {
 
         try {
             ReturnResult result = returnService.processReturn(form.getBarcode());
-            String message = "Return confirmed (" + result.loanId() + "): copy " + result.copyBarcode()
-                    + " (" + result.bookTitle() + ") is now AVAILABLE.";
+            String message;
+            if (result.promotedToHold()) {
+                message = "PLACE ON HOLD SHELF (" + result.loanId() + "): copy " + result.copyBarcode()
+                        + " (" + result.bookTitle() + ") is now RESERVED for " + result.promotedMemberId()
+                        + " (Reservation " + result.promotedReservationId()
+                        + ", hold until " + result.promotedHoldUntil() + ").";
+            } else {
+                message = "Return confirmed (" + result.loanId() + "): copy " + result.copyBarcode()
+                        + " (" + result.bookTitle() + ") is now AVAILABLE.";
+            }
             if (result.fineAssessed()) {
                 message += " Fine " + result.fineId() + " (" + result.fineAmount().toPlainString()
                         + " " + result.currency() + ", " + result.fineStatus() + ") recorded.";
