@@ -8,14 +8,21 @@
 - **Last Updated:** 2027-01-01
 - **Active Team Member:** Omer Faruk Kuş (`231805026` — Scrum Master / Release Manager)
 - **Team Members:** Ibrahim Temur (`231805033` — Product Owner & QA Lead) & Omer Faruk Kuş (`231805026` — Scrum Master & Release Manager)
-- **Active Branch:** `develop` *(post-`docs/sprint-3-retrospective` merge; pre-merge verified code/test SHA `07d196e`; `main` still at `hw04-final`; Render tracks `main` directly)*
+- **Active Branch:** `develop` *(post-`v1.0` release closure; `main` at annotated tag **`v1.0`** / `be4c673`; Render live demo `dep-dcrdtdrrjlhs73faps40` tracks `main` directly)*
 - **Repository:** `https://github.com/ibrahimtemur/cse305-library-management-system` (Public)
-- **Current Phase:** **HW05 Option B — Sprint 3 / MVP `v1.0` (Due `2027-01-12 23:59`, Window `2026-12-29`–`2027-01-12`)** — **Steps 1–7 COMPLETE (`6/6` Sprint 3 stories `Done`, `24/24 pts`, `v1.0 = 72/88 pts` / `17/21` stories; `539/539` Maven + `80/80` Python tests green; Codex `REVIEW.md` PASS with `0` Critical/High/Medium open; `RETROSPECTIVE.md` complete); ONLY Step 8 PENDING.**
+- **Current Phase:** **HW05 Option B — Sprint 3 / MVP `v1.0` COMPLETE** *(Due `2027-01-12 23:59`; `6/6` Sprint 3 stories `Done`, `24/24 pts`, `v1.0 = 72/88 pts` / `17/21` stories; `539/539` Maven + `80/80` Python tests green; Codex `REVIEW.md` & Visual QA **PASS**; GitHub Release **`v1.0`** published; Render live demo **`ACT-S3-05` LIVE & VERIFIED**).*
 
 ---
 
 ## 0. Active Handoff Checkpoint
-- **Active Branch & Verified SHAs:** `develop` (code/test/review HEAD verified @ `07d196e`, followed by `docs/sprint-3-retrospective` closure merge; `origin/develop` synced; `main` untouched at `hw04-final`; `git status --short` empty).
+- **Active Branch & Verified SHAs:** `develop` (post-`v1.0` closure; `origin/develop` synced; `main` at `be4c673` / annotated tag **`v1.0`**; `git status --short` empty).
+- **Release Deliverables & Checksums:**
+  - **GitHub Release (`v1.0`, Latest):** `https://github.com/ibrahimtemur/cse305-library-management-system/releases/tag/v1.0`
+  - **ADUZEM Archive:** `dist/cse305_hw05_231805033_231805026.zip` (`549` files, `54,241,845` B, SHA-256 `111334e7e3038b01cd40536655e8ba1573f2802024bf2d04f4108aae7749382a`, `0` forbidden entries, includes both byte-identical PDF copies)
+  - **Consolidated PDF (root + `docs/04-sprints/sprint-3/`):** `HW05_MVP_Sprint3.pdf` (`27` pp: `18` portrait + `9` landscape, `3,948,351` B, SHA-256 `1b7f157d022ae572dddc00a1a453984348a82bea33f35e19559eb540075db250`, `0` leaks, `15/15` links verified, Codex Visual QA **PASS**)
+- **Render Live Demo (`ACT-S3-05` — Closed / Verified `2027-01-01`):**
+  - **URL:** `https://cse305-library-management-system.onrender.com` · **Service:** `srv-dcdk0kbncjis73cpuje0` · **Deploy:** `dep-dcrdtdrrjlhs73faps40` (`be4c673`, `status: live` at `2026-12-31T23:04:04Z`)
+  - **Smoke Results:** `GET /login` `200`; unauth `GET /admin/dashboard` `302`; librarian `syn-lib-0001` → `/admin/dashboard` `200` (`782`, `187.50`), `/desk/reservations` `200`, `/admin/reports/overdue` `200`, `/h2-console` `404`; member `SYN-STU-0001` → `/me/account` `200`, `/me/notifications` `200`, `/admin/dashboard` `403`.
 - **Active Codex Sessions:**
   - PO / Chief Architect (`DEC-34`): `thread_id = 01a2cdb7-7c0c-7292-af11-fab962ccc161` (`gpt-6.3-astra`, `effort: xhigh`).
   - Independent Read-Only Review (`REVIEW.md`): `task_id = review-myc4bzwv-e52059bc`, `thread_id = 01a2ce25-b131-75c0-83e1-36ad1c1b73e3` (`gpt-6.3-astra`, `effort: high`, `sandbox: read-only`, completed in `175.5 s`).
@@ -40,7 +47,7 @@
 - **Remaining Steps:**
   - [x] **Step 6 (Chat 3):** `docs/05-testing/{TEST_PLAN,TRACEABILITY_MATRIX,DEFECT_REPORT}.md` (`3` official `testing.pdf` refs), `DOMAIN_MODEL_V1.md` + `SPRINT3_SSD.md` + `SPRINT3_DCD.md` (`10` `.mmd`/`.svg`/`.png`), `sprint-3-burndown` + `sprint-3-velocity` charts, `trello-end.png` + `TRELLO_BOARD.md` §13, `11` UI screenshots (`1440px`/`390px`), `USER_MANUAL.md`, Skydive `DEMO_SCRIPT.md` + live visible-browser Selenium run (`2/2` PASS), updated `UI_GUIDE.md` & `README.md` (`25d5d82`, `bdc6378`).
   - [x] **Step 7 (Chat 3):** Independent read-only `codex-review` (`REVIEW.md`, `4910d7d`), strict TDD fixes for `REV-S3-001`..`013`, `015`, `016` (`07d196e`, `539/539` tests), and whole-project `RETROSPECTIVE.md` (`docs/sprint-3-retrospective`, `ACT-S3-01..05` commit evidence, refreshed burndown).
-  - [x] **Step 8 (Chat 4 — Report, PDF & Gates):** Authored `docs/04-sprints/sprint-3/HW05_MVP_Sprint3.md`, synced doc consistency audit fixes (`gpt-6.2-sol`), fixed `sprint-3-velocity.svg` label overlap, exported byte-identical `HW05_MVP_Sprint3.pdf` (root + `docs/04-sprints/sprint-3/`, `27` pages, `3,948,351` B, SHA-256 `1b7f157d022ae572dddc00a1a453984348a82bea33f35e19559eb540075db250`, `0` leaks, `15/15` links), passed Codex Visual QA (`01a2ce50-a0af-70c0-87ee-f4e07022a774` & `01a2ce50-cb3e-7bb3-a15f-acdd33e3b57a`), and re-verified `512/512` Surefire + `27/27` Failsafe (`ST-25` rerun `76/87/89 ms`) + `80/80` Python + `validate_backlog.py` (`OVERALL: PASS`). *(Release `v1.0` merge/tag/ZIP/GitHub Release & Render `ACT-S3-05` immediately follow.)*
+  - [x] **Step 8 (Chat 4 — COMPLETE):** Authored `docs/04-sprints/sprint-3/HW05_MVP_Sprint3.md`, synced doc consistency audit fixes (`gpt-6.2-sol`), fixed `sprint-3-velocity.svg` label overlap, exported byte-identical `HW05_MVP_Sprint3.pdf` (root + `docs/04-sprints/sprint-3/`, `27` pp, `3,948,351` B, SHA-256 `1b7f157d022ae572dddc00a1a453984348a82bea33f35e19559eb540075db250`, `0` leaks, `15/15` links), passed Codex Visual QA (`01a2ce50-a0af-70c0-87ee-f4e07022a774` & `01a2ce50-cb3e-7bb3-a15f-acdd33e3b57a`), re-verified `512/512` Surefire + `27/27` Failsafe (`ST-25` rerun `76/87/89 ms`) + `80/80` Python + `validate_backlog.py` (`OVERALL: PASS`), merged `develop` → `main` (`be4c673`), tagged **`v1.0`**, built `dist/cse305_hw05_231805033_231805026.zip`, published GitHub Release **`v1.0`**, verified Render live demo (`dep-dcrdtdrrjlhs73faps40` — `ACT-S3-05`), and returned to clean `develop`.
 - **Immutable Constraints:**
   - Use **`v1.0`** annotated tag for HW05 (`hw01..hw04` tags/PDFs & `docs/02-inception/*` except `TRELLO_BOARD.md` remain frozen; never recreate `submission-archives`).
   - System Tests table MUST have **6 columns:** `ID | Use case / Story | Steps and test data | Expected result | Actual result | Status`.
