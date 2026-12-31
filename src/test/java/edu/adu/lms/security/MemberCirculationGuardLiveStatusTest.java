@@ -85,7 +85,10 @@ class MemberCirculationGuardLiveStatusTest {
                 .andReturn();
         MockHttpSession memberSession = (MockHttpSession) loginResult.getRequest().getSession(false);
 
-        int beforeStatus = mockMvc.perform(post("/me/loans/LOAN-0001/renew").session(memberSession).with(csrf()))
+        int beforeStatus = mockMvc.perform(post("/me/reservations")
+                        .session(memberSession)
+                        .with(csrf())
+                        .param("isbn13", "9780132350884"))
                 .andReturn().getResponse().getStatus();
         assertThat(beforeStatus).isNotEqualTo(403);
 
@@ -103,7 +106,10 @@ class MemberCirculationGuardLiveStatusTest {
 
         memberAdminService.reactivate(member.getId());
 
-        int afterReactivateStatus = mockMvc.perform(post("/me/loans/LOAN-0001/renew").session(memberSession).with(csrf()))
+        int afterReactivateStatus = mockMvc.perform(post("/me/reservations")
+                        .session(memberSession)
+                        .with(csrf())
+                        .param("isbn13", "9780132350884"))
                 .andReturn().getResponse().getStatus();
         assertThat(afterReactivateStatus).isNotEqualTo(403);
     }
