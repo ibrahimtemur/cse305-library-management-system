@@ -10,7 +10,7 @@
 - **Sprint 3 Window:** `2026-12-29` – `2027-01-12` *(Official Due Date: **2027-01-12 23:59**, extended from `2027-01-05`)*
 - **Target Release Tag:** **`v1.0`** *(annotated Git tag & GitHub Release)*
 - **Scrum Team:** Ibrahim Temur (`231805033` — Product Owner & QA Lead) · Omer Faruk Kuş (`231805026` — Scrum Master & Release Manager)
-- **Status:** Active Execution (Kickoff `2026-12-31`, `0/6` stories started)
+- **Status:** Development & Test Pyramid Complete (`6/6` stories `Done`, `24/24 pts`, `533/533` automated tests green @ `fd9beba`; docs/review/release Steps 6–8 pending)
 - **PO & Chief Architect Decision:** `DEC-34` (*Option X: `24 pts` = `4` Committed Should + `2` Velocity-Justified Should Stretch*, approved with Codex `gpt-6.3-astra`)
 
 ---
@@ -140,15 +140,15 @@
 | 0 | `2026-12-29` | Tue | `24.0` | `24.0` | — | Sprint 3 kickoff baseline (`4` Commit + `2` Stretch = `24 pts`). |
 | 1 | `2026-12-30` | Wed | `22.3` | `24.0` | — | `HW04` submission window buffer & Sprint 3 planning prep. |
 | 2 | `2026-12-31` | Thu | `20.6` | `24.0` | — | Kickoff, `trello-start.png`, HW01–HW04 doc fixes, `DEC-34`. |
-| 3 | `2027-01-01` | Fri | `18.9` | — | — | Phase 1: `LMS-017` & `LMS-012` (`11 pts`). |
-| 4 | `2027-01-02` | Sat | `17.1` | — | — | Phase 2: `LMS-011` (`3 pts`) + `ACT-S3-02` / `ACT-S3-03`. |
-| 5 | `2027-01-03` | Sun | `15.4` | — | — | Midpoint `trello-mid.png` (`58%`). |
-| 6 | `2027-01-04` | Mon | `13.7` | — | — | Phase 3: `LMS-014` (`5 pts`). |
-| 7 | `2027-01-05` | Tue | `12.0` | — | — | Phase 3: `LMS-015` (`2 pts`) & `LMS-021` (`3 pts`). |
-| 8 | `2027-01-06` | Wed | `10.3` | — | — | Phase 4: Mockito unit test pyramid expansion. |
-| 9 | `2027-01-07` | Thu | `8.6` | — | — | Phase 4: Selenium WebDriver 4 + NFR system tests. |
-| 10 | `2027-01-08` | Fri | `6.9` | — | — | Phase 5: `docs/05-testing/`, UML, charts, `USER_MANUAL.md`, `DEMO_SCRIPT.md`. |
-| 11 | `2027-01-09` | Sat | `5.1` | — | — | Phase 5: Independent `codex-review` (`REVIEW.md`) & TDD fixes. |
-| 12 | `2027-01-10` | Sun | `3.4` | — | — | Phase 6: `HW05_MVP_Sprint3.pdf` & Codex visual QA. |
-| 13 | `2027-01-11` | Mon | `1.7` | — | — | Phase 6: `v1.0` tag, ZIP, GitHub Release & Render verify. |
+| 3 | `2027-01-01` | Fri | `18.9` | `13.0` | `LMS-017`, `LMS-012` | Phase 1 merged (`acb2955`, `11 pts`, Ibrahim; `274/274` Maven tests). |
+| 4 | `2027-01-02` | Sat | `17.1` | `10.0` | `LMS-011` | Phase 2 merged (`c908308`, `3 pts`, Omer; `ACT-S3-02` / `ACT-S3-03`; `288/288` tests). |
+| 5 | `2027-01-03` | Sun | `15.4` | `10.0` | — | Midpoint `trello-mid.png` (`f406599`, `14/24 pts` = `58.3%`). |
+| 6 | `2027-01-04` | Mon | `13.7` | `5.0` | `LMS-014` | Phase 3 merged (`326b496`, `5 pts`, Omer; `12/12` renewal tests). |
+| 7 | `2027-01-05` | Tue | `12.0` | `0.0` | `LMS-015`, `LMS-021` | Phase 3 merged (`109e2b5`, `5 pts`, Omer; **`24/24 pts` closed**, `19` cards in `Done`). |
+| 8 | `2027-01-06` | Wed | `10.3` | `0.0` | — | Phase 4: `200` pure Mockito/boundary unit tests (`269` pure unit total). |
+| 9 | `2027-01-07` | Thu | `8.6` | `0.0` | — | Phase 4 merged (`fd9beba`): `27/27` Selenium WebDriver 4 + NFR (`533/533` total; `make_sprint3_charts.py` @ `f8847f4`). |
+| 10 | `2027-01-08` | Fri | `6.9` | — | — | Pending (Step 6): `docs/05-testing/`, UML, charts, `USER_MANUAL.md`, `DEMO_SCRIPT.md`, `trello-end.png`. |
+| 11 | `2027-01-09` | Sat | `5.1` | — | — | Pending (Step 7): Independent `codex-review` (`REVIEW.md`), TDD fixes & `RETROSPECTIVE.md`. |
+| 12 | `2027-01-10` | Sun | `3.4` | — | — | Pending (Step 8): `HW05_MVP_Sprint3.pdf` & Codex visual QA. |
+| 13 | `2027-01-11` | Mon | `1.7` | — | — | Pending (Step 8): `v1.0` tag, ZIP, GitHub Release & Render verify. |
 | 14 | `2027-01-12` | Tue | `0.0` | — | — | Official HW05 due date (`23:59`). |
