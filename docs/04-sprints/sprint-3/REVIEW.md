@@ -84,3 +84,43 @@ However, the independent static audit by Codex **`gpt-6.3-astra`** uncovered rea
 ## 5. Remediation Plan (`fix/sprint-3-review-findings`)
 
 All **`5` High (`REV-S3-001`..`005`)**, all **`7` Medium (`REV-S3-006`..`012`)**, and **`3` quick Low (`REV-S3-013`, `015`, `016`)** findings are scheduled for immediate strict TDD remediation on `fix/sprint-3-review-findings` (`test:` failing regression tests → `fix:` surgical patches → full Surefire + Failsafe + Python + Backlog verification). `REV-S3-014` (Low) is noted as an intentional sequential E2E journey design for `v1.0`.
+
+---
+
+## 6. Resolution Status (`fix/sprint-3-review-findings`)
+
+- **Remediation Owner:** Ibrahim Temur (`231805033` — Product Owner & QA Lead)
+- **TDD RED Commit:** `cc8f748` (`test(review): add TDD red regression tests reproducing REV-S3-001..008` — reproduced `7/12` failing assertions prior to patching)
+- **TDD GREEN Commit:** `80d06ba` (`fix(review): resolve Codex REV-S3-001..013, 015, and 016 findings` — `31` files updated across production services, repositories, controllers, Thymeleaf templates, and unit/integration/system tests)
+
+| ID | Severity | Resolution Status | Summary of Fix & Regression Verification |
+|---|---|---|---|
+| `REV-S3-001` | **High** | **Resolved** (`cc8f748` / `80d06ba`) | Enforced single active `READY` hold per ISBN-13 across `ReservationService` and `ReservationExpiryService`; extra returned/released copies go directly to `AVAILABLE`. Verified by `Sprint3ReviewFindingsRegressionTest`. |
+| `REV-S3-002` | **High** | **Resolved** (`cc8f748` / `80d06ba`) | Implemented scalar `isbn13` lookup + deterministic sorted `findByIsbn13ForUpdate` book-first locking across `ReservationService`, `ReservationExpiryService`, `CheckoutService`, and `ReturnService` (`BookCopyRepository.findBookIsbn13ByBarcode`, `ReservationRepository.findBookIsbn13ByReservationId`, `findDistinctIsbn13sByStatusAndHoldUntilBefore`). |
+| `REV-S3-003` | **High** | **Resolved** (`cc8f748` / `80d06ba`) | `LoanRenewalService` resolves scalar `isbn13` via `LoanRepository.findBookIsbn13ByLoanId`, acquires `findByIsbn13ForUpdate`, expires overdue holds, and reloads `Loan` fresh under lock; `ReturnService` locks `Book` first. Verified by `Sprint3ReviewFindingsRegressionTest`. |
+| `REV-S3-004` | **High** | **Resolved** (`cc8f748` / `80d06ba`) | Added `@Lock(PESSIMISTIC_WRITE)` `FineRepository.findByFineIdForUpdate` and updated `FineSettlementService.settle()` to lock before checking `UNPAID` and `Loan.ACTIVE`. Verified by `Sprint3ReviewFindingsRegressionTest`. |
+| `REV-S3-005` | **High** | **Resolved** (`cc8f748` / `80d06ba`) | Removed row-count shrink-reset logic in `NaturalIdGenerator` so counters are strictly monotonic (`Math.max(last, dbMax) + 1`) inside `synchronized`. Verified by `NaturalIdGeneratorUnitTest`. |
+| `REV-S3-006` | **Medium** | **Resolved** (`cc8f748` / `80d06ba`) | Required non-null `holdUntil` and `queuePosition == 1` in `CheckoutService` and strict validation in `ReservationService.fulfillReadyReservationOnCheckout`. Verified by `Sprint3ReviewFindingsRegressionTest`. |
+| `REV-S3-007` | **Medium** | **Resolved** (`cc8f748` / `80d06ba`) | Added `LoanRepository.existsByMemberMemberIdAndBookCopyBookIsbn13AndStatus` and rejected duplicate active loans per `(member, isbn13)` in `CheckoutService`. Verified by `Sprint3ReviewFindingsRegressionTest`. |
+| `REV-S3-008` | **Medium** | **Resolved** (`cc8f748` / `80d06ba`) | Checked reservation ownership before status for member actors in `ReservationService`, throwing `AccessDeniedException` (HTTP `403`). Verified by `Sprint3ReviewFindingsRegressionTest`. |
+| `REV-S3-009` | **Medium** | **Resolved** (`80d06ba`) | Updated `OperationalReportService` to perform a single-snapshot read building `FineSummaryDto` from `overdueFineService.ledger(FineStatus.UNPAID)`. Verified by `OperationalReportServiceUnitTest`. |
+| `REV-S3-010` | **Medium** | **Resolved** (`80d06ba`) | Added `data-testid="kpi-unpaid-total"` and `kpi-unpaid-count` on `admin/dashboard.html` and `admin/overdue-report.html`; hardened `ST-23` in `FunctionalFlowsSystemIT` to assert parsed `BigDecimal` amounts and counts against `FineSummaryService`. |
+| `REV-S3-011` | **Medium** | **Resolved** (`80d06ba`) | Hardened `ST-25` (assert URL + `main`) and `ST-27` (CDP `Emulation.setDeviceMetricsOverride`, `window.innerWidth` assertion, `HttpClient` HTTP 200 status checks, member routes `/me/account` and `/me/notifications` at `390px`) in `NonFunctionalNfrSystemIT`. |
+| `REV-S3-012` | **Medium** | **Resolved** (`80d06ba`) | Added librarian reserve-on-behalf endpoint `POST /desk/reservations` in `DeskReservationController` and CSRF-protected form in `desk/reservations.html`. |
+| `REV-S3-013` | **Low** | **Resolved** (`80d06ba`) | Fixed `ST-03..ST-08` `@DisplayName` UC-ID labels (`ST-03/04` → `UC-03`, `ST-05/06` → `UC-04`, `ST-07/08` → `UC-02`), closing `DEF-S3-02`. |
+| `REV-S3-014` | **Low** | **Documented (`v1.1`)** | Intentional sequential `@Order` E2E journey suite in `v1.0`; per-test seeding noted for `v1.1`. |
+| `REV-S3-015` | **Low** | **Resolved** (`80d06ba`) | Hardcoded expected `RESERVED -> {AVAILABLE, LOANED, LOST}` matrix in `DomainBoundaryMatrixUnitTest`; added `COPY_AVAILABLE` rejection assertion in `ReservationServiceUnitTest`; verified `bookRepository.findAllByIdInWithAuthors` called `times(1)` in `OverdueFineServiceUnitTest`. |
+| `REV-S3-016` | **Low** | **Resolved** (`80d06ba`) | Added `firstAllowedBorrowDate` to `ReturnResult` / `ReturnService` / `desk/return.html` and `BR-006` 30-day cooldown reminder to `LoanRenewalController.renewLoanAtDesk`. |
+| `REV-S3-017` | **Info** | **Noted** | Positive observation preserved and reinforced with locking & query-count tests. |
+| `REV-S3-018` | **Info** | **Noted** | Positive observation preserved; `-Psystem` remains a release gate. |
+
+### Post-Remediation Verification Summary (`80d06ba`)
+
+| Verification Check | Observed Result | Verdict |
+|---|---|---|
+| **Maven Surefire Suite** (`89` classes) | `Tests run: 512, Failures: 0, Errors: 0, Skipped: 0` (`269` Pure Unit [`31` classes] + `243` Integration/Slice [`58` classes]) | **PASS** |
+| **Maven Failsafe System + NFR Suite** (`2` classes) | `Tests run: 27, Failures: 0, Errors: 0, Skipped: 0` (`ST-25` p95: `/catalog` `74 ms`, `/admin/dashboard` `67 ms`, `/desk/fines` `92 ms`) | **PASS** |
+| **Grand Total & ROI Test Pyramid** (`96` test Java files) | **`539/539` automated Maven tests** (`269 Pure Unit > 243 Integration > 27 System`) | **PASS** |
+| **Offline / XSS / CSRF / Footer / Header Scans** | `25` templates, `3` static files, `0` CDN hits, `0` XSS sinks, `0` `th:if`+`th:replace`, **`24/24` CSRF POST forms**, `3/3` `© 2026` footers, `185/185` headers OK, `FROZEN_DIFF=['docs/02-inception/TRELLO_BOARD.md']` | **PASS** |
+
+**Final Audit Verdict:** **`PASS — 0 Critical, 0 High, 0 Medium open` (`REV-S3-001`..`013`, `015`, `016` resolved; `REV-S3-014` Low documented for `v1.1`).**
