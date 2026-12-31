@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Offline Stitch-aligned actionable overdue loans and unpaid fines report at /admin/reports/overdue (LMS-021, ACT-S3-02).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Overdue & Unpaid Report')}"></head>
+<body>
+<div th:replace="~{layout/base :: layout('Overdue & Unpaid Report', 'reports', 'LIBRARIAN', ~{::section})}">
+    <section class="stack-lg">
+        <div class="page-header-card">
+            <div>
+                <div class="page-title-row">
+                    <h1 class="page-title">Overdue Loans &amp; Unpaid Fines Report</h1>
+                    <span class="badge badge-danger">Actionable Queue</span>
+                </div>
+                <p class="checkout-subtitle">
+                    Live operational report as of <strong class="mono" th:text="${report.asOfDate()}">2026-12-31</strong>.
+                    Totals are computed via shared <code>FineSummaryService</code> to match the Dashboard KPIs identically.
+                </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <a class="btn-outline" th:href="@{/admin/dashboard}">Dashboard</a>
+                <a class="btn-action" th:href="@{/desk/fines}">Manage Fines</a>
+            </div>
+        </div>
+
+        <div class="fines-kpi-grid">
+            <div class="card fines-kpi-card">
+                <span class="fines-kpi-label">Active Overdue Loans</span>
+                <div class="fines-kpi-value mono text-danger"
+                     th:text="${report.fineSummary().activeOverdueCount()}">15</div>
+                <span class="fines-kpi-sub">Sorted descending by overdue calendar days</span>
+            </div>
+            <div class="card fines-kpi-card">
+                <span class="fines-kpi-label">Unpaid Fine Records</span>
+                <div class="fines-kpi-value mono"
+                     th:text="${report.fineSummary().unpaidFineCount()}">26</div>
+                <span class="fines-kpi-sub">Persisted UNPAID balance:
+                    <strong class="mono" th:text="${report.fineSummary().persistedUnpaidAmount().toPlainString()} + ' TRY'">187.50 TRY</strong>
+                </span>
+            </div>
+            <div class="card fines-kpi-card">
+                <span class="fines-kpi-label">Total Unpaid Balance (Live)</span>
+                <div class="fines-kpi-value mono text-danger">
+                    <span th:text="${report.fineSummary().totalLiveUnpaidAmount().toPlainString()}">187.50</span>
+                    <span class="fines-kpi-unit">TRY</span>
+                </div>
+                <span class="fines-kpi-sub">
+                    Matches <code>/admin/dashboard</code> KPI card exactly
+                </span>
+            </div>
+        </div>
+
+        <div class="card table-card">
+            <div class="account-card-head">
+                <div>
+                    <h2 class="account-section-title">
+                        Overdue Active Loans (<span th:text="${#lists.size(report.overdueLoans())}">15</span>)
+                    </h2>
+                    <p class="account-section-sub">
+                        Ordered by longest overdue duration first (<code>overdueDays</code> descending).
+                    </p>
+                </div>
+                <a class="btn-outline btn-sm" th:href="@{/desk/return}">Open Desk Return</a>
+            </div>
+
+            <div th:if="${#lists.isEmpty(report.overdueLoans())}" class="account-empty">
+                No active overdue loans.
+            </div>
+
+            <div th:if="${!#lists.isEmpty(report.overdueLoans())}" class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Member</th>
+                        <th>Book Title &amp; Copy</th>
+                        <th>Due Date</th>
+                        <th>Overdue Days</th>
+                        <th>Accrued Fine</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="item : ${report.overdueLoans()}">
+                        <td>
+                            <div style="font-weight: 600;" th:text="${item.memberFullName()}">Member Name</div>
+                            <div class="book-subtitle mono" th:text="${item.memberId()}">SYN-STU-0001</div>
+                        </td>
+                        <td>
+                            <div style="font-weight: 600;" th:text="${item.bookTitle()}">Book Title</div>
+                            <div class="book-subtitle mono">
+                                <span th:text="${item.loanId()}">LOAN-0001</span> ·
+                                <span th:text="${item.copyBarcode()}">LMS-COPY-1001</span>
+                            </div>
+                        </td>
+                        <td class="mono text-danger" th:text="${item.dueDate()}">2026-07-24</td>
+                        <td class="mono text-danger" style="font-weight: 700;"
+                            th:text="${item.overdueDays()} + ' day(s)'">90 day(s)</td>
+                        <td class="mono" style="font-weight: 700;"
+                            th:text="${item.accruedAmount().toPlainString()} + ' ' + ${item.currency()}">22.50 TRY</td>
+                        <td>
+                            <a class="btn-outline btn-sm"
+                               th:href="@{/desk/return(barcode=${item.copyBarcode()})}">Return</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card table-card">
+            <div class="account-card-head">
+                <div>
+                    <h2 class="account-section-title">
+                        Unpaid Fines (<span th:text="${#lists.size(report.unpaidFines())}">26</span>)
+                    </h2>
+                    <p class="account-section-sub">
+                        Closed-loan fines can be paid or waived immediately via <strong>Settle</strong>.
+                    </p>
+                </div>
+                <span class="badge badge-danger mono"
+                      th:text="${report.fineSummary().totalLiveUnpaidAmount().toPlainString()} + ' TRY'">187.50 TRY</span>
+            </div>
+
+            <div th:if="${#lists.isEmpty(report.unpaidFines())}" class="account-empty">
+                No unpaid fines.
+            </div>
+
+            <div th:if="${!#lists.isEmpty(report.unpaidFines())}" class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Fine / Loan</th>
+                        <th>Member</th>
+                        <th>Book &amp; Copy</th>
+                        <th>Days</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="row : ${report.unpaidFines()}">
+                        <td>
+                            <div class="mono" style="font-weight: 700;" th:text="${row.fineId()}">FINE-0047</div>
+                            <div class="book-subtitle mono">
+                                <span th:text="${row.loanId()}">LOAN-0129</span> ·
+                                <span th:text="${row.loanStatus()}">ACTIVE</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div style="font-weight: 600;" th:text="${row.memberFullName()}">Member Name</div>
+                            <div class="book-subtitle mono" th:text="${row.memberId()}">SYN-STU-0001</div>
+                        </td>
+                        <td>
+                            <div style="font-weight: 600;" th:text="${row.bookTitle()}">Book Title</div>
+                            <div class="book-subtitle mono" th:text="${row.copyBarcode()}">LMS-COPY-1001</div>
+                        </td>
+                        <td class="mono" th:text="${row.overdueDays()}">10</td>
+                        <td class="mono text-danger" style="font-weight: 700;"
+                            th:text="${row.amount().toPlainString()} + ' ' + ${row.currency()}">2.50 TRY</td>
+                        <td>
+                            <th:block th:if="${row.loanStatus().name() != 'ACTIVE'}">
+                                <a class="btn-outline btn-sm"
+                                   th:href="@{/desk/fines/{id}/settle(id=${row.fineId()}, returnTo='/admin/reports/overdue')}">Settle</a>
+                            </th:block>
+                            <th:block th:if="${row.loanStatus().name() == 'ACTIVE'}">
+                                <span class="badge badge-warning">Active loan</span>
+                            </th:block>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>
