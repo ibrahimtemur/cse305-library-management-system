@@ -195,3 +195,20 @@ To demonstrate granular task tracking within Trello, story `LMS-001` contains th
 - **Archived Snapshot:** [`docs/04-sprints/sprint-2/images/trello-end.png`](../04-sprints/sprint-2/images/trello-end.png) (`3840x2300` px, `503,193` bytes, SHA-256 `6CB66CEB68BB1EBE225A72AAC3C9F521F835A19AB9BF1C218233A1417C714246`, distinct from `trello-start.png` [`E763B9AD...`] and `trello-mid.png` [`01CE4297...`]).
 
 ![CSE305 LMS Sprint Board — Sprint 2 Closure (2026-12-24)](../04-sprints/sprint-2/images/trello-end.png)
+
+---
+
+## 11. Sprint 3 Start Snapshot (2026-12-31)
+
+- **Sprint 3 Window:** `2026-12-29` – `2027-01-12` (official HW05 Option B due date: **`2027-01-12 23:59`**, extended from `2027-01-05`).
+- **Capture Quality & Geometry (`ACT-S3-04`):** Unauthenticated headless Chrome CDP capture (`--lang=en-US`, standard Chrome UA, modal/popover dismissed) at `1920x1150` CSS viewport with `deviceScaleFactor: 2` (`3840x2300` actual pixels, `scrollW = 1920`). All `6` columns fit horizontally with zero clipping and the **`Done`** column scrolled to its bottom (`13` completed cards through `LMS-013`).
+- **Verified Live Board State (`2026-12-31`, `23` cards total across `6` lists):**
+  - **`Sprint 1 (Dec 1–15)`:** `0` cards.
+  - **`Sprint 2 (Dec 15–29)`:** `0` cards.
+  - **`Sprint 3 Commit (Dec 29–Jan 12)`:** `4` cards (`LMS-017` [`6` tasks, Ibrahim], `LMS-011` [`5` tasks, Omer], `LMS-012` [`5` tasks, Ibrahim], `LMS-015` [`4` tasks, Omer]; `16 pts`).
+  - **`Sprint 3 Stretch`:** `6` cards (`LMS-014` [`5` tasks, Omer — **IN**], `LMS-021` [`5` tasks, Omer — **IN**]; `LMS-016`, `LMS-018`, `LMS-019`, `LMS-020` — **Excluded from `v1.0`**).
+  - **`In Progress`:** `0` cards active.
+  - **`Done`:** `13` cards (`HW01`, `HW02`, Sprint 1 `LMS-001`..`LMS-005` + `LMS-008`, Sprint 2 `LMS-006`, `LMS-007`, `LMS-009`, `LMS-010`, `LMS-013`).
+- **Archived Snapshot:** [`docs/04-sprints/sprint-3/images/trello-start.png`](../04-sprints/sprint-3/images/trello-start.png) (`587,819` bytes, SHA-256 `8E72C101A2D11FE3B95E835811441E7FB8116A33BDF999422AD404247AAE0E9C`). Midpoint (`trello-mid.png`) and closure (`trello-end.png`) snapshots scheduled under `ACT-S3-04`.
+
+![CSE305 LMS Sprint Board — Sprint 3 Start (2026-12-31)](../04-sprints/sprint-3/images/trello-start.png)
