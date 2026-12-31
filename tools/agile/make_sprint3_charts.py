@@ -191,9 +191,11 @@ def build_velocity_svg() -> str:
         yc = sy(committed)
         yd = sy(delivered)
         bars.append(f'<rect x="{x_com:.1f}" y="{yc:.1f}" width="{bar_w}" height="{sy(0) - yc:.1f}" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>')
-        bars.append(f'<text x="{x_com + bar_w / 2:.1f}" y="{yc - 9:.1f}" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">{committed}</text>')
+        bars.append(f'<rect x="{x_com + bar_w / 2 - 18:.1f}" y="{yc - 26:.1f}" width="36" height="19" rx="3" fill="#ffffff" fill-opacity="0.92"/>')
+        bars.append(f'<text x="{x_com + bar_w / 2:.1f}" y="{yc - 12:.1f}" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">{committed}</text>')
         bars.append(f'<rect x="{x_del:.1f}" y="{yd:.1f}" width="{bar_w}" height="{sy(0) - yd:.1f}" rx="5" fill="#0f766e" stroke="#0f5f59" stroke-width="1"/>')
-        bars.append(f'<text x="{x_del + bar_w / 2:.1f}" y="{yd - 9:.1f}" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">{delivered}</text>')
+        bars.append(f'<rect x="{x_del + bar_w / 2 - 18:.1f}" y="{yd - 26:.1f}" width="36" height="19" rx="3" fill="#ffffff" fill-opacity="0.92"/>')
+        bars.append(f'<text x="{x_del + bar_w / 2:.1f}" y="{yd - 12:.1f}" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">{delivered}</text>')
         lines = label.split("\n")
         bars.append(f'<text x="{cx:.1f}" y="{mt + ph + 26}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">{html.escape(lines[0])}</text>')
         bars.append(f'<text x="{cx:.1f}" y="{mt + ph + 44}" text-anchor="middle" font-size="12" fill="#475569">{html.escape(lines[1])}</text>')
@@ -217,10 +219,10 @@ def build_velocity_svg() -> str:
   </g>
   <rect x="{ml}" y="{mt}" width="{pw}" height="{ph}" fill="#fafcff" stroke="#cbd5e1" stroke-width="1"/>
   {"".join(grid)}
-  {"".join(bars)}
   <line x1="{ml}" y1="{avg_y:.1f}" x2="{w - mr}" y2="{avg_y:.1f}" stroke="#1e3a8a" stroke-width="2.2" stroke-dasharray="7,5"/>
-  <rect x="{w - mr - 144}" y="{avg_y - 26:.1f}" width="138" height="22" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1"/>
-  <text x="{w - mr - 75}" y="{avg_y - 11:.1f}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Avg: 24.0 pts/sprint</text>
+  {"".join(bars)}
+  <rect x="{w - mr - 150}" y="{mt + 12:.1f}" width="142" height="24" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.1"/>
+  <text x="{w - mr - 79}" y="{mt + 28:.1f}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Avg: 24.0 pts/sprint</text>
   <text x="28" y="{mt + ph / 2:.1f}" transform="rotate(-90 28 {mt + ph / 2:.1f})" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1e293b">Story Points (pts)</text>
   <text x="{w - mr}" y="{h - 18}" text-anchor="end" font-size="10.5" fill="#64748b">Source: Sprint 1–3 Backlogs · Ibrahim Temur (231805033), Omer Faruk Kuş (231805026)</text>
 </svg>
