@@ -1,0 +1,74 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: White-box DCD-4c for LMS-011 fine settlement, ACT-S3-02 FineSummaryService, and LMS-014 once-only loan renewal.
+classDiagram
+    direction LR
+    class FinesController {
+        +listFines(...) String
+        +syncOverdueFines(...) String
+        +showSettlePage(...) String
+        +payFine(...) String
+        +waiveFine(...) String
+    }
+
+    class FineSettlementService {
+        +loadDetail(String) FineDetailView
+        +payFine(String, String) FineSettlementResult
+        +waiveFine(String, String) FineSettlementResult
+    }
+
+    class FineSummaryService {
+        <<ACT-S3-02>>
+        +summarizeAll() FineSummaryDto
+        +summarizeForMember(String) FineSummaryDto
+        +summarize(LocalDate, List~Fine~, List~Loan~) FineSummaryDto
+    }
+
+    class FineSummaryDto {
+        <<record>>
+        long unpaidCount
+        BigDecimal persistedUnpaidTotal
+        BigDecimal liveAccruedTotal
+        BigDecimal pendingSyncDelta
+        int unsyncedOverdueLoanCount
+    }
+
+    class FineDetailView {
+        <<record>>
+    }
+
+    class FineSettlementResult {
+        <<record>>
+    }
+
+    class LoanRenewalController {
+        +renewOwnLoan(...) String
+        +renewLoanAtDesk(...) String
+    }
+
+    class LoanRenewalService {
+        +renewForMember(String, String) LoanRenewalResult
+        +renewForDesk(String) LoanRenewalResult
+    }
+
+    class LoanRenewalResult {
+        <<record>>
+    }
+
+    class ReservationExpiryService {
+        +expireOverdueHolds() int
+    }
+
+    class ReservationService {
+        +hasOpenReservationForBook(String) boolean
+    }
+
+    FinesController --> FineSettlementService
+    FinesController --> FineSummaryService
+    FineSummaryService ..> FineSummaryDto : creates
+    FineSettlementService ..> FineDetailView : creates
+    FineSettlementService ..> FineSettlementResult : creates
+    LoanRenewalController --> LoanRenewalService
+    LoanRenewalService ..> LoanRenewalResult : creates
+    LoanRenewalService --> ReservationExpiryService : expires holds first
+    LoanRenewalService --> ReservationService : BR-004 reserved guard

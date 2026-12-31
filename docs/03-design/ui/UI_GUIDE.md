@@ -9,7 +9,7 @@
 - **Authors:** Ibrahim Temur (`231805033` — Product Owner & UI Designer), Omer Faruk Kuş (`231805026` — Scrum Master)
 - **Design Tool:** Stitch MCP (`projects/4814545891036590926`, Design System `assets/4525695073997977435` — *ADU LMS Academic Blue & Teal*)
 - **Target Architecture:** Spring Boot 3.5.16 + Spring MVC + Thymeleaf (server-rendered HTML5 + reusable `th:replace` fragments)
-- **Status:** UI prototypes exported and documented; Sprint 1 (`LMS-003`, `LMS-004`, `LMS-005`) and Sprint 2 (`LMS-006`, `LMS-007`, `LMS-009`, `LMS-010`, `LMS-013`, plus offline `< 1024px` drawer and custom `error.html`) Thymeleaf views implemented offline with `lms.css` and `sidebar.js` (`NFR-004`); Sprint 3 views scheduled for Sprint 3
+- **Status:** UI prototypes exported and documented; **18/22 screens implemented offline (`v1.0` MVP+)** across Sprint 1 (`LMS-003`, `LMS-004`, `LMS-005`), Sprint 2 (`LMS-006`, `LMS-007`, `LMS-009`, `LMS-010`, `LMS-013`, offline `< 1024px` drawer & custom `error.html`), and Sprint 3 (`LMS-017`, `LMS-012`, `LMS-011`, `LMS-014`, `LMS-015`, `LMS-021`) using `25` Thymeleaf templates and `3` local static assets (`lms.css`, `sidebar.js`, `favicon.svg` — `0` external CDNs, `NFR-004`); `4` stretch screens (`LMS-016`, `LMS-018`, `LMS-019`, `LMS-020`) deferred to `v1.1` per `DEC-34`.
 
 ---
 
@@ -44,16 +44,16 @@ The ADU Library Management System UI is designed around an **academic minimal, h
 | 10 | Overdue Loans & Fines List | `LMS-009` | S2 | Must | Librarian | `GET /desk/fines` | [HTML](sprint-2/LMS-009-overdue-fines.html) · [PNG](sprint-2/LMS-009-overdue-fines.png) |
 | 11 | Member Self-Service ("My Account") | `LMS-013` | S2 | Must | Member | `GET /me/account` | [HTML](sprint-2/LMS-013-my-account.html) · [PNG](sprint-2/LMS-013-my-account.png) |
 | 12 | Librarian Member Inspection | `LMS-013` | S2 | Must | Librarian | `GET /admin/members/{id}` | [HTML](sprint-2/LMS-013-librarian-member-inspection.html) · [PNG](sprint-2/LMS-013-librarian-member-inspection.png) |
-| 13 | Reservations & FIFO Queue | `LMS-017`, `LMS-012` | S3: commit | Should | Librarian | `GET /desk/reservations` | [HTML](sprint-3/LMS-017-LMS-012-reservations-queue.html) · [PNG](sprint-3/LMS-017-LMS-012-reservations-queue.png) |
-| 14 | Member Hold-Ready Notifications | `LMS-017` | S3: commit | Should | Member | `GET /me/notifications` | [HTML](sprint-3/LMS-017-hold-notifications.html) · [PNG](sprint-3/LMS-017-hold-notifications.png) |
-| 15 | Desk Fine Payment & Waiver | `LMS-011` | S3: commit | Should | Librarian | `GET /desk/fines/{fineId}/settle` | [HTML](sprint-3/LMS-011-fine-settlement.html) · [PNG](sprint-3/LMS-011-fine-settlement.png) |
-| 16 | Operational Dashboard KPI Cards (`015a`) | `LMS-015` | S3: commit | Should | Librarian | `GET /admin/dashboard` | [HTML](sprint-3/LMS-015-dashboard-kpis.html) · [PNG](sprint-3/LMS-015-dashboard-kpis.png) |
-| 17 | Actionable Overdue & Unpaid Report (`015b`) | `LMS-021` | S3: stretch | Should | Librarian | `GET /admin/reports/overdue` | [HTML](sprint-3/LMS-021-overdue-unpaid-report.html) · [PNG](sprint-3/LMS-021-overdue-unpaid-report.png) |
-| 18 | Loan Renewal Flow (Reserved Guard) | `LMS-014` | S3: stretch | Should | Member, Librarian | `GET /me/loans/{loanId}/renew` | [HTML](sprint-3/LMS-014-loan-renewal.html) · [PNG](sprint-3/LMS-014-loan-renewal.png) |
-| 19 | Lost-Copy Petition & 2x Valuation | `LMS-016` | S3: stretch | Should | Librarian | `GET /desk/loans/{loanId}/lost` | [HTML](sprint-3/LMS-016-lost-copy-petition.html) · [PNG](sprint-3/LMS-016-lost-copy-petition.png) |
-| 20 | Public Guest Catalog Portal | `LMS-018` | S3: stretch | Could | Guest (Unauth) | `GET /public/catalog` | [HTML](sprint-3/LMS-018-public-guest-catalog.html) · [PNG](sprint-3/LMS-018-public-guest-catalog.png) |
-| 21 | CSV Report Exports | `LMS-019` | S3: stretch | Could | Librarian | `GET /admin/reports/export` | [HTML](sprint-3/LMS-019-csv-export.html) · [PNG](sprint-3/LMS-019-csv-export.png) |
-| 22 | Open Library ISBN Lookup Helper | `LMS-020` | S3: stretch | Could | Librarian | `GET /admin/books/new?lookup` | [HTML](sprint-3/LMS-020-isbn-lookup.html) · [PNG](sprint-3/LMS-020-isbn-lookup.png) |
+| 13 | Reservations & FIFO Queue | `LMS-017`, `LMS-012` | S3: commit (**Done**) | Should | Librarian | `GET /desk/reservations`, `POST /{id}/cancel`, `POST /expire` | [HTML](sprint-3/LMS-017-LMS-012-reservations-queue.html) · [PNG](sprint-3/LMS-017-LMS-012-reservations-queue.png) |
+| 14 | Member Hold-Ready Notifications | `LMS-017` | S3: commit (**Done**) | Should | Member | `GET /me/notifications`, `POST /{id}/read` | [HTML](sprint-3/LMS-017-hold-notifications.html) · [PNG](sprint-3/LMS-017-hold-notifications.png) |
+| 15 | Desk Fine Payment & Waiver | `LMS-011` | S3: commit (**Done**) | Should | Librarian | `GET /desk/fines/{fineId}/settle`, `POST /pay`, `POST /waive` | [HTML](sprint-3/LMS-011-fine-settlement.html) · [PNG](sprint-3/LMS-011-fine-settlement.png) |
+| 16 | Operational Dashboard KPI Cards (`015a`) | `LMS-015` | S3: commit (**Done**) | Should | Librarian | `GET /admin/dashboard` | [HTML](sprint-3/LMS-015-dashboard-kpis.html) · [PNG](sprint-3/LMS-015-dashboard-kpis.png) |
+| 17 | Actionable Overdue & Unpaid Report (`015b`) | `LMS-021` | S3: stretch (**Done**) | Should | Librarian | `GET /admin/reports/overdue` | [HTML](sprint-3/LMS-021-overdue-unpaid-report.html) · [PNG](sprint-3/LMS-021-overdue-unpaid-report.png) |
+| 18 | Loan Renewal Flow (Reserved Guard) | `LMS-014` | S3: stretch (**Done**) | Should | Member, Librarian | `POST /me/loans/{loanId}/renew`, `POST /desk/loans/{loanId}/renew` | [HTML](sprint-3/LMS-014-loan-renewal.html) · [PNG](sprint-3/LMS-014-loan-renewal.png) |
+| 19 | Lost-Copy Petition & 2x Valuation | `LMS-016` | Deferred (`v1.1`) | Should | Librarian | *(Not implemented in `v1.0`)* | [HTML](sprint-3/LMS-016-lost-copy-petition.html) · [PNG](sprint-3/LMS-016-lost-copy-petition.png) |
+| 20 | Public Guest Catalog Portal | `LMS-018` | Deferred (`v1.1`) | Could | Guest (Unauth) | *(Not implemented in `v1.0`)* | [HTML](sprint-3/LMS-018-public-guest-catalog.html) · [PNG](sprint-3/LMS-018-public-guest-catalog.png) |
+| 21 | CSV Report Exports | `LMS-019` | Deferred (`v1.1`) | Could | Librarian | *(Not implemented in `v1.0`)* | [HTML](sprint-3/LMS-019-csv-export.html) · [PNG](sprint-3/LMS-019-csv-export.png) |
+| 22 | Open Library ISBN Lookup Helper | `LMS-020` | Deferred (`v1.1`) | Could | Librarian | *(Not implemented in `v1.0`)* | [HTML](sprint-3/LMS-020-isbn-lookup.html) · [PNG](sprint-3/LMS-020-isbn-lookup.png) |
 
 **Summary Counts:**
 - **Sprint 1 (Must):** `5` screens (`LMS-003`, `LMS-004`, `LMS-005`)

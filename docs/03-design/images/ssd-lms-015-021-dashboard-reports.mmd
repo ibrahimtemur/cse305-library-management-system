@@ -1,0 +1,21 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: Black-box SSD-14 for LMS-015 operational dashboard KPIs and LMS-021 overdue/unpaid report parity (UC-11).
+sequenceDiagram
+    autonumber
+    actor L as Librarian (ROLE_LIBRARIAN)
+    actor M as Member (ROLE_MEMBER)
+    participant S as ADU LMS System
+
+    M->>S: GET /admin/dashboard
+    S-->>M: 403 Forbidden (offline error.html, FR-017)
+    M->>S: GET /admin/reports/overdue
+    S-->>M: 403 Forbidden (offline error.html, FR-017)
+
+    L->>S: GET /admin/dashboard
+    S-->>S: Aggregate distinct titles (782: 779 circ, 3 ref), copies (1,706 x 5 states),<br/>active loans (59: overdue, due-soon 0..3d, on-time), FineSummaryService KPIs
+    S-->>L: 200 OK (dashboard.html KPI cards + quick actions + pending-sync delta note)
+
+    L->>S: GET /admin/reports/overdue
+    S-->>S: Query active overdue loans ordered overdueDays desc + UNPAID fines<br/>via shared FineSummaryService (exact parity with dashboard)
+    S-->>L: 200 OK (overdue-report.html with links to /desk/return & /desk/fines/{id}/settle)
