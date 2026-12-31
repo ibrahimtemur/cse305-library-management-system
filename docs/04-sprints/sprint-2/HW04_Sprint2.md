@@ -107,9 +107,9 @@ All four Sprint 1 black-box SSDs (`SSD-1`..`SSD-4`) were re-checked on `2026-12-
 | **SSD-4:** Copy Registration & Lifecycle | 1 | `LMS-005b` | `UC-03` | GoF `BookCopyState`, `BR-017` | [`SPRINT1_SSD.md`](../../03-design/SPRINT1_SSD.md) · `HW03_Sprint1.pdf` |
 | **SSD-5:** Member Management & Live Guard | 2 | `LMS-006` | `UC-04` | `BR-018`, `REV-S2-001`, `ACT-S2-01` | Embedded below · [`SPRINT2_SSD.md`](../../03-design/SPRINT2_SSD.md) |
 | **SSD-6:** Transactional Desk Checkout | 2 | `LMS-007` | `UC-05` | 10 `CheckoutViolationCode`, `BR-006`, `BR-014` | Embedded below · [`SPRINT2_SSD.md`](../../03-design/SPRINT2_SSD.md) |
-| **SSD-7:** Overdue Detection & Fine Sync | 2 | `LMS-009` | `UC-07` | `BR-007`..`010`, `BR-015`, uncapped `0.25 TRY/day` | Embedded below · [`SPRINT2_SSD.md`](../../03-design/SPRINT2_SSD.md) |
+| **SSD-7:** Overdue Detection & Fine Sync | 2 | `LMS-009` | `UC-06`, `UC-09`, `UC-11` | `BR-007`..`010`, `BR-015`, uncapped `0.25 TRY/day` | Embedded below · [`SPRINT2_SSD.md`](../../03-design/SPRINT2_SSD.md) |
 | **SSD-8:** Transactional Desk Return | 2 | `LMS-010` | `UC-06` | 4 `ReturnRejectionCode`, `LOANED -> AVAILABLE` | Embedded below · [`SPRINT2_SSD.md`](../../03-design/SPRINT2_SSD.md) |
-| **SSD-9:** Self-Service & Inspection | 2 | `LMS-013` | `UC-09` | IDOR-safe `/me/account`, `ACT-S2-03` `error.html` | Embedded below · [`SPRINT2_SSD.md`](../../03-design/SPRINT2_SSD.md) |
+| **SSD-9:** Self-Service & Inspection | 2 | `LMS-013` | `UC-10`, `UC-04` | IDOR-safe `/me/account`, `ACT-S2-03` `error.html` | Embedded below · [`SPRINT2_SSD.md`](../../03-design/SPRINT2_SSD.md) |
 
 ### SSD-5 — Synthetic Member Management & Live Suspension Guard (`LMS-006`, `UC-04`, `BR-011`, `BR-018`)
 
@@ -119,7 +119,7 @@ All four Sprint 1 black-box SSDs (`SSD-1`..`SSD-4`) were re-checked on `2026-12-
 
 <img src="../../03-design/images/ssd-lms-007-desk-checkout.svg" alt="SSD-6 LMS-007 Desk Checkout" style="max-height: 165mm; width: 100%; object-fit: contain;">
 
-### SSD-7 — Overdue Detection, Uncapped Fine Engine & Ledger Sync (`LMS-009`, `UC-07`, `BR-007`..`BR-010`, `BR-015`)
+### SSD-7 — Overdue Detection, Uncapped Fine Engine & Ledger Sync (`LMS-009`, `UC-06`, `UC-09`, `UC-11`, `BR-007`..`BR-010`, `BR-015`)
 
 <img src="../../03-design/images/ssd-lms-009-overdue-fines.svg" alt="SSD-7 LMS-009 Overdue Fines" style="max-height: 160mm; width: 100%; object-fit: contain;">
 
@@ -129,7 +129,7 @@ All four Sprint 1 black-box SSDs (`SSD-1`..`SSD-4`) were re-checked on `2026-12-
 
 <div style="page-break-before: always;"></div>
 
-### SSD-9 — Member Self-Service & Librarian Inspection (`LMS-013`, `UC-09`, `ACT-S2-03`)
+### SSD-9 — Member Self-Service & Librarian Inspection (`LMS-013`, `UC-10`, `UC-04`, `ACT-S2-03`)
 
 <img src="../../03-design/images/ssd-lms-013-self-service-inspection.svg" alt="SSD-9 LMS-013 Self-Service and Inspection" style="max-height: 175mm; width: 100%; object-fit: contain;">
 

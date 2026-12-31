@@ -126,7 +126,7 @@ Both team members share the same GitHub login and workspace, rotating commits ac
   - **Weeks 8–9 (Nov 17–28):** Midterm Exam Weeks (reduced capacity buffer)
   - **HW03 — Week 11 (Dec 8):** `cse305_hw03_231805033_231805026.zip` — Elaboration (Use case diagram, System sequence diagram, Class diagram, TDD/Git/Maven plan) & **Sprint 1** (`docs/03-design/`, `docs/04-sprints/sprint-1/`, `src/`)
   - **HW04 — Week 13 (Dec 29, 23:59 — extended from Dec 22; Sprint 2 window: Dec 15–29):** `cse305_hw04_231805033_231805026.zip` — Construction & **Sprint 2** (`docs/04-sprints/sprint-2/`, `src/`)
-  - **HW05 — Week 15 (Jan 5):** `cse305_hw05_231805033_231805026.zip` — Transition & **MVP Final Release** (`docs/04-sprints/sprint-3/`, `src/`)
+  - **HW05 — Week 15 (Jan 12, 2027, 23:59 — extended from Jan 5; Sprint 3 window: Dec 29–Jan 12):** `cse305_hw05_231805033_231805026.zip` — Transition & **MVP Final Release (`v1.0`)** (`docs/04-sprints/sprint-3/`, `docs/05-testing/`, `src/`)
 - **Individual ADUZEM Upload Rule:** Remind the user when packaging an assignment that **both team members (Ibrahim Temur and Omer Faruk Kuş) must upload the generated `.zip` file individually from their own personal ADUZEM accounts**.
 
 ---
