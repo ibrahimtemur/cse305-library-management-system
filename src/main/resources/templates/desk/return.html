@@ -20,7 +20,7 @@
                 </p>
             </div>
             <div class="checkout-session-chip">
-                <span>Sprint 2 Behavior: <strong>LOANED → AVAILABLE</strong></span>
+                <span>Hold Promotion: <strong>LOANED → RESERVED / AVAILABLE</strong></span>
             </div>
         </div>
 
@@ -35,7 +35,7 @@
                     </div>
                     <div class="checkout-due-pill">
                         <span class="checkout-due-label">Copy Status</span>
-                        <strong class="mono">AVAILABLE</strong>
+                        <strong class="mono" th:text="${lastReceipt.resultingCopyStatus()}">AVAILABLE</strong>
                     </div>
                 </div>
                 <div class="checkout-receipt-grid">
@@ -65,11 +65,13 @@
                         </div>
                     </div>
                 </div>
-                <th:block th:if="${lastReceipt.waitingReservationCount() > 0}">
-                    <p class="return-wait-note" style="margin-top: 12px;">
-                        Informational notice: <strong th:text="${lastReceipt.waitingReservationCount()}">1</strong>
-                        <code>WAITING</code> reservation(s) exist for this title. In Sprint 2 the copy remains
-                        <code>AVAILABLE</code>; automatic hold promotion (<code>RESERVED</code>) arrives in Sprint 3 (<strong>LMS-017</strong>).
+                <th:block th:if="${lastReceipt.promotedToHold()}">
+                    <p class="return-wait-note" style="margin-top: 12px; border-left: 4px solid #D97706; background: #FEF3C7; color: #92400E; padding: 10px 12px; border-radius: 6px;">
+                        <strong>PLACE ON HOLD SHELF — Status: RESERVED</strong> for member
+                        <strong class="mono" th:text="${lastReceipt.promotedMemberId()}">SYN-STU-0001</strong>
+                        (Reservation <span class="mono" th:text="${lastReceipt.promotedReservationId()}">RES-0001</span>,
+                        pickup deadline <strong class="mono" th:text="${lastReceipt.promotedHoldUntil()}">2027-01-03</strong>).
+                        An in-app hold notification has been sent (BR-013, CON-004).
                     </p>
                 </th:block>
             </div>
@@ -215,14 +217,15 @@
 
                     <div class="policy-note-card" role="note">
                         <strong>Return Transition Preview:</strong>
-                        Copy <code th:text="${preview.copyBarcode()}">LMS-COPY-1019</code> will transition
-                        <code>LOANED → AVAILABLE</code>.
                         <th:block th:if="${preview.waitingReservationCount() > 0}">
-                            <div class="return-wait-note" style="margin-top: 6px;">
-                                Note: <strong th:text="${preview.waitingReservationCount()}">1</strong>
-                                <code>WAITING</code> reservation(s) exist for this title; reservations remain
-                                <code>WAITING</code> in Sprint 2 (hold promotion belongs to Sprint 3 <strong>LMS-017</strong>).
-                            </div>
+                            <strong th:text="${preview.waitingReservationCount()}">1</strong>
+                            <code>WAITING</code> reservation(s) exist — copy
+                            <code th:text="${preview.copyBarcode()}">LMS-COPY-1019</code> will transition
+                            <code>LOANED → RESERVED</code> and promote queue position #1 to <code>READY</code> (3-day hold, BR-013).
+                        </th:block>
+                        <th:block th:if="${preview.waitingReservationCount() == 0}">
+                            No open hold queue — copy <code th:text="${preview.copyBarcode()}">LMS-COPY-1019</code>
+                            will transition <code>LOANED → AVAILABLE</code>.
                         </th:block>
                     </div>
 

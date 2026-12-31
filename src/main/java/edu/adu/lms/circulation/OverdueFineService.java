@@ -26,21 +26,24 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 @Service
 public class OverdueFineService {
 
-    private static final Pattern FINE_ID_PATTERN = Pattern.compile("^FINE-(\\d+)$");
-
     private final LoanRepository loanRepository;
     private final FineRepository fineRepository;
+    private final NaturalIdGenerator idGenerator;
     private final Clock clock;
 
-    public OverdueFineService(LoanRepository loanRepository, FineRepository fineRepository, Clock clock) {
+    public OverdueFineService(
+            LoanRepository loanRepository,
+            FineRepository fineRepository,
+            NaturalIdGenerator idGenerator,
+            Clock clock
+    ) {
         this.loanRepository = loanRepository;
         this.fineRepository = fineRepository;
+        this.idGenerator = idGenerator;
         this.clock = clock;
     }
 
@@ -148,7 +151,7 @@ public class OverdueFineService {
             return Optional.of(fineRepository.saveAndFlush(existing));
         }
 
-        String nextFineId = generateNextFineId();
+        String nextFineId = idGenerator.nextFineId();
         Fine created = new Fine(
                 nextFineId,
                 loan,
@@ -287,22 +290,5 @@ public class OverdueFineService {
             return "Unknown Author";
         }
         return String.join(", ", authors);
-    }
-
-    private String generateNextFineId() {
-        long maxNumber = 0;
-        for (String existingId : fineRepository.findAllFineIds()) {
-            if (existingId == null) {
-                continue;
-            }
-            Matcher matcher = FINE_ID_PATTERN.matcher(existingId);
-            if (matcher.matches()) {
-                long numeric = Long.parseLong(matcher.group(1));
-                if (numeric > maxNumber) {
-                    maxNumber = numeric;
-                }
-            }
-        }
-        return String.format("FINE-%04d", maxNumber + 1);
     }
 }

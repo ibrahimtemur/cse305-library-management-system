@@ -1,7 +1,7 @@
 /*
  * Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
  * Student No(s)#: 231805033, 231805026
- * General Comments: Title-level FIFO reservation JPA entity with optional READY hold copy binding.
+ * General Comments: Title-level FIFO reservation JPA entity with terminal states, history links, and H2-portable open_member_book_key uniqueness guard (DEC-31 / LMS-017 / LMS-012).
  */
 package edu.adu.lms.domain;
 
@@ -17,6 +17,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 
 import java.time.LocalDate;
@@ -45,7 +47,15 @@ public class Reservation {
     @JoinColumn(name = "ready_copy_id", unique = true)
     private BookCopy readyCopy;
 
-    @Column(name = "queue_position", nullable = false)
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fulfilled_loan_id", unique = true)
+    private Loan fulfilledLoan;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "closed_by_librarian_id")
+    private Librarian closedBy;
+
+    @Column(name = "queue_position")
     private Integer queuePosition;
 
     @Enumerated(EnumType.STRING)
@@ -60,6 +70,13 @@ public class Reservation {
 
     @Column(name = "hold_until")
     private LocalDate holdUntil;
+
+    @Column(name = "closed_on")
+    private LocalDate closedOn;
+
+    // Technical nullable unique guard enforcing at most one open (WAITING/READY) reservation per (member, book) in H2 (DEC-31).
+    @Column(name = "open_member_book_key", unique = true, length = 64)
+    private String openMemberBookKey;
 
     protected Reservation() {
     }
@@ -84,6 +101,17 @@ public class Reservation {
         this.createdOn = createdOn;
         this.readyOn = readyOn;
         this.holdUntil = holdUntil;
+        syncOpenMemberBookKey();
+    }
+
+    @PrePersist
+    @PreUpdate
+    void syncOpenMemberBookKey() {
+        if (this.status != null && this.status.isOpen() && this.member != null && this.book != null) {
+            this.openMemberBookKey = this.member.getMemberId() + ":" + this.book.getIsbn13();
+        } else {
+            this.openMemberBookKey = null;
+        }
     }
 
     public Long getId() {
@@ -104,6 +132,7 @@ public class Reservation {
 
     public void setMember(Member member) {
         this.member = member;
+        syncOpenMemberBookKey();
     }
 
     public Book getBook() {
@@ -112,6 +141,7 @@ public class Reservation {
 
     public void setBook(Book book) {
         this.book = book;
+        syncOpenMemberBookKey();
     }
 
     public BookCopy getReadyCopy() {
@@ -120,6 +150,22 @@ public class Reservation {
 
     public void setReadyCopy(BookCopy readyCopy) {
         this.readyCopy = readyCopy;
+    }
+
+    public Loan getFulfilledLoan() {
+        return fulfilledLoan;
+    }
+
+    public void setFulfilledLoan(Loan fulfilledLoan) {
+        this.fulfilledLoan = fulfilledLoan;
+    }
+
+    public Librarian getClosedBy() {
+        return closedBy;
+    }
+
+    public void setClosedBy(Librarian closedBy) {
+        this.closedBy = closedBy;
     }
 
     public Integer getQueuePosition() {
@@ -136,6 +182,7 @@ public class Reservation {
 
     public void setStatus(ReservationStatus status) {
         this.status = status;
+        syncOpenMemberBookKey();
     }
 
     public LocalDate getCreatedOn() {
@@ -160,6 +207,18 @@ public class Reservation {
 
     public void setHoldUntil(LocalDate holdUntil) {
         this.holdUntil = holdUntil;
+    }
+
+    public LocalDate getClosedOn() {
+        return closedOn;
+    }
+
+    public void setClosedOn(LocalDate closedOn) {
+        this.closedOn = closedOn;
+    }
+
+    public String getOpenMemberBookKey() {
+        return openMemberBookKey;
     }
 
     @Override

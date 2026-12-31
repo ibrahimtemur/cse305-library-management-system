@@ -10,6 +10,7 @@ import edu.adu.lms.catalog.BookDetail;
 import edu.adu.lms.catalog.BookSummary;
 import edu.adu.lms.catalog.CatalogSearchCriteria;
 import edu.adu.lms.catalog.CatalogService;
+import edu.adu.lms.circulation.ReservationService;
 import edu.adu.lms.domain.enums.BookCopyStatus;
 import edu.adu.lms.security.LmsUserPrincipal;
 import org.springframework.data.domain.Page;
@@ -30,9 +31,11 @@ public class CatalogController {
     private static final List<Integer> PAGE_SIZES = List.of(10, 25, 50);
 
     private final CatalogService catalogService;
+    private final ReservationService reservationService;
 
-    public CatalogController(CatalogService catalogService) {
+    public CatalogController(CatalogService catalogService, ReservationService reservationService) {
         this.catalogService = catalogService;
+        this.reservationService = reservationService;
     }
 
     @GetMapping
@@ -72,6 +75,10 @@ public class CatalogController {
         model.addAttribute("activeNav", "catalog");
         model.addAttribute("book", detail);
         model.addAttribute("allStatuses", BookCopyStatus.values());
+        model.addAttribute("openReservationCount", reservationService.countOpenForBook(detail.isbn13()));
+        model.addAttribute("memberHasOpenReservation",
+                principal != null && !principal.isLibrarian()
+                        && reservationService.memberHasOpenReservation(principal.getPrincipalKey(), detail.isbn13()));
         return "catalog/detail";
     }
 }

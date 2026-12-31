@@ -24,6 +24,7 @@ import edu.adu.lms.repository.FineRepository;
 import edu.adu.lms.repository.LibrarianRepository;
 import edu.adu.lms.repository.LoanRepository;
 import edu.adu.lms.repository.MemberRepository;
+import edu.adu.lms.repository.NotificationRepository;
 import edu.adu.lms.repository.ReservationRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -94,6 +95,9 @@ class ReturnServiceTest {
     private ReservationRepository reservationRepository;
 
     @Autowired
+    private NotificationRepository notificationRepository;
+
+    @Autowired
     private LibrarianRepository librarianRepository;
 
     @MockitoSpyBean
@@ -102,6 +106,7 @@ class ReturnServiceTest {
     @BeforeEach
     void cleanDatabase() {
         reset(overdueFineService);
+        notificationRepository.deleteAll();
         fineRepository.deleteAll();
         reservationRepository.deleteAll();
         loanRepository.deleteAll();
@@ -293,8 +298,8 @@ class ReturnServiceTest {
     }
 
     @Test
-    @DisplayName("Sprint 2 boundary: copy returns to AVAILABLE even when a WAITING reservation exists (hold promotion is LMS-017)")
-    void waitingReservationRemainsWaitingInSprint2() {
+    @DisplayName("LMS-017 / GoF Observer: return with WAITING reservation promotes position #1 to READY (RESERVED copy) and sends HOLD_READY notification")
+    void waitingReservationPromotedOnReturn() {
         Member borrower = saveMember("SYN-STU-2010");
         Member waiter = saveMember("SYN-STU-2011");
         Book b = saveBook("9780132350884", "Clean Code");
@@ -310,10 +315,16 @@ class ReturnServiceTest {
         assertThat(preview.eligible()).isTrue();
         assertThat(preview.waitingReservationCount()).isEqualTo(1);
         assertThat(result.waitingReservationCount()).isEqualTo(1);
+        assertThat(result.promotedToHold()).isTrue();
+        assertThat(result.resultingCopyStatus()).isEqualTo(BookCopyStatus.RESERVED);
+        assertThat(result.promotedReservationId()).isEqualTo("RES-0001");
+        assertThat(result.promotedMemberId()).isEqualTo("SYN-STU-2011");
+        assertThat(result.promotedHoldUntil()).isEqualTo(TODAY.plusDays(3));
         assertThat(bookCopyRepository.findByBarcode("LMS-COPY-2010").orElseThrow().getStatus())
-                .isEqualTo(BookCopyStatus.AVAILABLE);
-        assertThat(reservationRepository.findByReservationId("RES-0001").orElseThrow().getStatus())
-                .isEqualTo(ReservationStatus.WAITING);
+                .isEqualTo(BookCopyStatus.RESERVED);
+        Reservation promoted = reservationRepository.findByReservationId("RES-0001").orElseThrow();
+        assertThat(promoted.getStatus()).isEqualTo(ReservationStatus.READY);
+        assertThat(promoted.getHoldUntil()).isEqualTo(TODAY.plusDays(3));
     }
 
     @Test

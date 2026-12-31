@@ -69,10 +69,12 @@ class MemberAccountControllerTest {
                 .andExpect(content().string(containsString("FINE-0015")))
                 .andExpect(content().string(containsString("PAID")))
                 .andExpect(content().string(containsString("WAITING")))
+                .andExpect(content().string(containsString("/me/reservations/RES-0004/cancel")))
+                .andExpect(content().string(containsString("_csrf")))
                 .andExpect(content().string(not(containsString("LMS-003 placeholder"))))
                 .andReturn().getResponse().getContentAsString();
 
-        assertThat(SPRINT3_MUTATION_FORM.matcher(html).find()).isFalse();
+        assertThat(html).contains("in-app hold notifications");
     }
 
     @Test

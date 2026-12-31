@@ -56,6 +56,11 @@
                       th:text="${account.unpaidFineCount + ' unpaid record(s) · 0.25 TRY/day'}">
                     0 unpaid record(s)
                 </span>
+                <span class="account-kpi-sub text-danger"
+                      th:if="${account.pendingSyncAccrualDelta != null and account.pendingSyncAccrualDelta.signum() > 0}"
+                      th:text="'+' + ${#numbers.formatDecimal(account.pendingSyncAccrualDelta, 1, 2)} + ' TRY pending active accrual'">
+                    +0.00 TRY pending active accrual
+                </span>
             </div>
             <div class="account-kpi-card">
                 <span class="account-kpi-label">30-Day Cooldowns (BR-006)</span>
@@ -63,9 +68,10 @@
                 <span class="account-kpi-sub">Active post-renewal waits</span>
             </div>
             <div class="account-kpi-card">
-                <span class="account-kpi-label">Reservations (Read-Only)</span>
+                <span class="account-kpi-label">Open Reservations</span>
                 <span class="account-kpi-value mono" th:text="${account.activeReservationCount}">0</span>
-                <span class="account-kpi-sub">WAITING &amp; READY holds</span>
+                <span class="account-kpi-sub"
+                      th:text="${account.unreadNotificationCount + ' unread hold notification(s)'}">WAITING &amp; READY holds</span>
             </div>
         </div>
     </div>
@@ -141,13 +147,26 @@
                 <td class="mono"
                     th:classappend="${loan.overdue} ? ' text-danger'"
                     th:text="${#numbers.formatDecimal(loan.accruedFineAmount, 1, 2) + ' ' + loan.currency}">0.00 TRY</td>
-                <td class="mono" th:text="${loan.renewalCount}">0</td>
+                <td class="mono">
+                    <span th:text="${loan.renewalCount}">0</span>
+                    <th:block th:if="${loan.renewable}">
+                        <form method="post"
+                              th:action="${librarianView} ? @{/desk/loans/{id}/renew(id=${loan.loanId})} : @{/me/loans/{id}/renew(id=${loan.loanId})}"
+                              style="display: inline; margin-left: 6px;">
+                            <input th:if="${librarianView}" type="hidden" name="returnTo" th:value="@{/admin/members/{id}(id=${account.id})}"/>
+                            <button type="submit" class="btn-outline btn-sm">Renew (+30d)</button>
+                        </form>
+                    </th:block>
+                    <th:block th:if="${!loan.renewable and loan.renewalBlockedReason != null}">
+                        <div class="account-sub-mono" th:text="${loan.renewalBlockedReason}">Blocked</div>
+                    </th:block>
+                </td>
             </tr>
             </tbody>
         </table>
     </div>
     <div class="account-card-foot">
-        Self-service loan renewals are planned for Sprint 3 (<strong>LMS-014</strong>). In Sprint 2, visit the circulation desk for returns.
+        Eligible active loans may be renewed once for +30 calendar days if not overdue or reserved (<strong>BR-004</strong>, <strong>BR-005</strong>).
     </div>
 </section>
 
@@ -250,16 +269,16 @@
         </table>
     </div>
     <div class="account-card-foot">
-        Fine payment and waiver workflows are scheduled for Sprint 3 (<strong>LMS-011</strong>). Unpaid fines block new checkouts at the desk.
+        Unpaid fines on closed loans can be paid or waived at the circulation desk (<strong>LMS-011</strong>). Unpaid fines block new checkouts (<strong>BR-011</strong>).
     </div>
 </section>
 
-<section th:fragment="reservationsSection(account)" class="card table-card">
+<section th:fragment="reservationsSection(account, librarianView)" class="card table-card">
     <div class="account-card-head">
         <div>
-            <h2 class="account-section-title">Reservations &amp; Holds (Read-Only)</h2>
+            <h2 class="account-section-title">Reservations &amp; Holds</h2>
             <p class="account-section-sub">
-                Current <span class="mono">READY</span> holds and <span class="mono">WAITING</span> queue positions.
+                Current <span class="mono">READY</span> holds (3-day pickup window) and <span class="mono">WAITING</span> FIFO queue positions.
             </p>
         </div>
         <span class="badge badge-neutral" th:text="${account.activeReservationCount + ' Open'}">0 Open</span>
@@ -281,6 +300,7 @@
                 <th>Ready Copy</th>
                 <th>Ready On</th>
                 <th>Hold Until</th>
+                <th>Action</th>
             </tr>
             </thead>
             <tbody>
@@ -300,12 +320,23 @@
                 <td class="mono" th:text="${res.readyCopyBarcode != null ? res.readyCopyBarcode : '—'}">—</td>
                 <td class="mono" th:text="${res.readyOn != null ? res.readyOn : '—'}">—</td>
                 <td class="mono" th:text="${res.holdUntil != null ? res.holdUntil : '—'}">—</td>
+                <td>
+                    <form method="post"
+                          th:action="${librarianView} ? @{/desk/reservations/{id}/cancel(id=${res.reservationId})} : @{/me/reservations/{id}/cancel(id=${res.reservationId})}"
+                          style="margin: 0;">
+                        <button type="submit" class="btn-danger-outline btn-sm">Cancel</button>
+                    </form>
+                </td>
             </tr>
             </tbody>
         </table>
     </div>
-    <div class="account-card-foot">
-        Reservation cancellation, hold expiry, and in-app notifications arrive in Sprint 3 (<strong>LMS-012</strong> &amp; <strong>LMS-017</strong>).
+    <div class="account-card-foot" th:if="${!librarianView}">
+        <a th:href="@{/me/notifications}">View in-app hold notifications</a>
+        (<strong th:text="${account.unreadNotificationCount}">0</strong> unread). No external email or SMS is sent (<strong>CON-004</strong>).
+    </div>
+    <div class="account-card-foot" th:if="${librarianView}">
+        Manage all queues and trigger expiry checks on <a th:href="@{/desk/reservations}">Reservations &amp; FIFO Queue</a>.
     </div>
 </section>
 
@@ -358,7 +389,7 @@
         </table>
     </div>
     <div class="account-card-foot">
-        Lost-copy reporting and replacement compensation workflows arrive in Sprint 3 (<strong>LMS-016</strong>).
+        Lost-copy reporting and 2x replacement compensation (<code>LMS-016</code>) are deferred beyond <code>v1.0</code>; Option A3 design is preserved in <code>SPIKE_LMS-008.md</code>.
     </div>
 </section>
 

@@ -1,7 +1,7 @@
 /*
  * Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
  * Student No(s)#: 231805033, 231805026
- * General Comments: Offline CDN (NFR-004), CSE305 header, Thymeleaf precedence, and Sprint 3 boundary checks for LMS-013 templates.
+ * General Comments: Offline CDN (NFR-004), CSE305 header, Thymeleaf precedence, and Sprint 3 CSRF checks for account templates (LMS-013, LMS-014, LMS-017, LMS-012).
  */
 package edu.adu.lms.web;
 
@@ -28,16 +28,13 @@ class MemberAccountTemplatesTest {
             "<[^>]*\\bth:if\\s*=[^>]*\\bth:replace\\s*=|<[^>]*\\bth:replace\\s*=[^>]*\\bth:if\\s*=",
             Pattern.DOTALL
     );
-    private static final Pattern SPRINT3_MUTATION_ACTION = Pattern.compile(
-            "th:action\\s*=\\s*\"[^\"]*(renew|cancel|settle|pay|waive|lost)[^\"]*\"",
-            Pattern.CASE_INSENSITIVE
-    );
 
     @Test
-    @DisplayName("LMS-013 templates exist with mandatory 3-line CSE305 headers")
+    @DisplayName("Account and notification templates exist with mandatory 3-line CSE305 headers")
     void accountTemplatesExistWithHeaders() throws IOException {
         List<Path> required = List.of(
                 TEMPLATES_ROOT.resolve("member/account.html"),
+                TEMPLATES_ROOT.resolve("member/notifications.html"),
                 TEMPLATES_ROOT.resolve("admin/member-detail.html"),
                 TEMPLATES_ROOT.resolve("fragments/account-sections.html")
         );
@@ -49,9 +46,6 @@ class MemberAccountTemplatesTest {
                     .contains("Ibrahim Temur, Omer Faruk Kuş")
                     .contains("231805033, 231805026")
                     .contains("General Comments:");
-            assertThat(SPRINT3_MUTATION_ACTION.matcher(content).find())
-                    .as("No Sprint 3 mutation form allowed in %s", template)
-                    .isFalse();
         }
     }
 
