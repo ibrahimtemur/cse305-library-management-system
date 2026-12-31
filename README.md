@@ -1,7 +1,7 @@
 <!--
   Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
   Student No(s)#: 231805033, 231805026
-  General Comments: Root project documentation covering overview, team, HW01-HW04 deliverables, tech stack, offline run/demo login instructions, and academic disclosures.
+  General Comments: Root project documentation covering overview, team, HW01-HW05 deliverables, tech stack, offline run/test/demo instructions, and academic disclosures.
 -->
 # CSE305 — Library Management System
 
@@ -18,6 +18,19 @@ A standalone web-based **Library Management System** developed for **CSE305 Soft
 |---|---|---|
 | **Ibrahim Temur** | `231805033` | **Product Owner (PO)** & Full-Stack Developer / Architect / QA / Reviewer |
 | **Omer Faruk Kuş** | `231805026` | **Scrum Master (SM)** & Full-Stack Developer / Architect / QA / Reviewer |
+
+---
+
+## HW05 Submission Deliverables (Option B: Agile Process — Sprint #3 / MVP `v1.0`, Due: Tuesday, January 12, 2027, 23:59)
+
+Under [`DEC-34`](docs/process/PROJECT_STATE.md), HW05 completes **Option B (Agile Process — Transition / MVP `v1.0` — Sprint #3)**, delivering **`72/88 pts` (`17/21` stories = `81.8%`)** across Sprints 1–3 (`S1: 26`, `S2: 22`, `S3: 24`; `LMS-016`/`018`/`019`/`020` explicitly deferred to `v1.1`). *(Step 8 consolidated PDF, `v1.0` tag, ZIP, and GitHub Release follow in the final release pass.)*
+
+- **Testing & QA (`docs/05-testing/`):** [`TEST_PLAN.md`](docs/05-testing/TEST_PLAN.md) (3 official `testing.pdf` references, ROI Test Pyramid, 6-column `ST-01`..`ST-27` table & `NFR-005` p95 timings) · [`TRACEABILITY_MATRIX.md`](docs/05-testing/TRACEABILITY_MATRIX.md) · [`DEFECT_REPORT.md`](docs/05-testing/DEFECT_REPORT.md)
+- **Updated `v1.0` UML Diagrams (`docs/03-design/`):** [`DOMAIN_MODEL_V1.md`](docs/03-design/DOMAIN_MODEL_V1.md) (`8` entities incl. `Notification`, `7` enums / `24` values) · [`SPRINT3_SSD.md`](docs/03-design/SPRINT3_SSD.md) (`SSD-10`..`SSD-14`) · [`SPRINT3_DCD.md`](docs/03-design/SPRINT3_DCD.md) (`DCD-4a`..`DCD-4d`)
+- **Sprint 3 Governance & Manuals (`docs/04-sprints/sprint-3/`):** [`SPRINT_BACKLOG.md`](docs/04-sprints/sprint-3/SPRINT_BACKLOG.md) · [`USER_MANUAL.md`](docs/04-sprints/sprint-3/USER_MANUAL.md) · [`DEMO_SCRIPT.md`](docs/04-sprints/sprint-3/DEMO_SCRIPT.md) · [`REVIEW.md`](docs/04-sprints/sprint-3/REVIEW.md) *(Step 7)* · [`RETROSPECTIVE.md`](docs/04-sprints/sprint-3/RETROSPECTIVE.md) *(Step 7)*
+- **Charts & Trello Evidence:** [`sprint-3-burndown.svg`](docs/04-sprints/sprint-3/images/sprint-3-burndown.svg) · [`sprint-3-velocity.svg`](docs/04-sprints/sprint-3/images/sprint-3-velocity.svg) (via [`tools/agile/make_sprint3_charts.py`](tools/agile/make_sprint3_charts.py)) · [`TRELLO_BOARD.md`](docs/02-inception/TRELLO_BOARD.md) (§11–§13: `trello-start/mid/end.png`)
+- **New Sprint 3 Routes:** `/desk/reservations` (FIFO queue, cancel, hold expiry), `/me/notifications` (in-app hold alerts + unread badge), `/desk/fines/{fineId}/settle` (`PAID`/`WAIVED`, closed loans only), `/me/loans/{loanId}/renew` & `/desk/loans/{loanId}/renew` (once-only renewal, `BR-004` reserved guard), `/admin/dashboard` (KPIs), `/admin/reports/overdue` (overdue/unpaid report parity).
+- **Verified ROI Test Pyramid (`fd9beba`):** **`533/533` Maven tests (`269` Pure Unit > `237` Integration/Slice > `27` Selenium WebDriver 4 + NFR System)** + **`80/80` Python Seed v2 tests** + `validate_backlog.py` (`OVERALL: PASS`).
 
 ---
 
@@ -84,10 +97,10 @@ For immediate inspection when opening the submission archive (`cse305_hw01_23180
 - **Language:** Java 17 (compiled with `--release 17`, compatible with JDK 17–25)
 - **Framework:** Spring Boot 3.5.16 (`spring-boot-starter-web`, `spring-boot-starter-thymeleaf`, `spring-boot-starter-data-jpa`, `spring-boot-starter-validation`, `spring-boot-starter-security`, `thymeleaf-extras-springsecurity6`)
 - **Security:** Spring Security 6 form login, CSRF protection on all state-changing forms, RBAC (`ROLE_LIBRARIAN`, `ROLE_MEMBER`), `BR-011` `SUSPENDED` circulation guard, and BCrypt (`$2a$10$...`) credentials in `account_credentials` (`DEC-29`)
-- **UI & Offline Compliance (`NFR-004`):** Server-rendered Thymeleaf templates (`13` templates) + local `lms.css` & inline SVGs (zero external CDNs, fonts, or JS bundles); Stitch MCP prototypes stored in `docs/03-design/ui/`
-- **Design Patterns:** GoF State pattern (`edu.adu.lms.domain.state`: `BookCopyState` 5x5 copy lifecycle matrix, `DEC-30`), Repository/Service layering (`spring.jpa.open-in-view=false`), Specification pattern (`BookSpecifications`)
+- **UI & Offline Compliance (`NFR-004`):** Server-rendered Thymeleaf templates (`25` templates) + local `lms.css`, `sidebar.js`, & `favicon.svg` (zero external CDNs, fonts, or JS bundles); Stitch MCP prototypes stored in `docs/03-design/ui/`
+- **Design Patterns:** GoF State (`edu.adu.lms.domain.state`: `BookCopyState` 5×5 copy lifecycle matrix, `DEC-30`), GoF Observer (`BookReturnedEvent` / `BookReturnedEventListener`, `DEC-31`), Specification (`BookSpecifications`, `MemberSpecifications`), Repository/Service layering (`spring.jpa.open-in-view=false`)
 - **Database:** H2 Database (persistent file mode at `./data/db/lms` for local runtime; isolated in-memory mode for automated tests)
-- **Testing:** JUnit 5 (`spring-boot-starter-test`, `spring-security-test` — `269` tests across `56` test classes) + Python `unittest` (`80` Seed v2 validation tests)
+- **Testing:** JUnit 5 + Mockito + AssertJ (`269` Pure Unit + `237` Integration/Slice = `506` Surefire) + Selenium WebDriver 4.31.0 (`27` Failsafe system/NFR tests via `-Psystem`) + Python `unittest` (`80` Seed v2 validation tests)
 - **Build Tool:** Apache Maven 3.9.16 (includes Maven Wrapper `mvnw` / `mvnw.cmd`)
 
 ---
@@ -111,9 +124,11 @@ LibraryManagementSystem/
 │   ├── 02-inception/                    # HW02 UP Inception, Agile Backlog & TRELLO_BOARD.md (§7-§10)
 │   ├── 03-design/                       # SPRINT1/2_SSD.md, SPRINT1/2_DCD.md, images/ (15 .mmd/.svg/.png), SPIKE_LMS-008.md
 │   │   └── ui/                          # 22 Stitch UI prototypes & UI_GUIDE.md
+│   ├── 05-testing/                      # HW05 TEST_PLAN.md, TRACEABILITY_MATRIX.md, DEFECT_REPORT.md
 │   ├── 04-sprints/
 │   │   ├── sprint-1/                    # HW03_Sprint1.{md,pdf}, LIVE_DEMO.md, SPRINT_BACKLOG.md, REVIEW.md, RETROSPECTIVE.md, images/trello-end.png
-│   │   └── sprint-2/                    # HW04_Sprint2.{md,pdf}, SPRINT_BACKLOG.md, REVIEW.md, RETROSPECTIVE.md, images/{burndown,trello-start/mid/end}
+│   │   ├── sprint-2/                    # HW04_Sprint2.{md,pdf}, SPRINT_BACKLOG.md, REVIEW.md, RETROSPECTIVE.md, images/{burndown,trello-start/mid/end}
+│   │   └── sprint-3/                    # HW05 SPRINT_BACKLOG.md, USER_MANUAL.md, DEMO_SCRIPT.md, REVIEW.md, RETROSPECTIVE.md, images/{charts,trello,ui}
 │   └── process/
 │       ├── PROJECT_STATE.md             # Current phase, completed work, decisions, next steps
 │       └── ai-usage-log.md              # Complete audit log of AI-assisted tasks
@@ -127,10 +142,10 @@ LibraryManagementSystem/
 │   └── package.ps1 / .py / .cmd         # Builds homework zip: cse305_hwNN_231805033_231805026.zip
 └── src/
     ├── main/
-    │   ├── java/edu/adu/lms/            # 113 Java classes (domain, state, repository, seed, security, catalog, admin, circulation, web)
-    │   └── resources/                   # 21 Thymeleaf templates (incl. error.html), offline static/css/lms.css, application.properties
+    │   ├── java/edu/adu/lms/            # 142 Java classes (domain, state, repository, seed, security, catalog, admin, circulation, web)
+    │   └── resources/                   # 25 Thymeleaf templates, 3 offline static assets (lms.css, sidebar.js, favicon.svg), application.properties
     └── test/
-        ├── java/edu/adu/lms/            # 56 JUnit 5 test classes (269 tests total)
+        ├── java/edu/adu/lms/            # 95 Java test/helper classes (506 Surefire + 27 Selenium/NFR Failsafe = 533 tests)
         └── resources/                   # Test-specific configuration (lms.seed.enabled=false)
 ```
 
@@ -153,14 +168,20 @@ Linux/Bash equivalent: `tools/set-author.sh ibrahim` / `tools/set-author.sh omer
 All checks run 100% offline:
 
 ```powershell
-# Windows (PowerShell):
-.\mvnw.cmd test
+# Windows (PowerShell) — Unit + Integration (506 tests):
+mvn.cmd -B test
+# System / E2E + NFR Selenium WebDriver 4 (headless, 27 tests):
+mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem
+# Live visible-browser demo mode (slowMo = 500 ms):
+mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem -Dselenium.headless=false -Dselenium.slowMoMs=500
 python -m unittest discover -s tools/data/tests
 python tools/agile/validate_backlog.py
 ```
 
-- **Current verified baseline (`2026-12-24`):**
-  - `mvn.cmd test` *(or `.\mvnw.cmd test`)* → **`269/269` JUnit 5 tests passing** across `56` test classes (`0` failures, `0` errors, `0` skipped)
+- **Current verified baseline (`2027-01-01`):**
+  - `mvn.cmd -B test` → **`506/506` Surefire tests passing** (`269` Pure Unit + `237` Integration/Slice across `88` classes)
+  - `mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem` → **`27/27` Selenium/NFR tests passing** (`ST-01`..`ST-27`)
+  - **ROI Test Pyramid:** **`269 Pure Unit > 237 Integration > 27 System = 533/533` automated Maven tests**
   - `python -m unittest discover -s tools/data/tests` → **`80/80` tests passing**
   - `python tools/agile/validate_backlog.py` → **`OVERALL: PASS`**
 - Linux equivalent: `./mvnw -q test` and `python3 -m unittest discover -s tools/data/tests`.
@@ -185,14 +206,14 @@ Login accepts case-insensitive `username`/`email` (librarians) or `memberId`/`em
 | `ROLE_MEMBER` (`ACADEMIC_STAFF`) | `SYN-STF-0001`..`0010` (`10`) | `FacultyPass2025!` | `SYN-STF-0001` | Quota `7` books (`BR-002`), `30`-day loan duration |
 | `ROLE_MEMBER` (`ADMINISTRATIVE_STAFF`) | `SYN-ADM-0001`..`0010` (`10`) | `AdminStaffPass2025!` | `SYN-ADM-0001` | Quota `3` books (`BR-002`), `30`-day loan duration |
 
-### 5. Package the HW04 Submission Archive
+### 5. Package the HW05 Submission Archive
 ```powershell
-.\tools\package.ps1 04
+.\tools\package.ps1 05
 ```
-Linux/cross-platform equivalent: `python3 tools/package.py 04`.
+Linux/cross-platform equivalent: `python3 tools/package.py 05`.
 
-Produces `dist/cse305_hw04_231805033_231805026.zip` with `target/`, `.git/`, `.venv/`, `dist/`, `data/db/`, `data/raw/`, `__pycache__/`, `*.pyc`, and IDE files excluded.
-Per CSE305 course policy, **both** team members (`Ibrahim Temur` and `Omer Faruk Kuş`) must upload `cse305_hw04_231805033_231805026.zip` individually from their own personal ADUZEM accounts before the deadline (`2026-12-29 23:59`).
+Produces `dist/cse305_hw05_231805033_231805026.zip` with `target/`, `.git/`, `.venv/`, `dist/`, `data/db/`, `data/raw/`, `__pycache__/`, `*.pyc`, and IDE files excluded.
+Per CSE305 course policy, **both** team members (`Ibrahim Temur` and `Omer Faruk Kuş`) must upload `cse305_hw05_231805033_231805026.zip` individually from their own personal ADUZEM accounts before the deadline (`2027-01-12 23:59`).
 
 ---
 
