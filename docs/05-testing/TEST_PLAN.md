@@ -1,7 +1,7 @@
 <!--
   Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
   Student No(s)#: 231805033, 231805026
-  General Comments: Master v1.0 Test Plan integrating the 3 official CSE305 testing.pdf references, ROI Test Pyramid (539/539 Maven + 80/80 Python), NFR measurements, and 6-column System Test table ST-01..ST-27.
+  General Comments: Master v1.0 Test Plan integrating the 3 official CSE305 testing.pdf references, ROI Test Pyramid (550/550 Maven + 80/80 Python), NFR measurements, and 6-column System Test table ST-01..ST-27.
 -->
 # Master Test Plan — CSE305 Library Management System (`v1.0` / `HW05`)
 
@@ -52,27 +52,62 @@ This plan aligns directly with the three official articles distributed in CSE305
 
 ## 3. Mapping the Four Levels & ROI Test Pyramid to This Repository
 
-Baseline verified at `fix/sprint-3-review-findings` commit `80d06ba` (post-Codex review remediation):
+Baseline verified on `fix/hw05-final-completeness` after adding `LmsUserDetailsServiceUnitTest` (`11` pure Mockito executions including `4` parameterized blank/null invocations): **90 Surefire classes** (`32` unit + `58` integration) and **92 Maven test classes** including `2` Failsafe classes (`97` total test/helper Java files). Exact counts: **`280` pure unit + `243` integration = `523` Surefire + `27` Selenium/NFR Failsafe = `550/550` automated Maven tests (`0` fail/err/skip)**.
 
 | Testing Level (Segue) | Functional / Non-Functional Scope | Strategy / Tooling | Classes | Tests | Share of Maven Suite |
 |---|---|---|---:|---:|---:|
-| **Level 1 — Unit Testing** *(Pure, zero Spring/H2)* | White-box isolated logic, mocks, boundary values (`BR-002`..`BR-017`), `BookCopyState`, `FineCalculator`, `LoanPolicy`, `Isbn13Validator`, `NaturalIdGenerator`, `SeedDateShifter`, `EnumValuesTest` | JUnit 5 + Mockito + AssertJ (`edu.adu.lms.unit.*`: `21` classes / `200` tests + `10` standalone domain/validator/policy classes / `69` tests) | **31** | **269** | **49.9%** |
-| **Level 2 — Integration Testing** *(Spring Boot slices & H2)* | Bottom-Up JPA repositories, transactions & rollback (`@MockitoSpyBean`), Seed v2 startup loader, Spring Security 6 RBAC/CSRF/IDOR, Thymeleaf templates, GoF Observer return promotion, `Sprint3ReviewFindingsRegressionTest` | JUnit 5 + `@SpringBootTest` / `@DataJpaTest` / `@WebMvcTest` / MockMvc + in-memory H2 | **58** | **243** | **45.1%** |
-| **Level 3 — System Testing** *(Full-stack E2E + NFR)* | Black-box functional flows (`ST-01`..`ST-24`) + measurable non-functional checks (`ST-25` `NFR-005` p95 latency, `ST-26` `NFR-007` RBAC/CSRF/IDOR/SUSPENDED, `ST-27` `NFR-004` zero CDN/JS errors/`1440px`+`390px` overflow) | Selenium WebDriver 4.31.0 (BOM-resolved) + Page Object Model + `HttpClient` + real Chrome + `RANDOM_PORT` Tomcat (`-Psystem` Failsafe profile) | **2** | **27** | **5.0%** |
-| **Level 4 — Acceptance Testing (UAT)** | End-to-end validation of all `17` implemented stories (`72/88 pts`), Skydive live demo walkthrough, PO/SM cross-reviews, and visual UI checks | Manual UAT + `DEMO_SCRIPT.md` + visible-browser Selenium (`-Dselenium.headless=false -Dselenium.slowMoMs=500`) + `REVIEW.md` | — | `17` stories | Release gate |
-| **Cross-Cutting Type — Regression Testing** *(Across Levels 1–4)* | Re-executed automatically on every story merge, TDD bug fix, and pre-release gate | Full `mvn.cmd -B test` (`512/512`), `mvn.cmd -B verify -Psystem` (`27/27`), `python -m unittest discover -s tools/data/tests` (`80/80`), `validate_backlog.py` (`OVERALL: PASS`) | **91** | **539 + 80** | Continuous |
+| **Level 1 — Unit Testing** *(Pure, zero Spring/H2)* | White-box isolated logic, mocks, boundary values (`BR-002`..`BR-017`), `BookCopyState`, `FineCalculator`, `LoanPolicy`, `Isbn13Validator`, `NaturalIdGenerator`, `SeedDateShifter`, `LmsUserDetailsService`, `EnumValuesTest` | JUnit 5 + Mockito + AssertJ | **32** | **280** | **50.9%** |
+| **Level 2 — Integration Testing** *(Spring Boot slices & H2)* | Bottom-Up JPA repositories, transactions & rollback (`@MockitoSpyBean`), Seed v2 startup loader, Spring Security 6 RBAC/CSRF/IDOR, Thymeleaf templates, GoF Observer return promotion, `Sprint3ReviewFindingsRegressionTest` | JUnit 5 + `@SpringBootTest` / `@DataJpaTest` / `@WebMvcTest` / MockMvc + in-memory H2 | **58** | **243** | **44.2%** |
+| **Level 3 — System Testing** *(Full-stack E2E + NFR)* | Black-box functional flows (`ST-01`..`ST-24`) + measurable non-functional checks (`ST-25` `NFR-005` p95 latency, `ST-26` `NFR-007` RBAC/CSRF/IDOR/SUSPENDED, `ST-27` `NFR-004` zero CDN/JS errors/`1440px`+`390px` overflow) | Selenium WebDriver 4.31.0 (BOM-resolved) + Page Object Model + `HttpClient` + real Chrome + `RANDOM_PORT` Tomcat (`-Psystem` Failsafe profile) | **2** | **27** | **4.9%** |
+| **Level 4 — Acceptance Testing (UAT)** | End-to-end validation of all `17` implemented stories (`72/88 pts`), Skydive live demo walkthrough, PO/SM cross-reviews, and visual UI checks | Manual UAT + `DEMO_SCRIPT.md` + visible-browser Selenium (`"-Dselenium.headless=false" "-Dselenium.slowMoMs=400"`) + `REVIEW.md` | — | `17` stories | Release gate |
+| **Cross-Cutting Type — Regression Testing** *(Across Levels 1–4)* | Re-executed automatically on every story merge, TDD bug fix, and pre-release gate | Full `mvn.cmd -B test` (`523/523`), `mvn.cmd -B verify -Psystem` (`27/27`), Python seed tests (`80/80`) and backlog validation (`OVERALL: PASS`) | **92** | **550 + 80** | Continuous |
 
 ```text
-          /\         Level 3: System / E2E + NFR   (27 tests,  5.0%,  2 classes)
+          /\         Level 3: System / E2E + NFR   (27 tests,  4.9%,  2 classes)
          /  \
-        /----\       Level 2: Integration / Slice (243 tests, 45.1%, 58 classes)
+        /----\       Level 2: Integration / Slice (243 tests, 44.2%, 58 classes)
        /      \
-      /--------\     Level 1: Pure Unit / Mockito (269 tests, 49.9%, 31 classes)
+      /--------\     Level 1: Pure Unit / Mockito (280 tests, 50.9%, 32 classes)
      ------------
-     ROI Pyramid Check: 269 > 243 > 27  ==>  PASS (Optimal ROI Distribution)
+     Surefire: 90 classes (32 + 58)    Maven: 92 classes (90 + 2)
+     ROI Pyramid Check: 280 > 243 > 27  ==>  PASS (Optimal ROI Distribution)
 ```
 
 *(Complementary offline suites outside Maven: **`80/80`** Python `unittest` Seed v2 validation tests under `tools/data/tests/`, plus `python tools/agile/validate_backlog.py` → `OVERALL: PASS`.)*
+
+### 3.1 Responsible Team Members
+
+| Team member | Role | Responsibilities |
+|---|---|---|
+| Ibrahim Temur (`231805033`) | Product Owner & QA Lead | Pure unit and Mockito suites, Selenium E2E and NFR checks, `TEST_PLAN.md`, `TRACEABILITY_MATRIX.md` and remediation of `REVIEW.md` findings |
+| Omer Faruk Kuş (`231805026`) | Scrum Master & Release Manager | Sprint 2 and 3 integration and controller tests, `DEFECT_REPORT.md`, `RETROSPECTIVE.md`, Trello and charts, and PDF, ZIP and Render release QA |
+
+Each team member reviews the other member's work. For AI-assisted implementation, a separate agent performs the independent read-only review.
+
+### 3.2 Functional vs. Non-Functional Testing Comparison
+
+The BrowserStack distinction in `testing.pdf` (§2) guides the choice of assertions for each flow.
+
+| Dimension | Functional testing | Non-functional testing |
+|---|---|---|
+| Purpose | Verify business rules and observable outcomes. | Measure quality attributes under defined conditions. |
+| Key question | Does checkout create the correct loan and update the copy? | Does the application respond promptly and protect restricted actions? |
+| Test types | Unit, integration, end-to-end, smoke, sanity and regression | Performance, security, offline operation and responsive layout |
+| Repository examples | `FunctionalFlowsSystemIT` checks checkout and rejection in ST-09 and ST-10. | `NonFunctionalNfrSystemIT` measures latency, access control and browser behavior in ST-25 through ST-27. |
+| Tools | JUnit 5, Mockito, AssertJ, MockMvc, H2 and Selenium | Selenium, Chrome DevTools Protocol, Resource Timing and Java HttpClient |
+| Metrics | Expected loan count and copy status, validation errors and passing scenarios | Route p95 ≤ 2,000 ms, all five security probes passing, overflow ≤ 1 px, zero external requests and severe console errors |
+
+### 3.3 Smoke & Sanity Testing
+
+**Smoke testing** checks whether a build is usable. Start the application against in-memory H2 and use `/browser` at `1440px` and `390px` to open login, catalog, dashboard and member account pages with the appropriate roles. Check navigation, horizontal overflow, JavaScript errors and HTTP 500 responses. After a Render deployment, repeat the login and read-only navigation checks on the live demo to confirm the deployed build starts and serves its assets.
+
+**Sanity testing** checks the specific behavior affected by a change before merging. For a login change, run `mvn.cmd -B "-Dtest=LmsUserDetailsServiceUnitTest,AuthenticationFlowIntegrationTest" test` to check lookup and authentication. For controller changes, select the corresponding MockMvc slice. Once the focused checks pass, run the full regression commands in §4.2.
+
+### 3.4 Unit Testing Isolation & Boundary Strategy
+
+The **32 pure unit classes** comprise **22** under `edu.adu.lms.unit.*`, including `LmsUserDetailsServiceUnitTest`, and **10** standalone domain, validator and policy classes. They start no Spring context or H2 database. Service tests use `@ExtendWith(MockitoExtension.class)`, `@Mock` repositories and `@InjectMocks` to isolate service decisions.
+
+Use valid, invalid and boundary values. For login, verify the principal and lookup order for a padded mixed-case identifier and email fallback. Reject unknown identifiers and missing credentials. At the input boundary, verify that null, empty and whitespace-only values trigger zero repository calls. For numeric policy limits, check values immediately below, at and above the threshold.
 
 ---
 
@@ -88,14 +123,14 @@ Baseline verified at `fix/sprint-3-review-findings` commit `80d06ba` (post-Codex
 
 ### 4.2 Reproducible Commands
 ```powershell
-# Level 1 & Level 2 — Surefire (512 tests: 269 Pure Unit + 243 Integration/Slice)
+# Level 1 & Level 2 — Surefire (523 tests: 280 Pure Unit + 243 Integration/Slice across 90 classes)
 mvn.cmd -B test
 
 # Level 3 — Failsafe Selenium WebDriver 4 + NFR System Suite (headless, 27 tests)
 mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem
 
-# Level 3 / Level 4 — Live Visible-Browser Demo Mode (slowMo = 500 ms per step)
-mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem -Dselenium.headless=false -Dselenium.slowMoMs=500
+# Level 3 / Level 4 — Live Visible-Browser Demo Mode (slowMo = 400 ms per step)
+mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem "-Dselenium.headless=false" "-Dselenium.slowMoMs=400"
 
 # Offline Seed v2 Validation (80 Python unittest checks)
 python -m unittest discover -s tools/data/tests

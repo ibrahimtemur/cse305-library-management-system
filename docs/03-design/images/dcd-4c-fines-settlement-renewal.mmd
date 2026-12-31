@@ -17,6 +17,11 @@ classDiagram
         +waiveFine(String, String) FineSettlementResult
     }
 
+    class FineRepository {
+        <<interface>>
+        +findByFineIdForUpdate(String) Optional~Fine~
+    }
+
     class FineSummaryService {
         <<ACT-S3-02>>
         +summarizeAll() FineSummaryDto
@@ -51,6 +56,12 @@ classDiagram
         +renewForDesk(String) LoanRenewalResult
     }
 
+    class LoanRepository {
+        <<interface>>
+        +findBookIsbn13ByLoanId(String) Optional~String~
+        +existsByMemberMemberIdAndBookCopyBookIsbn13AndStatus(...) boolean
+    }
+
     class LoanRenewalResult {
         <<record>>
     }
@@ -66,9 +77,11 @@ classDiagram
     FinesController --> FineSettlementService
     FinesController --> FineSummaryService
     FineSummaryService ..> FineSummaryDto : creates
+    FineSettlementService --> FineRepository
     FineSettlementService ..> FineDetailView : creates
     FineSettlementService ..> FineSettlementResult : creates
     LoanRenewalController --> LoanRenewalService
+    LoanRenewalService --> LoanRepository
     LoanRenewalService ..> LoanRenewalResult : creates
     LoanRenewalService --> ReservationExpiryService : expires holds first
     LoanRenewalService --> ReservationService : BR-004 reserved guard

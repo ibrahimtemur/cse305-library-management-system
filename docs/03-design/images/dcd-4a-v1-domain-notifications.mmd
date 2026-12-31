@@ -57,7 +57,15 @@ classDiagram
         +findByBookIsbn13AndStatusOrderByQueuePositionAsc(String, ReservationStatus) List~Reservation~
         +findByStatusAndHoldUntilBefore(ReservationStatus, LocalDate) List~Reservation~
         +countByBookIsbn13AndStatusIn(String, Collection~ReservationStatus~) long
+        +existsByBookIsbn13AndStatus(String, ReservationStatus) boolean
+        +findBookIsbn13ByReservationId(String) Optional~String~
+        +findDistinctIsbn13sByStatusAndHoldUntilBefore(ReservationStatus, LocalDate) List~String~
         +findAllReservationIds() List~String~
+    }
+
+    class BookCopyRepository {
+        <<interface>>
+        +findBookIsbn13ByBarcode(String) Optional~String~
     }
 
     class BookRepository {
@@ -78,6 +86,7 @@ classDiagram
     Notification --> Reservation : optional ref
     NotificationRepository ..> Notification
     ReservationRepository ..> Reservation
+    BookCopyRepository ..> BookRepository : book-first lock
     NaturalIdGenerator --> ReservationRepository
     NaturalIdGenerator --> NotificationRepository
     NaturalIdGenerator ..> BookRepository : ACT-S3-03 note
