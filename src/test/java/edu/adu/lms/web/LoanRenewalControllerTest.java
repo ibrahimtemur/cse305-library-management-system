@@ -70,7 +70,7 @@ class LoanRenewalControllerTest {
                 .map(r -> r.getBook().getIsbn13())
                 .collect(Collectors.toSet());
 
-        Loan otherMemberLoan = loanRepository.findByStatus(LoanStatus.ACTIVE).stream()
+        Loan otherMemberLoan = loanRepository.findOverdueLoansWithDetails(LoanStatus.ACTIVE, LocalDate.now().plusYears(10)).stream()
                 .filter(l -> !l.getMember().getMemberId().equals("SYN-STU-0001"))
                 .filter(l -> l.getRenewalCount() == 0)
                 .findFirst()

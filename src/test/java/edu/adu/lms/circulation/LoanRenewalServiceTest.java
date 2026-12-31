@@ -211,17 +211,16 @@ class LoanRenewalServiceTest {
 
         // Terminal reservations do not block
         reservationRepository.saveAndFlush(new Reservation(
-                "RES-4001", memberB, book, TODAY.minusDays(20), null, null, null, ReservationStatus.CANCELLED));
+                "RES-4001", memberB, book, null, null, ReservationStatus.CANCELLED, TODAY.minusDays(20), null, null));
         reservationRepository.saveAndFlush(new Reservation(
-                "RES-4002", memberB, book, TODAY.minusDays(19), null, null, null, ReservationStatus.EXPIRED));
+                "RES-4002", memberB, book, null, null, ReservationStatus.EXPIRED, TODAY.minusDays(19), null, null));
         reservationRepository.saveAndFlush(new Reservation(
-                "RES-4003", memberB, book, TODAY.minusDays(18), null, null, null, ReservationStatus.FULFILLED));
+                "RES-4003", memberB, book, null, null, ReservationStatus.FULFILLED, TODAY.minusDays(18), null, null));
 
         // Expired READY hold should be expired first and then allow renewal
         BookCopy heldCopy = bookCopyRepository.saveAndFlush(new BookCopy("LMS-COPY-4007", book, BookCopyStatus.RESERVED));
         Reservation expiredReady = new Reservation(
-                "RES-4004", memberB, book, TODAY.minusDays(6), 1, TODAY.minusDays(5), TODAY.minusDays(2), ReservationStatus.READY);
-        expiredReady.setReadyCopy(heldCopy);
+                "RES-4004", memberB, book, heldCopy, 1, ReservationStatus.READY, TODAY.minusDays(6), TODAY.minusDays(5), TODAY.minusDays(2));
         reservationRepository.saveAndFlush(expiredReady);
 
         LoanRenewalResult ok = loanRenewalService.renewForMember("LOAN-4006", "SYN-STU-4001");
@@ -232,7 +231,7 @@ class LoanRenewalServiceTest {
         // Now test WAITING reservation blocks renewal on another loan
         createActiveLoan("LOAN-4007", memberA, "LMS-COPY-4008", TODAY.minusDays(10), 0);
         reservationRepository.saveAndFlush(new Reservation(
-                "RES-4005", memberB, book, TODAY.minusDays(1), 1, null, null, ReservationStatus.WAITING));
+                "RES-4005", memberB, book, null, 1, ReservationStatus.WAITING, TODAY.minusDays(1), null, null));
 
         assertThatThrownBy(() -> loanRenewalService.renewForDesk("LOAN-4007"))
                 .isInstanceOf(LoanRenewalRejectedException.class)
@@ -255,12 +254,10 @@ class LoanRenewalServiceTest {
         createActiveLoan("LOAN-4009", memberA, "LMS-COPY-4010", TODAY.minusDays(10), 0);
         loanRenewalService.renewForMember("LOAN-4009", "SYN-STU-4001");
 
-        returnService.processReturn(new ReturnRequest("LMS-COPY-4010"));
+        returnService.processReturn("LMS-COPY-4010");
 
         EligibilityReport report = checkoutService.evaluate("SYN-STU-4001", "LMS-COPY-4010");
-        assertThat(report.eligible()).isFalse();
-        assertThat(report.violations())
-                .extracting(CheckoutViolation::code)
-                .contains(CheckoutViolationCode.COOLDOWN_ACTIVE);
+        assertThat(report.isEligible()).isFalse();
+        assertThat(report.hasViolation(CheckoutViolationCode.COOLDOWN_ACTIVE)).isTrue();
     }
 }
