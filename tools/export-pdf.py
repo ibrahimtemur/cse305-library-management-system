@@ -21,9 +21,11 @@ from pypdf import PdfReader
 
 PUBLIC_GITHUB_REPO_URL = "https://github.com/ibrahimtemur/cse305-library-management-system"
 PUBLIC_TRELLO_BOARD_URL = "https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board"
+PUBLIC_LIVE_DEMO_URL = "https://cse305-library-management-system.onrender.com"
 ALLOWED_EXTERNAL_URLS = {
     PUBLIC_GITHUB_REPO_URL,
     PUBLIC_TRELLO_BOARD_URL,
+    PUBLIC_LIVE_DEMO_URL,
 }
 
 LEAK_PATTERNS = [
@@ -186,11 +188,13 @@ def sanitize_links_and_structure(
         href = match.group("href").strip()
         content = match.group("content").strip()
 
-        # Case A: Public GitHub repository link or Trello board link (allowed external links)
+        # Case A: Allowed GitHub, Trello, and live demo links
         if "github.com/ibrahimtemur/cse305-library-management-system" in href:
             return f'<a href="{PUBLIC_GITHUB_REPO_URL}"><code>{PUBLIC_GITHUB_REPO_URL}</code></a>'
         if "trello.com/b/34K6O3Y1" in href:
             return f'<a href="{PUBLIC_TRELLO_BOARD_URL}"><code>{PUBLIC_TRELLO_BOARD_URL}</code></a>'
+        if "cse305-library-management-system.onrender.com" in href:
+            return f'<a href="{PUBLIC_LIVE_DEMO_URL}"><code>{PUBLIC_LIVE_DEMO_URL}</code></a>'
 
         # Case B: Internal page anchor
         if href.startswith("#"):
@@ -420,7 +424,9 @@ def build_full_html_document(body_html: str, general_comments: str, doc_title: s
     border-radius: 4px;
     padding: 6px 8px;
     font-size: 8pt;
-    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    overflow-x: visible;
   }}
   pre code {{
     background: none;
@@ -449,6 +455,9 @@ def build_full_html_document(body_html: str, general_comments: str, doc_title: s
   a {{
     color: #0969da;
     text-decoration: none;
+  }}
+  a code {{
+    color: #0969da;
   }}
 </style>
 </head>
@@ -507,7 +516,7 @@ def validate_pdf_integrity_and_leaks(
                     action = annot.get("/A")
                     if action and "/URI" in action:
                         uri = str(action["/URI"])
-                        if uri not in ALLOWED_EXTERNAL_URLS:
+                        if uri not in ALLOWED_EXTERNAL_URLS and uri.rstrip("/") not in ALLOWED_EXTERNAL_URLS:
                             raise RuntimeError(
                                 f"Unexpected clickable /URI link found on Page {page_num}: {uri}. "
                                 f"Only allowlisted external links ({ALLOWED_EXTERNAL_URLS}) are permitted as external links."
