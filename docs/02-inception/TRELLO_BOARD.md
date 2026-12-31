@@ -212,3 +212,20 @@ To demonstrate granular task tracking within Trello, story `LMS-001` contains th
 - **Archived Snapshot:** [`docs/04-sprints/sprint-3/images/trello-start.png`](../04-sprints/sprint-3/images/trello-start.png) (`587,819` bytes, SHA-256 `8E72C101A2D11FE3B95E835811441E7FB8116A33BDF999422AD404247AAE0E9C`). Midpoint (`trello-mid.png`) and closure (`trello-end.png`) snapshots scheduled under `ACT-S3-04`.
 
 ![CSE305 LMS Sprint Board — Sprint 3 Start (2026-12-31)](../04-sprints/sprint-3/images/trello-start.png)
+
+---
+
+## 12. Sprint 3 Midpoint Snapshot (2026-12-31, 58%)
+
+- **Midpoint Milestone (`ACT-S3-04`):** Captured logged-out, read-only against the public board [`https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board`](https://trello.com/b/34K6O3Y1/cse305-lms-sprint-board) after `3/6` selected Sprint 3 stories (`14/24 pts` = **`58.3%`**, `16/30` checklist items: `LMS-017` `6/6`, `LMS-012` `5/5`, `LMS-011` `5/5`) moved to `Done`.
+- **Capture Quality & Geometry:** Unauthenticated headless Chrome CDP capture (`--lang=en-US`) at `1920x1200` CSS viewport with `deviceScaleFactor: 2` (`3840x2400` actual pixels, `scrollW = 1920`, cookie banner & *"About this board"* modal dismissed cleanly prior to capture). The **`Done`** column's inner list (`OL`) is scrolled to its bottom (`scrollTop = 844`, `scrollHeight = 1852`, `clientHeight = 1008`) showing `LMS-017 (6/6)`, `LMS-012 (5/5)`, and `LMS-011 (5/5)` unclipped.
+- **Verified Live Board State (`2026-12-31`, `23` cards total across `6` lists):**
+  - **`Sprint 1 (Dec 1–15)`:** `0` cards.
+  - **`Sprint 2 (Dec 15–29)`:** `0` cards.
+  - **`Sprint 3 Commit (Dec 29–Jan 12)`:** `1` card (`LMS-015` `0/4`).
+  - **`Sprint 3 Stretch`:** `6` cards (`LMS-014` `0/5` [IN], `LMS-021` `0/5` [IN]; `LMS-016`, `LMS-018`, `LMS-019`, `LMS-020` excluded from `v1.0`).
+  - **`In Progress`:** `0` cards active.
+  - **`Done`:** **`16` cards** (`HW01`, `HW02`, Sprint 1 `LMS-001`..`LMS-005` + `LMS-008`, Sprint 2 `LMS-006`, `LMS-007`, `LMS-009`, `LMS-010`, `LMS-013`, Sprint 3 **`LMS-017` [`6/6`]**, **`LMS-012` [`5/5`]**, **`LMS-011` [`5/5`]**).
+- **Archived Snapshot:** [`docs/04-sprints/sprint-3/images/trello-mid.png`](../04-sprints/sprint-3/images/trello-mid.png) (`541,386` bytes, SHA-256 `F73E2EC070B6E7B639C9128A4BB9D7F6A7C8BB297A2045B6E013CAB90142BE07`).
+
+![CSE305 LMS Sprint Board — Sprint 3 Midpoint (2026-12-31, 58%)](../04-sprints/sprint-3/images/trello-mid.png)
