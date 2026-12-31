@@ -50,6 +50,20 @@
                         <button class="btn-danger-outline btn-sm" type="submit">Delete Book</button>
                     </form>
                 </div>
+                <div th:if="${!principal.librarian and !book.referenceOnly}" class="action-group">
+                    <span th:if="${openReservationCount != null and openReservationCount > 0}"
+                          class="badge badge-warning mono"
+                          th:text="${openReservationCount + ' in hold queue'}">0 in hold queue</span>
+                    <th:block th:if="${memberHasOpenReservation}">
+                        <a class="btn-outline btn-sm" th:href="@{/me/account}">Reservation Active — View Queue</a>
+                    </th:block>
+                    <th:block th:if="${!memberHasOpenReservation and book.availableCopies == 0}">
+                        <form method="post" th:action="@{/me/reservations}" style="display: inline;">
+                            <input type="hidden" name="isbn13" th:value="${book.isbn13}"/>
+                            <button class="btn-secondary btn-sm" type="submit">Reserve Book</button>
+                        </form>
+                    </th:block>
+                </div>
             </div>
 
             <div class="detail-meta-grid">

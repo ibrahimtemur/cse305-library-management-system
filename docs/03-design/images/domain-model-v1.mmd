@@ -1,0 +1,162 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: Updated v1.0 domain model class diagram (Option B3 Notification & terminal Reservation states; HW01 baseline remains frozen).
+classDiagram
+    direction TB
+    class Book {
+        isbn13 : String
+        title : String
+        subtitle : String
+        authors : List~String~
+        publisher : String
+        firstPublishYear : Integer
+        category : String
+        subjects : List~String~
+        pageCount : Integer
+        coverId : Long
+        coverUrl : String
+        openLibraryWorkKey : String
+        referenceOnly : Boolean
+    }
+
+    class BookCopy {
+        barcode : String
+        status : BookCopyStatus
+    }
+
+    class Member {
+        memberId : String
+        firstName : String
+        lastName : String
+        email : String
+        memberType : MemberType
+        status : MemberStatus
+        department : String
+        registeredOn : LocalDate
+    }
+
+    class Librarian {
+        username : String
+        displayName : String
+        email : String
+        role : String
+    }
+
+    class Loan {
+        loanId : String
+        checkoutDate : LocalDate
+        dueDate : LocalDate
+        returnDate : LocalDate
+        status : LoanStatus
+        renewalCount : Integer
+        renewedOn : LocalDate
+        lostReportedOn : LocalDate
+        appraisedValue : BigDecimal [runtime only]
+        compensationAmount : BigDecimal [derived]
+        activeCopyBarcode : String [unique guard]
+    }
+
+    class Fine {
+        fineId : String
+        overdueDays : Integer
+        amount : BigDecimal
+        currency : String
+        status : FineStatus
+        assessedOn : LocalDate
+        settledOn : LocalDate
+    }
+
+    class Reservation {
+        reservationId : String
+        queuePosition : Integer [nullable]
+        status : ReservationStatus
+        createdOn : LocalDate
+        readyOn : LocalDate
+        holdUntil : LocalDate
+        closedOn : LocalDate [new v1.0]
+        openMemberBookKey : String [unique guard]
+    }
+
+    class Notification {
+        notificationId : String
+        type : NotificationType
+        message : String
+        createdOn : LocalDate
+        readOn : LocalDate [nullable]
+    }
+
+    class MemberType {
+        <<enumeration>>
+        STUDENT
+        ACADEMIC_STAFF
+        ADMINISTRATIVE_STAFF
+    }
+
+    class MemberStatus {
+        <<enumeration>>
+        ACTIVE
+        SUSPENDED
+    }
+
+    class BookCopyStatus {
+        <<enumeration>>
+        AVAILABLE
+        LOANED
+        RESERVED
+        MAINTENANCE
+        LOST
+    }
+
+    class LoanStatus {
+        <<enumeration>>
+        ACTIVE
+        RETURNED
+        LOST
+    }
+
+    class FineStatus {
+        <<enumeration>>
+        UNPAID
+        PAID
+        WAIVED
+    }
+
+    class ReservationStatus {
+        <<enumeration>>
+        WAITING
+        READY
+        FULFILLED
+        CANCELLED
+        EXPIRED
+    }
+
+    class NotificationType {
+        <<enumeration>>
+        HOLD_READY
+        HOLD_EXPIRED
+        RESERVATION_CANCELLED
+    }
+
+    Book "1" -- "0..*" BookCopy : has >
+    Book "1" -- "0..*" Reservation : is reserved through >
+    Member "1" -- "0..*" Reservation : places >
+    Member "1" -- "0..*" Loan : borrows >
+    BookCopy "1" -- "0..*" Loan : is lent in >
+    BookCopy "0..1" -- "0..1" Reservation : < holds
+    Fine "0..1" -- "1" Loan : < incurs
+    Librarian "0..1" -- "0..*" Fine : settles >
+    Librarian "0..1" -- "0..*" Reservation : closes >
+    Loan "0..1" -- "0..1" Reservation : < fulfills
+    Member "1" -- "0..*" Notification : receives >
+    Reservation "0..1" -- "0..*" Notification : triggers >
+
+    Member ..> MemberType
+    Member ..> MemberStatus
+    BookCopy ..> BookCopyStatus
+    Fine ..> FineStatus
+    Loan ..> LoanStatus
+    Reservation ..> ReservationStatus
+    Notification ..> NotificationType
+
+    note for Reservation "Option B3 (DEC-31): 5 statuses<br/>openMemberBookKey enforces 1 open<br/>reservation per (member, book)"
+    note for Notification "In-app only (CON-004)<br/>AccountCredential stored separately<br/>LostCompensation deferred to v1.1"

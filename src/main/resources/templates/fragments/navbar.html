@@ -36,6 +36,14 @@
                sec:authorize="isAuthenticated()">Catalog</a>
             <a class="nav-link" th:classappend="${activeNav == 'account'} ? ' active'" th:href="@{/me/account}"
                sec:authorize="hasRole('MEMBER')">My Account</a>
+            <a class="nav-link" th:classappend="${activeNav == 'notifications'} ? ' active'" th:href="@{/me/notifications}"
+               sec:authorize="hasRole('MEMBER')">
+                Notifications
+                <span class="badge badge-warning mono"
+                      th:if="${unreadNotificationCount != null and unreadNotificationCount > 0}"
+                      th:text="${unreadNotificationCount}"
+                      style="margin-left: 4px;">0</span>
+            </a>
             <a class="nav-link" th:classappend="${activeNav == 'dashboard'} ? ' active'" th:href="@{/admin/dashboard}"
                sec:authorize="hasRole('LIBRARIAN')">Dashboard</a>
         </nav>

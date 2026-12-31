@@ -1,0 +1,84 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: White-box DCD-4b for LMS-017/LMS-012 GoF Observer return promotion, reservation lifecycle, expiry, notifications, and controllers.
+classDiagram
+    direction TB
+    class BookReturnedEvent {
+        -String isbn13
+        -String copyBarcode
+        -LocalDate returnDate
+        -String promotedReservationId
+        -String promotedMemberId
+        -LocalDate holdUntil
+        +isPromotedToHold() boolean
+        +markPromoted(String, String, LocalDate) void
+    }
+
+    class BookReturnedEventListener {
+        <<Observer>>
+        +onBookReturned(BookReturnedEvent) void
+    }
+
+    class ReturnService {
+        +preview(String) ReturnPreview
+        +processReturn(String) ReturnResult
+    }
+
+    class ReservationService {
+        +OPEN_STATUSES List~ReservationStatus~
+        +placeReservation(String, String) Reservation
+        +promoteNextWaitingOnCopyReturn(String, String, LocalDate) Optional~Reservation~
+        +cancelReservation(String, String, boolean) Reservation
+        +fulfillReadyReservationOnCheckout(Member, BookCopy, Loan, LocalDate) void
+        +listAllForDesk(String) List~Reservation~
+        +hasOpenReservationForBook(String) boolean
+        +countOpenForBook(String) long
+    }
+
+    class ReservationExpiryService {
+        +HOLD_WINDOW_DAYS int
+        +expireOverdueHolds() int
+    }
+
+    class ReservationExpiryScheduler {
+        +scheduledExpireCheck() void
+    }
+
+    class NotificationService {
+        +createHoldReadyNotification(Reservation, String, LocalDate) Notification
+        +createHoldExpiredNotification(Reservation) Notification
+        +createReservationCancelledNotification(Reservation, boolean) Notification
+        +listForMember(String) List~Notification~
+        +countUnread(String) long
+        +markRead(String, String) boolean
+    }
+
+    class ReservationController {
+        +placeReservation(...) String
+        +cancelOwnReservation(...) String
+        +viewNotifications(...) String
+        +markNotificationRead(...) String
+    }
+
+    class DeskReservationController {
+        +listReservations(...) String
+        +cancelReservation(...) String
+        +runExpiryCheck(...) String
+    }
+
+    class GlobalNavigationAdvice {
+        +unreadNotificationCount() long
+    }
+
+    ReturnService ..> BookReturnedEvent : publishes
+    BookReturnedEventListener ..> BookReturnedEvent : @EventListener
+    BookReturnedEventListener --> ReservationService
+    ReservationExpiryScheduler --> ReservationExpiryService
+    ReservationExpiryService --> ReservationService
+    ReservationExpiryService --> NotificationService
+    ReservationService --> NotificationService
+    ReservationController --> ReservationService
+    ReservationController --> NotificationService
+    DeskReservationController --> ReservationService
+    DeskReservationController --> ReservationExpiryService
+    GlobalNavigationAdvice --> NotificationService

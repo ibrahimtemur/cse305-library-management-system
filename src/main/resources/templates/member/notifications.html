@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Member in-app hold notifications view with mark-as-read action (LMS-017, CON-004).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Hold Notifications')}"></head>
+<body>
+<div th:replace="~{layout/base :: layout('Hold Notifications', 'notifications', 'MEMBER', ~{::section})}">
+    <section class="stack-lg">
+        <div class="breadcrumb-bar">
+            <div class="breadcrumb-trail">
+                <a class="breadcrumb-link" th:href="@{/me/account}">My Account</a>
+                <span>/</span>
+                <span>Notifications</span>
+            </div>
+            <span class="badge badge-warning mono" th:text="${unreadCount + ' Unread'}">0 Unread</span>
+        </div>
+
+        <div class="card table-card">
+            <div class="account-card-head">
+                <div>
+                    <h1 class="account-section-title" style="font-size: 20px;">In-App Hold Notifications</h1>
+                    <p class="account-section-sub">
+                        Pickup alerts for <code>READY</code> holds (3-day window), expirations, and cancellations. In-app only — no external SMS or email (CON-004).
+                    </p>
+                </div>
+            </div>
+
+            <div th:if="${#lists.isEmpty(notifications)}" class="account-empty">
+                No notifications yet. You will be alerted here when a reserved book becomes ready for pickup.
+            </div>
+
+            <div th:unless="${#lists.isEmpty(notifications)}" class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="n : ${notifications}">
+                        <td>
+                            <span th:replace="~{fragments/status-badge :: badge(${n.type})}">HOLD_READY</span>
+                        </td>
+                        <td th:text="${n.message}">Notification message</td>
+                        <td class="mono" th:text="${n.createdOn}">2027-01-01</td>
+                        <td>
+                            <th:block th:if="${n.unread}">
+                                <span class="badge badge-warning">Unread</span>
+                            </th:block>
+                            <th:block th:if="${!n.unread}">
+                                <span class="badge badge-neutral mono" th:text="'Read ' + ${n.readOn}">Read</span>
+                            </th:block>
+                        </td>
+                        <td>
+                            <th:block th:if="${n.unread}">
+                                <form method="post" th:action="@{/me/notifications/{id}/read(id=${n.notificationId})}" style="margin: 0;">
+                                    <button type="submit" class="btn-outline btn-sm">Mark as Read</button>
+                                </form>
+                            </th:block>
+                            <span th:if="${!n.unread}" class="account-muted">—</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

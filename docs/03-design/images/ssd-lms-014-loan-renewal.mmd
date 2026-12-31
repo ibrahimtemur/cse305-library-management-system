@@ -1,0 +1,22 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: Black-box SSD-13 for LMS-014 once-only loan renewal with reserved guard (BR-004), BR-005 limit, and IDOR 403.
+sequenceDiagram
+    autonumber
+    actor M as Member (ROLE_MEMBER)
+    actor L as Librarian (ROLE_LIBRARIAN)
+    participant S as ADU LMS System
+
+    M->>S: POST /me/loans/{loanId}/renew (_csrf)
+    S-->>S: Expire overdue holds first, verify ownership (IDOR -> 403),<br/>check ACTIVE, renewalCount == 0 (BR-005), not overdue,<br/>live BR-011 (not suspended/overdue/unpaid), no open WAITING/READY hold (BR-004)
+    alt All guards pass
+        S-->>S: Set renewalCount = 1, renewedOn = today, dueDate = checkoutDate + 60
+        S-->>M: 302 /me/account (flashSuccess - renewed to checkout + 60, cooldown on return)
+    else Second renewal, overdue, blocked, or reserved
+        S-->>M: 302 /me/account (flashError citing BR-004/BR-005/BR-011)
+    else Another member's loanId
+        S-->>M: 403 Forbidden (IDOR blocked, loan unchanged)
+    end
+
+    L->>S: POST /desk/loans/{loanId}/renew (_csrf)
+    S-->>L: 302 /admin/members/{id} (same renewal rules enforced at desk)

@@ -75,6 +75,10 @@ class RepositoryQueryTest {
                 "SYN-STU-9040", "Can", "Ozturk", "syn-stu-9040@synthetic.lms.local",
                 MemberType.STUDENT, MemberStatus.ACTIVE, "Computer Engineering", LocalDate.of(2026, 9, 1)
         ));
+        Member student2 = memberRepository.saveAndFlush(new Member(
+                "SYN-STU-9041", "Deniz", "Aydin", "syn-stu-9041@synthetic.lms.local",
+                MemberType.STUDENT, MemberStatus.ACTIVE, "Computer Engineering", LocalDate.of(2026, 9, 2)
+        ));
         Librarian librarian = librarianRepository.saveAndFlush(new Librarian(
                 "syn-lib-9040", "Synthetic Desk", "syn-lib-9040@synthetic.lms.local"
         ));
@@ -89,7 +93,7 @@ class RepositoryQueryTest {
         ));
 
         Reservation res2 = reservationRepository.saveAndFlush(new Reservation(
-                "RES-9041", student, circulating, null, 2,
+                "RES-9041", student2, circulating, null, 2,
                 ReservationStatus.WAITING, LocalDate.of(2026, 10, 3), null, null
         ));
         Reservation res1 = reservationRepository.saveAndFlush(new Reservation(
@@ -114,8 +118,8 @@ class RepositoryQueryTest {
         // MemberRepository
         assertThat(memberRepository.findByMemberId("SYN-STU-9040")).isPresent();
         assertThat(memberRepository.findByEmail("syn-stu-9040@synthetic.lms.local")).isPresent();
-        assertThat(memberRepository.findByMemberType(MemberType.STUDENT)).hasSize(1);
-        assertThat(memberRepository.findByStatus(MemberStatus.ACTIVE)).hasSize(1);
+        assertThat(memberRepository.findByMemberType(MemberType.STUDENT)).hasSize(2);
+        assertThat(memberRepository.findByStatus(MemberStatus.ACTIVE)).hasSize(2);
 
         // LibrarianRepository
         assertThat(librarianRepository.findByUsername("syn-lib-9040")).isPresent();
@@ -137,7 +141,8 @@ class RepositoryQueryTest {
         assertThat(reservationRepository.findByReservationId(res1.getReservationId())).isPresent();
         assertThat(reservationRepository.findByBookIsbn13OrderByQueuePositionAsc("9780000000040"))
                 .extracting(Reservation::getReservationId).containsExactly(res1.getReservationId(), res2.getReservationId());
-        assertThat(reservationRepository.findByMemberMemberId("SYN-STU-9040")).hasSize(2);
+        assertThat(reservationRepository.findByMemberMemberId("SYN-STU-9040")).hasSize(1);
+        assertThat(reservationRepository.findByMemberMemberId("SYN-STU-9041")).hasSize(1);
         assertThat(reservationRepository.findByStatus(ReservationStatus.READY)).hasSize(1);
         assertThat(reservationRepository.findByReadyCopyBarcode("LMS-COPY-9041")).isPresent();
         assertThat(librarian.getUsername()).isEqualTo("syn-lib-9040");

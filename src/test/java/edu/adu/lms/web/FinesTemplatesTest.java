@@ -75,11 +75,21 @@ class FinesTemplatesTest {
     }
 
     @Test
-    @DisplayName("Sprint 2 boundary: overdue-fines.html contains no active settle/pay/waive action (LMS-011 is Sprint 3)")
-    void noActiveSettlementFormsInSprint2() throws IOException {
-        Path template = TEMPLATES_ROOT.resolve("desk/overdue-fines.html");
-        String content = Files.readString(template, StandardCharsets.UTF_8);
-        assertThat(SETTLEMENT_POST.matcher(content).find()).isFalse();
-        assertThat(content).contains("LMS-011");
+    @DisplayName("LMS-011: desk/fine-settle.html exists with CSE305 header and pay/waive actions; overdue-fines.html links to /settle")
+    void sprint3SettlementTemplatesAndActionsPresent() throws IOException {
+        Path settleTemplate = TEMPLATES_ROOT.resolve("desk/fine-settle.html");
+        assertThat(settleTemplate).exists();
+        String settleContent = Files.readString(settleTemplate, StandardCharsets.UTF_8);
+        assertThat(settleContent)
+                .contains("Ibrahim Temur, Omer Faruk Kuş")
+                .contains("231805033, 231805026")
+                .contains("General Comments:")
+                .contains("/pay")
+                .contains("/waive");
+
+        Path ledgerTemplate = TEMPLATES_ROOT.resolve("desk/overdue-fines.html");
+        String ledgerContent = Files.readString(ledgerTemplate, StandardCharsets.UTF_8);
+        assertThat(SETTLEMENT_POST.matcher(ledgerContent).find()).isTrue();
+        assertThat(ledgerContent).contains("/settle");
     }
 }

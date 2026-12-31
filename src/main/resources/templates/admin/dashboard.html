@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Offline Stitch-aligned librarian operational KPI dashboard view at /admin/dashboard (LMS-015, ACT-S3-02).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Librarian Dashboard')}"></head>
+<body>
+<div th:replace="~{layout/base :: layout('Librarian Dashboard', 'dashboard', 'LIBRARIAN', ~{::section})}">
+    <section class="stack-lg">
+        <div class="page-header-card">
+            <div>
+                <div class="page-title-row">
+                    <h1 class="page-title">Operational Dashboard</h1>
+                    <span class="badge badge-info">v1.0 MVP</span>
+                </div>
+                <p class="checkout-subtitle">
+                    Signed in as <strong th:text="${principal.displayName}">Librarian</strong>
+                    (<span class="mono" th:text="${principal.principalKey}">syn-lib-0001</span>) ·
+                    Live database metrics as of <strong class="mono" th:text="${kpis.asOfDate()}">2026-12-31</strong>.
+                </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <a class="btn-action" th:href="@{/desk/checkout}">Desk Checkout</a>
+                <a class="btn-outline" th:href="@{/desk/return}">Desk Return</a>
+                <a class="btn-outline" th:href="@{/admin/reports/overdue}">Overdue Report</a>
+            </div>
+        </div>
+
+        <div class="fines-kpi-grid">
+            <div class="card fines-kpi-card">
+                <span class="fines-kpi-label">Distinct Books (Titles)</span>
+                <div class="fines-kpi-value mono"
+                     th:text="${#numbers.formatInteger(kpis.totalBooks(), 1, 'COMMA')}">782</div>
+                <span class="fines-kpi-sub">
+                    <strong class="mono" th:text="${kpis.circulatingBooks()}">779</strong> circulating ·
+                    <strong class="mono" th:text="${kpis.referenceOnlyBooks()}">3</strong> reference-only (BR-014)
+                </span>
+            </div>
+            <div class="card fines-kpi-card">
+                <span class="fines-kpi-label">Physical Book Copies</span>
+                <div class="fines-kpi-value mono"
+                     th:text="${#numbers.formatInteger(kpis.totalCopies(), 1, 'COMMA')}">1,706</div>
+                <span class="fines-kpi-sub">
+                    <span class="mono" th:text="${kpis.availableCopies()}">1624</span> available ·
+                    <span class="mono" th:text="${kpis.loanedCopies()}">59</span> loaned ·
+                    <span class="mono" th:text="${kpis.reservedCopies()}">3</span> reserved
+                </span>
+            </div>
+            <div class="card fines-kpi-card">
+                <span class="fines-kpi-label">Active Loans</span>
+                <div class="fines-kpi-value mono" th:text="${kpis.activeLoans()}">59</div>
+                <span class="fines-kpi-sub">
+                    <strong class="text-danger mono" th:text="${kpis.overdueActiveLoans()}">15</strong> overdue ·
+                    <strong class="mono" th:text="${kpis.dueSoonLoans()}">12</strong> due soon (0–3d) ·
+                    <span class="mono" th:text="${kpis.onTimeLoans()}">32</span> on-time
+                </span>
+            </div>
+            <div class="card fines-kpi-card">
+                <span class="fines-kpi-label">Unpaid Fine Total (Live)</span>
+                <div class="fines-kpi-value mono text-danger">
+                    <span data-testid="kpi-unpaid-total" th:text="${kpis.fineSummary().totalLiveUnpaidAmount().toPlainString()}">187.50</span>
+                    <span class="fines-kpi-unit">TRY</span>
+                </div>
+                <span class="fines-kpi-sub">
+                    <strong class="mono" data-testid="kpi-unpaid-count" th:text="${kpis.fineSummary().unpaidFineCount()}">26</strong> unpaid fine(s)
+                    <th:block th:if="${kpis.fineSummary().pendingSyncDelta().signum() > 0}">
+                        · +<span class="mono" th:text="${kpis.fineSummary().pendingSyncDelta().toPlainString()}">0.00</span> pending sync
+                    </th:block>
+                </span>
+            </div>
+            <div class="card fines-kpi-card">
+                <span class="fines-kpi-label">Registered Members</span>
+                <div class="fines-kpi-value mono" th:text="${kpis.totalMembers()}">60</div>
+                <span class="fines-kpi-sub">
+                    <strong class="mono" th:text="${kpis.activeMembers()}">55</strong> ACTIVE ·
+                    <strong class="mono" th:text="${kpis.suspendedMembers()}">5</strong> SUSPENDED
+                </span>
+            </div>
+            <div class="card fines-kpi-card">
+                <span class="fines-kpi-label">Open Reservations</span>
+                <div class="fines-kpi-value mono" th:text="${kpis.openReservations()}">22</div>
+                <span class="fines-kpi-sub">
+                    <strong class="mono" th:text="${kpis.readyHolds()}">3</strong> READY holds ·
+                    <strong class="mono" th:text="${kpis.waitingReservations()}">19</strong> WAITING queue
+                </span>
+            </div>
+        </div>
+
+        <div class="card stack-md">
+            <div class="checkout-card-header">
+                <h2 class="checkout-section-title">Copy Status Breakdown (All 5 States)</h2>
+                <a class="btn-outline btn-sm" th:href="@{/catalog}">Open Catalog</a>
+            </div>
+            <div class="account-kpi-grid" style="margin-top: 0;">
+                <div class="account-kpi-card">
+                    <span class="account-kpi-label">AVAILABLE</span>
+                    <span class="account-kpi-value mono" th:text="${kpis.availableCopies()}">1624</span>
+                </div>
+                <div class="account-kpi-card">
+                    <span class="account-kpi-label">LOANED</span>
+                    <span class="account-kpi-value mono" th:text="${kpis.loanedCopies()}">59</span>
+                </div>
+                <div class="account-kpi-card">
+                    <span class="account-kpi-label">MAINTENANCE</span>
+                    <span class="account-kpi-value mono" th:text="${kpis.maintenanceCopies()}">15</span>
+                </div>
+                <div class="account-kpi-card">
+                    <span class="account-kpi-label">RESERVED / LOST</span>
+                    <span class="account-kpi-value mono">
+                        <span th:text="${kpis.reservedCopies()}">3</span> / <span th:text="${kpis.lostCopies()}">5</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card stack-md">
+            <h2 class="checkout-section-title">Quick Librarian Actions</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <a class="btn-outline" th:href="@{/admin/books/new}">Add Book</a>
+                <a class="btn-outline" th:href="@{/admin/members}">Manage Members</a>
+                <a class="btn-outline" th:href="@{/desk/reservations}">Reservations Queue</a>
+                <a class="btn-outline" th:href="@{/desk/fines}">Fines &amp; Settlement</a>
+                <a class="btn-outline" th:href="@{/admin/reports/overdue}">Actionable Overdue Report</a>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

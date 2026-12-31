@@ -1,0 +1,83 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: White-box DCD-4a for v1.0 Option B3 Reservation, Notification, NotificationRepository, NaturalIdGenerator, and locking query.
+classDiagram
+    direction LR
+    class Reservation {
+        -Long id
+        -String reservationId
+        -Integer queuePosition
+        -ReservationStatus status
+        -LocalDate createdOn
+        -LocalDate readyOn
+        -LocalDate holdUntil
+        -LocalDate closedOn
+        -String openMemberBookKey
+        +syncOpenMemberBookKey() void
+    }
+
+    class Notification {
+        -Long id
+        -String notificationId
+        -NotificationType type
+        -String message
+        -LocalDate createdOn
+        -LocalDate readOn
+        +isUnread() boolean
+        +setReadOn(LocalDate) void
+    }
+
+    class ReservationStatus {
+        <<enumeration>>
+        WAITING
+        READY
+        FULFILLED
+        CANCELLED
+        EXPIRED
+        +isOpen() boolean
+    }
+
+    class NotificationType {
+        <<enumeration>>
+        HOLD_READY
+        HOLD_EXPIRED
+        RESERVATION_CANCELLED
+    }
+
+    class NotificationRepository {
+        <<interface>>
+        +findByMemberMemberIdOrderByCreatedOnDescIdDesc(String) List~Notification~
+        +countByMemberMemberIdAndReadOnIsNull(String) long
+        +findByNotificationId(String) Optional~Notification~
+        +findAllNotificationIds() List~String~
+    }
+
+    class ReservationRepository {
+        <<interface>>
+        +findByBookIsbn13AndStatusOrderByQueuePositionAsc(String, ReservationStatus) List~Reservation~
+        +findByStatusAndHoldUntilBefore(ReservationStatus, LocalDate) List~Reservation~
+        +countByBookIsbn13AndStatusIn(String, Collection~ReservationStatus~) long
+        +findAllReservationIds() List~String~
+    }
+
+    class BookRepository {
+        <<interface>>
+        +findByIsbn13ForUpdate(String) Optional~Book~
+        +findAllByIdInWithAuthors(Collection~Long~) List~Book~
+    }
+
+    class NaturalIdGenerator {
+        +nextLoanId() String
+        +nextFineId() String
+        +nextReservationId() String
+        +nextNotificationId() String
+    }
+
+    Reservation --> ReservationStatus
+    Notification --> NotificationType
+    Notification --> Reservation : optional ref
+    NotificationRepository ..> Notification
+    ReservationRepository ..> Reservation
+    NaturalIdGenerator --> ReservationRepository
+    NaturalIdGenerator --> NotificationRepository
+    NaturalIdGenerator ..> BookRepository : ACT-S3-03 note

@@ -1,7 +1,7 @@
 /*
  * Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
  * Student No(s)#: 231805033, 231805026
- * General Comments: Immutable read-model DTO for member self-service portal and librarian member inspection (LMS-013).
+ * General Comments: Immutable read-model DTO for member self-service portal and librarian member inspection including notifications (LMS-013, LMS-017).
  */
 package edu.adu.lms.circulation;
 
@@ -9,6 +9,7 @@ import edu.adu.lms.domain.enums.FineStatus;
 import edu.adu.lms.domain.enums.LoanStatus;
 import edu.adu.lms.domain.enums.MemberStatus;
 import edu.adu.lms.domain.enums.MemberType;
+import edu.adu.lms.domain.enums.NotificationType;
 import edu.adu.lms.domain.enums.ReservationStatus;
 
 import java.math.BigDecimal;
@@ -30,15 +31,18 @@ public record MemberAccountView(
         int overdueLoanCount,
         BigDecimal unpaidFineTotal,
         int unpaidFineCount,
+        BigDecimal pendingSyncAccrualDelta,
         int activeCooldownCount,
         int activeReservationCount,
+        int unreadNotificationCount,
         boolean eligibleToBorrow,
         List<String> circulationBlocks,
         List<ActiveLoanRow> activeLoans,
         List<LoanHistoryRow> loanHistory,
         List<CooldownRow> activeCooldowns,
         List<FineRow> fines,
-        List<ReservationRow> reservations
+        List<ReservationRow> reservations,
+        List<NotificationRow> notifications
 ) {
 
     public record ActiveLoanRow(
@@ -52,7 +56,9 @@ public record MemberAccountView(
             int overdueDays,
             BigDecimal accruedFineAmount,
             String currency,
-            int renewalCount
+            int renewalCount,
+            boolean renewable,
+            String renewalBlockedReason
     ) {
     }
 
@@ -82,6 +88,7 @@ public record MemberAccountView(
     public record FineRow(
             String fineId,
             String loanId,
+            LoanStatus loanStatus,
             String bookTitle,
             String copyBarcode,
             int overdueDays,
@@ -104,6 +111,17 @@ public record MemberAccountView(
             String readyCopyBarcode,
             LocalDate readyOn,
             LocalDate holdUntil
+    ) {
+    }
+
+    public record NotificationRow(
+            String notificationId,
+            String reservationId,
+            NotificationType type,
+            String message,
+            LocalDate createdOn,
+            LocalDate readOn,
+            boolean unread
     ) {
     }
 }

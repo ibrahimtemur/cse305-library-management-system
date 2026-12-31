@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Librarian reservation FIFO queue console with cancel and 3-day hold expiry actions (LMS-017, LMS-012).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Reservations Queue')}"></head>
+<body>
+<div th:replace="~{layout/base :: layout('Reservations Queue', 'reservations', 'LIBRARIAN', ~{::section})}">
+    <section class="stack-lg">
+        <div class="page-header-card">
+            <div>
+                <div class="page-title-row">
+                    <h1 class="page-title">Reservations &amp; FIFO Queue</h1>
+                    <span class="badge badge-warning">BR-012 / BR-013</span>
+                </div>
+                <p class="checkout-subtitle">
+                    Manage title-level FIFO reservation queues, 3-day <code>READY</code> pickup holds, cancellations, and expired hold reallocation.
+                </p>
+            </div>
+            <form method="post" th:action="@{/desk/reservations/expire}" style="margin: 0;">
+                <button type="submit" class="btn-outline">Run Expiry Check</button>
+            </form>
+        </div>
+
+        <div class="card" style="padding: 16px 20px;">
+            <form method="post" th:action="@{/desk/reservations}" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 0;">
+                <div class="form-group" style="margin: 0; min-width: 180px; flex: 1;">
+                    <label for="res-member-id" class="form-label">Member ID (UC-08)</label>
+                    <input id="res-member-id" name="memberId" type="text" class="form-control mono" required placeholder="e.g. SYN-STU-0001"/>
+                </div>
+                <div class="form-group" style="margin: 0; min-width: 180px; flex: 1;">
+                    <label for="res-isbn13" class="form-label">Book ISBN-13</label>
+                    <input id="res-isbn13" name="isbn13" type="text" class="form-control mono" required placeholder="e.g. 9780321573513"/>
+                </div>
+                <button type="submit" class="btn-action">Place Hold for Member</button>
+            </form>
+        </div>
+
+        <div class="card table-card">
+            <div style="padding: 16px 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div class="filter-tabs" role="tablist" aria-label="Filter reservations by status" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <a class="btn-outline btn-sm" th:classappend="${selectedStatus == 'OPEN'} ? ' active-tab'"
+                       th:href="@{/desk/reservations(status='OPEN')}">Open (READY &amp; WAITING)</a>
+                    <a class="btn-outline btn-sm" th:classappend="${selectedStatus == 'READY'} ? ' active-tab'"
+                       th:href="@{/desk/reservations(status='READY')}">READY Holds</a>
+                    <a class="btn-outline btn-sm" th:classappend="${selectedStatus == 'WAITING'} ? ' active-tab'"
+                       th:href="@{/desk/reservations(status='WAITING')}">WAITING Queue</a>
+                    <a class="btn-outline btn-sm" th:classappend="${selectedStatus == 'HISTORY'} ? ' active-tab'"
+                       th:href="@{/desk/reservations(status='HISTORY')}">History</a>
+                    <a class="btn-outline btn-sm" th:classappend="${selectedStatus == 'ALL'} ? ' active-tab'"
+                       th:href="@{/desk/reservations(status='ALL')}">All</a>
+                </div>
+                <span class="badge badge-neutral mono" th:text="${#lists.size(reservations) + ' record(s)'}">0 record(s)</span>
+            </div>
+
+            <div th:if="${#lists.isEmpty(reservations)}" class="empty-state">
+                <h2>No reservations in this view</h2>
+                <p>Try switching the status filter above.</p>
+            </div>
+
+            <div th:unless="${#lists.isEmpty(reservations)}" class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Res. ID</th>
+                        <th>Book Title</th>
+                        <th>Member</th>
+                        <th>Pos.</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Held Copy / Hold Until</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="res : ${reservations}">
+                        <td class="mono" style="font-weight: 600;" th:text="${res.reservationId}">RES-0001</td>
+                        <td>
+                            <a class="account-book-link" th:href="@{/catalog/{isbn}(isbn=${res.book.isbn13})}" th:text="${res.book.title}">Title</a>
+                            <div class="mono account-sub-mono" th:text="${res.book.isbn13}">9780000000000</div>
+                        </td>
+                        <td>
+                            <div th:text="${res.member.firstName + ' ' + res.member.lastName}">Member</div>
+                            <div class="mono account-sub-mono" th:text="${res.member.memberId}">SYN-STU-0001</div>
+                        </td>
+                        <td class="mono" th:text="${res.queuePosition != null ? '#' + res.queuePosition : '—'}">#1</td>
+                        <td>
+                            <span th:replace="~{fragments/status-badge :: badge(${res.status})}">WAITING</span>
+                        </td>
+                        <td class="mono" th:text="${res.createdOn}">2026-10-20</td>
+                        <td class="mono">
+                            <span th:if="${res.readyCopy != null}" th:text="${res.readyCopy.barcode}">LMS-COPY-1001</span>
+                            <span th:if="${res.readyCopy == null}" class="account-muted">—</span>
+                            <div th:if="${res.holdUntil != null}" class="account-sub-mono" th:text="'until ' + ${res.holdUntil}">until 2026-10-23</div>
+                        </td>
+                        <td>
+                            <th:block th:if="${res.status.open}">
+                                <form method="post" th:action="@{/desk/reservations/{id}/cancel(id=${res.reservationId})}" style="margin: 0;">
+                                    <button type="submit" class="btn-danger-outline btn-sm">Cancel</button>
+                                </form>
+                            </th:block>
+                            <th:block th:if="${!res.status.open}">
+                                <span class="mono account-muted" th:text="${res.closedOn != null ? 'Closed ' + res.closedOn : 'Closed'}">Closed</span>
+                            </th:block>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

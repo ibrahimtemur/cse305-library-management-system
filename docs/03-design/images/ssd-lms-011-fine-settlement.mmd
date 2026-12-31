@@ -1,0 +1,27 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: Black-box SSD-12 for LMS-011 desk fine payment/waiver, closed-loan guard (BR-010), and member unblock check (BR-011).
+sequenceDiagram
+    autonumber
+    actor L as Librarian (ROLE_LIBRARIAN)
+    actor M as Member (ROLE_MEMBER)
+    participant S as ADU LMS System
+
+    M->>S: GET /desk/fines/{fineId}/settle
+    S-->>M: 403 Forbidden (offline error.html, FR-017)
+
+    L->>S: GET /desk/fines/{fineId}/settle
+    alt Loan status is ACTIVE (not returned/lost)
+        S-->>L: 200 OK (.alert-error citing BR-010, Pay/Waive forms hidden)
+    else Loan closed (RETURNED/LOST) and Fine is UNPAID
+        S-->>L: 200 OK (fine detail, amount, Pay Fine & Waive Fine forms)
+        alt Librarian records payment
+            L->>S: POST /desk/fines/{fineId}/pay (_csrf)
+            S-->>S: Transition UNPAID -> PAID, set settledOn & settledBy,<br/>recompute member BR-011 block status
+            S-->>L: 302 /desk/fines (flashSuccess: PAID + unblock status)
+        else Librarian waives fine
+            L->>S: POST /desk/fines/{fineId}/waive (_csrf)
+            S-->>S: Transition UNPAID -> WAIVED, set settledOn & settledBy,<br/>recompute member BR-011 block status
+            S-->>L: 302 /desk/fines (flashSuccess: WAIVED + unblock status)
+        end
+    end

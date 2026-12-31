@@ -1,0 +1,31 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: Black-box SSD-11 for LMS-012 reservation cancellation and Clock-injected 3-day hold expiry.
+sequenceDiagram
+    autonumber
+    actor M as Member (ROLE_MEMBER)
+    actor L as Librarian (ROLE_LIBRARIAN)
+    participant S as ADU LMS System
+
+    Note over M,S: Cancel Own Reservation (Member Self-Service, UC-08)
+    M->>S: POST /me/reservations/{reservationId}/cancel (_csrf)
+    S-->>S: Verify ownership (IDOR 403) and status in {WAITING, READY}
+    alt Valid open reservation owned by member
+        S-->>S: Set CANCELLED, clear openMemberBookKey & queuePosition,<br/>emit RESERVATION_CANCELLED, promote next WAITING or release copy -> AVAILABLE
+        S-->>M: 302 /me/account (flashSuccess)
+    else Not owner or already terminal
+        S-->>M: 403 Forbidden / flashError
+    end
+
+    Note over L,S: Desk Cancellation & Hold Expiry Check (UC-08, BR-013)
+    L->>S: POST /desk/reservations/{reservationId}/cancel (_csrf)
+    S-->>L: 302 /desk/reservations (CANCELLED, closedBy=librarian, queue compacted)
+
+    L->>S: POST /desk/reservations/expire (_csrf)
+    S-->>S: Scan READY holds where today > holdUntil (injected Clock)<br/>WAITING reservations never expire
+    alt Overdue READY hold(s) found
+        S-->>S: Mark EXPIRED, create HOLD_EXPIRED Notification,<br/>promote next WAITING -> READY or transition copy -> AVAILABLE
+        S-->>L: 302 /desk/reservations (Hold expiry check complete: N expired)
+    else No expired holds
+        S-->>L: 302 /desk/reservations (Hold expiry check complete: 0 expired)
+    end

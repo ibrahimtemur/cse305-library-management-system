@@ -55,3 +55,18 @@ foreach ($name in $diagrams) {
   npx --yes @mermaid-js/mermaid-cli -i "docs/03-design/images/$name.mmd" -o "docs/03-design/images/$name.png" -b white -s 2
 }
 ```
+
+## Sprint 3 & `v1.0` Final Release Additions (`10` Diagrams)
+
+| Diagram Base Name | Sprint | Type | Description |
+|---|---|---|---|
+| `domain-model-v1` | v1.0 | `classDiagram` | Updated `v1.0` domain model (`8` entities incl. `Notification`, `7` enums / `24` values; HW01 diagram remains frozen). |
+| `ssd-lms-017-reservation-promotion` | 3 | `sequenceDiagram` | Black-box SSD-10 for `LMS-017` FIFO reservation placement, GoF Observer return promotion, `HOLD_READY` notification, and pos-1 checkout fulfillment. |
+| `ssd-lms-012-cancel-expire-hold` | 3 | `sequenceDiagram` | Black-box SSD-11 for `LMS-012` member/desk cancellation and `Clock`-injected 3-day hold expiry. |
+| `ssd-lms-011-fine-settlement` | 3 | `sequenceDiagram` | Black-box SSD-12 for `LMS-011` desk `PAID`/`WAIVED` settlement, closed-loan `BR-010` guard, and `BR-011` unblock status. |
+| `ssd-lms-014-loan-renewal` | 3 | `sequenceDiagram` | Black-box SSD-13 for `LMS-014` once-only loan renewal, `BR-004` reserved guard, `BR-005` max-1, and IDOR `403`. |
+| `ssd-lms-015-021-dashboard-reports` | 3 | `sequenceDiagram` | Black-box SSD-14 for `LMS-015` dashboard KPIs and `LMS-021` overdue/unpaid report parity via `FineSummaryService`. |
+| `dcd-4a-v1-domain-notifications` | 3 | `classDiagram` | White-box DCD-4a for Option B3 `Reservation`, `Notification`, `ReservationStatus`, `NotificationType`, repositories, and `NaturalIdGenerator`. |
+| `dcd-4b-reservations-observer` | 3 | `classDiagram` | White-box DCD-4b for GoF Observer `BookReturnedEvent`/`Listener`, `ReservationService`, `ReservationExpiryService`, `NotificationService`, and controllers. |
+| `dcd-4c-fines-settlement-renewal` | 3 | `classDiagram` | White-box DCD-4c for `FineSummaryService`, `FineSettlementService`, `FinesController`, `LoanRenewalService`, and `LoanRenewalController`. |
+| `dcd-4d-dashboard-reports` | 3 | `classDiagram` | White-box DCD-4d for `DashboardService`, `DashboardController`, `OperationalReportService`, and `ReportController` (replacing `RoleLandingController`). |

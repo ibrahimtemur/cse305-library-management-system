@@ -1,0 +1,47 @@
+%% Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+%% Student No(s)#: 231805033, 231805026
+%% General Comments: White-box DCD-4d for LMS-015 operational dashboard KPIs and LMS-021 overdue/unpaid report replacing RoleLandingController.
+classDiagram
+    direction LR
+    class DashboardController {
+        +librarianDashboard(Model) String
+    }
+
+    class DashboardService {
+        +DUE_SOON_WINDOW_DAYS int
+        +loadKpis() DashboardKpiView
+    }
+
+    class DashboardKpiView {
+        <<record>>
+    }
+
+    class ReportController {
+        +overdueReport(Model) String
+    }
+
+    class OperationalReportService {
+        +buildOverdueReport() OverdueReportView
+    }
+
+    class OverdueReportView {
+        <<record>>
+    }
+
+    class FineSummaryService {
+        <<shared KPI source>>
+        +summarizeAll() FineSummaryDto
+    }
+
+    class OverdueFineService {
+        +listOverdueActive(LocalDate) List~OverdueLoanRow~
+    }
+
+    DashboardController --> DashboardService
+    DashboardService ..> DashboardKpiView : creates
+    DashboardService --> FineSummaryService
+    ReportController --> OperationalReportService
+    OperationalReportService ..> OverdueReportView : creates
+    OperationalReportService --> FineSummaryService
+    OperationalReportService --> OverdueFineService
+    note for DashboardController "Replaces obsolete RoleLandingController<br/>and dashboard-placeholder.html"

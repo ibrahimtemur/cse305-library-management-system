@@ -67,13 +67,13 @@ General Comments: <one-line purpose of this file>
 
 ---
 
-## 3. Shared Computer Rule (Mandatory Start-of-Chat Check)
-Both team members work in the **same remote Linux VM workspace** (Antigravity project connected to GitHub, since DEC-20), taking turns under a shared GitHub login. (Before DEC-20 this was one shared Windows 11 / PowerShell / OneDrive computer; the Windows commands remain as optional equivalents.)
-1. **At the very start of every chat session**, the agent MUST ask the user in **Turkish** who is currently at the keyboard (**Ibrahim Temur** or **Omer Faruk Kuş**).
-2. **Before making any Git commit**, run `tools/set-author.sh ibrahim` or `tools/set-author.sh omer` (Windows equivalent: `tools\set-author ibrahim` / `omer`) so that repository-local (`--local` scope only) `user.name` and `user.email` match the active student.
+## 3. Shared Computer & Role-Based Author Attribution Rule
+Both team members share the same GitHub login and workspace, rotating commits according to the active sprint's task/story ownership plan.
+1. **Never ask who is at the keyboard** at the start of a chat session or before tasks. Instead, automatically determine the active team member (**Ibrahim Temur** or **Omer Faruk Kuş**) directly from the assigned owner in the active sprint plan / distribution table (or by role when no story owner applies: Product Owner / QA Lead = Ibrahim Temur, Scrum Master / Release Manager = Omer Faruk Kuş).
+2. **Before making any Git commit**, run `tools/set-author.sh ibrahim` or `tools/set-author.sh omer` (Windows equivalent: `.\tools\set-author.ps1 ibrahim` / `omer`) so that repository-local (`--local` scope only) `user.name` and `user.email` match the assigned owner for that task/branch.
 3. **Never modify `--global` Git identity.**
 4. **Never commit under the wrong person.**
-5. Record the active team member's full name in every new entry added to `docs/process/ai-usage-log.md` and `docs/process/PROJECT_STATE.md`.
+5. Record the assigned team member's full name in every new entry added to `docs/process/ai-usage-log.md` and `docs/process/PROJECT_STATE.md`.
 
 ---
 
@@ -126,7 +126,7 @@ Both team members work in the **same remote Linux VM workspace** (Antigravity pr
   - **Weeks 8–9 (Nov 17–28):** Midterm Exam Weeks (reduced capacity buffer)
   - **HW03 — Week 11 (Dec 8):** `cse305_hw03_231805033_231805026.zip` — Elaboration (Use case diagram, System sequence diagram, Class diagram, TDD/Git/Maven plan) & **Sprint 1** (`docs/03-design/`, `docs/04-sprints/sprint-1/`, `src/`)
   - **HW04 — Week 13 (Dec 29, 23:59 — extended from Dec 22; Sprint 2 window: Dec 15–29):** `cse305_hw04_231805033_231805026.zip` — Construction & **Sprint 2** (`docs/04-sprints/sprint-2/`, `src/`)
-  - **HW05 — Week 15 (Jan 5):** `cse305_hw05_231805033_231805026.zip` — Transition & **MVP Final Release** (`docs/04-sprints/sprint-3/`, `src/`)
+  - **HW05 — Week 15 (Jan 12, 2027, 23:59 — extended from Jan 5; Sprint 3 window: Dec 29–Jan 12):** `cse305_hw05_231805033_231805026.zip` — Transition & **MVP Final Release (`v1.0`)** (`docs/04-sprints/sprint-3/`, `docs/05-testing/`, `src/`)
 - **Individual ADUZEM Upload Rule:** Remind the user when packaging an assignment that **both team members (Ibrahim Temur and Omer Faruk Kuş) must upload the generated `.zip` file individually from their own personal ADUZEM accounts**.
 
 ---
@@ -138,3 +138,17 @@ When executing tasks, explicitly adopt and reason from the appropriate software 
 3. **Developer:** Implements clean, idiomatic Java 17 / Spring Boot 3 code adhering to TDD and SOLID principles.
 4. **QA Engineer:** Designs unit, slice, and integration tests, boundary conditions, and negative test cases.
 5. **Reviewer:** Audits code quality, header compliance, security, git authorship, and documentation completeness before commit.
+
+---
+
+## Autonomous Two-Agent Delivery Protocol (Antigravity + Codex)
+The following permanent operating rules apply automatically to every remaining assignment (`HW05` / Sprint 3 through final project closure):
+
+1. **Zero Mid-Task Questions / Full Autonomy:** Once the user provides a new assignment PDF and a brief launch prompt, NEVER ask the user clarification questions or pause for intermediate approvals.
+2. **Decision & Approval Partner = Codex:** For scope selection (committed stories plus velocity-justified stretch stories), architectural decisions, plan approval, phase transitions, and any clarification questions, consult the highest-reasoning model available in the Codex plugin in the role of Product Owner / Chief Architect, execute its decision, and record critical decisions in `docs/process/PROJECT_STATE.md` and `docs/process/ai-usage-log.md`.
+3. **Mandatory Independent Cross-Review:** The agent that writes production/test code and the agent that performs the read-only independent `REVIEW.md` audit (Antigravity ↔ Codex) MUST always be different. Every `Critical`, `High`, and `Medium` finding MUST be resolved via strict TDD prior to packaging.
+4. **Balanced Ibrahim–Omer Authorship & `ai-usage-log.md` Mapping:** Never modify `--global` Git identity. Rotate repository-local authorship across stories and phases with `.\tools\set-author.ps1 ibrahim` and `.\tools\set-author.ps1 omer` (or `tools/set-author.sh`) to maintain an approximate 50/50 balance in story points and commits. In every row of `docs/process/ai-usage-log.md`, the responsible person column MUST record the true human owner of that story/step (`Ibrahim Temur` or `Omer Faruk Kuş` — matching `SPRINT_BACKLOG.md` ownership and `set-author.ps1` verbatim); never place an agent name in the human column and never stack all rows onto a single student. Antigravity/Codex model names belong exclusively in the model column, and `Human Review Notes` MUST preserve cross-partner peer attribution (`Reviewed by ...` with the opposite team member as primary reviewer).
+5. **Immutable Quality & Repository Gates:** Enforce strict TDD (`test:` red → `feat:`/`fix:` green), full Maven suite (`.\mvnw.cmd test`, falling back to system `mvn.cmd test` if Windows reports access denied), `python -m unittest discover -s tools/data/tests`, `python tools/agile/validate_backlog.py` (`OVERALL: PASS`), empty `git ls-files data/db`, in-memory H2 `/browser` smoke tests (`1440px` + `390px`, `0` JS errors, `0` HTTP 500s), `0` external CDN URLs (`NFR-004`), mandatory 3-line CSE305 headers on all first-party files, `© 2026` footers, zero edits to frozen `HW01`–`HW04` PDFs and frozen `docs/02-inception/*` files (except appending new snapshots to `TRELLO_BOARD.md`), and never recreate the retired `submission-archives` branch.
+6. **Trello & End-to-End Autonomous Closure (`34K6O3Y1`):** Move completed story cards to the bottom of the `Done` list (`pos="bottom"`), and capture `trello-start.png`, `trello-mid.png`, and `trello-end.png` via unauthenticated headless Chrome CDP (`~1920x1150`, `deviceScaleFactor: 2`, `--lang=en-US`, all 6 columns fitting horizontally without clipping and `Done` scrolled to the bottom). Complete all Option B deliverables in the assignment PDF (UML SSD/DCD diagrams, Burndown chart, `RETROSPECTIVE.md` with prior-sprint action verification, and PyMuPDF-verified consolidated PDF), then autonomously execute `develop` merge → pre-authorized `main` merge → `hwXX-final` (`v1.0` for HW05) annotated tag → clean `dist/cse305_hwXX_231805033_231805026.zip` → GitHub Release (ZIP + PDF) → Render live demo (`main`) verification, and return to a clean `develop` branch.
+7. **Sole Stop Condition:** Pause ONLY for a genuine external technical blocker (missing credentials/permissions, broken external tool, etc.). Under normal execution, report to the user only upon full completion with the ADUZEM ZIP/PDF file paths, the GitHub Release URL, and a concise Turkish closure summary.
+8. **Context Hygiene, Top-of-File Checkpoint & Codex Quota Guard:** Before a long multi-phase execution hits context compaction, update a concise `## 0. Active Handoff Checkpoint` block at the very top of `docs/process/PROJECT_STATE.md` (branch, latest verified SHA, active Codex `thread_id`, completed stories, exact test/NFR counts, unchecked remaining steps, and immutable constraints), sync `docs/process/ai-usage-log.md` and `SPRINT_BACKLOG.md`, push to `origin/develop`, and emit a short copy-pasteable handoff prompt (`<= 15` lines) for the next chat session. Always run `codex-status` before launching Codex review/visual QA; if Codex reports a rate-limit or quota error, NEVER self-author `REVIEW.md`, merge into `main`, or tag `v1.0` — commit Codex-independent local work on `develop`, stop, and notify the user to resume once quota resets.

@@ -53,6 +53,7 @@ class AssociationTest {
         BookCopy copy1 = entityManager.persistAndFlush(new BookCopy("LMS-COPY-9010", book, BookCopyStatus.AVAILABLE));
         BookCopy copy2 = entityManager.persistAndFlush(new BookCopy("LMS-COPY-9011", book, BookCopyStatus.RESERVED));
         Member member = entityManager.persistAndFlush(sampleMember("SYN-STU-9010", "syn-stu-9010@synthetic.lms.local"));
+        Member member2 = entityManager.persistAndFlush(sampleMember("SYN-STU-9019", "syn-stu-9019@synthetic.lms.local"));
         Librarian librarian = entityManager.persistAndFlush(new Librarian("syn-lib-9010", "Lib Ten", "syn-lib-9010@synthetic.lms.local"));
 
         Loan loan = entityManager.persistAndFlush(new Loan(
@@ -70,7 +71,7 @@ class AssociationTest {
                 LocalDate.of(2026, 10, 5), LocalDate.of(2026, 10, 8)
         ));
         Reservation waitingReservation = entityManager.persistAndFlush(new Reservation(
-                "RES-9011", member, book, null, 2,
+                "RES-9011", member2, book, null, 2,
                 ReservationStatus.WAITING, LocalDate.of(2026, 10, 2), null, null
         ));
 
@@ -123,6 +124,7 @@ class AssociationTest {
         Member m1 = entityManager.persistAndFlush(sampleMember("SYN-STU-9012", "syn-stu-9012@synthetic.lms.local"));
         Member m2 = entityManager.persistAndFlush(sampleMember("SYN-STU-9013", "syn-stu-9013@synthetic.lms.local"));
         Member m3 = entityManager.persistAndFlush(sampleMember("SYN-STU-9014", "syn-stu-9014@synthetic.lms.local"));
+        Member m4 = entityManager.persistAndFlush(sampleMember("SYN-STU-9015", "syn-stu-9015@synthetic.lms.local"));
 
         reservationRepository.saveAndFlush(new Reservation(
                 "RES-9012", m1, book, null, 1,
@@ -133,7 +135,7 @@ class AssociationTest {
                 ReservationStatus.WAITING, LocalDate.of(2026, 10, 2), null, null
         ));
         reservationRepository.saveAndFlush(new Reservation(
-                "RES-9014", m1, book, copy, 3,
+                "RES-9014", m4, book, copy, 3,
                 ReservationStatus.READY, LocalDate.of(2026, 10, 3),
                 LocalDate.of(2026, 10, 5), LocalDate.of(2026, 10, 8)
         ));

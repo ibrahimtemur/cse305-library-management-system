@@ -1,7 +1,7 @@
 /*
  * Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
  * Student No(s)#: 231805033, 231805026
- * General Comments: Transactional service for overdue detection, dynamic ledger reads, and idempotent fine assessment/sync (LMS-009).
+ * General Comments: Transactional service for overdue detection, batched-author ledger reads, shared FineSummaryService KPIs, and idempotent fine sync (LMS-009, ACT-S3-02, ACT-S3-03).
  */
 package edu.adu.lms.circulation;
 
@@ -12,6 +12,7 @@ import edu.adu.lms.domain.Loan;
 import edu.adu.lms.domain.Member;
 import edu.adu.lms.domain.enums.FineStatus;
 import edu.adu.lms.domain.enums.LoanStatus;
+import edu.adu.lms.repository.BookRepository;
 import edu.adu.lms.repository.FineRepository;
 import edu.adu.lms.repository.LoanRepository;
 import org.springframework.stereotype.Service;
@@ -23,24 +24,35 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.Set;
 
 @Service
 public class OverdueFineService {
 
-    private static final Pattern FINE_ID_PATTERN = Pattern.compile("^FINE-(\\d+)$");
-
     private final LoanRepository loanRepository;
     private final FineRepository fineRepository;
+    private final BookRepository bookRepository;
+    private final FineSummaryService fineSummaryService;
+    private final NaturalIdGenerator idGenerator;
     private final Clock clock;
 
-    public OverdueFineService(LoanRepository loanRepository, FineRepository fineRepository, Clock clock) {
+    public OverdueFineService(
+            LoanRepository loanRepository,
+            FineRepository fineRepository,
+            BookRepository bookRepository,
+            FineSummaryService fineSummaryService,
+            NaturalIdGenerator idGenerator,
+            Clock clock
+    ) {
         this.loanRepository = loanRepository;
         this.fineRepository = fineRepository;
+        this.bookRepository = bookRepository;
+        this.fineSummaryService = fineSummaryService;
+        this.idGenerator = idGenerator;
         this.clock = clock;
     }
 
@@ -55,21 +67,23 @@ public class OverdueFineService {
     @Transactional(readOnly = true)
     public List<OverdueLoanView> listOverdueActive() {
         LocalDate today = LocalDate.now(clock);
-        Map<String, Fine> finesByLoanId = mapFinesByLoanId(fineRepository.findAllWithDetails());
-        return buildActiveOverdueViews(today, finesByLoanId);
+        List<Fine> persistedFines = fineRepository.findAllWithDetails();
+        List<Loan> overdueLoans = loanRepository.findOverdueLoansWithDetails(LoanStatus.ACTIVE, today);
+        Map<String, Fine> finesByLoanId = mapFinesByLoanId(persistedFines);
+        Map<Long, List<String>> authorsByBookId = loadAuthorsByBookId(List.of(), overdueLoans);
+        return buildActiveOverdueViews(today, overdueLoans, finesByLoanId, authorsByBookId);
     }
 
     @Transactional(readOnly = true)
     public FineLedgerView ledger(FineStatus filter) {
         LocalDate today = LocalDate.now(clock);
         List<Fine> persistedFines = fineRepository.findAllWithDetails();
+        List<Loan> overdueLoans = loanRepository.findOverdueLoansWithDetails(LoanStatus.ACTIVE, today);
         Map<String, Fine> finesByLoanId = mapFinesByLoanId(persistedFines);
-        List<OverdueLoanView> activeOverdueLoans = buildActiveOverdueViews(today, finesByLoanId);
+        Map<Long, List<String>> authorsByBookId = loadAuthorsByBookId(persistedFines, overdueLoans);
 
-        long unpaidCount = 0;
-        long paidCount = 0;
-        long waivedCount = 0;
-        BigDecimal totalUnpaid = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
+        FineSummaryDto summary = fineSummaryService.summarize(today, persistedFines, overdueLoans);
+        List<OverdueLoanView> activeOverdueLoans = buildActiveOverdueViews(today, overdueLoans, finesByLoanId, authorsByBookId);
         List<FineLedgerRow> rows = new ArrayList<>();
 
         for (Fine fine : persistedFines) {
@@ -88,43 +102,26 @@ public class OverdueFineService {
                 }
             }
 
-            switch (fine.getStatus()) {
-                case UNPAID -> {
-                    unpaidCount++;
-                    totalUnpaid = totalUnpaid.add(displayAmount);
-                }
-                case PAID -> paidCount++;
-                case WAIVED -> waivedCount++;
-            }
-
             if (filter == null || fine.getStatus() == filter) {
-                rows.add(toLedgerRow(fine, loan, displayDays, displayAmount, liveDrift));
-            }
-        }
-
-        long pendingSyncCount = 0;
-        for (OverdueLoanView overdue : activeOverdueLoans) {
-            if (overdue.syncNeeded()) {
-                pendingSyncCount++;
-            }
-            if (overdue.existingFineId() == null) {
-                totalUnpaid = totalUnpaid.add(overdue.accruedAmount());
+                rows.add(toLedgerRow(fine, loan, displayDays, displayAmount, liveDrift, authorsByBookId));
             }
         }
 
         String activeFilter = filter == null ? "ALL" : filter.name();
         return new FineLedgerView(
-                today,
+                summary.asOfDate(),
                 activeFilter,
-                activeOverdueLoans.size(),
-                unpaidCount,
-                paidCount,
-                waivedCount,
-                persistedFines.size(),
-                totalUnpaid.setScale(2, RoundingMode.HALF_UP),
-                pendingSyncCount,
+                summary.activeOverdueCount(),
+                summary.unpaidFineCount(),
+                summary.paidFineCount(),
+                summary.waivedFineCount(),
+                summary.allFineCount(),
+                summary.totalLiveUnpaidAmount(),
+                summary.pendingSyncCount(),
                 activeOverdueLoans,
-                rows
+                rows,
+                summary.persistedUnpaidAmount(),
+                summary.pendingSyncDelta()
         );
     }
 
@@ -148,7 +145,7 @@ public class OverdueFineService {
             return Optional.of(fineRepository.saveAndFlush(existing));
         }
 
-        String nextFineId = generateNextFineId();
+        String nextFineId = idGenerator.nextFineId();
         Fine created = new Fine(
                 nextFineId,
                 loan,
@@ -203,8 +200,12 @@ public class OverdueFineService {
         return new FineSyncResult(created, updated, unchanged, skippedSettled);
     }
 
-    private List<OverdueLoanView> buildActiveOverdueViews(LocalDate today, Map<String, Fine> finesByLoanId) {
-        List<Loan> overdueLoans = loanRepository.findOverdueLoansWithDetails(LoanStatus.ACTIVE, today);
+    private List<OverdueLoanView> buildActiveOverdueViews(
+            LocalDate today,
+            List<Loan> overdueLoans,
+            Map<String, Fine> finesByLoanId,
+            Map<Long, List<String>> authorsByBookId
+    ) {
         List<OverdueLoanView> views = new ArrayList<>(overdueLoans.size());
         for (Loan loan : overdueLoans) {
             FineAssessment assessment = FineCalculator.assess(loan, today);
@@ -225,7 +226,7 @@ public class OverdueFineService {
                     member.getMemberType(),
                     member.getStatus(),
                     book.getTitle(),
-                    formatAuthors(book),
+                    formatAuthors(book, authorsByBookId),
                     copy.getBarcode(),
                     loan.getDueDate(),
                     assessment.overdueDays(),
@@ -244,7 +245,8 @@ public class OverdueFineService {
             Loan loan,
             int displayDays,
             BigDecimal displayAmount,
-            boolean liveDrift
+            boolean liveDrift,
+            Map<Long, List<String>> authorsByBookId
     ) {
         Member member = loan.getMember();
         BookCopy copy = loan.getBookCopy();
@@ -259,7 +261,7 @@ public class OverdueFineService {
                 member.getMemberType(),
                 member.getStatus(),
                 book.getTitle(),
-                formatAuthors(book),
+                formatAuthors(book, authorsByBookId),
                 copy.getBarcode(),
                 loan.getDueDate(),
                 displayDays,
@@ -273,6 +275,34 @@ public class OverdueFineService {
         );
     }
 
+    private Map<Long, List<String>> loadAuthorsByBookId(List<Fine> fines, List<Loan> overdueLoans) {
+        Set<Long> bookIds = new LinkedHashSet<>();
+        for (Fine fine : fines) {
+            if (fine.getLoan() != null && fine.getLoan().getBookCopy() != null && fine.getLoan().getBookCopy().getBook() != null) {
+                Long id = fine.getLoan().getBookCopy().getBook().getId();
+                if (id != null) {
+                    bookIds.add(id);
+                }
+            }
+        }
+        for (Loan loan : overdueLoans) {
+            if (loan.getBookCopy() != null && loan.getBookCopy().getBook() != null) {
+                Long id = loan.getBookCopy().getBook().getId();
+                if (id != null) {
+                    bookIds.add(id);
+                }
+            }
+        }
+        Map<Long, List<String>> map = new HashMap<>();
+        if (bookIds.isEmpty()) {
+            return map;
+        }
+        for (Book book : bookRepository.findAllByIdInWithAuthors(new ArrayList<>(bookIds))) {
+            map.put(book.getId(), book.getAuthors() == null ? List.of() : List.copyOf(book.getAuthors()));
+        }
+        return map;
+    }
+
     private Map<String, Fine> mapFinesByLoanId(List<Fine> fines) {
         Map<String, Fine> map = new HashMap<>(fines.size());
         for (Fine fine : fines) {
@@ -281,28 +311,13 @@ public class OverdueFineService {
         return map;
     }
 
-    private String formatAuthors(Book book) {
-        List<String> authors = book.getAuthors();
+    private String formatAuthors(Book book, Map<Long, List<String>> authorsByBookId) {
+        List<String> authors = book.getId() != null && authorsByBookId.containsKey(book.getId())
+                ? authorsByBookId.get(book.getId())
+                : book.getAuthors();
         if (authors == null || authors.isEmpty()) {
             return "Unknown Author";
         }
         return String.join(", ", authors);
-    }
-
-    private String generateNextFineId() {
-        long maxNumber = 0;
-        for (String existingId : fineRepository.findAllFineIds()) {
-            if (existingId == null) {
-                continue;
-            }
-            Matcher matcher = FINE_ID_PATTERN.matcher(existingId);
-            if (matcher.matches()) {
-                long numeric = Long.parseLong(matcher.group(1));
-                if (numeric > maxNumber) {
-                    maxNumber = numeric;
-                }
-            }
-        }
-        return String.format("FINE-%04d", maxNumber + 1);
     }
 }

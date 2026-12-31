@@ -77,6 +77,21 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
             """)
     List<Loan> findByMemberIdWithDetails(@Param("memberId") String memberId);
 
+    @Query("""
+            SELECT l
+            FROM Loan l
+            JOIN FETCH l.member
+            JOIN FETCH l.bookCopy bc
+            JOIN FETCH bc.book
+            WHERE l.loanId = :loanId
+            """)
+    Optional<Loan> findByLoanIdWithDetails(@Param("loanId") String loanId);
+
     @Query("SELECT l.loanId FROM Loan l")
     List<String> findAllLoanIds();
+
+    @Query("SELECT l.bookCopy.book.isbn13 FROM Loan l WHERE l.loanId = :loanId")
+    Optional<String> findBookIsbn13ByLoanId(@Param("loanId") String loanId);
+
+    boolean existsByMemberMemberIdAndBookCopyBookIsbn13AndStatus(String memberId, String isbn13, LoanStatus status);
 }

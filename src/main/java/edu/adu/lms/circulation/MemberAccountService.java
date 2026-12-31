@@ -1,7 +1,7 @@
 /*
  * Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
  * Student No(s)#: 231805033, 231805026
- * General Comments: Shared read-only service assembling member self-service and librarian inspection views with BR-006 cooldowns and live FineCalculator previews (LMS-013).
+ * General Comments: Shared read-only service assembling member self-service and librarian inspection views with BR-006 cooldowns, fine sync delta, notifications, and renewal flags (LMS-013, LMS-017, LMS-014, ACT-S3-02).
  */
 package edu.adu.lms.circulation;
 
@@ -10,14 +10,15 @@ import edu.adu.lms.domain.Book;
 import edu.adu.lms.domain.Fine;
 import edu.adu.lms.domain.Loan;
 import edu.adu.lms.domain.Member;
+import edu.adu.lms.domain.Notification;
 import edu.adu.lms.domain.Reservation;
-import edu.adu.lms.domain.enums.FineStatus;
 import edu.adu.lms.domain.enums.LoanStatus;
 import edu.adu.lms.domain.enums.MemberStatus;
 import edu.adu.lms.domain.enums.ReservationStatus;
 import edu.adu.lms.repository.FineRepository;
 import edu.adu.lms.repository.LoanRepository;
 import edu.adu.lms.repository.MemberRepository;
+import edu.adu.lms.repository.NotificationRepository;
 import edu.adu.lms.repository.ReservationRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -41,6 +42,8 @@ public class MemberAccountService {
     private final LoanRepository loanRepository;
     private final FineRepository fineRepository;
     private final ReservationRepository reservationRepository;
+    private final NotificationRepository notificationRepository;
+    private final FineSummaryService fineSummaryService;
     private final Clock clock;
 
     public MemberAccountService(
@@ -48,12 +51,16 @@ public class MemberAccountService {
             LoanRepository loanRepository,
             FineRepository fineRepository,
             ReservationRepository reservationRepository,
+            NotificationRepository notificationRepository,
+            FineSummaryService fineSummaryService,
             Clock clock
     ) {
         this.memberRepository = memberRepository;
         this.loanRepository = loanRepository;
         this.fineRepository = fineRepository;
         this.reservationRepository = reservationRepository;
+        this.notificationRepository = notificationRepository;
+        this.fineSummaryService = fineSummaryService;
         this.clock = clock;
     }
 
@@ -82,11 +89,22 @@ public class MemberAccountService {
         List<Loan> allLoans = loanRepository.findByMemberIdWithDetails(memberKey);
         List<Fine> allFines = fineRepository.findByMemberIdWithDetails(memberKey);
         List<Reservation> allReservations = reservationRepository.findByMemberIdWithDetails(memberKey);
+        List<Notification> allNotifications = notificationRepository.findByMemberIdWithDetails(memberKey);
+
+        List<Loan> overdueActiveLoans = allLoans.stream()
+                .filter(l -> l.getStatus() == LoanStatus.ACTIVE && l.getDueDate().isBefore(today))
+                .toList();
+        FineSummaryDto fineSummary = fineSummaryService.summarize(today, allFines, overdueActiveLoans);
+        BigDecimal unpaidFineTotal = fineSummary.persistedUnpaidAmount();
+        int unpaidFineCount = Math.toIntExact(fineSummary.unpaidFineCount());
+        boolean suspended = member.getStatus() == MemberStatus.SUSPENDED;
+        boolean hasUnpaidFine = unpaidFineTotal.compareTo(BigDecimal.ZERO) > 0;
+        int overdueLoanCount = Math.toIntExact(fineSummary.activeOverdueCount());
+        BigDecimal pendingSyncDelta = fineSummary.pendingSyncDelta();
 
         List<MemberAccountView.ActiveLoanRow> activeLoans = new ArrayList<>();
         List<MemberAccountView.LoanHistoryRow> loanHistory = new ArrayList<>();
         Map<String, Loan> latestRenewedReturnByIsbn = new HashMap<>();
-        int overdueLoanCount = 0;
 
         for (Loan loan : allLoans) {
             Book book = loan.getBookCopy().getBook();
@@ -95,9 +113,14 @@ public class MemberAccountService {
 
             if (loan.getStatus() == LoanStatus.ACTIVE) {
                 FineAssessment assessment = FineCalculator.assess(loan, today);
-                if (assessment.overdue()) {
-                    overdueLoanCount++;
-                }
+                String blockedReason = determineRenewalBlockedReason(
+                        suspended,
+                        overdueLoanCount > 0,
+                        hasUnpaidFine,
+                        renewalCount,
+                        assessment.overdue(),
+                        book.getIsbn13()
+                );
                 activeLoans.add(new MemberAccountView.ActiveLoanRow(
                         loan.getLoanId(),
                         book.getIsbn13(),
@@ -109,7 +132,9 @@ public class MemberAccountService {
                         assessment.overdueDays(),
                         assessment.amount(),
                         assessment.currency(),
-                        renewalCount
+                        renewalCount,
+                        blockedReason == null,
+                        blockedReason
                 ));
             } else if (loan.getStatus() == LoanStatus.RETURNED || loan.getStatus() == LoanStatus.LOST) {
                 LocalDate closedDate = resolveClosedDate(loan);
@@ -159,21 +184,15 @@ public class MemberAccountService {
                 .thenComparing(MemberAccountView.CooldownRow::bookTitle));
 
         List<MemberAccountView.FineRow> fines = new ArrayList<>();
-        BigDecimal unpaidFineTotal = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
-        int unpaidFineCount = 0;
-
         for (Fine fine : allFines) {
             Loan loan = fine.getLoan();
             Book book = loan.getBookCopy().getBook();
             BigDecimal amount = (fine.getAmount() == null ? BigDecimal.ZERO : fine.getAmount())
                     .setScale(2, RoundingMode.HALF_UP);
-            if (fine.getStatus() == FineStatus.UNPAID) {
-                unpaidFineTotal = unpaidFineTotal.add(amount);
-                unpaidFineCount++;
-            }
             fines.add(new MemberAccountView.FineRow(
                     fine.getFineId(),
                     loan.getLoanId(),
+                    loan.getStatus(),
                     book.getTitle(),
                     loan.getBookCopy().getBarcode(),
                     fine.getOverdueDays() == null ? 0 : fine.getOverdueDays(),
@@ -206,7 +225,19 @@ public class MemberAccountService {
                 ))
                 .toList();
 
-        boolean suspended = member.getStatus() == MemberStatus.SUSPENDED;
+        List<MemberAccountView.NotificationRow> notifications = allNotifications.stream()
+                .map(n -> new MemberAccountView.NotificationRow(
+                        n.getNotificationId(),
+                        n.getReservation() == null ? null : n.getReservation().getReservationId(),
+                        n.getType(),
+                        n.getMessage(),
+                        n.getCreatedOn(),
+                        n.getReadOn(),
+                        n.isUnread()
+                ))
+                .toList();
+        int unreadCount = (int) notifications.stream().filter(MemberAccountView.NotificationRow::unread).count();
+
         int quotaLimit = LoanPolicy.maxLoansFor(member.getMemberType());
         int activeLoanCount = activeLoans.size();
 
@@ -240,16 +271,49 @@ public class MemberAccountService {
                 overdueLoanCount,
                 unpaidFineTotal,
                 unpaidFineCount,
+                pendingSyncDelta.setScale(2, RoundingMode.HALF_UP),
                 activeCooldowns.size(),
                 reservations.size(),
+                unreadCount,
                 circulationBlocks.isEmpty(),
                 List.copyOf(circulationBlocks),
                 List.copyOf(activeLoans),
                 List.copyOf(loanHistory),
                 List.copyOf(activeCooldowns),
                 List.copyOf(fines),
-                reservations
+                reservations,
+                notifications
         );
+    }
+
+    private String determineRenewalBlockedReason(
+            boolean suspended,
+            boolean hasAnyOverdueLoan,
+            boolean hasUnpaidFine,
+            int renewalCount,
+            boolean thisLoanOverdue,
+            String isbn13
+    ) {
+        if (renewalCount >= 1) {
+            return "Max 1 renewal used (BR-005)";
+        }
+        if (thisLoanOverdue) {
+            return "Overdue loan (BR-004)";
+        }
+        if (suspended) {
+            return "Account suspended (BR-011)";
+        }
+        if (hasAnyOverdueLoan) {
+            return "Other overdue loan (BR-011)";
+        }
+        if (hasUnpaidFine) {
+            return "Unpaid fine (BR-011)";
+        }
+        if (reservationRepository.existsByBookIsbn13AndStatusIn(
+                isbn13, List.of(ReservationStatus.WAITING, ReservationStatus.READY))) {
+            return "Reserved by queue (BR-004)";
+        }
+        return null;
     }
 
     private static LocalDate resolveClosedDate(Loan loan) {
