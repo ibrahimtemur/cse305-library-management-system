@@ -46,13 +46,13 @@ class NaturalIdGeneratorUnitTest {
     }
 
     @Test
-    @DisplayName("nextLoanId resets safely when table shrinks after test wipe")
-    void nextLoanIdResetsAfterWipe() {
+    @DisplayName("nextLoanId stays strictly monotonic when a concurrent uncommitted tx sees fewer rows (REV-S3-005)")
+    void nextLoanIdStaysMonotonicWhenConcurrentTxSeesFewerRows() {
         when(loanRepository.findAllLoanIds())
                 .thenReturn(List.of("LOAN-0010", "LOAN-0011"))
                 .thenReturn(List.of());
         assertThat(generator.nextLoanId()).isEqualTo("LOAN-0012");
-        assertThat(generator.nextLoanId()).isEqualTo("LOAN-0001");
+        assertThat(generator.nextLoanId()).isEqualTo("LOAN-0013");
     }
 
     @Test
