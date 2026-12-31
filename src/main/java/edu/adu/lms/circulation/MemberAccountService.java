@@ -12,7 +12,6 @@ import edu.adu.lms.domain.Loan;
 import edu.adu.lms.domain.Member;
 import edu.adu.lms.domain.Notification;
 import edu.adu.lms.domain.Reservation;
-import edu.adu.lms.domain.enums.FineStatus;
 import edu.adu.lms.domain.enums.LoanStatus;
 import edu.adu.lms.domain.enums.MemberStatus;
 import edu.adu.lms.domain.enums.ReservationStatus;
@@ -44,6 +43,7 @@ public class MemberAccountService {
     private final FineRepository fineRepository;
     private final ReservationRepository reservationRepository;
     private final NotificationRepository notificationRepository;
+    private final FineSummaryService fineSummaryService;
     private final Clock clock;
 
     public MemberAccountService(
@@ -52,6 +52,7 @@ public class MemberAccountService {
             FineRepository fineRepository,
             ReservationRepository reservationRepository,
             NotificationRepository notificationRepository,
+            FineSummaryService fineSummaryService,
             Clock clock
     ) {
         this.memberRepository = memberRepository;
@@ -59,6 +60,7 @@ public class MemberAccountService {
         this.fineRepository = fineRepository;
         this.reservationRepository = reservationRepository;
         this.notificationRepository = notificationRepository;
+        this.fineSummaryService = fineSummaryService;
         this.clock = clock;
     }
 
@@ -89,42 +91,16 @@ public class MemberAccountService {
         List<Reservation> allReservations = reservationRepository.findByMemberIdWithDetails(memberKey);
         List<Notification> allNotifications = notificationRepository.findByMemberIdWithDetails(memberKey);
 
-        Map<String, Fine> fineByLoanId = new HashMap<>();
-        BigDecimal unpaidFineTotal = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
-        int unpaidFineCount = 0;
-
-        for (Fine fine : allFines) {
-            fineByLoanId.put(fine.getLoan().getLoanId(), fine);
-            BigDecimal amount = (fine.getAmount() == null ? BigDecimal.ZERO : fine.getAmount())
-                    .setScale(2, RoundingMode.HALF_UP);
-            if (fine.getStatus() == FineStatus.UNPAID) {
-                unpaidFineTotal = unpaidFineTotal.add(amount);
-                unpaidFineCount++;
-            }
-        }
-
+        List<Loan> overdueActiveLoans = allLoans.stream()
+                .filter(l -> l.getStatus() == LoanStatus.ACTIVE && l.getDueDate().isBefore(today))
+                .toList();
+        FineSummaryDto fineSummary = fineSummaryService.summarize(today, allFines, overdueActiveLoans);
+        BigDecimal unpaidFineTotal = fineSummary.persistedUnpaidAmount();
+        int unpaidFineCount = Math.toIntExact(fineSummary.unpaidFineCount());
         boolean suspended = member.getStatus() == MemberStatus.SUSPENDED;
         boolean hasUnpaidFine = unpaidFineTotal.compareTo(BigDecimal.ZERO) > 0;
-        int overdueLoanCount = 0;
-        BigDecimal pendingSyncDelta = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
-
-        for (Loan loan : allLoans) {
-            if (loan.getStatus() == LoanStatus.ACTIVE) {
-                FineAssessment assessment = FineCalculator.assess(loan, today);
-                if (assessment.overdue()) {
-                    overdueLoanCount++;
-                    Fine persisted = fineByLoanId.get(loan.getLoanId());
-                    if (persisted == null) {
-                        pendingSyncDelta = pendingSyncDelta.add(assessment.amount());
-                    } else if (persisted.getStatus() == FineStatus.UNPAID) {
-                        BigDecimal diff = assessment.amount().subtract(persisted.getAmount());
-                        if (diff.compareTo(BigDecimal.ZERO) > 0) {
-                            pendingSyncDelta = pendingSyncDelta.add(diff);
-                        }
-                    }
-                }
-            }
-        }
+        int overdueLoanCount = Math.toIntExact(fineSummary.activeOverdueCount());
+        BigDecimal pendingSyncDelta = fineSummary.pendingSyncDelta();
 
         List<MemberAccountView.ActiveLoanRow> activeLoans = new ArrayList<>();
         List<MemberAccountView.LoanHistoryRow> loanHistory = new ArrayList<>();

@@ -262,7 +262,11 @@
                 <td class="mono" th:text="${fine.assessedOn}">2026-10-22</td>
                 <td class="mono">
                     <span th:if="${fine.settledOn != null}" th:text="${fine.settledOn}">2026-10-25</span>
-                    <span th:if="${fine.settledOn == null}" class="account-muted">—</span>
+                    <th:block th:if="${fine.settledOn == null and librarianView and fine.status.name() == 'UNPAID' and fine.loanStatus.name() != 'ACTIVE'}">
+                        <a class="btn-outline btn-sm"
+                           th:href="@{/desk/fines/{id}/settle(id=${fine.fineId}, returnTo='/admin/members/' + ${account.id})}">Settle</a>
+                    </th:block>
+                    <span th:if="${fine.settledOn == null and (!librarianView or fine.status.name() != 'UNPAID' or fine.loanStatus.name() == 'ACTIVE')}" class="account-muted">—</span>
                 </td>
             </tr>
             </tbody>

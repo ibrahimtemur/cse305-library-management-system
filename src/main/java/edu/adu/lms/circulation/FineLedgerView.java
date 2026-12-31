@@ -20,6 +20,8 @@ public record FineLedgerView(
         BigDecimal totalUnpaidAmount,
         long pendingSyncCount,
         List<OverdueLoanView> activeOverdueLoans,
-        List<FineLedgerRow> fines
+        List<FineLedgerRow> fines,
+        BigDecimal persistedUnpaidAmount,
+        BigDecimal pendingSyncDelta
 ) {
 }

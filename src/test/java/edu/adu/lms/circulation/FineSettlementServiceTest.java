@@ -134,7 +134,7 @@ class FineSettlementServiceTest {
         assertThat(result.remainingUnpaidFineCount()).isZero();
         assertThat(result.memberUnblocked()).isTrue();
 
-        Fine persisted = fineRepository.findByFineId("FINE-3001").orElseThrow();
+        Fine persisted = fineRepository.findByFineIdWithDetails("FINE-3001").orElseThrow();
         assertThat(persisted.getStatus()).isEqualTo(FineStatus.PAID);
         assertThat(persisted.getSettledOn()).isEqualTo(TODAY);
         assertThat(persisted.getSettledBy().getUsername()).isEqualTo("syn-lib-3001");

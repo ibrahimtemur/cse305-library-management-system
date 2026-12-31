@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!--
+  Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
+  Student No(s)#: 231805033, 231805026
+  General Comments: Offline Stitch-aligned librarian fine payment and waiver confirmation screen (LMS-011, BR-010, BR-011).
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Settle Fine')}"></head>
+<body>
+<div th:replace="~{layout/base :: layout('Settle Fine', 'fines', 'LIBRARIAN', ~{::section})}">
+    <section class="stack-lg">
+        <div class="page-header-card">
+            <div>
+                <div class="page-title-row">
+                    <h1 class="page-title mono" th:text="${fine.fineId()}">FINE-0001</h1>
+                    <span th:replace="~{fragments/status-badge :: badge(${fine.status()})}">UNPAID</span>
+                    <span class="badge badge-info">BR-010 · BR-011</span>
+                </div>
+                <p class="checkout-subtitle">
+                    Review loan closure status and record cash/desk payment or authorized librarian waiver.
+                </p>
+            </div>
+            <a class="btn-outline" th:href="@{${returnTo}}">Back</a>
+        </div>
+
+        <div th:if="${!fine.settleable()}" class="alert alert-error" role="alert">
+            <span>
+                <strong>Settlement Unavailable:</strong>
+                <span th:text="${fine.blockedReason()}">Loan is still ACTIVE.</span>
+            </span>
+        </div>
+
+        <div class="card stack-md">
+            <h2 class="checkout-section-title">Fine &amp; Loan Summary</h2>
+            <div class="detail-meta-grid">
+                <div class="meta-item">
+                    <div class="meta-label">Member</div>
+                    <div class="meta-value" th:text="${fine.memberFullName()}">Member Name</div>
+                    <div class="book-subtitle mono">
+                        <a class="account-book-link"
+                           th:href="@{/admin/members/{id}(id=${fine.memberDbId()})}"
+                           th:text="${fine.memberId()}">SYN-STU-0001</a>
+                        · <span th:text="${fine.memberType()}">STUDENT</span>
+                        · <span th:text="${fine.memberStatus()}">ACTIVE</span>
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Book &amp; Copy</div>
+                    <div class="meta-value">
+                        <a class="account-book-link"
+                           th:href="@{/catalog/{isbn}(isbn=${fine.isbn13()})}"
+                           th:text="${fine.bookTitle()}">Book Title</a>
+                    </div>
+                    <div class="book-subtitle mono" th:text="${fine.copyBarcode()}">LMS-COPY-1001</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Fine Amount (Uncapped)</div>
+                    <div class="meta-value mono" style="font-size: 20px; color: var(--color-danger-text);"
+                         th:text="${fine.amount().toPlainString()} + ' ' + ${fine.currency()}">2.50 TRY</div>
+                    <div class="book-subtitle mono"
+                         th:text="${fine.overdueDays()} + ' overdue day(s) × 0.25 TRY'">10 overdue day(s) × 0.25 TRY</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Loan ID &amp; Status</div>
+                    <div class="meta-value mono" th:text="${fine.loanId()}">LOAN-0001</div>
+                    <div class="book-subtitle" style="margin-top: 4px;">
+                        <span th:replace="~{fragments/status-badge :: badge(${fine.loanStatus()})}">RETURNED</span>
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Loan Timeline</div>
+                    <div class="meta-value mono" th:text="${fine.checkoutDate()} + ' → ' + ${fine.dueDate()}">2026-01-01 → 2026-01-31</div>
+                    <div class="book-subtitle mono"
+                         th:text="${fine.closedDate() != null ? 'Closed ' + fine.closedDate() : 'Loan still open (ACTIVE)'}">Closed 2026-02-10</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Member Block Status (BR-011)</div>
+                    <div class="meta-value mono"
+                         th:text="${fine.remainingUnpaidFineCount()} + ' unpaid fine(s)'">1 unpaid fine(s)</div>
+                    <div class="book-subtitle"
+                         th:text="${fine.activeOverdueLoanCount() > 0 ? fine.activeOverdueLoanCount() + ' active overdue loan(s) remain' : 'No active overdue loans'}">No active overdue loans</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card stack-md" th:if="${fine.settleable()}">
+            <h2 class="checkout-section-title">Choose Settlement Action</h2>
+            <p class="checkout-subtitle" style="margin-top: 0;">
+                Both actions record today's date and your librarian username (<strong>permanent audit state</strong>).
+                Settling the member's last unpaid fine automatically clears their fine block once no active overdue loans remain.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                <form method="post" th:action="@{/desk/fines/{id}/pay(id=${fine.fineId()})}" style="margin: 0;">
+                    <input type="hidden" name="returnTo" th:value="${returnTo}"/>
+                    <button type="submit" class="btn-action"
+                            th:text="'Mark as PAID (' + ${fine.amount().toPlainString()} + ' ' + ${fine.currency()} + ')'">
+                        Mark as PAID
+                    </button>
+                </form>
+                <form method="post" th:action="@{/desk/fines/{id}/waive(id=${fine.fineId()})}" style="margin: 0;">
+                    <input type="hidden" name="returnTo" th:value="${returnTo}"/>
+                    <button type="submit" class="btn-outline">Waive Fine (WAIVED)</button>
+                </form>
+                <a class="btn-outline" th:href="@{${returnTo}}">Cancel</a>
+            </div>
+        </div>
+
+        <div class="card stack-md" th:if="${fine.settledOn() != null}">
+            <h2 class="checkout-section-title">Settlement Record</h2>
+            <p class="checkout-subtitle" style="margin-top: 0;">
+                Settled on <strong class="mono" th:text="${fine.settledOn()}">2026-12-31</strong>
+                <th:block th:if="${fine.settledByUsername() != null}">
+                    by <strong class="mono" th:text="${fine.settledByUsername()}">syn-lib-0001</strong>
+                </th:block>.
+            </p>
+        </div>
+    </section>
+</div>
+</body>
+</html>
