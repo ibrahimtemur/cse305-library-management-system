@@ -17,6 +17,7 @@ import edu.adu.lms.domain.enums.FineStatus;
 import edu.adu.lms.domain.enums.LoanStatus;
 import edu.adu.lms.domain.enums.ReservationStatus;
 import edu.adu.lms.repository.BookCopyRepository;
+import edu.adu.lms.repository.BookRepository;
 import edu.adu.lms.repository.FineRepository;
 import edu.adu.lms.repository.LoanRepository;
 import edu.adu.lms.repository.MemberRepository;
@@ -38,6 +39,7 @@ import java.util.Optional;
 public class CheckoutService {
 
     private final MemberRepository memberRepository;
+    private final BookRepository bookRepository;
     private final BookCopyRepository bookCopyRepository;
     private final LoanRepository loanRepository;
     private final FineRepository fineRepository;
@@ -51,6 +53,7 @@ public class CheckoutService {
 
     public CheckoutService(
             MemberRepository memberRepository,
+            BookRepository bookRepository,
             BookCopyRepository bookCopyRepository,
             LoanRepository loanRepository,
             FineRepository fineRepository,
@@ -63,6 +66,7 @@ public class CheckoutService {
             Clock clock
     ) {
         this.memberRepository = memberRepository;
+        this.bookRepository = bookRepository;
         this.bookCopyRepository = bookCopyRepository;
         this.loanRepository = loanRepository;
         this.fineRepository = fineRepository;
@@ -157,9 +161,10 @@ public class CheckoutService {
                     boolean eligibleHoldOwner = member != null
                             && holdOpt.isPresent()
                             && holdOpt.get().getStatus() == ReservationStatus.READY
-                            && (holdOpt.get().getHoldUntil() == null || !today.isAfter(holdOpt.get().getHoldUntil()))
+                            && holdOpt.get().getHoldUntil() != null
+                            && !today.isAfter(holdOpt.get().getHoldUntil())
                             && holdOpt.get().getMember().getMemberId().equalsIgnoreCase(member.getMemberId())
-                            && (holdOpt.get().getQueuePosition() == null || holdOpt.get().getQueuePosition() == 1);
+                            && Integer.valueOf(1).equals(holdOpt.get().getQueuePosition());
                     if (!eligibleHoldOwner) {
                         String holderInfo = holdOpt.map(r -> " for member " + r.getMember().getMemberId()).orElse("");
                         violations.add(new CheckoutViolation(
@@ -186,6 +191,18 @@ public class CheckoutService {
         }
 
         if (member != null && copy != null) {
+            // Prevent borrowing a second copy of the same ISBN while holding an ACTIVE loan (UC-05, REV-S3-007).
+            boolean alreadyBorrowedTitle = loanRepository.existsByMemberMemberIdAndBookCopyBookIsbn13AndStatus(
+                    member.getMemberId(), copy.getBook().getIsbn13(), LoanStatus.ACTIVE);
+            boolean hasActiveLoanCode = violations.stream()
+                    .anyMatch(v -> v.code() == CheckoutViolationCode.ACTIVE_LOAN_EXISTS);
+            if (alreadyBorrowedTitle && !hasActiveLoanCode) {
+                violations.add(new CheckoutViolation(
+                        CheckoutViolationCode.ACTIVE_LOAN_EXISTS,
+                        "Member already holds an ACTIVE loan for title ISBN " + copy.getBook().getIsbn13() + " (UC-05)."
+                ));
+            }
+
             Optional<LocalDate> latestRenewedReturn = loanRepository.findLatestRenewedReturnDate(
                     member.getMemberId(),
                     copy.getBook().getIsbn13(),
@@ -220,6 +237,12 @@ public class CheckoutService {
 
     @Transactional
     public CheckoutResult checkout(String rawMemberId, String rawBarcode) {
+        String normalizedBarcode = normalize(rawBarcode);
+        // Acquire book lock before expiring holds / evaluating state to prevent concurrent race (REV-S3-002).
+        if (!normalizedBarcode.isEmpty()) {
+            bookCopyRepository.findBookIsbn13ByBarcode(normalizedBarcode)
+                    .ifPresent(bookRepository::findByIsbn13ForUpdate);
+        }
         reservationExpiryService.expireOverdueHolds();
 
         EligibilityReport report = evaluate(rawMemberId, rawBarcode);

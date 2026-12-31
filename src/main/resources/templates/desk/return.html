@@ -65,6 +65,13 @@
                         </div>
                     </div>
                 </div>
+                <th:block th:if="${lastReceipt.firstAllowedBorrowDate() != null}">
+                    <p class="return-wait-note" style="margin-top: 12px; border-left: 4px solid #2563EB; background: #DBEAFE; color: #1E40AF; padding: 10px 12px; border-radius: 6px;">
+                        <strong>Post-Renewal Cooldown Active (BR-006):</strong> This loan had been renewed.
+                        Member <strong class="mono" th:text="${lastReceipt.memberId()}">SYN-STU-0001</strong> may next borrow
+                        this title on or after <strong class="mono" th:text="${lastReceipt.firstAllowedBorrowDate()}">2027-01-31</strong>.
+                    </p>
+                </th:block>
                 <th:block th:if="${lastReceipt.promotedToHold()}">
                     <p class="return-wait-note" style="margin-top: 12px; border-left: 4px solid #D97706; background: #FEF3C7; color: #92400E; padding: 10px 12px; border-radius: 6px;">
                         <strong>PLACE ON HOLD SHELF — Status: RESERVED</strong> for member

@@ -47,45 +47,57 @@ public class ReservationExpiryService {
     @Transactional
     public int expireOverdueHolds() {
         LocalDate today = LocalDate.now(clock);
-        // Only READY holds expire when today > holdUntil; WAITING reservations never expire (DEC-31 / BR-013).
-        List<Reservation> expiredHolds = reservationRepository.findByStatusAndHoldUntilBefore(ReservationStatus.READY, today);
+        // Fetch distinct sorted ISBNs BEFORE loading Reservation entities so locks precede L1 caching (REV-S3-002).
+        List<String> isbnList = reservationRepository.findDistinctIsbn13sByStatusAndHoldUntilBefore(
+                ReservationStatus.READY, today);
         int processed = 0;
 
-        for (Reservation expired : expiredHolds) {
-            String isbn13 = expired.getBook().getIsbn13();
+        for (String isbn13 : isbnList) {
             bookRepository.findByIsbn13ForUpdate(isbn13);
 
-            BookCopy heldCopy = expired.getReadyCopy();
-            expired.setReadyCopy(null);
-            expired.setQueuePosition(null);
-            expired.setStatus(ReservationStatus.EXPIRED);
-            expired.setClosedOn(today);
-            reservationRepository.saveAndFlush(expired);
+            List<Reservation> freshReady = reservationRepository
+                    .findByBookIsbn13AndStatusOrderByQueuePositionAscCreatedOnAscIdAsc(isbn13, ReservationStatus.READY);
 
-            notificationService.createHoldExpiredNotification(expired);
-
-            if (heldCopy != null) {
-                List<Reservation> waiting = reservationRepository
-                        .findByBookIsbn13AndStatusOrderByQueuePositionAscCreatedOnAscIdAsc(
-                                isbn13, ReservationStatus.WAITING
-                        );
-                if (!waiting.isEmpty()) {
-                    Reservation next = waiting.get(0);
-                    LocalDate holdUntil = today.plusDays(HOLD_WINDOW_DAYS);
-                    next.setStatus(ReservationStatus.READY);
-                    next.setQueuePosition(1);
-                    next.setReadyCopy(heldCopy);
-                    next.setReadyOn(today);
-                    next.setHoldUntil(holdUntil);
-                    reservationRepository.saveAndFlush(next);
-                    notificationService.createHoldReadyNotification(next, heldCopy.getBarcode(), holdUntil);
-                } else if (heldCopy.getStatus() == BookCopyStatus.RESERVED) {
-                    copyLifecycleService.changeStatus(heldCopy.getBarcode(), BookCopyStatus.AVAILABLE);
+            for (Reservation expired : freshReady) {
+                if (expired.getStatus() != ReservationStatus.READY
+                        || expired.getHoldUntil() == null
+                        || !expired.getHoldUntil().isBefore(today)) {
+                    continue;
                 }
-            }
 
-            compactOpenQueue(isbn13);
-            processed++;
+                BookCopy heldCopy = expired.getReadyCopy();
+                expired.setReadyCopy(null);
+                expired.setQueuePosition(null);
+                expired.setStatus(ReservationStatus.EXPIRED);
+                expired.setClosedOn(today);
+                reservationRepository.saveAndFlush(expired);
+
+                notificationService.createHoldExpiredNotification(expired);
+
+                if (heldCopy != null) {
+                    List<Reservation> waiting = reservationRepository
+                            .findByBookIsbn13AndStatusOrderByQueuePositionAscCreatedOnAscIdAsc(
+                                    isbn13, ReservationStatus.WAITING
+                            );
+                    // Only promote next WAITING when no other READY hold exists on this title (REV-S3-001).
+                    if (!waiting.isEmpty() && !reservationRepository.existsByBookIsbn13AndStatus(isbn13, ReservationStatus.READY)) {
+                        Reservation next = waiting.get(0);
+                        LocalDate holdUntil = today.plusDays(HOLD_WINDOW_DAYS);
+                        next.setStatus(ReservationStatus.READY);
+                        next.setQueuePosition(1);
+                        next.setReadyCopy(heldCopy);
+                        next.setReadyOn(today);
+                        next.setHoldUntil(holdUntil);
+                        reservationRepository.saveAndFlush(next);
+                        notificationService.createHoldReadyNotification(next, heldCopy.getBarcode(), holdUntil);
+                    } else if (heldCopy.getStatus() == BookCopyStatus.RESERVED) {
+                        copyLifecycleService.changeStatus(heldCopy.getBarcode(), BookCopyStatus.AVAILABLE);
+                    }
+                }
+
+                compactOpenQueue(isbn13);
+                processed++;
+            }
         }
 
         return processed;

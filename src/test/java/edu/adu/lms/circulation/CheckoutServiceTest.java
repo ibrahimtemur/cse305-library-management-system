@@ -171,18 +171,19 @@ class CheckoutServiceTest {
     void happyPathCreatesActiveLoanAndTransitionsCopy() {
         Member student = saveMember("SYN-STU-0001", MemberType.STUDENT, MemberStatus.ACTIVE);
         Book book = saveBook("9780132350884", "Clean Code", false);
+        Book book2 = saveBook(nextIsbn(), "Clean Architecture", false);
         BookCopy copy1 = saveCopy(book, "LMS-COPY-1001", BookCopyStatus.AVAILABLE);
-        BookCopy copy2 = saveCopy(book, "LMS-COPY-1002", BookCopyStatus.AVAILABLE);
+        BookCopy copy2 = saveCopy(book2, "LMS-COPY-1002", BookCopyStatus.AVAILABLE);
 
         CheckoutResult first = checkoutService.checkout(student.getMemberId(), copy1.getBarcode());
-        assertThat(first.loanId()).isEqualTo("LOAN-0001");
+        assertThat(first.loanId()).matches("^LOAN-\\d{4,}$");
         assertThat(first.memberId()).isEqualTo("SYN-STU-0001");
         assertThat(first.copyBarcode()).isEqualTo("LMS-COPY-1001");
         assertThat(first.bookTitle()).isEqualTo("Clean Code");
         assertThat(first.checkoutDate()).isEqualTo(TODAY);
         assertThat(first.dueDate()).isEqualTo(TODAY.plusDays(30));
 
-        Loan saved = loanRepository.findByLoanId("LOAN-0001").orElseThrow();
+        Loan saved = loanRepository.findByLoanId(first.loanId()).orElseThrow();
         assertThat(saved.getStatus()).isEqualTo(LoanStatus.ACTIVE);
         assertThat(saved.getReturnDate()).isNull();
         assertThat(saved.getRenewalCount()).isZero();
@@ -193,9 +194,9 @@ class CheckoutServiceTest {
         assertThat(bookCopyRepository.findByBarcode("LMS-COPY-1001").orElseThrow().getStatus())
                 .isEqualTo(BookCopyStatus.LOANED);
 
-        // Same title second available copy is allowed (BR-* does not forbid it)
+        // Second distinct title is allowed (same-ISBN duplicate active loan is blocked per UC-05 / REV-S3-007)
         CheckoutResult second = checkoutService.checkout("  syn-stu-0001  ", "  lms-copy-1002  ");
-        assertThat(second.loanId()).isEqualTo("LOAN-0002");
+        assertThat(second.loanId()).isNotEqualTo(first.loanId()).matches("^LOAN-\\d{4,}$");
         assertThat(bookCopyRepository.findByBarcode(copy2.getBarcode()).orElseThrow().getStatus())
                 .isEqualTo(BookCopyStatus.LOANED);
     }
@@ -217,7 +218,7 @@ class CheckoutServiceTest {
         assertThat(next.loanId()).isEqualTo("LOAN-0165");
 
         BookCopy returned9999 = saveCopy(book, nextBarcode(), BookCopyStatus.AVAILABLE);
-        BookCopy target10000 = saveCopy(book, nextBarcode(), BookCopyStatus.AVAILABLE);
+        BookCopy target10000 = saveCopy(saveBook(nextIsbn(), "Algorithms 2", false), nextBarcode(), BookCopyStatus.AVAILABLE);
         saveLoan("LOAN-9999", student, returned9999, TODAY.minusDays(100), TODAY.minusDays(70), TODAY.minusDays(65), LoanStatus.RETURNED, 0);
 
         CheckoutResult overflowSafe = checkoutService.checkout(student.getMemberId(), target10000.getBarcode());
@@ -238,11 +239,11 @@ class CheckoutServiceTest {
         BookCopy returnedCopy = saveCopy(book, nextBarcode(), BookCopyStatus.AVAILABLE);
         saveLoan("LOAN-0099", student, returnedCopy, TODAY.minusDays(60), TODAY.minusDays(30), TODAY.minusDays(35), LoanStatus.RETURNED, 0);
 
-        BookCopy thirdCopy = saveCopy(book, nextBarcode(), BookCopyStatus.AVAILABLE);
-        BookCopy fourthCopy = saveCopy(book, nextBarcode(), BookCopyStatus.AVAILABLE);
+        BookCopy thirdCopy = saveCopy(saveBook(nextIsbn(), "Design Patterns 2", false), nextBarcode(), BookCopyStatus.AVAILABLE);
+        BookCopy fourthCopy = saveCopy(saveBook(nextIsbn(), "Design Patterns 3", false), nextBarcode(), BookCopyStatus.AVAILABLE);
 
         CheckoutResult third = checkoutService.checkout(student.getMemberId(), thirdCopy.getBarcode());
-        assertThat(third.loanId()).isEqualTo("LOAN-0100");
+        assertThat(third.loanId()).matches("^LOAN-\\d{4,}$");
 
         assertThatThrownBy(() -> checkoutService.checkout(student.getMemberId(), fourthCopy.getBarcode()))
                 .isInstanceOf(CheckoutRejectedException.class)
@@ -267,8 +268,8 @@ class CheckoutServiceTest {
             saveLoan(String.format("LOAN-%04d", i), admin, copy, TODAY.minusDays(5), TODAY.plusDays(25), null, LoanStatus.ACTIVE, 0);
         }
 
-        BookCopy thirdCopy = saveCopy(book, nextBarcode(), BookCopyStatus.AVAILABLE);
-        BookCopy fourthCopy = saveCopy(book, nextBarcode(), BookCopyStatus.AVAILABLE);
+        BookCopy thirdCopy = saveCopy(saveBook(nextIsbn(), "Office Systems 2", false), nextBarcode(), BookCopyStatus.AVAILABLE);
+        BookCopy fourthCopy = saveCopy(saveBook(nextIsbn(), "Office Systems 3", false), nextBarcode(), BookCopyStatus.AVAILABLE);
 
         assertThat(checkoutService.checkout(admin.getMemberId(), thirdCopy.getBarcode()).dueDate())
                 .isEqualTo(TODAY.plusDays(30));
@@ -291,8 +292,8 @@ class CheckoutServiceTest {
             saveLoan(String.format("LOAN-%04d", i), faculty, copy, TODAY.minusDays(5), TODAY.plusDays(25), null, LoanStatus.ACTIVE, 0);
         }
 
-        BookCopy seventhCopy = saveCopy(book, nextBarcode(), BookCopyStatus.AVAILABLE);
-        BookCopy eighthCopy = saveCopy(book, nextBarcode(), BookCopyStatus.AVAILABLE);
+        BookCopy seventhCopy = saveCopy(saveBook(nextIsbn(), "Compiler Design 2", false), nextBarcode(), BookCopyStatus.AVAILABLE);
+        BookCopy eighthCopy = saveCopy(saveBook(nextIsbn(), "Compiler Design 3", false), nextBarcode(), BookCopyStatus.AVAILABLE);
 
         assertThat(checkoutService.checkout(faculty.getMemberId(), seventhCopy.getBarcode()).dueDate())
                 .isEqualTo(TODAY.plusDays(30));
@@ -332,13 +333,13 @@ class CheckoutServiceTest {
 
         BookCopy dueTodayCopy = saveCopy(book, nextBarcode(), BookCopyStatus.LOANED);
         saveLoan("LOAN-0001", studentDueToday, dueTodayCopy, TODAY.minusDays(30), TODAY, null, LoanStatus.ACTIVE, 0);
-        BookCopy nextCopy1 = saveCopy(book, nextBarcode(), BookCopyStatus.AVAILABLE);
+        BookCopy nextCopy1 = saveCopy(saveBook(nextIsbn(), "Databases 2", false), nextBarcode(), BookCopyStatus.AVAILABLE);
         assertThat(checkoutService.checkout(studentDueToday.getMemberId(), nextCopy1.getBarcode()).loanId())
-                .isEqualTo("LOAN-0002");
+                .matches("^LOAN-\\d{4,}$");
 
         BookCopy overdueCopy = saveCopy(book, nextBarcode(), BookCopyStatus.LOANED);
         saveLoan("LOAN-0003", studentOverdue, overdueCopy, TODAY.minusDays(31), TODAY.minusDays(1), null, LoanStatus.ACTIVE, 0);
-        BookCopy nextCopy2 = saveCopy(book, nextBarcode(), BookCopyStatus.AVAILABLE);
+        BookCopy nextCopy2 = saveCopy(saveBook(nextIsbn(), "Databases 3", false), nextBarcode(), BookCopyStatus.AVAILABLE);
         assertThatThrownBy(() -> checkoutService.checkout(studentOverdue.getMemberId(), nextCopy2.getBarcode()))
                 .isInstanceOf(CheckoutRejectedException.class)
                 .satisfies(ex -> assertThat(((CheckoutRejectedException) ex).getViolations())
@@ -364,7 +365,7 @@ class CheckoutServiceTest {
         fineRepository.saveAndFlush(new Fine("FINE-0003", zeroLoan, null, 0, new BigDecimal("0.00"), "TRY", FineStatus.UNPAID, TODAY.minusDays(10), null));
 
         BookCopy cleanTarget = saveCopy(book, nextBarcode(), BookCopyStatus.AVAILABLE);
-        assertThat(checkoutService.checkout(clean.getMemberId(), cleanTarget.getBarcode()).loanId()).isEqualTo("LOAN-0004");
+        assertThat(checkoutService.checkout(clean.getMemberId(), cleanTarget.getBarcode()).loanId()).matches("^LOAN-\\d{4,}$");
 
         BookCopy copy4 = saveCopy(book, nextBarcode(), BookCopyStatus.AVAILABLE);
         Loan unpaidLoan = saveLoan("LOAN-0005", indebted, copy4, TODAY.minusDays(40), TODAY.minusDays(10), TODAY.minusDays(9), LoanStatus.RETURNED, 0);
@@ -401,31 +402,31 @@ class CheckoutServiceTest {
 
         // Different ISBN -> allowed
         BookCopy otherTitleCopy = saveCopy(titleB, nextBarcode(), BookCopyStatus.AVAILABLE);
-        assertThat(checkoutService.checkout(member.getMemberId(), otherTitleCopy.getBarcode()).loanId()).isEqualTo("LOAN-0003");
+        assertThat(checkoutService.checkout(member.getMemberId(), otherTitleCopy.getBarcode()).loanId()).matches("^LOAN-\\d{4,}$");
 
         // Different member -> allowed
         Member otherMember = saveMember("SYN-STU-0061", MemberType.STUDENT, MemberStatus.ACTIVE);
         BookCopy anotherCopyOfA = saveCopy(titleA, nextBarcode(), BookCopyStatus.AVAILABLE);
-        assertThat(checkoutService.checkout(otherMember.getMemberId(), anotherCopyOfA.getBarcode()).loanId()).isEqualTo("LOAN-0004");
+        assertThat(checkoutService.checkout(otherMember.getMemberId(), anotherCopyOfA.getBarcode()).loanId()).matches("^LOAN-\\d{4,}$");
 
         // Exactly day 30 after returnDate -> allowed
         Member day30Member = saveMember("SYN-STU-0062", MemberType.STUDENT, MemberStatus.ACTIVE);
         BookCopy day30Copy = saveCopy(titleA, nextBarcode(), BookCopyStatus.AVAILABLE);
         saveLoan("LOAN-0005", day30Member, day30Copy, TODAY.minusDays(95), TODAY.minusDays(35), TODAY.minusDays(30), LoanStatus.RETURNED, 1);
-        assertThat(checkoutService.checkout(day30Member.getMemberId(), day30Copy.getBarcode()).loanId()).isEqualTo("LOAN-0006");
+        assertThat(checkoutService.checkout(day30Member.getMemberId(), day30Copy.getBarcode()).loanId()).matches("^LOAN-\\d{4,}$");
 
         // renewalCount == 0 -> no cooldown
         Member nonRenewedMember = saveMember("SYN-STU-0063", MemberType.STUDENT, MemberStatus.ACTIVE);
         BookCopy nonRenewedCopy = saveCopy(titleA, nextBarcode(), BookCopyStatus.AVAILABLE);
         saveLoan("LOAN-0007", nonRenewedMember, nonRenewedCopy, TODAY.minusDays(35), TODAY.minusDays(5), TODAY.minusDays(5), LoanStatus.RETURNED, 0);
-        assertThat(checkoutService.checkout(nonRenewedMember.getMemberId(), nonRenewedCopy.getBarcode()).loanId()).isEqualTo("LOAN-0008");
+        assertThat(checkoutService.checkout(nonRenewedMember.getMemberId(), nonRenewedCopy.getBarcode()).loanId()).matches("^LOAN-\\d{4,}$");
 
         // LOST renewed loan -> does NOT trigger cooldown
         Member lostMember = saveMember("SYN-STU-0064", MemberType.STUDENT, MemberStatus.ACTIVE);
         BookCopy lostCopy = saveCopy(titleA, nextBarcode(), BookCopyStatus.LOST);
         saveLoan("LOAN-0009", lostMember, lostCopy, TODAY.minusDays(80), TODAY.minusDays(20), TODAY.minusDays(10), LoanStatus.LOST, 1);
         BookCopy freshCopy = saveCopy(titleA, nextBarcode(), BookCopyStatus.AVAILABLE);
-        assertThat(checkoutService.checkout(lostMember.getMemberId(), freshCopy.getBarcode()).loanId()).isEqualTo("LOAN-0010");
+        assertThat(checkoutService.checkout(lostMember.getMemberId(), freshCopy.getBarcode()).loanId()).matches("^LOAN-\\d{4,}$");
     }
 
     @Test

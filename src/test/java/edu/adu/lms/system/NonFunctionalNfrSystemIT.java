@@ -14,8 +14,10 @@ import edu.adu.lms.repository.MemberRepository;
 import edu.adu.lms.system.pages.LoginPage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.logging.LogEntry;
 import org.openqa.selenium.logging.LogType;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -29,6 +31,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.logging.Level;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -66,7 +69,9 @@ class NonFunctionalNfrSystemIT extends BaseSeleniumSystemIT {
             for (int i = 0; i < 20; i++) {
                 long startNs = System.nanoTime();
                 driver.get(target);
+                wait.until(ExpectedConditions.presenceOfElementLocated(By.tagName("main")));
                 long elapsedMs = (System.nanoTime() - startNs) / 1_000_000L;
+                assertThat(driver.getCurrentUrl()).contains(path);
                 samplesMs.add(elapsedMs);
             }
             Collections.sort(samplesMs);
@@ -159,19 +164,35 @@ class NonFunctionalNfrSystemIT extends BaseSeleniumSystemIT {
     }
 
     @Test
-    @DisplayName("ST-27 (NFR-004 Offline & Responsive): Zero external CDN requests, zero severe JS errors, overflow <= 1px at 1440px and 390px")
-    void st27OfflineZeroCdnAndResponsive() {
+    @DisplayName("ST-27 (NFR-004 Offline & Responsive): Zero external CDN requests, HTTP 200, zero severe JS errors, overflow <= 1px at 1440px and 390px")
+    void st27OfflineZeroCdnAndResponsive() throws Exception {
+        HttpClient client = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NEVER).build();
         LoginPage login = new LoginPage(driver, wait);
         login.open(url(""));
         login.signIn("syn-lib-0001", "StaffPass2025!");
         wait.until(ExpectedConditions.urlContains("/admin/dashboard"));
+        String libCookie = "JSESSIONID=" + jsessionId();
 
-        List<String> routes = List.of("/admin/dashboard", "/catalog", "/desk/fines", "/desk/reservations", "/admin/reports/overdue");
+        List<String> libRoutes = List.of("/admin/dashboard", "/catalog", "/desk/fines", "/desk/reservations", "/admin/reports/overdue");
         for (Dimension vp : List.of(new Dimension(1440, 900), new Dimension(390, 844))) {
-            driver.manage().window().setSize(vp);
-            for (String route : routes) {
+            if (driver instanceof ChromeDriver cd) {
+                cd.executeCdpCommand("Emulation.setDeviceMetricsOverride", Map.of(
+                        "width", vp.width, "height", vp.height, "deviceScaleFactor", 1, "mobile", vp.width < 600));
+            } else {
+                driver.manage().window().setSize(vp);
+            }
+            for (String route : libRoutes) {
+                HttpResponse<String> httpResp = client.send(
+                        HttpRequest.newBuilder(URI.create(url(route))).header("Cookie", libCookie).GET().build(),
+                        HttpResponse.BodyHandlers.ofString());
+                assertThat(httpResp.statusCode()).as("HTTP 200 expected on %s", route).isEqualTo(200);
+
                 driver.get(url(route));
+                wait.until(ExpectedConditions.presenceOfElementLocated(By.tagName("main")));
                 JavascriptExecutor js = (JavascriptExecutor) driver;
+                Long innerW = (Long) js.executeScript("return window.innerWidth;");
+                assertThat(innerW).as("Exact CSS viewport width on %s", route).isEqualTo((long) vp.width);
+
                 @SuppressWarnings("unchecked")
                 List<String> externalResources = (List<String>) js.executeScript(
                         "return performance.getEntriesByType('resource')"
@@ -187,10 +208,6 @@ class NonFunctionalNfrSystemIT extends BaseSeleniumSystemIT {
                         .as("Horizontal overflow on %s at %dx%d must be <= 1px", route, vp.width, vp.height)
                         .isLessThanOrEqualTo(1L);
 
-                assertThat(driver.getPageSource())
-                        .as("No HTTP 500 error text on %s", route)
-                        .doesNotContain("Internal Server Error");
-
                 List<LogEntry> severeLogs = driver.manage().logs().get(LogType.BROWSER).getAll().stream()
                         .filter(e -> e.getLevel().equals(Level.SEVERE))
                         .toList();
@@ -198,6 +215,24 @@ class NonFunctionalNfrSystemIT extends BaseSeleniumSystemIT {
                         .as("Zero SEVERE JS console errors on %s at %dx%d", route, vp.width, vp.height)
                         .isEmpty();
             }
+        }
+
+        // Also cover member routes at 390px
+        driver.manage().deleteAllCookies();
+        login.open(url(""));
+        login.signIn("SYN-STU-0001", "StudentPass2025!");
+        wait.until(ExpectedConditions.urlContains("/me/account"));
+        String memCookie = "JSESSIONID=" + jsessionId();
+        for (String route : List.of("/me/account", "/me/notifications")) {
+            HttpResponse<String> httpResp = client.send(
+                    HttpRequest.newBuilder(URI.create(url(route))).header("Cookie", memCookie).GET().build(),
+                    HttpResponse.BodyHandlers.ofString());
+            assertThat(httpResp.statusCode()).as("HTTP 200 expected on %s", route).isEqualTo(200);
+            driver.get(url(route));
+            wait.until(ExpectedConditions.presenceOfElementLocated(By.tagName("main")));
+            Long overflow = (Long) ((JavascriptExecutor) driver).executeScript(
+                    "return document.documentElement.scrollWidth - document.documentElement.clientWidth;");
+            assertThat(overflow).as("Horizontal overflow on %s at 390px", route).isLessThanOrEqualTo(1L);
         }
     }
 }

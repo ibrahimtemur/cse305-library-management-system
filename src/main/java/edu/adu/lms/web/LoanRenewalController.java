@@ -57,7 +57,8 @@ public class LoanRenewalController {
             redirectAttributes.addFlashAttribute(
                     "flashSuccess",
                     "Loan " + result.loanId() + " (" + result.memberId()
-                            + ") renewed once. New due date: " + result.newDueDate() + "."
+                            + ") renewed once. New due date: " + result.newDueDate()
+                            + " (30-day cooldown applies after return, BR-006)."
             );
         } catch (LoanRenewalRejectedException ex) {
             redirectAttributes.addFlashAttribute("flashError", "Renewal rejected: " + ex.getMessage());

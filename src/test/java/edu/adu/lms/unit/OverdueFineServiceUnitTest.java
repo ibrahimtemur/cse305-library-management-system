@@ -29,6 +29,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.math.BigDecimal;
 import java.time.Clock;
@@ -39,6 +40,8 @@ import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -62,6 +65,7 @@ class OverdueFineServiceUnitTest {
         service = new OverdueFineService(loanRepository, fineRepository, bookRepository, fineSummaryService, idGenerator, clock);
         member = new Member("SYN-STU-0001", "A", "B", "a@synthetic.lms.local", MemberType.STUDENT, MemberStatus.ACTIVE, "CSE", TODAY);
         Book book = new Book("9780132350884", "Clean Code", null, List.of("Martin"), "P", 2008, "CS", List.of(), 400, null, null, null, false);
+        ReflectionTestUtils.setField(book, "id", 1L);
         copy = new BookCopy("LMS-COPY-1001", book, BookCopyStatus.LOANED);
     }
 
@@ -113,14 +117,16 @@ class OverdueFineServiceUnitTest {
     }
 
     @Test
-    @DisplayName("ledger delegates summary KPIs to FineSummaryService")
+    @DisplayName("ledger delegates summary KPIs to FineSummaryService and batches Book.authors lookup once (ACT-S3-03)")
     void ledgerUsesFineSummaryService() {
+        Loan l1 = new Loan("L1", member, copy, TODAY.minusDays(35), TODAY.minusDays(5), null, LoanStatus.ACTIVE, 0, null, null, null);
         when(fineRepository.findAllWithDetails()).thenReturn(List.of());
-        when(loanRepository.findOverdueLoansWithDetails(LoanStatus.ACTIVE, TODAY)).thenReturn(List.of());
-        when(fineSummaryService.summarize(TODAY, List.of(), List.of())).thenReturn(
-                new FineSummaryDto(TODAY, 0, 0, 0, 0, 0, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, 0));
+        when(loanRepository.findOverdueLoansWithDetails(LoanStatus.ACTIVE, TODAY)).thenReturn(List.of(l1));
+        when(fineSummaryService.summarize(TODAY, List.of(), List.of(l1))).thenReturn(
+                new FineSummaryDto(TODAY, 1, 0, 0, 0, 0, BigDecimal.ZERO, new BigDecimal("1.25"), new BigDecimal("1.25"), 1));
         var view = service.ledger(FineStatus.UNPAID);
         assertThat(view.activeFilter()).isEqualTo("UNPAID");
-        assertThat(view.totalUnpaidAmount()).isEqualByComparingTo("0.00");
+        assertThat(view.totalUnpaidAmount()).isEqualByComparingTo("1.25");
+        verify(bookRepository, times(1)).findAllByIdInWithAuthors(any());
     }
 }

@@ -24,6 +24,20 @@
             </form>
         </div>
 
+        <div class="card" style="padding: 16px 20px;">
+            <form method="post" th:action="@{/desk/reservations}" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 0;">
+                <div class="form-group" style="margin: 0; min-width: 180px; flex: 1;">
+                    <label for="res-member-id" class="form-label">Member ID (UC-08)</label>
+                    <input id="res-member-id" name="memberId" type="text" class="form-control mono" required placeholder="e.g. SYN-STU-0001"/>
+                </div>
+                <div class="form-group" style="margin: 0; min-width: 180px; flex: 1;">
+                    <label for="res-isbn13" class="form-label">Book ISBN-13</label>
+                    <input id="res-isbn13" name="isbn13" type="text" class="form-control mono" required placeholder="e.g. 9780321573513"/>
+                </div>
+                <button type="submit" class="btn-action">Place Hold for Member</button>
+            </form>
+        </div>
+
         <div class="card table-card">
             <div style="padding: 16px 20px; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                 <div class="filter-tabs" role="tablist" aria-label="Filter reservations by status" style="display: flex; gap: 8px; flex-wrap: wrap;">

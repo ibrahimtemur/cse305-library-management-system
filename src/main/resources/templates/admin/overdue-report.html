@@ -36,6 +36,7 @@
             <div class="card fines-kpi-card">
                 <span class="fines-kpi-label">Unpaid Fine Records</span>
                 <div class="fines-kpi-value mono"
+                     data-testid="kpi-unpaid-count"
                      th:text="${report.fineSummary().unpaidFineCount()}">26</div>
                 <span class="fines-kpi-sub">Persisted UNPAID balance:
                     <strong class="mono" th:text="${report.fineSummary().persistedUnpaidAmount().toPlainString()} + ' TRY'">187.50 TRY</strong>
@@ -44,7 +45,7 @@
             <div class="card fines-kpi-card">
                 <span class="fines-kpi-label">Total Unpaid Balance (Live)</span>
                 <div class="fines-kpi-value mono text-danger">
-                    <span th:text="${report.fineSummary().totalLiveUnpaidAmount().toPlainString()}">187.50</span>
+                    <span data-testid="kpi-unpaid-total" th:text="${report.fineSummary().totalLiveUnpaidAmount().toPlainString()}">187.50</span>
                     <span class="fines-kpi-unit">TRY</span>
                 </div>
                 <span class="fines-kpi-sub">

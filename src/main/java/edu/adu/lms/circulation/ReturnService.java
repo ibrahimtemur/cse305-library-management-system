@@ -14,6 +14,7 @@ import edu.adu.lms.domain.enums.BookCopyStatus;
 import edu.adu.lms.domain.enums.LoanStatus;
 import edu.adu.lms.domain.enums.ReservationStatus;
 import edu.adu.lms.repository.BookCopyRepository;
+import edu.adu.lms.repository.BookRepository;
 import edu.adu.lms.repository.FineRepository;
 import edu.adu.lms.repository.LoanRepository;
 import edu.adu.lms.repository.ReservationRepository;
@@ -34,6 +35,7 @@ public class ReturnService {
     public static final int MAX_BARCODE_LENGTH = 32;
 
     private final BookCopyRepository bookCopyRepository;
+    private final BookRepository bookRepository;
     private final LoanRepository loanRepository;
     private final FineRepository fineRepository;
     private final ReservationRepository reservationRepository;
@@ -43,6 +45,7 @@ public class ReturnService {
 
     public ReturnService(
             BookCopyRepository bookCopyRepository,
+            BookRepository bookRepository,
             LoanRepository loanRepository,
             FineRepository fineRepository,
             ReservationRepository reservationRepository,
@@ -51,6 +54,7 @@ public class ReturnService {
             Clock clock
     ) {
         this.bookCopyRepository = bookCopyRepository;
+        this.bookRepository = bookRepository;
         this.loanRepository = loanRepository;
         this.fineRepository = fineRepository;
         this.reservationRepository = reservationRepository;
@@ -147,6 +151,10 @@ public class ReturnService {
             );
         }
 
+        // Acquire book lock before reading BookCopy/Loan to serialize return vs renewal/checkout (REV-S3-003).
+        bookCopyRepository.findBookIsbn13ByBarcode(barcode)
+                .ifPresent(bookRepository::findByIsbn13ForUpdate);
+
         BookCopy copy = bookCopyRepository.findByBarcode(barcode)
                 .orElseThrow(() -> new ReturnRejectedException(
                         ReturnRejectionCode.COPY_NOT_FOUND,
@@ -186,6 +194,9 @@ public class ReturnService {
         BookCopyStatus resultingStatus = returnedEvent.isPromotedToHold()
                 ? BookCopyStatus.RESERVED
                 : BookCopyStatus.AVAILABLE;
+        LocalDate firstAllowedBorrowDate = (loan.getRenewalCount() != null && loan.getRenewalCount() >= 1)
+                ? today.plusDays(LoanPolicy.COOLDOWN_DAYS)
+                : null;
 
         return new ReturnResult(
                 loan.getLoanId(),
@@ -207,7 +218,8 @@ public class ReturnService {
                 resultingStatus,
                 returnedEvent.getPromotedReservationId(),
                 returnedEvent.getPromotedMemberId(),
-                returnedEvent.getHoldUntil()
+                returnedEvent.getHoldUntil(),
+                firstAllowedBorrowDate
         );
     }
 

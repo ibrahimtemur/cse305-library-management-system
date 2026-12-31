@@ -29,16 +29,9 @@ public class NaturalIdGenerator {
     private final NotificationRepository notificationRepository;
 
     private long lastLoanNumber = 0;
-    private int lastObservedLoanCount = 0;
-
     private long lastFineNumber = 0;
-    private int lastObservedFineCount = 0;
-
     private long lastReservationNumber = 0;
-    private int lastObservedResCount = 0;
-
     private long lastNotificationNumber = 0;
-    private int lastObservedNotifCount = 0;
 
     public NaturalIdGenerator(
             LoanRepository loanRepository,
@@ -53,54 +46,26 @@ public class NaturalIdGenerator {
     }
 
     public synchronized String nextLoanId() {
-        List<String> existing = loanRepository.findAllLoanIds();
-        long dbMax = findMaxSuffix(existing, LOAN_PATTERN);
-        if (existing.size() < lastObservedLoanCount) {
-            lastLoanNumber = dbMax;
-        } else {
-            lastLoanNumber = Math.max(lastLoanNumber, dbMax);
-        }
-        lastLoanNumber++;
-        lastObservedLoanCount = existing.size();
+        long dbMax = findMaxSuffix(loanRepository.findAllLoanIds(), LOAN_PATTERN);
+        lastLoanNumber = Math.max(lastLoanNumber, dbMax) + 1;
         return String.format("LOAN-%04d", lastLoanNumber);
     }
 
     public synchronized String nextFineId() {
-        List<String> existing = fineRepository.findAllFineIds();
-        long dbMax = findMaxSuffix(existing, FINE_PATTERN);
-        if (existing.size() < lastObservedFineCount) {
-            lastFineNumber = dbMax;
-        } else {
-            lastFineNumber = Math.max(lastFineNumber, dbMax);
-        }
-        lastFineNumber++;
-        lastObservedFineCount = existing.size();
+        long dbMax = findMaxSuffix(fineRepository.findAllFineIds(), FINE_PATTERN);
+        lastFineNumber = Math.max(lastFineNumber, dbMax) + 1;
         return String.format("FINE-%04d", lastFineNumber);
     }
 
     public synchronized String nextReservationId() {
-        List<String> existing = reservationRepository.findAllReservationIds();
-        long dbMax = findMaxSuffix(existing, RES_PATTERN);
-        if (existing.size() < lastObservedResCount) {
-            lastReservationNumber = dbMax;
-        } else {
-            lastReservationNumber = Math.max(lastReservationNumber, dbMax);
-        }
-        lastReservationNumber++;
-        lastObservedResCount = existing.size();
+        long dbMax = findMaxSuffix(reservationRepository.findAllReservationIds(), RES_PATTERN);
+        lastReservationNumber = Math.max(lastReservationNumber, dbMax) + 1;
         return String.format("RES-%04d", lastReservationNumber);
     }
 
     public synchronized String nextNotificationId() {
-        List<String> existing = notificationRepository.findAllNotificationIds();
-        long dbMax = findMaxSuffix(existing, NOTIF_PATTERN);
-        if (existing.size() < lastObservedNotifCount) {
-            lastNotificationNumber = dbMax;
-        } else {
-            lastNotificationNumber = Math.max(lastNotificationNumber, dbMax);
-        }
-        lastNotificationNumber++;
-        lastObservedNotifCount = existing.size();
+        long dbMax = findMaxSuffix(notificationRepository.findAllNotificationIds(), NOTIF_PATTERN);
+        lastNotificationNumber = Math.max(lastNotificationNumber, dbMax) + 1;
         return String.format("NOTIF-%04d", lastNotificationNumber);
     }
 

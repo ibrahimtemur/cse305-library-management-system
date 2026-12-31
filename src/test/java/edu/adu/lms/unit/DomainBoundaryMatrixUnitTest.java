@@ -21,7 +21,6 @@ import edu.adu.lms.domain.enums.MemberStatus;
 import edu.adu.lms.domain.enums.MemberType;
 import edu.adu.lms.domain.enums.NotificationType;
 import edu.adu.lms.domain.enums.ReservationStatus;
-import edu.adu.lms.domain.state.BookCopyStates;
 import edu.adu.lms.domain.state.IllegalCopyTransitionException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -33,6 +32,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Stream;
 
@@ -111,12 +111,18 @@ class DomainBoundaryMatrixUnitTest {
                 .isInstanceOf(InvalidIsbnException.class);
     }
 
+    private static final Map<BookCopyStatus, Set<BookCopyStatus>> EXPECTED_TRANSITIONS = Map.of(
+            BookCopyStatus.AVAILABLE, Set.of(BookCopyStatus.LOANED, BookCopyStatus.RESERVED, BookCopyStatus.MAINTENANCE, BookCopyStatus.LOST),
+            BookCopyStatus.LOANED, Set.of(BookCopyStatus.AVAILABLE, BookCopyStatus.RESERVED, BookCopyStatus.LOST),
+            BookCopyStatus.RESERVED, Set.of(BookCopyStatus.AVAILABLE, BookCopyStatus.LOANED, BookCopyStatus.LOST),
+            BookCopyStatus.MAINTENANCE, Set.of(BookCopyStatus.AVAILABLE, BookCopyStatus.LOST),
+            BookCopyStatus.LOST, Set.of(BookCopyStatus.AVAILABLE)
+    );
+
     static Stream<Arguments> copyStateTransitions() {
         return Stream.of(BookCopyStatus.values()).flatMap(from ->
-                Stream.of(BookCopyStatus.values()).map(to -> {
-                    Set<BookCopyStatus> allowed = BookCopyStates.of(from).allowedTargets();
-                    return Arguments.of(from, to, allowed.contains(to));
-                }));
+                Stream.of(BookCopyStatus.values()).map(to ->
+                        Arguments.of(from, to, EXPECTED_TRANSITIONS.getOrDefault(from, Set.of()).contains(to))));
     }
 
     @ParameterizedTest(name = "copy transition {0} -> {1} allowed={2}")

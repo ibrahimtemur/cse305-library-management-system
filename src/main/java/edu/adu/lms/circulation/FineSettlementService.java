@@ -121,7 +121,7 @@ public class FineSettlementService {
         String normalizedFineId = fineId.trim();
         String normalizedUsername = librarianUsername == null ? "" : librarianUsername.trim();
 
-        Fine fine = fineRepository.findByFineIdWithDetails(normalizedFineId)
+        Fine fine = fineRepository.findByFineIdForUpdate(normalizedFineId)
                 .orElseThrow(() -> new FineSettlementRejectedException(
                         "FINE_NOT_FOUND", "Fine '" + normalizedFineId + "' was not found."));
 

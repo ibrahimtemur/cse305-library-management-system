@@ -60,11 +60,11 @@
             <div class="card fines-kpi-card">
                 <span class="fines-kpi-label">Unpaid Fine Total (Live)</span>
                 <div class="fines-kpi-value mono text-danger">
-                    <span th:text="${kpis.fineSummary().totalLiveUnpaidAmount().toPlainString()}">187.50</span>
+                    <span data-testid="kpi-unpaid-total" th:text="${kpis.fineSummary().totalLiveUnpaidAmount().toPlainString()}">187.50</span>
                     <span class="fines-kpi-unit">TRY</span>
                 </div>
                 <span class="fines-kpi-sub">
-                    <strong class="mono" th:text="${kpis.fineSummary().unpaidFineCount()}">26</strong> unpaid fine(s)
+                    <strong class="mono" data-testid="kpi-unpaid-count" th:text="${kpis.fineSummary().unpaidFineCount()}">26</strong> unpaid fine(s)
                     <th:block th:if="${kpis.fineSummary().pendingSyncDelta().signum() > 0}">
                         · +<span class="mono" th:text="${kpis.fineSummary().pendingSyncDelta().toPlainString()}">0.00</span> pending sync
                     </th:block>

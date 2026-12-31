@@ -25,6 +25,7 @@ import edu.adu.lms.domain.enums.LoanStatus;
 import edu.adu.lms.domain.enums.MemberStatus;
 import edu.adu.lms.domain.enums.MemberType;
 import edu.adu.lms.repository.BookCopyRepository;
+import edu.adu.lms.repository.BookRepository;
 import edu.adu.lms.repository.FineRepository;
 import edu.adu.lms.repository.LoanRepository;
 import edu.adu.lms.repository.MemberRepository;
@@ -56,6 +57,7 @@ class CheckoutServiceUnitTest {
     private static final LocalDate TODAY = LocalDate.of(2026, 12, 31);
 
     @Mock private MemberRepository memberRepository;
+    @Mock private BookRepository bookRepository;
     @Mock private BookCopyRepository bookCopyRepository;
     @Mock private LoanRepository loanRepository;
     @Mock private FineRepository fineRepository;
@@ -74,7 +76,7 @@ class CheckoutServiceUnitTest {
     @BeforeEach
     void setUp() {
         Clock clock = Clock.fixed(TODAY.atStartOfDay(ZoneOffset.UTC).toInstant(), ZoneOffset.UTC);
-        service = new CheckoutService(memberRepository, bookCopyRepository, loanRepository, fineRepository,
+        service = new CheckoutService(memberRepository, bookRepository, bookCopyRepository, loanRepository, fineRepository,
                 reservationRepository, memberCirculationGuard, copyLifecycleService,
                 reservationService, reservationExpiryService, idGenerator, clock);
         member = new Member("SYN-STU-0001", "A", "B", "a@synthetic.lms.local", MemberType.STUDENT, MemberStatus.ACTIVE, "CSE", TODAY);

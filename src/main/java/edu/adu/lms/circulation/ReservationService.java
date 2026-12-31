@@ -25,6 +25,7 @@ import edu.adu.lms.repository.LoanRepository;
 import edu.adu.lms.repository.MemberRepository;
 import edu.adu.lms.repository.ReservationRepository;
 import edu.adu.lms.security.MemberCirculationGuard;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -175,7 +176,8 @@ public class ReservationService {
                         isbn13, ReservationStatus.WAITING
                 );
 
-        if (waiting.isEmpty()) {
+        // Enforce single active READY hold per title policy so pos-2 never receives an un-borrowable hold (REV-S3-001).
+        if (waiting.isEmpty() || reservationRepository.existsByBookIsbn13AndStatus(isbn13, ReservationStatus.READY)) {
             copyLifecycleService.changeStatus(copyBarcode, BookCopyStatus.AVAILABLE);
             return Optional.empty();
         }
@@ -201,30 +203,32 @@ public class ReservationService {
             String actorMemberId,
             String actorLibrarianUsername
     ) {
-        reservationExpiryService.expireOverdueHolds();
-
-        Reservation reservation = reservationRepository.findByReservationIdWithDetails(
-                        reservationId == null ? "" : reservationId.trim()
-                )
+        String cleanId = reservationId == null ? "" : reservationId.trim();
+        // Resolve scalar ISBN and acquire book lock BEFORE loading entity to prevent stale concurrent cancels (REV-S3-002).
+        String isbn13 = reservationRepository.findBookIsbn13ByReservationId(cleanId)
                 .orElseThrow(() -> new ReservationRejectedException(
                         "RESERVATION_NOT_FOUND", "Reservation '" + reservationId + "' was not found."));
+        bookRepository.findByIsbn13ForUpdate(isbn13);
+
+        reservationExpiryService.expireOverdueHolds();
+
+        Reservation reservation = reservationRepository.findByReservationIdWithDetails(cleanId)
+                .orElseThrow(() -> new ReservationRejectedException(
+                        "RESERVATION_NOT_FOUND", "Reservation '" + reservationId + "' was not found."));
+
+        // Enforce ownership BEFORE terminal status check to prevent IDOR status leakage (REV-S3-008).
+        boolean byLibrarian = actorLibrarianUsername != null && !actorLibrarianUsername.isBlank();
+        if (!byLibrarian) {
+            if (actorMemberId == null || !reservation.getMember().getMemberId().equalsIgnoreCase(actorMemberId.trim())) {
+                throw new AccessDeniedException("You may only cancel your own reservations.");
+            }
+        }
 
         if (!reservation.getStatus().isOpen()) {
             throw new ReservationRejectedException(
                     "RESERVATION_CLOSED", "Reservation " + reservation.getReservationId()
                     + " is already " + reservation.getStatus() + ".");
         }
-
-        boolean byLibrarian = actorLibrarianUsername != null && !actorLibrarianUsername.isBlank();
-        if (!byLibrarian) {
-            if (actorMemberId == null || !reservation.getMember().getMemberId().equalsIgnoreCase(actorMemberId.trim())) {
-                throw new ReservationRejectedException(
-                        "FORBIDDEN", "You may only cancel your own reservations.");
-            }
-        }
-
-        String isbn13 = reservation.getBook().getIsbn13();
-        bookRepository.findByIsbn13ForUpdate(isbn13);
 
         BookCopy heldCopy = reservation.getReadyCopy();
         reservation.setReadyCopy(null);
@@ -243,7 +247,7 @@ public class ReservationService {
                     .findByBookIsbn13AndStatusOrderByQueuePositionAscCreatedOnAscIdAsc(
                             isbn13, ReservationStatus.WAITING
                     );
-            if (!waiting.isEmpty()) {
+            if (!waiting.isEmpty() && !reservationRepository.existsByBookIsbn13AndStatus(isbn13, ReservationStatus.READY)) {
                 Reservation next = waiting.get(0);
                 LocalDate today = LocalDate.now(clock);
                 LocalDate holdUntil = today.plusDays(ReservationExpiryService.HOLD_WINDOW_DAYS);
@@ -266,15 +270,16 @@ public class ReservationService {
 
     @Transactional
     public void fulfillReadyReservationOnCheckout(Member member, BookCopy copy, Loan loan, LocalDate checkoutDate) {
-        Optional<Reservation> holdOpt = reservationRepository.findByReadyCopyBarcode(copy.getBarcode());
-        if (holdOpt.isEmpty()) {
-            return;
-        }
-        Reservation hold = holdOpt.get();
+        Reservation hold = reservationRepository.findByReadyCopyBarcode(copy.getBarcode())
+                .orElseThrow(() -> new ReservationRejectedException(
+                        "HOLD_NOT_FOUND", "Expected READY hold for copy " + copy.getBarcode() + " was not found (BR-013)."));
         if (hold.getStatus() != ReservationStatus.READY
+                || !Integer.valueOf(1).equals(hold.getQueuePosition())
+                || hold.getHoldUntil() == null
+                || checkoutDate.isAfter(hold.getHoldUntil())
                 || !hold.getMember().getMemberId().equalsIgnoreCase(member.getMemberId())) {
             throw new ReservationRejectedException(
-                    "HOLD_OWNER_MISMATCH", "Copy " + copy.getBarcode() + " is reserved for another member (BR-013).");
+                    "HOLD_OWNER_MISMATCH", "Copy " + copy.getBarcode() + " is not validly held for member " + member.getMemberId() + " (BR-013).");
         }
         hold.setReadyCopy(null);
         hold.setQueuePosition(null);

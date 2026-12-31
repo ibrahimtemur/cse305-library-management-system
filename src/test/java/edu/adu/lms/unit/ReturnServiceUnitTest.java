@@ -23,6 +23,7 @@ import edu.adu.lms.domain.enums.MemberStatus;
 import edu.adu.lms.domain.enums.MemberType;
 import edu.adu.lms.domain.enums.ReservationStatus;
 import edu.adu.lms.repository.BookCopyRepository;
+import edu.adu.lms.repository.BookRepository;
 import edu.adu.lms.repository.FineRepository;
 import edu.adu.lms.repository.LoanRepository;
 import edu.adu.lms.repository.ReservationRepository;
@@ -53,6 +54,7 @@ class ReturnServiceUnitTest {
     private static final LocalDate TODAY = LocalDate.of(2026, 12, 31);
 
     @Mock private BookCopyRepository bookCopyRepository;
+    @Mock private BookRepository bookRepository;
     @Mock private LoanRepository loanRepository;
     @Mock private FineRepository fineRepository;
     @Mock private ReservationRepository reservationRepository;
@@ -67,7 +69,7 @@ class ReturnServiceUnitTest {
     @BeforeEach
     void setUp() {
         Clock clock = Clock.fixed(TODAY.atStartOfDay(ZoneOffset.UTC).toInstant(), ZoneOffset.UTC);
-        service = new ReturnService(bookCopyRepository, loanRepository, fineRepository,
+        service = new ReturnService(bookCopyRepository, bookRepository, loanRepository, fineRepository,
                 reservationRepository, overdueFineService, eventPublisher, clock);
         member = new Member("SYN-STU-0001", "A", "B", "a@synthetic.lms.local", MemberType.STUDENT, MemberStatus.ACTIVE, "CSE", TODAY);
         book = new Book("9780132350884", "Clean Code", null, List.of("Martin"), "P", 2008, "CS", List.of(), 400, null, null, null, false);

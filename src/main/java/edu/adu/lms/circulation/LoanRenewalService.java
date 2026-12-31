@@ -67,6 +67,15 @@ public class LoanRenewalService {
             throw new LoanRenewalRejectedException("LOAN_NOT_FOUND", "Loan ID must not be empty.");
         }
         String normalizedLoanId = loanId.trim();
+        // Resolve scalar ISBN and acquire book lock BEFORE loading Loan so concurrent renewals serialize cleanly (REV-S3-003).
+        String isbn13 = loanRepository.findBookIsbn13ByLoanId(normalizedLoanId)
+                .orElseThrow(() -> new LoanRenewalRejectedException(
+                        "LOAN_NOT_FOUND", "Loan '" + normalizedLoanId + "' was not found."));
+        bookRepository.findByIsbn13ForUpdate(isbn13);
+
+        // Expire stale READY holds before checking the reserved guard (BR-013 / BR-004).
+        reservationExpiryService.expireOverdueHolds();
+
         Loan loan = loanRepository.findByLoanIdWithDetails(normalizedLoanId)
                 .orElseThrow(() -> new LoanRenewalRejectedException(
                         "LOAN_NOT_FOUND", "Loan '" + normalizedLoanId + "' was not found."));
@@ -76,11 +85,7 @@ public class LoanRenewalService {
             throw new AccessDeniedException("Members can only renew their own loans.");
         }
 
-        // Expire stale READY holds before checking the reserved guard (BR-013 / BR-004).
-        reservationExpiryService.expireOverdueHolds();
-
         Book book = loan.getBookCopy().getBook();
-        bookRepository.findByIsbn13ForUpdate(book.getIsbn13());
 
         if (loan.getStatus() != LoanStatus.ACTIVE) {
             throw new LoanRenewalRejectedException(
