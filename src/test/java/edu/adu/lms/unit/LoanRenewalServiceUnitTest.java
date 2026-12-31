@@ -78,6 +78,7 @@ class LoanRenewalServiceUnitTest {
     void renewSuccess() {
         LocalDate checkout = TODAY.minusDays(10);
         Loan loan = new Loan("LOAN-1", member, copy, checkout, checkout.plusDays(30), null, LoanStatus.ACTIVE, 0, null, null, null);
+        when(loanRepository.findBookIsbn13ByLoanId("LOAN-1")).thenReturn(Optional.of(book.getIsbn13()));
         when(loanRepository.findByLoanIdWithDetails("LOAN-1")).thenReturn(Optional.of(loan));
         when(memberCirculationGuard.canRenew(MemberStatus.ACTIVE)).thenReturn(true);
         when(loanRepository.existsByMemberMemberIdAndStatusAndDueDateBefore("SYN-STU-0001", LoanStatus.ACTIVE, TODAY)).thenReturn(false);
@@ -96,6 +97,7 @@ class LoanRenewalServiceUnitTest {
     @DisplayName("renewForMember enforces IDOR check with AccessDeniedException")
     void idorDenied() {
         Loan loan = new Loan("LOAN-1", member, copy, TODAY.minusDays(10), TODAY.plusDays(20), null, LoanStatus.ACTIVE, 0, null, null, null);
+        when(loanRepository.findBookIsbn13ByLoanId("LOAN-1")).thenReturn(Optional.of(book.getIsbn13()));
         when(loanRepository.findByLoanIdWithDetails("LOAN-1")).thenReturn(Optional.of(loan));
         assertThatThrownBy(() -> service.renewForMember("LOAN-1", "SYN-STU-0002"))
                 .isInstanceOf(AccessDeniedException.class);
@@ -108,16 +110,19 @@ class LoanRenewalServiceUnitTest {
                 .isInstanceOf(LoanRenewalRejectedException.class).extracting("code").isEqualTo("LOAN_NOT_FOUND");
 
         Loan closed = new Loan("L-C", member, copy, TODAY.minusDays(10), TODAY.plusDays(20), TODAY, LoanStatus.RETURNED, 0, null, null, null);
+        when(loanRepository.findBookIsbn13ByLoanId("L-C")).thenReturn(Optional.of(book.getIsbn13()));
         when(loanRepository.findByLoanIdWithDetails("L-C")).thenReturn(Optional.of(closed));
         assertThatThrownBy(() -> service.renewForDesk("L-C"))
                 .isInstanceOf(LoanRenewalRejectedException.class).extracting("code").isEqualTo("LOAN_NOT_ACTIVE");
 
         Loan already = new Loan("L-R", member, copy, TODAY.minusDays(10), TODAY.plusDays(50), null, LoanStatus.ACTIVE, 1, TODAY.minusDays(2), null, null);
+        when(loanRepository.findBookIsbn13ByLoanId("L-R")).thenReturn(Optional.of(book.getIsbn13()));
         when(loanRepository.findByLoanIdWithDetails("L-R")).thenReturn(Optional.of(already));
         assertThatThrownBy(() -> service.renewForDesk("L-R"))
                 .isInstanceOf(LoanRenewalRejectedException.class).extracting("code").isEqualTo("MAX_RENEWALS_REACHED");
 
         Loan overdue = new Loan("L-O", member, copy, TODAY.minusDays(31), TODAY.minusDays(1), null, LoanStatus.ACTIVE, 0, null, null, null);
+        when(loanRepository.findBookIsbn13ByLoanId("L-O")).thenReturn(Optional.of(book.getIsbn13()));
         when(loanRepository.findByLoanIdWithDetails("L-O")).thenReturn(Optional.of(overdue));
         assertThatThrownBy(() -> service.renewForDesk("L-O"))
                 .isInstanceOf(LoanRenewalRejectedException.class).extracting("code").isEqualTo("LOAN_OVERDUE");
@@ -127,6 +132,7 @@ class LoanRenewalServiceUnitTest {
     @DisplayName("renewForDesk rejects suspended, other overdue, unpaid fine, and open reservation")
     void policyRejections() {
         Loan loan = new Loan("LOAN-1", member, copy, TODAY.minusDays(10), TODAY.plusDays(20), null, LoanStatus.ACTIVE, 0, null, null, null);
+        when(loanRepository.findBookIsbn13ByLoanId("LOAN-1")).thenReturn(Optional.of(book.getIsbn13()));
         when(loanRepository.findByLoanIdWithDetails("LOAN-1")).thenReturn(Optional.of(loan));
         when(memberCirculationGuard.canRenew(MemberStatus.ACTIVE)).thenReturn(false);
         assertThatThrownBy(() -> service.renewForDesk("LOAN-1"))

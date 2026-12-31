@@ -7,7 +7,9 @@ package edu.adu.lms.repository;
 
 import edu.adu.lms.domain.Fine;
 import edu.adu.lms.domain.enums.FineStatus;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -62,4 +64,8 @@ public interface FineRepository extends JpaRepository<Fine, Long> {
 
     @Query("SELECT f.fineId FROM Fine f")
     List<String> findAllFineIds();
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT f FROM Fine f WHERE f.fineId = :fineId")
+    Optional<Fine> findByFineIdForUpdate(@Param("fineId") String fineId);
 }

@@ -36,4 +36,7 @@ public interface BookCopyRepository extends JpaRepository<BookCopy, Long> {
 
     @Query("SELECT c.book.id, c.status, COUNT(c) FROM BookCopy c WHERE c.book.id IN :bookIds GROUP BY c.book.id, c.status")
     List<Object[]> countCopiesByBookIdsAndStatus(@Param("bookIds") List<Long> bookIds);
+
+    @Query("SELECT bc.book.isbn13 FROM BookCopy bc WHERE bc.barcode = :barcode")
+    Optional<String> findBookIsbn13ByBarcode(@Param("barcode") String barcode);
 }

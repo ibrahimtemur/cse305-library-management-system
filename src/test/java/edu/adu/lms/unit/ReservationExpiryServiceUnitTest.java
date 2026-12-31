@@ -61,7 +61,7 @@ class ReservationExpiryServiceUnitTest {
     @Test
     @DisplayName("expireOverdueHolds returns 0 when no READY hold is past holdUntil")
     void noExpiredHolds() {
-        when(reservationRepository.findByStatusAndHoldUntilBefore(ReservationStatus.READY, TODAY)).thenReturn(List.of());
+        when(reservationRepository.findDistinctIsbn13sByStatusAndHoldUntilBefore(ReservationStatus.READY, TODAY)).thenReturn(List.of());
         assertThat(service.expireOverdueHolds()).isZero();
     }
 
@@ -70,7 +70,9 @@ class ReservationExpiryServiceUnitTest {
     void expiresAndReleasesCopy() {
         BookCopy held = new BookCopy("LMS-COPY-1001", book, BookCopyStatus.RESERVED);
         Reservation exp = new Reservation("RES-1", m1, book, held, 1, ReservationStatus.READY, TODAY.minusDays(6), TODAY.minusDays(4), TODAY.minusDays(1));
-        when(reservationRepository.findByStatusAndHoldUntilBefore(ReservationStatus.READY, TODAY)).thenReturn(List.of(exp));
+        when(reservationRepository.findDistinctIsbn13sByStatusAndHoldUntilBefore(ReservationStatus.READY, TODAY)).thenReturn(List.of(book.getIsbn13()));
+        when(reservationRepository.findByBookIsbn13AndStatusOrderByQueuePositionAscCreatedOnAscIdAsc(book.getIsbn13(), ReservationStatus.READY))
+                .thenReturn(List.of(exp));
         when(reservationRepository.findByBookIsbn13AndStatusOrderByQueuePositionAscCreatedOnAscIdAsc(book.getIsbn13(), ReservationStatus.WAITING))
                 .thenReturn(List.of());
         when(reservationRepository.findByBookIsbn13AndStatusInOrderByQueuePositionAscCreatedOnAscIdAsc(book.getIsbn13(), List.of(ReservationStatus.READY, ReservationStatus.WAITING)))
@@ -89,9 +91,12 @@ class ReservationExpiryServiceUnitTest {
         BookCopy held = new BookCopy("LMS-COPY-1001", book, BookCopyStatus.RESERVED);
         Reservation exp = new Reservation("RES-1", m1, book, held, 1, ReservationStatus.READY, TODAY.minusDays(6), TODAY.minusDays(4), TODAY.minusDays(1));
         Reservation next = new Reservation("RES-2", m2, book, null, 2, ReservationStatus.WAITING, TODAY.minusDays(5), null, null);
-        when(reservationRepository.findByStatusAndHoldUntilBefore(ReservationStatus.READY, TODAY)).thenReturn(List.of(exp));
+        when(reservationRepository.findDistinctIsbn13sByStatusAndHoldUntilBefore(ReservationStatus.READY, TODAY)).thenReturn(List.of(book.getIsbn13()));
+        when(reservationRepository.findByBookIsbn13AndStatusOrderByQueuePositionAscCreatedOnAscIdAsc(book.getIsbn13(), ReservationStatus.READY))
+                .thenReturn(List.of(exp));
         when(reservationRepository.findByBookIsbn13AndStatusOrderByQueuePositionAscCreatedOnAscIdAsc(book.getIsbn13(), ReservationStatus.WAITING))
                 .thenReturn(List.of(next));
+        when(reservationRepository.existsByBookIsbn13AndStatus(book.getIsbn13(), ReservationStatus.READY)).thenReturn(false);
         when(reservationRepository.findByBookIsbn13AndStatusInOrderByQueuePositionAscCreatedOnAscIdAsc(book.getIsbn13(), List.of(ReservationStatus.READY, ReservationStatus.WAITING)))
                 .thenReturn(List.of(next));
 

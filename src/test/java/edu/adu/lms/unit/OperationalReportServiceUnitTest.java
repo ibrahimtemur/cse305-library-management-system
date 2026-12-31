@@ -46,15 +46,13 @@ class OperationalReportServiceUnitTest {
         OverdueLoanView v2 = new OverdueLoanView("LOAN-0001", "M2", "C D", MemberType.STUDENT, MemberStatus.ACTIVE, "T2", "Au", "BC2", TODAY.minusDays(20), 20, new BigDecimal("5.00"), "TRY", null, null, true);
         OverdueLoanView v3 = new OverdueLoanView("LOAN-0003", "M3", "E F", MemberType.STUDENT, MemberStatus.ACTIVE, "T3", "Au", "BC3", TODAY.minusDays(20), 20, new BigDecimal("5.00"), "TRY", null, null, true);
 
-        FineSummaryDto summary = new FineSummaryDto(TODAY, 3, 1, 0, 0, 1, new BigDecimal("1.25"), new BigDecimal("10.00"), new BigDecimal("11.25"), 2);
         FineLedgerView ledger = new FineLedgerView(TODAY, "UNPAID", 3, 1, 0, 0, 1, new BigDecimal("11.25"), 2, List.of(v1, v3, v2), List.of(), new BigDecimal("1.25"), new BigDecimal("10.00"));
-
-        when(fineSummaryService.summarizeAll()).thenReturn(summary);
         when(overdueFineService.ledger(FineStatus.UNPAID)).thenReturn(ledger);
 
         OverdueReportView report = service.buildOverdueReport();
         assertThat(report.overdueLoans()).extracting(OverdueLoanView::loanId)
                 .containsExactly("LOAN-0001", "LOAN-0003", "LOAN-0002");
-        assertThat(report.fineSummary()).isSameAs(summary);
+        assertThat(report.fineSummary().totalLiveUnpaidAmount()).isEqualByComparingTo("11.25");
+        assertThat(report.fineSummary().unpaidFineCount()).isEqualTo(1);
     }
 }

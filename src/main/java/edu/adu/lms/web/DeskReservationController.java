@@ -51,6 +51,27 @@ public class DeskReservationController {
         return "desk/reservations";
     }
 
+    @PostMapping
+    public String placeReservationForMember(
+            @RequestParam String memberId,
+            @RequestParam String isbn13,
+            RedirectAttributes redirectAttributes
+    ) {
+        try {
+            Reservation created = reservationService.placeReservation(memberId, isbn13);
+            redirectAttributes.addFlashAttribute(
+                    "flashSuccess",
+                    "Reservation " + created.getReservationId() + " placed for "
+                            + created.getMember().getMemberId() + " on '"
+                            + created.getBook().getTitle() + "' (queue position #"
+                            + created.getQueuePosition() + ")."
+            );
+        } catch (ReservationRejectedException ex) {
+            redirectAttributes.addFlashAttribute("flashError", "Reservation rejected: " + ex.getMessage());
+        }
+        return "redirect:/desk/reservations";
+    }
+
     @PostMapping("/{reservationId}/cancel")
     public String cancelReservation(
             @AuthenticationPrincipal LmsUserPrincipal principal,

@@ -89,4 +89,21 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 
     @Query("SELECT r.reservationId FROM Reservation r")
     List<String> findAllReservationIds();
+
+    boolean existsByBookIsbn13AndStatus(String isbn13, ReservationStatus status);
+
+    @Query("SELECT r.book.isbn13 FROM Reservation r WHERE r.reservationId = :reservationId")
+    Optional<String> findBookIsbn13ByReservationId(@Param("reservationId") String reservationId);
+
+    @Query("""
+            SELECT DISTINCT r.book.isbn13
+            FROM Reservation r
+            WHERE r.status = :status
+              AND r.holdUntil < :date
+            ORDER BY r.book.isbn13 ASC
+            """)
+    List<String> findDistinctIsbn13sByStatusAndHoldUntilBefore(
+            @Param("status") ReservationStatus status,
+            @Param("date") LocalDate date
+    );
 }

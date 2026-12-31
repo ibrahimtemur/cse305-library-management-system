@@ -33,8 +33,20 @@ public class OperationalReportService {
     }
 
     public OverdueReportView buildOverdueReport() {
-        FineSummaryDto summary = fineSummaryService.summarizeAll();
+        // Single-snapshot read from one FineLedgerView prevents header/row divergence (REV-S3-009).
         FineLedgerView unpaidLedger = overdueFineService.ledger(FineStatus.UNPAID);
+        FineSummaryDto summary = new FineSummaryDto(
+                unpaidLedger.asOfDate(),
+                unpaidLedger.activeOverdueCount(),
+                unpaidLedger.unpaidFineCount(),
+                unpaidLedger.paidFineCount(),
+                unpaidLedger.waivedFineCount(),
+                unpaidLedger.allFineCount(),
+                unpaidLedger.persistedUnpaidAmount(),
+                unpaidLedger.pendingSyncDelta(),
+                unpaidLedger.totalUnpaidAmount(),
+                unpaidLedger.pendingSyncCount()
+        );
         List<OverdueLoanView> sortedOverdue = unpaidLedger.activeOverdueLoans().stream()
                 .sorted(Comparator
                         .comparingInt(OverdueLoanView::overdueDays).reversed()

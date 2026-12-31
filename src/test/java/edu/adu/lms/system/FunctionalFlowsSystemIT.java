@@ -5,6 +5,8 @@
  */
 package edu.adu.lms.system;
 
+import edu.adu.lms.circulation.FineSummaryDto;
+import edu.adu.lms.circulation.FineSummaryService;
 import edu.adu.lms.domain.Book;
 import edu.adu.lms.domain.BookCopy;
 import edu.adu.lms.domain.Fine;
@@ -36,6 +38,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -50,6 +53,7 @@ class FunctionalFlowsSystemIT extends BaseSeleniumSystemIT {
     @Autowired private LoanRepository loanRepository;
     @Autowired private FineRepository fineRepository;
     @Autowired private ReservationRepository reservationRepository;
+    @Autowired private FineSummaryService fineSummaryService;
 
     private String passwordFor(Member m) {
         return switch (m.getMemberType()) {
@@ -100,7 +104,7 @@ class FunctionalFlowsSystemIT extends BaseSeleniumSystemIT {
     }
 
     @Test @Order(3)
-    @DisplayName("ST-03 (UC-02 / LMS-005): Librarian registers new book and physical copy")
+    @DisplayName("ST-03 (UC-03 / LMS-005): Librarian registers new book and physical copy")
     void st03AddBookAndCopyHappy() {
         loginAsLibrarian();
         driver.get(url("/admin/books/new"));
@@ -119,7 +123,7 @@ class FunctionalFlowsSystemIT extends BaseSeleniumSystemIT {
     }
 
     @Test @Order(4)
-    @DisplayName("ST-04 (UC-02 / LMS-005): Invalid or duplicate ISBN is rejected on book creation")
+    @DisplayName("ST-04 (UC-03 / LMS-005): Invalid or duplicate ISBN is rejected on book creation")
     void st04AddBookInvalidIsbnRejected() {
         loginAsLibrarian();
         driver.get(url("/admin/books/new"));
@@ -134,7 +138,7 @@ class FunctionalFlowsSystemIT extends BaseSeleniumSystemIT {
     }
 
     @Test @Order(5)
-    @DisplayName("ST-05 (UC-03 / LMS-006): Librarian creates synthetic member and suspends/reactivates account")
+    @DisplayName("ST-05 (UC-04 / LMS-006): Librarian creates synthetic member and suspends/reactivates account")
     void st05CreateAndToggleMemberHappy() {
         loginAsLibrarian();
         driver.get(url("/admin/members/new"));
@@ -161,7 +165,7 @@ class FunctionalFlowsSystemIT extends BaseSeleniumSystemIT {
     }
 
     @Test @Order(6)
-    @DisplayName("ST-06 (UC-03 / LMS-006): Non-synthetic email is rejected during member registration")
+    @DisplayName("ST-06 (UC-04 / LMS-006): Non-synthetic email is rejected during member registration")
     void st06CreateMemberInvalidEmailRejected() {
         loginAsLibrarian();
         driver.get(url("/admin/members/new"));
@@ -178,7 +182,7 @@ class FunctionalFlowsSystemIT extends BaseSeleniumSystemIT {
     }
 
     @Test @Order(7)
-    @DisplayName("ST-07 (UC-04 / LMS-003): Valid librarian login redirects to dashboard and logout clears session")
+    @DisplayName("ST-07 (UC-02 / LMS-003): Valid librarian login redirects to dashboard and logout clears session")
     void st07AuthLoginLogoutHappy() {
         loginAsLibrarian();
         assertThat(driver.getPageSource()).contains("syn-lib-0001");
@@ -188,7 +192,7 @@ class FunctionalFlowsSystemIT extends BaseSeleniumSystemIT {
     }
 
     @Test @Order(8)
-    @DisplayName("ST-08 (UC-04 / LMS-003): Wrong password shows generic error message")
+    @DisplayName("ST-08 (UC-02 / LMS-003): Wrong password shows generic error message")
     void st08AuthWrongPasswordRejected() {
         LoginPage login = new LoginPage(driver, wait);
         login.open(url(""));
@@ -409,21 +413,22 @@ class FunctionalFlowsSystemIT extends BaseSeleniumSystemIT {
     }
 
     @Test @Order(23)
-    @DisplayName("ST-23 (UC-11 / LMS-015, LMS-021): Dashboard KPIs and overdue report agree identically on live unpaid total")
+    @DisplayName("ST-23 (UC-11 / LMS-015, LMS-021): Dashboard KPIs and overdue report agree identically on live unpaid total and count")
     void st23DashboardAndReportConsistent() {
+        FineSummaryDto expected = fineSummaryService.summarizeAll();
         loginAsLibrarian();
         AdminPages pages = new AdminPages(driver, wait);
         pages.openDashboard(url(""));
-        String dashText = driver.findElement(By.tagName("main")).getText();
-        assertThat(dashText).contains(String.valueOf(bookRepository.count()));
+        BigDecimal dashTotal = new BigDecimal(driver.findElement(By.cssSelector("[data-testid='kpi-unpaid-total']")).getText().trim());
+        long dashCount = Long.parseLong(driver.findElement(By.cssSelector("[data-testid='kpi-unpaid-count']")).getText().trim());
 
         pages.openOverdueReport(url(""));
-        String reportText = driver.findElement(By.tagName("main")).getText();
-        assertThat(reportText).contains("Overdue Active Loans");
-        // Verify unpaid fine count matches across both screens via repository live check
-        long unpaidCount = fineRepository.findByStatus(FineStatus.UNPAID).size();
-        assertThat(dashText).contains(String.valueOf(unpaidCount));
-        assertThat(reportText).contains(String.valueOf(unpaidCount));
+        BigDecimal reportTotal = new BigDecimal(driver.findElement(By.cssSelector("[data-testid='kpi-unpaid-total']")).getText().trim());
+        long reportCount = Long.parseLong(driver.findElement(By.cssSelector("[data-testid='kpi-unpaid-count']")).getText().trim());
+
+        assertThat(dashTotal).isEqualByComparingTo(reportTotal);
+        assertThat(dashTotal).isEqualByComparingTo(expected.totalLiveUnpaidAmount());
+        assertThat(dashCount).isEqualTo(reportCount).isEqualTo(expected.unpaidFineCount());
         slowMo();
     }
 

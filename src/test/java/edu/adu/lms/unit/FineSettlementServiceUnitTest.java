@@ -92,7 +92,7 @@ class FineSettlementServiceUnitTest {
     void payFineUnblocks() {
         Loan returned = new Loan("L1", member, copy, TODAY.minusDays(40), TODAY.minusDays(10), TODAY.minusDays(5), LoanStatus.RETURNED, 0, null, null, null);
         Fine f = new Fine("FINE-1", returned, null, 5, new BigDecimal("1.25"), "TRY", FineStatus.UNPAID, TODAY.minusDays(5), null);
-        when(fineRepository.findByFineIdWithDetails("FINE-1")).thenReturn(Optional.of(f));
+        when(fineRepository.findByFineIdForUpdate("FINE-1")).thenReturn(Optional.of(f));
         when(librarianRepository.findByUsernameIgnoreCase("syn-lib-0001")).thenReturn(Optional.of(librarian));
         when(fineRepository.saveAndFlush(any(Fine.class))).thenAnswer(i -> i.getArgument(0));
         when(fineRepository.findByLoanMemberMemberIdAndStatus("SYN-STU-0001", FineStatus.UNPAID)).thenReturn(List.of());
@@ -111,18 +111,18 @@ class FineSettlementServiceUnitTest {
 
         Loan active = new Loan("L1", member, copy, TODAY.minusDays(40), TODAY.minusDays(10), null, LoanStatus.ACTIVE, 0, null, null, null);
         Fine activeFine = new Fine("FINE-A", active, null, 5, new BigDecimal("1.25"), "TRY", FineStatus.UNPAID, TODAY, null);
-        when(fineRepository.findByFineIdWithDetails("FINE-A")).thenReturn(Optional.of(activeFine));
+        when(fineRepository.findByFineIdForUpdate("FINE-A")).thenReturn(Optional.of(activeFine));
         assertThatThrownBy(() -> service.waiveFine("FINE-A", "syn-lib-0001"))
                 .isInstanceOf(FineSettlementRejectedException.class).extracting("code").isEqualTo("LOAN_STILL_ACTIVE");
 
         Loan ret = new Loan("L2", member, copy, TODAY.minusDays(40), TODAY.minusDays(10), TODAY.minusDays(5), LoanStatus.RETURNED, 0, null, null, null);
         Fine paidFine = new Fine("FINE-P", ret, librarian, 5, new BigDecimal("1.25"), "TRY", FineStatus.PAID, TODAY.minusDays(5), TODAY.minusDays(1));
-        when(fineRepository.findByFineIdWithDetails("FINE-P")).thenReturn(Optional.of(paidFine));
+        when(fineRepository.findByFineIdForUpdate("FINE-P")).thenReturn(Optional.of(paidFine));
         assertThatThrownBy(() -> service.payFine("FINE-P", "syn-lib-0001"))
                 .isInstanceOf(FineSettlementRejectedException.class).extracting("code").isEqualTo("ALREADY_SETTLED");
 
         Fine unpaid = new Fine("FINE-U", ret, null, 5, new BigDecimal("1.25"), "TRY", FineStatus.UNPAID, TODAY.minusDays(5), null);
-        when(fineRepository.findByFineIdWithDetails("FINE-U")).thenReturn(Optional.of(unpaid));
+        when(fineRepository.findByFineIdForUpdate("FINE-U")).thenReturn(Optional.of(unpaid));
         when(librarianRepository.findByUsernameIgnoreCase("missing")).thenReturn(Optional.empty());
         assertThatThrownBy(() -> service.payFine("FINE-U", "missing"))
                 .isInstanceOf(FineSettlementRejectedException.class).extracting("code").isEqualTo("LIBRARIAN_NOT_FOUND");

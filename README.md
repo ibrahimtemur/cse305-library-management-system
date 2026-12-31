@@ -27,10 +27,10 @@ Under [`DEC-34`](docs/process/PROJECT_STATE.md), HW05 completes **Option B (Agil
 
 - **Testing & QA (`docs/05-testing/`):** [`TEST_PLAN.md`](docs/05-testing/TEST_PLAN.md) (3 official `testing.pdf` references, ROI Test Pyramid, 6-column `ST-01`..`ST-27` table & `NFR-005` p95 timings) · [`TRACEABILITY_MATRIX.md`](docs/05-testing/TRACEABILITY_MATRIX.md) · [`DEFECT_REPORT.md`](docs/05-testing/DEFECT_REPORT.md)
 - **Updated `v1.0` UML Diagrams (`docs/03-design/`):** [`DOMAIN_MODEL_V1.md`](docs/03-design/DOMAIN_MODEL_V1.md) (`8` entities incl. `Notification`, `7` enums / `24` values) · [`SPRINT3_SSD.md`](docs/03-design/SPRINT3_SSD.md) (`SSD-10`..`SSD-14`) · [`SPRINT3_DCD.md`](docs/03-design/SPRINT3_DCD.md) (`DCD-4a`..`DCD-4d`)
-- **Sprint 3 Governance & Manuals (`docs/04-sprints/sprint-3/`):** [`SPRINT_BACKLOG.md`](docs/04-sprints/sprint-3/SPRINT_BACKLOG.md) · [`USER_MANUAL.md`](docs/04-sprints/sprint-3/USER_MANUAL.md) · [`DEMO_SCRIPT.md`](docs/04-sprints/sprint-3/DEMO_SCRIPT.md) · [`REVIEW.md`](docs/04-sprints/sprint-3/REVIEW.md) *(Step 7)* · [`RETROSPECTIVE.md`](docs/04-sprints/sprint-3/RETROSPECTIVE.md) *(Step 7)*
+- **Sprint 3 Governance & Manuals (`docs/04-sprints/sprint-3/`):** [`SPRINT_BACKLOG.md`](docs/04-sprints/sprint-3/SPRINT_BACKLOG.md) · [`USER_MANUAL.md`](docs/04-sprints/sprint-3/USER_MANUAL.md) · [`DEMO_SCRIPT.md`](docs/04-sprints/sprint-3/DEMO_SCRIPT.md) · [`REVIEW.md`](docs/04-sprints/sprint-3/REVIEW.md) · [`RETROSPECTIVE.md`](docs/04-sprints/sprint-3/RETROSPECTIVE.md)
 - **Charts & Trello Evidence:** [`sprint-3-burndown.svg`](docs/04-sprints/sprint-3/images/sprint-3-burndown.svg) · [`sprint-3-velocity.svg`](docs/04-sprints/sprint-3/images/sprint-3-velocity.svg) (via [`tools/agile/make_sprint3_charts.py`](tools/agile/make_sprint3_charts.py)) · [`TRELLO_BOARD.md`](docs/02-inception/TRELLO_BOARD.md) (§11–§13: `trello-start/mid/end.png`)
-- **New Sprint 3 Routes:** `/desk/reservations` (FIFO queue, cancel, hold expiry), `/me/notifications` (in-app hold alerts + unread badge), `/desk/fines/{fineId}/settle` (`PAID`/`WAIVED`, closed loans only), `/me/loans/{loanId}/renew` & `/desk/loans/{loanId}/renew` (once-only renewal, `BR-004` reserved guard), `/admin/dashboard` (KPIs), `/admin/reports/overdue` (overdue/unpaid report parity).
-- **Verified ROI Test Pyramid (`fd9beba`):** **`533/533` Maven tests (`269` Pure Unit > `237` Integration/Slice > `27` Selenium WebDriver 4 + NFR System)** + **`80/80` Python Seed v2 tests** + `validate_backlog.py` (`OVERALL: PASS`).
+- **New Sprint 3 Routes:** `/desk/reservations` (FIFO queue, reserve-on-behalf, cancel, hold expiry), `/me/notifications` (in-app hold alerts + unread badge), `/desk/fines/{fineId}/settle` (`PAID`/`WAIVED`, closed loans only), `/me/loans/{loanId}/renew` & `/desk/loans/{loanId}/renew` (once-only renewal, `BR-004` reserved guard), `/admin/dashboard` (KPIs), `/admin/reports/overdue` (overdue/unpaid report parity).
+- **Verified ROI Test Pyramid (`80d06ba`):** **`539/539` Maven tests (`269` Pure Unit > `243` Integration/Slice > `27` Selenium WebDriver 4 + NFR System)** + **`80/80` Python Seed v2 tests** + `validate_backlog.py` (`OVERALL: PASS`).
 
 ---
 
@@ -100,7 +100,7 @@ For immediate inspection when opening the submission archive (`cse305_hw01_23180
 - **UI & Offline Compliance (`NFR-004`):** Server-rendered Thymeleaf templates (`25` templates) + local `lms.css`, `sidebar.js`, & `favicon.svg` (zero external CDNs, fonts, or JS bundles); Stitch MCP prototypes stored in `docs/03-design/ui/`
 - **Design Patterns:** GoF State (`edu.adu.lms.domain.state`: `BookCopyState` 5×5 copy lifecycle matrix, `DEC-30`), GoF Observer (`BookReturnedEvent` / `BookReturnedEventListener`, `DEC-31`), Specification (`BookSpecifications`, `MemberSpecifications`), Repository/Service layering (`spring.jpa.open-in-view=false`)
 - **Database:** H2 Database (persistent file mode at `./data/db/lms` for local runtime; isolated in-memory mode for automated tests)
-- **Testing:** JUnit 5 + Mockito + AssertJ (`269` Pure Unit + `237` Integration/Slice = `506` Surefire) + Selenium WebDriver 4.31.0 (`27` Failsafe system/NFR tests via `-Psystem`) + Python `unittest` (`80` Seed v2 validation tests)
+- **Testing:** JUnit 5 + Mockito + AssertJ (`269` Pure Unit + `243` Integration/Slice = `512` Surefire) + Selenium WebDriver 4.31.0 (`27` Failsafe system/NFR tests via `-Psystem`) + Python `unittest` (`80` Seed v2 validation tests)
 - **Build Tool:** Apache Maven 3.9.16 (includes Maven Wrapper `mvnw` / `mvnw.cmd`)
 
 ---
@@ -145,7 +145,7 @@ LibraryManagementSystem/
     │   ├── java/edu/adu/lms/            # 142 Java classes (domain, state, repository, seed, security, catalog, admin, circulation, web)
     │   └── resources/                   # 25 Thymeleaf templates, 3 offline static assets (lms.css, sidebar.js, favicon.svg), application.properties
     └── test/
-        ├── java/edu/adu/lms/            # 95 Java test/helper classes (506 Surefire + 27 Selenium/NFR Failsafe = 533 tests)
+        ├── java/edu/adu/lms/            # 96 Java test/helper classes (512 Surefire + 27 Selenium/NFR Failsafe = 539 tests)
         └── resources/                   # Test-specific configuration (lms.seed.enabled=false)
 ```
 
@@ -168,7 +168,7 @@ Linux/Bash equivalent: `tools/set-author.sh ibrahim` / `tools/set-author.sh omer
 All checks run 100% offline:
 
 ```powershell
-# Windows (PowerShell) — Unit + Integration (506 tests):
+# Windows (PowerShell) — Unit + Integration (512 tests):
 mvn.cmd -B test
 # System / E2E + NFR Selenium WebDriver 4 (headless, 27 tests):
 mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem
@@ -179,9 +179,9 @@ python tools/agile/validate_backlog.py
 ```
 
 - **Current verified baseline (`2027-01-01`):**
-  - `mvn.cmd -B test` → **`506/506` Surefire tests passing** (`269` Pure Unit + `237` Integration/Slice across `88` classes)
+  - `mvn.cmd -B test` → **`512/512` Surefire tests passing** (`269` Pure Unit + `243` Integration/Slice across `89` classes)
   - `mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem` → **`27/27` Selenium/NFR tests passing** (`ST-01`..`ST-27`)
-  - **ROI Test Pyramid:** **`269 Pure Unit > 237 Integration > 27 System = 533/533` automated Maven tests**
+  - **ROI Test Pyramid:** **`269 Pure Unit > 243 Integration > 27 System = 539/539` automated Maven tests**
   - `python -m unittest discover -s tools/data/tests` → **`80/80` tests passing**
   - `python tools/agile/validate_backlog.py` → **`OVERALL: PASS`**
 - Linux equivalent: `./mvnw -q test` and `python3 -m unittest discover -s tools/data/tests`.

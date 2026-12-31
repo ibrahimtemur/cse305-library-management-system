@@ -114,6 +114,13 @@ class ReservationServiceUnitTest {
         when(memberCirculationGuard.canBorrow(MemberStatus.ACTIVE)).thenReturn(false);
         assertThatThrownBy(() -> service.placeReservation("SYN-STU-0001", book.getIsbn13()))
                 .isInstanceOf(ReservationRejectedException.class).extracting("code").isEqualTo("MEMBER_SUSPENDED");
+
+        when(memberCirculationGuard.canBorrow(MemberStatus.ACTIVE)).thenReturn(true);
+        when(loanRepository.existsByMemberMemberIdAndStatusAndDueDateBefore("SYN-STU-0001", LoanStatus.ACTIVE, TODAY)).thenReturn(false);
+        when(fineRepository.findByLoanMemberMemberIdAndStatus("SYN-STU-0001", edu.adu.lms.domain.enums.FineStatus.UNPAID)).thenReturn(List.of());
+        when(bookCopyRepository.countByBookIsbn13AndStatus(book.getIsbn13(), BookCopyStatus.AVAILABLE)).thenReturn(1L);
+        assertThatThrownBy(() -> service.placeReservation("SYN-STU-0001", book.getIsbn13()))
+                .isInstanceOf(ReservationRejectedException.class).extracting("code").isEqualTo("COPY_AVAILABLE");
     }
 
     @Test
@@ -129,6 +136,7 @@ class ReservationServiceUnitTest {
         Reservation waiting = new Reservation("RES-1", member, book, null, 1, ReservationStatus.WAITING, TODAY.minusDays(2), null, null);
         when(reservationRepository.findByBookIsbn13AndStatusOrderByQueuePositionAscCreatedOnAscIdAsc(book.getIsbn13(), ReservationStatus.WAITING))
                 .thenReturn(List.of(waiting));
+        when(reservationRepository.existsByBookIsbn13AndStatus(book.getIsbn13(), ReservationStatus.READY)).thenReturn(false);
         when(copyLifecycleService.changeStatus("LMS-COPY-1001", BookCopyStatus.RESERVED)).thenReturn(copy);
         when(reservationRepository.findByBookIsbn13AndStatusInOrderByQueuePositionAscCreatedOnAscIdAsc(book.getIsbn13(), ReservationService.OPEN_STATUSES))
                 .thenReturn(List.of(waiting));
