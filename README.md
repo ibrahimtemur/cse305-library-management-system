@@ -23,14 +23,17 @@ A standalone web-based **Library Management System** developed for **CSE305 Soft
 
 ## HW05 Submission Deliverables (Option B: Agile Process — Sprint #3 / MVP `v1.0`, Due: Tuesday, January 12, 2027, 23:59)
 
-Under [`DEC-34`](docs/process/PROJECT_STATE.md), HW05 completes **Option B (Agile Process — Transition / MVP `v1.0` — Sprint #3)**, delivering **`72/88 pts` (`17/21` stories = `81.8%`)** across Sprints 1–3 (`S1: 26`, `S2: 22`, `S3: 24`; `LMS-016`/`018`/`019`/`020` explicitly deferred to `v1.1`). *(Step 8 consolidated PDF, `v1.0` tag, ZIP, and GitHub Release follow in the final release pass.)*
+Under [`DEC-34`](docs/process/PROJECT_STATE.md), HW05 completes **Option B (Agile Process — Transition / MVP `v1.0` — Sprint #3)**, delivering **`72/88 pts` (`17/21` stories = `81.8%`)** across Sprints 1–3 (`S1: 26`, `S2: 22`, `S3: 24`; `LMS-016`/`018`/`019`/`020` explicitly deferred to `v1.1`), packaged as `cse305_hw05_231805033_231805026.zip` and tagged **`v1.0`**:
+
+- **[`HW05_MVP_Sprint3.pdf`](HW05_MVP_Sprint3.pdf)** *(Root-level consolidated Sprint 3 / MVP `v1.0` PDF report — HW01–HW04 revisions, 3 official `testing.pdf` references, ROI Pyramid `269 > 243 > 27`, 6-column `ST-01`..`ST-27`, `v1.0` Domain/SSD/DCD, charts, Trello start/mid/end, `1440px`/`390px` UI gallery, manuals, Codex `REVIEW.md` PASS & `RETROSPECTIVE.md`)*
+- **[`docs/04-sprints/sprint-3/HW05_MVP_Sprint3.md`](docs/04-sprints/sprint-3/HW05_MVP_Sprint3.md)** & **[`docs/04-sprints/sprint-3/HW05_MVP_Sprint3.pdf`](docs/04-sprints/sprint-3/HW05_MVP_Sprint3.pdf)** *(Consolidated Markdown source & byte-identical PDF)*
 
 - **Testing & QA (`docs/05-testing/`):** [`TEST_PLAN.md`](docs/05-testing/TEST_PLAN.md) (3 official `testing.pdf` references, ROI Test Pyramid, 6-column `ST-01`..`ST-27` table & `NFR-005` p95 timings) · [`TRACEABILITY_MATRIX.md`](docs/05-testing/TRACEABILITY_MATRIX.md) · [`DEFECT_REPORT.md`](docs/05-testing/DEFECT_REPORT.md)
 - **Updated `v1.0` UML Diagrams (`docs/03-design/`):** [`DOMAIN_MODEL_V1.md`](docs/03-design/DOMAIN_MODEL_V1.md) (`8` entities incl. `Notification`, `7` enums / `24` values) · [`SPRINT3_SSD.md`](docs/03-design/SPRINT3_SSD.md) (`SSD-10`..`SSD-14`) · [`SPRINT3_DCD.md`](docs/03-design/SPRINT3_DCD.md) (`DCD-4a`..`DCD-4d`)
 - **Sprint 3 Governance & Manuals (`docs/04-sprints/sprint-3/`):** [`SPRINT_BACKLOG.md`](docs/04-sprints/sprint-3/SPRINT_BACKLOG.md) · [`USER_MANUAL.md`](docs/04-sprints/sprint-3/USER_MANUAL.md) · [`DEMO_SCRIPT.md`](docs/04-sprints/sprint-3/DEMO_SCRIPT.md) · [`REVIEW.md`](docs/04-sprints/sprint-3/REVIEW.md) · [`RETROSPECTIVE.md`](docs/04-sprints/sprint-3/RETROSPECTIVE.md)
 - **Charts & Trello Evidence:** [`sprint-3-burndown.svg`](docs/04-sprints/sprint-3/images/sprint-3-burndown.svg) · [`sprint-3-velocity.svg`](docs/04-sprints/sprint-3/images/sprint-3-velocity.svg) (via [`tools/agile/make_sprint3_charts.py`](tools/agile/make_sprint3_charts.py)) · [`TRELLO_BOARD.md`](docs/02-inception/TRELLO_BOARD.md) (§11–§13: `trello-start/mid/end.png`)
 - **New Sprint 3 Routes:** `/desk/reservations` (FIFO queue, reserve-on-behalf, cancel, hold expiry), `/me/notifications` (in-app hold alerts + unread badge), `/desk/fines/{fineId}/settle` (`PAID`/`WAIVED`, closed loans only), `/me/loans/{loanId}/renew` & `/desk/loans/{loanId}/renew` (once-only renewal, `BR-004` reserved guard), `/admin/dashboard` (KPIs), `/admin/reports/overdue` (overdue/unpaid report parity).
-- **Verified ROI Test Pyramid (`80d06ba`):** **`539/539` Maven tests (`269` Pure Unit > `243` Integration/Slice > `27` Selenium WebDriver 4 + NFR System)** + **`80/80` Python Seed v2 tests** + `validate_backlog.py` (`OVERALL: PASS`).
+- **Verified ROI Test Pyramid (`07d196e`):** **`539/539` Maven tests (`269` Pure Unit > `243` Integration/Slice > `27` Selenium WebDriver 4 + NFR System)** + **`80/80` Python Seed v2 tests** + `validate_backlog.py` (`OVERALL: PASS`).
 
 ---
 
@@ -109,6 +112,7 @@ For immediate inspection when opening the submission archive (`cse305_hw01_23180
 
 ```text
 LibraryManagementSystem/
+├── HW05_MVP_Sprint3.pdf                 # Root-level consolidated HW05 Sprint 3 / MVP v1.0 PDF
 ├── HW04_Sprint2.pdf                     # Root-level consolidated HW04 Sprint 2 submission PDF
 ├── HW03_Sprint1.pdf                     # Root-level consolidated HW03 Sprint 1 submission PDF (v1.1)
 ├── HW02_Inception_Agile.pdf             # Root-level consolidated HW02 submission PDF (v1.0)
@@ -121,8 +125,8 @@ LibraryManagementSystem/
 ├── docs/
 │   ├── 00-course/                       # Course guidelines and assignment rubrics
 │   ├── 01-proposal/                     # HW01 Problem Description, Solution Outline & Domain Model (v1.2)
-│   ├── 02-inception/                    # HW02 UP Inception, Agile Backlog & TRELLO_BOARD.md (§7-§10)
-│   ├── 03-design/                       # SPRINT1/2_SSD.md, SPRINT1/2_DCD.md, images/ (15 .mmd/.svg/.png), SPIKE_LMS-008.md
+│   ├── 02-inception/                    # HW02 UP Inception, Agile Backlog & TRELLO_BOARD.md (§7-§13)
+│   ├── 03-design/                       # DOMAIN_MODEL_V1.md, SPRINT1/2/3_SSD.md, SPRINT1/2/3_DCD.md, images/ (25 .mmd/.svg/.png), SPIKE_LMS-008.md
 │   │   └── ui/                          # 22 Stitch UI prototypes & UI_GUIDE.md
 │   ├── 05-testing/                      # HW05 TEST_PLAN.md, TRACEABILITY_MATRIX.md, DEFECT_REPORT.md
 │   ├── 04-sprints/
@@ -135,7 +139,7 @@ LibraryManagementSystem/
 ├── data/
 │   └── seed/                            # Reproducible Open Library + synthetic Seed v2 JSON datasets
 ├── tools/
-│   ├── agile/                           # Backlog validator, reconciliation & burndown generator (make_burndown.py)
+│   ├── agile/                           # Backlog validator, reconciliation & chart generators (make_burndown.py, make_sprint3_charts.py)
 │   ├── data/                            # Reproducible seed data pipeline scripts & 80 unit tests
 │   ├── export-pdf.py / .ps1             # Generalized leak-free Markdown-to-PDF exporter
 │   ├── set-author.ps1 / .sh / .cmd      # Sets repository-local Git author (ibrahim | omer)
@@ -201,7 +205,7 @@ Login accepts case-insensitive `username`/`email` (librarians) or `memberId`/`em
 
 | Role / Member Type | Synthetic Accounts | Demo Password | Example Login | Access & Notes |
 |---|---|---|---|---|
-| `ROLE_LIBRARIAN` | `syn-lib-0001`..`0003` (`3`) | `StaffPass2025!` | `syn-lib-0001` | Full catalog admin (`/admin/books/**`), copy lifecycle, `/catalog/**`, `/h2-console` |
+| `ROLE_LIBRARIAN` | `syn-lib-0001`..`0003` (`3`) | `StaffPass2025!` | `syn-lib-0001` | Full admin (`/admin/dashboard`, `/admin/books/**`, `/admin/members/**`, `/admin/reports/overdue`), desk (`/desk/checkout`, `/desk/return`, `/desk/fines/**`, `/desk/reservations`, `/desk/loans/*/renew`), `/catalog/**`, local `/h2-console` |
 | `ROLE_MEMBER` (`STUDENT`) | `SYN-STU-0001`..`0040` (`40`) | `StudentPass2025!` | `SYN-STU-0001` *(active)* / `SYN-STU-0018` *(`SUSPENDED`)* | Quota `3` books (`BR-002`); `SUSPENDED` accounts can view `/me/account` (`BR-011` alert) while circulation routes return `403` |
 | `ROLE_MEMBER` (`ACADEMIC_STAFF`) | `SYN-STF-0001`..`0010` (`10`) | `FacultyPass2025!` | `SYN-STF-0001` | Quota `7` books (`BR-002`), `30`-day loan duration |
 | `ROLE_MEMBER` (`ADMINISTRATIVE_STAFF`) | `SYN-ADM-0001`..`0010` (`10`) | `AdminStaffPass2025!` | `SYN-ADM-0001` | Quota `3` books (`BR-002`), `30`-day loan duration |
