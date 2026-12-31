@@ -14,7 +14,7 @@
 
 ## 1. System Requirements & Offline Startup
 
-- **Runtime:** Java 17+ (compiled with `--release 17`, verified on JDK 25 LTS) and Apache Maven `3.9.16` (or `.\mvnw.cmd`).
+- **Runtime:** Java 17+ (compiled with `--release 17`, verified on JDK 21 & JDK 25 LTS) and Apache Maven `3.9.16` (or `.\mvnw.cmd`).
 - **Offline Operation (`NFR-004`):** Runs **100% offline** with embedded H2, local CSS/JS/SVG assets (`lms.css`, `sidebar.js`, `favicon.svg`), and zero external CDN dependencies.
 
 ```powershell
@@ -72,13 +72,14 @@ Displays live Seed v2 / DB metrics matching `/admin/reports/overdue` identically
 - **Inspect (`/admin/members/{id}`):** Shows quota, active loans (w/ desk renew trigger), history, cooldowns, fines, and reservations.
 
 ### 3.4 Circulation Desk — Checkout (`LMS-007`) & Return (`LMS-010`)
-- **Checkout (`/desk/checkout`):** Enter `memberId` (personal ID card required — `BR-016`) and `copyBarcode`. Click **Preview** to evaluate all `10` rules simultaneously (`SUSPENDED`, overdue loan, unpaid fine, quota `3`/`7`, `referenceOnly`, copy status, duplicate active loan, `30`-day post-renewal cooldown). Click **Confirm Checkout** to create a `30`-day loan atomically.
-- **Return (`/desk/return`):** Enter `copyBarcode`, preview, and confirm. Closes the loan, computes any `0.25 TRY/day` overdue fine atomically (`BR-007`..`BR-010`), and fires the GoF Observer `BookReturnedEvent`:
+- **Checkout (`/desk/checkout`):** Enter `memberId` (personal ID card required — `BR-016`) and `copyBarcode`. Click **Preview** to evaluate all circulation eligibility rules simultaneously (including `SUSPENDED`, overdue loan, unpaid fine, quota `3`/`7`, `referenceOnly`, copy status, duplicate active loan on same ISBN, `READY` hold ownership, and `30`-day post-renewal cooldown). Click **Confirm Checkout** to create a `30`-day loan atomically.
+- **Return (`/desk/return`):** Enter `copyBarcode`, preview, and confirm. Closes the loan, computes any `0.25 TRY/day` overdue fine atomically (`BR-007`..`BR-010`), displays `firstAllowedBorrowDate` on the receipt when returning a renewed loan (`BR-006`, `REV-S3-016`), and fires the GoF Observer `BookReturnedEvent`:
   - If a `WAITING` FIFO queue exists → promotes pos `1` to `READY` (`holdUntil = today + 3 days`), marks copy `RESERVED`, and sends an in-app `HOLD_READY` notification (`LMS-017`).
   - Otherwise → transitions copy `LOANED -> AVAILABLE`.
 
 ### 3.5 Reservation Queue & Hold Expiry (`LMS-017`, `LMS-012` — `/desk/reservations`)
 Lists open (`WAITING`, `READY`) and terminal (`FULFILLED`, `CANCELLED`, `EXPIRED`) reservations with filter tabs.
+- **Reserve on Behalf (`POST /desk/reservations`):** Librarians may place a FIFO hold on behalf of an eligible member directly from the desk form (`UC-08`, `REV-S3-012`).
 - **Cancel:** Cancels any open hold (`closedBy = librarian`), compacts queue positions, and promotes the next `WAITING` member (or releases copy to `AVAILABLE`).
 - **Run Hold Expiry Check:** Uses the injected `Clock` to expire `READY` holds past `holdUntil` (`WAITING` never expires), generating `HOLD_EXPIRED` notifications and promoting the next waiting member.
 
