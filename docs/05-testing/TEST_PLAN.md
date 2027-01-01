@@ -1,7 +1,7 @@
 <!--
   Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
   Student No(s)#: 231805033, 231805026
-  General Comments: Master v1.0 Test Plan integrating the 3 official CSE305 testing.pdf references, ROI Test Pyramid (550/550 Maven + 80/80 Python), NFR measurements, and 6-column System Test table ST-01..ST-27.
+  General Comments: Master v1.0 Test Plan integrating the 3 official CSE305 testing.pdf references, ROI Test Pyramid (551/551 Maven + 80/80 Python), NFR measurements, and 6-column System Test table ST-01..ST-28.
 -->
 # Master Test Plan — CSE305 Library Management System (`v1.0` / `HW05`)
 
@@ -52,25 +52,25 @@ This plan aligns directly with the three official articles distributed in CSE305
 
 ## 3. Mapping the Four Levels & ROI Test Pyramid to This Repository
 
-Baseline verified on `fix/hw05-final-completeness` after adding `LmsUserDetailsServiceUnitTest` (`11` pure Mockito executions including `4` parameterized blank/null invocations): **90 Surefire classes** (`32` unit + `58` integration) and **92 Maven test classes** including `2` Failsafe classes (`97` total test/helper Java files). Exact counts: **`280` pure unit + `243` integration = `523` Surefire + `27` Selenium/NFR Failsafe = `550/550` automated Maven tests (`0` fail/err/skip)**.
+Baseline verified on `fix/hw05-submission-audit` after adding `LmsUserDetailsServiceUnitTest` (`11` pure Mockito executions including `4` parameterized blank/null invocations): **90 Surefire classes** (`32` unit + `58` integration) and **92 Maven test classes** including `2` Failsafe classes (`97` total test/helper Java files). Exact counts: **`280` pure unit + `243` integration = `523` Surefire + `28` Selenium/NFR Failsafe = `551/551` automated Maven tests (`0` fail/err/skip)**.
 
 | Testing Level (Segue) | Functional / Non-Functional Scope | Strategy / Tooling | Classes | Tests | Share of Maven Suite |
 |---|---|---|---:|---:|---:|
-| **Level 1 — Unit Testing** *(Pure, zero Spring/H2)* | White-box isolated logic, mocks, boundary values (`BR-002`..`BR-017`), `BookCopyState`, `FineCalculator`, `LoanPolicy`, `Isbn13Validator`, `NaturalIdGenerator`, `SeedDateShifter`, `LmsUserDetailsService`, `EnumValuesTest` | JUnit 5 + Mockito + AssertJ | **32** | **280** | **50.9%** |
-| **Level 2 — Integration Testing** *(Spring Boot slices & H2)* | Bottom-Up JPA repositories, transactions & rollback (`@MockitoSpyBean`), Seed v2 startup loader, Spring Security 6 RBAC/CSRF/IDOR, Thymeleaf templates, GoF Observer return promotion, `Sprint3ReviewFindingsRegressionTest` | JUnit 5 + `@SpringBootTest` / `@DataJpaTest` / `@WebMvcTest` / MockMvc + in-memory H2 | **58** | **243** | **44.2%** |
-| **Level 3 — System Testing** *(Full-stack E2E + NFR)* | Black-box functional flows (`ST-01`..`ST-24`) + measurable non-functional checks (`ST-25` `NFR-005` p95 latency, `ST-26` `NFR-007` RBAC/CSRF/IDOR/SUSPENDED, `ST-27` `NFR-004` zero CDN/JS errors/`1440px`+`390px` overflow) | Selenium WebDriver 4.31.0 (BOM-resolved) + Page Object Model + `HttpClient` + real Chrome + `RANDOM_PORT` Tomcat (`-Psystem` Failsafe profile) | **2** | **27** | **4.9%** |
+| **Level 1 — Unit Testing** *(Pure, zero Spring/H2)* | White-box isolated logic, mocks, boundary values (`BR-002`..`BR-017`), `BookCopyState`, `FineCalculator`, `LoanPolicy`, `Isbn13Validator`, `NaturalIdGenerator`, `SeedDateShifter`, `LmsUserDetailsService`, `EnumValuesTest` | JUnit 5 + Mockito + AssertJ | **32** | **280** | **50.8%** |
+| **Level 2 — Integration Testing** *(Spring Boot slices & H2)* | Bottom-Up JPA repositories, transactions & rollback (`@MockitoSpyBean`), Seed v2 startup loader, Spring Security 6 RBAC/CSRF/IDOR, Thymeleaf templates, GoF Observer return promotion, `Sprint3ReviewFindingsRegressionTest` | JUnit 5 + `@SpringBootTest` / `@DataJpaTest` / `@WebMvcTest` / MockMvc + in-memory H2 | **58** | **243** | **44.1%** |
+| **Level 3 — System Testing** *(Full-stack E2E + NFR)* | Black-box functional flows (`ST-01`..`ST-24` and `ST-28`) + measurable non-functional checks (`ST-25` `NFR-005` p95 latency, `ST-26` `NFR-007` RBAC/CSRF/IDOR/SUSPENDED, `ST-27` `NFR-004` zero CDN/JS errors/`1440px`+`390px` overflow) | Selenium WebDriver 4.31.0 (BOM-resolved) + Page Object Model + `HttpClient` + real Chrome + `RANDOM_PORT` Tomcat (`-Psystem` Failsafe profile) | **2** | **28** | **5.1%** |
 | **Level 4 — Acceptance Testing (UAT)** | End-to-end validation of all `17` implemented stories (`72/88 pts`), Skydive live demo walkthrough, PO/SM cross-reviews, and visual UI checks | Manual UAT + `DEMO_SCRIPT.md` + visible-browser Selenium (`"-Dselenium.headless=false" "-Dselenium.slowMoMs=400"`) + `REVIEW.md` | — | `17` stories | Release gate |
-| **Cross-Cutting Type — Regression Testing** *(Across Levels 1–4)* | Re-executed automatically on every story merge, TDD bug fix, and pre-release gate | Full `mvn.cmd -B test` (`523/523`), `mvn.cmd -B verify -Psystem` (`27/27`), Python seed tests (`80/80`) and backlog validation (`OVERALL: PASS`) | **92** | **550 + 80** | Continuous |
+| **Cross-Cutting Type — Regression Testing** *(Across Levels 1–4)* | Re-executed automatically on every story merge, TDD bug fix, and pre-release gate | Full `mvn.cmd -B test` (`523/523`), `mvn.cmd -B verify -Psystem` (`28/28`), Python seed tests (`80/80`) and backlog validation (`OVERALL: PASS`) | **92** | **551 + 80** | Continuous |
 
 ```text
-          /\         Level 3: System / E2E + NFR   (27 tests,  4.9%,  2 classes)
+          /\         Level 3: System / E2E + NFR   (28 tests,  5.1%,  2 classes)
          /  \
-        /----\       Level 2: Integration / Slice (243 tests, 44.2%, 58 classes)
+        /----\       Level 2: Integration / Slice (243 tests, 44.1%, 58 classes)
        /      \
-      /--------\     Level 1: Pure Unit / Mockito (280 tests, 50.9%, 32 classes)
+      /--------\     Level 1: Pure Unit / Mockito (280 tests, 50.8%, 32 classes)
      ------------
      Surefire: 90 classes (32 + 58)    Maven: 92 classes (90 + 2)
-     ROI Pyramid Check: 280 > 243 > 27  ==>  PASS (Optimal ROI Distribution)
+     ROI Pyramid Check: 280 > 243 > 28  ==>  PASS (Optimal ROI Distribution)
 ```
 
 *(Complementary offline suites outside Maven: **`80/80`** Python `unittest` Seed v2 validation tests under `tools/data/tests/`, plus `python tools/agile/validate_backlog.py` → `OVERALL: PASS`.)*
@@ -126,7 +126,7 @@ Use valid, invalid and boundary values. For login, verify the principal and look
 # Level 1 & Level 2 — Surefire (523 tests: 280 Pure Unit + 243 Integration/Slice across 90 classes)
 mvn.cmd -B test
 
-# Level 3 — Failsafe Selenium WebDriver 4 + NFR System Suite (headless, 27 tests)
+# Level 3 — Failsafe Selenium WebDriver 4 + NFR System Suite (headless, 28 tests)
 mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem
 
 # Level 3 / Level 4 — Live Visible-Browser Demo Mode (slowMo = 400 ms per step)
@@ -141,7 +141,7 @@ python tools/agile/validate_backlog.py
 
 ---
 
-## 5. System Tests Table (`ST-01`..`ST-27` — Mandatory 6-Column Format)
+## 5. System Tests Table (`ST-01`..`ST-28` — Mandatory 6-Column Format)
 
 > **UC-ID Alignment Note:** Use Case IDs below strictly follow the frozen [`docs/02-inception/USE_CASES.md`](../02-inception/USE_CASES.md) contract (`UC-02` = Login/Logout, `UC-03` = Book/Copy CRUD, `UC-04` = Member Management). The `@DisplayName` transposition previously logged as `DEF-S3-02` (`REV-S3-013`) in `FunctionalFlowsSystemIT.java` (`ST-03`..`ST-08`) was **resolved in `fix/sprint-3-review-findings` (`80d06ba`)**.
 
@@ -171,9 +171,10 @@ python tools/agile/validate_backlog.py
 | `ST-22` | `UC-10` / `LMS-013` | Sign in as a seeded `SUSPENDED` member; inspect `/me/account` (`BR-011`). | Login allowed; read-only `/me/account` displays `SUSPENDED` badge and `BR-011` banner. | Page displayed both `SUSPENDED` and `BR-011` notices cleanly. | PASS |
 | `ST-23` | `UC-11` / `LMS-015`, `LMS-021` | Sign in as `syn-lib-0001`; open `/admin/dashboard` then `/admin/reports/overdue`; compare live book count, `UNPAID` fine count, and `BigDecimal` unpaid fine total via `data-testid` hooks against `FineSummaryService`. | Both pages show exact matching live repository counts (`bookRepository.count()`), `UNPAID` fine counts, and `BigDecimal` unpaid totals. | Dashboard and overdue report displayed identical live book counts, `UNPAID` counts, and `BigDecimal` unpaid totals matching `FineSummaryService` (`REV-S3-010`). | PASS |
 | `ST-24` | `UC-11` / `LMS-015`, `LMS-021` | Sign in as `SYN-STU-9801` (`ROLE_MEMBER`); navigate directly to `/admin/dashboard` and `/admin/reports/overdue`. | Both routes return custom HTTP `403` error page (`BR-001`, `FR-017`). | Both routes rendered `403` Forbidden error page. | PASS |
-| `ST-25` | `NFR-005` *(Performance)* | Sign in as `syn-lib-0001`; run `5` warmup + `20` timed Chrome `driver.get()` loads each for `/catalog`, `/admin/dashboard`, and `/desk/fines` (asserting URL + `main` rendered). | `p95 <= 2000 ms` across all three core routes (seeded H2 dataset). | `/catalog`: `median=61 ms, p95=74 ms` · `/admin/dashboard`: `median=52 ms, p95=67 ms` · `/desk/fines`: `median=70 ms, p95=92 ms` (all **> 20× below** `2000 ms` limit). | PASS |
+| `ST-25` | `NFR-005` *(Performance)* | Sign in as `syn-lib-0001`; run `5` warmup + `20` timed Chrome `driver.get()` loads each for `/catalog`, `/admin/dashboard`, and `/desk/fines` (asserting URL + `main` rendered). | `p95 <= 2000 ms` across all three core routes (seeded H2 dataset). | `/catalog`: `median=49 ms, p95=57 ms` · `/admin/dashboard`: `median=48 ms, p95=60 ms` · `/desk/fines`: `median=57 ms, p95=63 ms` (all **> 20× below** `2000 ms` limit). | PASS |
 | `ST-26` | `NFR-007` *(Security)* | Via `HttpClient` (no redirects): (1) unauth `GET /admin/dashboard`; (2) `SYN-STU-0001` `GET /admin/dashboard`, `/desk/fines`, `/admin/reports/overdue`; (3) CSRF-less `POST /me/reservations`; (4) IDOR `POST /me/loans/{otherId}/renew` with valid CSRF; (5) `SUSPENDED` member `POST /me/reservations`. | (1) `302 -> /login`; (2) `403`; (3) `403`; (4) `403` and target `renewalCount` stays `0`; (5) `403`. | All 5 security probes returned exact expected HTTP status codes (`302`, `403`, `403`, `403`, `403`) with zero state mutation. | PASS |
 | `ST-27` | `NFR-004` *(Offline & Responsive)* | Sign in as `syn-lib-0001` and `SYN-STU-0001`; visit librarian routes plus `/me/account` & `/me/notifications` using CDP `Emulation.setDeviceMetricsOverride` (`1440×900` & `390×844`, asserting `window.innerWidth`). Check Performance Resource Timing API, horizontal overflow, `HttpClient` HTTP 200 status, and `SEVERE` browser console logs. | `0` external CDN requests, overflow `<= 1 px`, HTTP `200`, `0` `"Internal Server Error"`, `0` `SEVERE` JS console logs at both viewports. | `0` external requests, overflow `<= 1 px`, HTTP `200` on all checked routes, `0` HTTP 500s, `0` `SEVERE` console logs (`REV-S3-011`). | PASS |
+| `ST-28` | `UC-10` / `LMS-013` | Sign in as `syn-lib-0001` and open `/me/account`. | 403 denial without member cooldown section. | 403 visible and cooldown heading absent. | PASS |
 
 ---
 
@@ -182,7 +183,7 @@ python tools/agile/validate_backlog.py
 - **Entry Criteria (Met):** All `6/6` Sprint 3 stories implemented via strict TDD (`test:` before `feat:`/`fix:`), all `25` Thymeleaf templates offline (`0` CDNs), Seed v2 & `63` BCrypt accounts loading cleanly into H2.
 - **Exit Criteria:**
   1. `mvn.cmd -B test` → `100%` pass (`0` failures, `0` errors, `0` skipped).
-  2. `mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem` → `27/27` pass (`0` failures, `0` errors, `0` skipped).
+  2. `mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem` → `28/28` pass (`0` failures, `0` errors, `0` skipped).
   3. ROI Test Pyramid holds strictly (`Pure Unit > Integration > System`).
   4. `python -m unittest discover -s tools/data/tests` → `80/80` `OK`.
   5. `python tools/agile/validate_backlog.py` → `OVERALL: PASS`.
