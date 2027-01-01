@@ -8,13 +8,17 @@
 - **Last Updated:** 2027-01-01
 - **Active Team Member:** Omer Faruk Kuş (`231805026` — Scrum Master / Release Manager)
 - **Team Members:** Ibrahim Temur (`231805033` — Product Owner & QA Lead) & Omer Faruk Kuş (`231805026` — Scrum Master & Release Manager)
-- **Active Branch:** develop. The annotated v1.0 tag identifies the submission on main.
+- **Active Branch:** develop. The v1.0 tag identifies the application on main. The submission ZIP includes two post-tag process updates and the demo.
 - **Repository:** `https://github.com/ibrahimtemur/cse305-library-management-system` (Public)
-- **Current Phase:** HW05 Option B, release report edition 1.2. Video recording and individual ADUZEM uploads remain pending.
+- **Current Phase:** HW05 Option B, report edition 1.2. Demo production is complete. Both team members must submit the same ZIP individually through ADUZEM. Uploads have not been confirmed.
 
 ---
 
 ## 0. Active Handoff Checkpoint
+
+2027-01-01 — Omer Faruk Kuş completed the demo handoff with Antigravity. The v1.0 release notes identify the final cut as a 5:24 recording with Turkish ElevenLabs narration (Can - Calm, Warm), Turkish subtitles and six passing Selenium scenarios (ST-05, ST-07, ST-08, ST-23, ST-24 and ST-28). Earlier partial narration and the Edge Ahmet draft were superseded. No further narration is pending.
+
+The archive refresh covers only PROJECT_STATE.md and ai-usage-log.md. The existing demo and report are preserved. Use the release asset digests for current checksums.
 
 2027-01-01 — Ibrahim Temur verified ST-28, the ST-12 explicit wait, 523 Surefire tests, 28 Selenium/NFR checks, 80 Python tests and backlog validation. Chrome p95 was 57/60/63 ms. Omer Faruk Kuş owns the corrected merge-date charts, report edition 1.2, recording guide and v1.0 release refresh. The report omits recording instructions. Use the release asset digests for current checksums.
 
