@@ -1,7 +1,7 @@
 /*
  * Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
  * Student No(s)#: 231805033, 231805026
- * General Comments: End-to-end Selenium WebDriver 4 functional system tests ST-01..ST-24 covering happy and negative paths across all in-scope UC-01..UC-11.
+ * General Comments: End-to-end Selenium WebDriver 4 functional system tests ST-01..ST-24 and ST-28 covering happy and negative paths across all in-scope UC-01..UC-11.
  */
 package edu.adu.lms.system;
 
@@ -248,7 +248,7 @@ class FunctionalFlowsSystemIT extends BaseSeleniumSystemIT {
         DeskPage desk = new DeskPage(driver, wait);
         desk.openReturn(url(""));
         desk.previewReturn("LMS-COPY-99881");
-        assertThat(driver.getPageSource()).containsIgnoringCase("cannot be returned");
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(By.tagName("main"), "cannot be returned"));
         slowMo();
     }
 
@@ -440,6 +440,17 @@ class FunctionalFlowsSystemIT extends BaseSeleniumSystemIT {
         assertThat(driver.getPageSource()).contains("403");
         driver.get(url("/admin/reports/overdue"));
         assertThat(driver.getPageSource()).contains("403");
+        slowMo();
+    }
+
+    @Test @Order(25)
+    @DisplayName("ST-28 (UC-10 / LMS-013): Librarians cannot view the member self-service portal")
+    void st28LibrarianDeniedMemberAccount() {
+        loginAsLibrarian();
+        driver.get(url("/me/account"));
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(By.tagName("body"), "403"));
+        assertThat(driver.findElement(By.tagName("body")).getText())
+                .doesNotContain("30-Day Post-Renewal Cooldowns");
         slowMo();
     }
 }
