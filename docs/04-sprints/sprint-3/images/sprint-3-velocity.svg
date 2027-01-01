@@ -3,7 +3,7 @@
   <rect width="1140" height="620" fill="#ffffff"/>
   <rect x="16" y="16" width="1108" height="588" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
   <text x="88" y="52" font-size="22" font-weight="700" fill="#0f172a">3-Sprint Team Velocity — CSE305 Library Management System (v1.0)</text>
-  <text x="88" y="76" font-size="13" fill="#475569">Cumulative Delivered: 72 / 88 pts (17 / 21 stories = 81.8%) · 3-Sprint Average Velocity: 24.0 pts / sprint</text>
+  <text x="88" y="76" font-size="13" fill="#475569">Cumulative Delivered: 72 / 88 pts (81.8%) · 17 / 21 stories (80.95%) · 3-Sprint Average Velocity: 24.0 pts / sprint</text>
   <g transform="translate(660, 90)">
     <rect x="0" y="0" width="420" height="30" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
     <rect x="12" y="8" width="16" height="14" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>

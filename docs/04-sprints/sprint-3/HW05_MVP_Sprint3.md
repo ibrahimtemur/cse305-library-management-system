@@ -1,7 +1,7 @@
 <!--
   Name(s) Surname(s) : Ibrahim Temur, Omer Faruk Kuş
   Student No(s)#: 231805033, 231805026
-  General Comments: Complete standalone HW05 Option B submission report (Sprint 3 / MVP v1.0) uniting full 21-story Product Backlog, Sprint 3 Acceptance Criteria & Tasks, HW01-HW04 revisions, master Test Plan with 3 official testing.pdf references, ROI Pyramid (280 > 243 > 27 = 550/550), 6-column ST-01..ST-27 table, full UC-01..UC-11 & NFR-001..NFR-012 Traceability Matrix, full 29-defect Register w/ steps & fix commits, v1.0 Domain/SSD/DCD diagrams, charts, Trello start/mid/end, 1440px/390px UI gallery, step-by-step User Manual, Skydive+NVIDIA Demo Script, Codex REVIEW.md PASS, whole-project RETROSPECTIVE.md w/ ACT-S3-05 closed, and offline run/release guide.
+  General Comments: Complete standalone HW05 Option B submission report (Sprint 3 / MVP v1.0) uniting full 21-story Product Backlog, Sprint 3 Acceptance Criteria & Tasks, HW01-HW04 revisions, master Test Plan with 3 official testing.pdf references, ROI Pyramid (280 > 243 > 28 = 551/551), 6-column ST-01..ST-28 table, full UC-01..UC-11 & NFR-001..NFR-012 Traceability Matrix, full 29-defect Register w/ steps & fix commits, v1.0 Domain/SSD/DCD diagrams, charts, Trello start/mid/end, 1440px/390px UI gallery, step-by-step User Manual, Codex REVIEW.md PASS, whole-project RETROSPECTIVE.md w/ ACT-S3-05 closed, and offline run/release guide.
 -->
 # HW05 — Agile Process: Sprint 3 / MVP `v1.0` Final Release
 
@@ -13,7 +13,7 @@
 | **Instructor** | Assoc. Prof. Dr. Fatih Soygazi |
 | **Project** | Library Management System (LMS) |
 | **Team & Scrum roles** | **Ibrahim Temur** (`231805033`) — Product Owner & QA Lead · **Omer Faruk Kuş** (`231805026`) — Scrum Master & Release Manager (both: Developer, Architect, QA, Reviewer) |
-| **Document version** | `1.1` *(Complete standalone submission edition for `v1.0`)* |
+| **Document version** | `1.2` *(Complete standalone submission edition for `v1.0`)* |
 | **Document date** | 2027-01-01 |
 | **Submission** | HW05 — Option B: Agile Process (Transition Phase / MVP `v1.0` — Sprint #3), due **Tuesday 2027-01-12 23:59** *(extended from 2027-01-05)* |
 | **Release tag** | **`v1.0`** *(annotated Git tag & GitHub Release)* |
@@ -23,9 +23,9 @@
 | **Public Live Demo** | [`https://cse305-library-management-system.onrender.com`](https://cse305-library-management-system.onrender.com) *(Render Docker Free Tier — tracks `main`, `DEC-32`)* |
 
 > [!NOTE]
-> **How to read this document.** This standalone consolidated report contains every **HW05 Option B (Transition Phase / MVP `v1.0` — Sprint #3)** artifact required for grading — full 21-story Product Backlog, Sprint 3 Acceptance Criteria & Task Breakdown, Master Test Plan, System Test table (`ST-01`..`ST-27`), full Traceability Matrix (`UC-01`..`UC-11`, `NFR-001`..`NFR-012`), full 29-defect Register, updated UML diagrams, charts, Trello evidence, User Manual, Skydive+NVIDIA Demo Script, independent Codex `REVIEW.md` audit, and whole-project `RETROSPECTIVE.md` (with `ACT-S3-01`..`ACT-S3-05` all verified closed). Every metric, commit hash, test count, and diagram below matches `src/`, automated Maven/Python runs, and live Git/Trello/Render state.
+> **How to read this document.** This standalone consolidated report contains every **HW05 Option B (Transition Phase / MVP `v1.0` — Sprint #3)** artifact required for grading — full 21-story Product Backlog, Sprint 3 Acceptance Criteria & Task Breakdown, Master Test Plan, System Test table (`ST-01`..`ST-28`), full Traceability Matrix (`UC-01`..`UC-11`, `NFR-001`..`NFR-012`), full 29-defect Register, updated UML diagrams, charts, Trello evidence, User Manual, independent Codex `REVIEW.md` audit, and whole-project `RETROSPECTIVE.md` (with `ACT-S3-01`..`ACT-S3-05` all verified closed). Every metric, commit hash, test count, and diagram below matches `src/`, automated Maven/Python runs, and live Git/Trello/Render state.
 
-**Contents:** [Part 1 — Backlog, MVP Scope, Sprint Goal & Tasks](#part-1--backlog-mvp-scope-sprint-goal-tasks) · [Part 2 — Revisions & Fixes to HW01–HW04 & Historical Reconciliation](#part-2--revisions-fixes-to-hw01-hw04-historical-reconciliation) · [Part 3 — Master Test Plan, System Tests, Traceability Matrix & Defect Report](#part-3--master-test-plan-system-tests-traceability-matrix-defect-report) · [Part 4 — Updated `v1.0` Domain Model, SSDs & DCDs](#part-4--updated-v10-domain-model-ssds-dcds) · [Part 5 — Burndown, Velocity Chart & Trello Evidence](#part-5--burndown-velocity-chart-trello-evidence) · [Part 6 — UI Gallery, User Manual & Skydive Demo Script](#part-6--ui-gallery-user-manual-skydive-demo-script) · [Part 7 — Independent Review & Whole-Project Retrospective](#part-7--independent-review-whole-project-retrospective) · [Part 8 — Offline Run Guide, Packaging & Release](#part-8--offline-run-guide-packaging-release) · [Revision History](#revision-history)
+**Contents:** [Part 1 — Backlog, MVP Scope, Sprint Goal & Tasks](#part-1--backlog-mvp-scope-sprint-goal-tasks) · [Part 2 — Revisions & Fixes to HW01–HW04 & Historical Reconciliation](#part-2--revisions-fixes-to-hw01-hw04-historical-reconciliation) · [Part 3 — Master Test Plan, System Tests, Traceability Matrix & Defect Report](#part-3--master-test-plan-system-tests-traceability-matrix-defect-report) · [Part 4 — Updated `v1.0` Domain Model, SSDs & DCDs](#part-4--updated-v10-domain-model-ssds-dcds) · [Part 5 — Burndown, Velocity Chart & Trello Evidence](#part-5--burndown-velocity-chart-trello-evidence) · [Part 6 — UI Gallery and User Manual](#part-6--ui-gallery-and-user-manual) · [Part 7 — Independent Review & Whole-Project Retrospective](#part-7--independent-review-whole-project-retrospective) · [Part 8 — Offline Run Guide, Packaging & Release](#part-8--offline-run-guide-packaging-release) · [Revision History](#revision-history)
 
 ---
 
@@ -34,11 +34,11 @@
 ## 1.1 Sprint 3 Window, Goal & `DEC-34 Option X` Scope
 
 - **Sprint 3 Window:** `2026-12-29` – `2027-01-12` *(official HW05 due date **`2027-01-12 23:59`**, extended from `2027-01-05`; all `6/6` Sprint 3 stories, ROI test pyramid, testing/UML/manual artifacts, independent Codex read-only review, TDD remediation, and consolidated PDF completed ahead of deadline)*.
-- **Sprint 3 Goal:** Deliver the complete, integrated, offline-capable **`v1.0` Minimum Viable Product (MVP+)** by implementing title-level FIFO reservations with GoF Observer hold promotion and in-app notifications (`LMS-017`), reservation cancellation and 3-day hold expiry (`LMS-012`), desk fine payment and waiver (`LMS-011`), once-only loan renewal with reserved guard (`LMS-014`), operational dashboard KPI summary cards (`LMS-015`), and actionable overdue/unpaid reports (`LMS-021`) — verified by **`550/550` Maven tests**, **`80/80` Python Seed v2 tests**, and an independent read-only audit passing with `0` Critical, `0` High, and `0` Medium findings open.
+- **Sprint 3 Goal:** Deliver the complete, integrated, offline-capable **`v1.0` Minimum Viable Product (MVP+)** by implementing title-level FIFO reservations with GoF Observer hold promotion and in-app notifications (`LMS-017`), reservation cancellation and 3-day hold expiry (`LMS-012`), desk fine payment and waiver (`LMS-011`), once-only loan renewal with reserved guard (`LMS-014`), operational dashboard KPI summary cards (`LMS-015`), and actionable overdue/unpaid reports (`LMS-021`) — verified by **`551/551` Maven tests**, **`80/80` Python Seed v2 tests**, and an independent read-only audit passing with `0` Critical, `0` High, and `0` Medium findings open.
 
 ## 1.2 Updated Complete Product Backlog (`LMS-001`..`LMS-021`) & MVP Scope
 
-The frozen baseline backlog (`docs/02-inception/PRODUCT_BACKLOG.md`, `88 pts`, `90.0` human h) was updated following Sprint 1 and Sprint 2 reviews. **Baseline Committed MVP** (`PSI_AND_MVP.md`) = **`64 pts` (`15` stories**: `11` Must in S1+S2 + `4` Commit Should in S3). Using our measured **`24.0 pts/sprint`** average velocity (`S1: 26`, `S2: 22`), **`DEC-34 Option X`** added `2` high-value Should stretch stories (`LMS-014` `5 pts`, `LMS-021` `3 pts`), delivering **`v1.0` MVP+ = `72 / 88 pts` (`17 / 21` stories = `81.8%`)**.
+The frozen baseline backlog (`docs/02-inception/PRODUCT_BACKLOG.md`, `88 pts`, `90.0` human h) was updated following Sprint 1 and Sprint 2 reviews. **Baseline Committed MVP** (`PSI_AND_MVP.md`) = **`64 pts` (`15` stories**: `11` Must in S1+S2 + `4` Commit Should in S3). Using our measured **`24.0 pts/sprint`** average velocity (`S1: 26`, `S2: 22`), **`DEC-34 Option X`** added `2` high-value Should stretch stories (`LMS-014` `5 pts`, `LMS-021` `3 pts`), delivering **`v1.0` MVP+ = `72 / 88 pts` (`17 / 21` stories = `80.95%`)**.
 
 <table style="font-size:7.6pt;">
   <thead>
@@ -68,7 +68,7 @@ The frozen baseline backlog (`docs/02-inception/PRODUCT_BACKLOG.md`, `88 pts`, `
     <tr><td><code>LMS-018</code></td><td>E3</td><td>Public guest catalog portal</td><td>Could</td><td style="text-align:right;">2</td><td style="text-align:right;">2.0</td><td>S3→v1.1</td><td>Excluded</td><td>Deferred (<code>v1.1</code>)</td></tr>
     <tr><td><code>LMS-019</code></td><td>E9</td><td>CSV export of overdue and inventory reports</td><td>Could</td><td style="text-align:right;">3</td><td style="text-align:right;">2.0</td><td>S3→v1.1</td><td>Excluded</td><td>Deferred (<code>v1.1</code>)</td></tr>
     <tr><td><code>LMS-020</code></td><td>E3</td><td>Open Library ISBN lookup helper</td><td>Could</td><td style="text-align:right;">3</td><td style="text-align:right;">3.5</td><td>S3→v1.1</td><td>Excluded</td><td>Deferred (<code>v1.1</code>)</td></tr>
-    <tr><td colspan="4"><strong>Total Backlog (`v1.0` Delivered / Deferred)</strong></td><td style="text-align:right;"><strong>88</strong></td><td style="text-align:right;"><strong>90.0</strong></td><td><strong>S1–S3</strong></td><td><strong>72 pts IN / 16 OUT</strong></td><td><strong>17 / 21 Done (81.8%)</strong></td></tr>
+    <tr><td colspan="4"><strong>Total Backlog (`v1.0` Delivered / Deferred)</strong></td><td style="text-align:right;"><strong>88</strong></td><td style="text-align:right;"><strong>90.0</strong></td><td><strong>S1–S3</strong></td><td><strong>72 pts IN / 16 OUT</strong></td><td><strong>17 / 21 Done (80.95%)</strong></td></tr>
   </tbody>
 </table>
 
@@ -153,7 +153,7 @@ Per **`DEC-24`** and **`DEC-34`**, previously submitted PDFs (`HW01`..`HW04`) an
 | **HW04 Deferred Review Item (`REV-S2-002` / `ACT-S3-02`)** | Cross-view fine KPI divergence | Extracted shared `FineSummaryService` separating persisted `UNPAID` fines from `pendingSyncDelta` across `/desk/fines`, `/admin/dashboard`, `/admin/reports/overdue`, and `/me/account`; hardened to single-snapshot read in `REV-S3-009`. | `c908308`, `109e2b5`, `80d06ba` |
 | **HW04 Deferred Review Item (`REV-S2-004` / `ACT-S3-03`)** | Lazy `Book.authors` `N+1` & ID safety | Added `BookRepository.findAllByIdInWithAuthors` batch query (verified `times(1)` in unit test) and strictly monotonic `synchronized` `NaturalIdGenerator` (`Math.max(last, dbMax) + 1`, `REV-S3-005`). | `acb2955`, `c908308`, `80d06ba` |
 | **HW03 Spike Carry-Over (`DEC-31` / `ACT-S3-01`)** | `Reservation` terminal states & `Notification` | Implemented Option B3 (`ReservationStatus`: 5 values, nullable `queue_position`, `open_member_book_key`, `Notification` + `NotificationType`), updated `EnumValuesTest` (`18 -> 21` HW01 constants; `24` total). Option A3 preserved for `v1.1`. | `acb2955` |
-| **HW05 `v1.0` Final Completeness Audit** | Standalone PDF, DCD sync, Unit gap, Demo Link | Added `LmsUserDetailsServiceUnitTest` (`11` pure Mockito runs → **`550/550` Maven**); synced `DCD-4a/4b/4c` w/ `80d06ba` lock/reserve methods; restructured `DEFECT_REPORT.md` to 6 mandatory columns w/ verified SHAs; enabled blue clickable Render Live Demo link in `export-pdf.py`; updated `DEMO_SCRIPT.md` for Skydive + NVIDIA `Alt+F9`. | `fix/hw05-final-completeness` |
+| **HW05 `v1.0` Final Completeness Audit** | Standalone PDF, DCD sync, Unit gap, Demo Link | Added `LmsUserDetailsServiceUnitTest` (`11` pure Mockito runs → **`550/550` Maven**); synced `DCD-4a/4b/4c` w/ `80d06ba` lock/reserve methods; restructured `DEFECT_REPORT.md` to 6 mandatory columns w/ verified SHAs; enabled blue clickable Render Live Demo link in `export-pdf.py`. | `fix/hw05-final-completeness` |
 
 ## 2.2 Historical Reconciliation Across HW01–HW05 (`v1.0`)
 
@@ -163,7 +163,7 @@ Per **`DEC-24`** and **`DEC-34`**, previously submitted PDFs (`HW01`..`HW04`) an
 | **HW02** (`v1.0`) | `hw02-final` *(frozen PDF)* | UP Inception & Agile Backlog (`21` stories) | `UC-01`..`UC-11`, `FR-001`..`032`, `BR-001`..`018` | `validate_backlog.py` (`OVERALL: PASS`) | Byte-exact `88 pts` / `90.0` human h vs. `28c40d9`. Committed MVP = `64 pts` (`15` stories); expanded to **`72 pts` (`17` stories)** in `v1.0` via velocity-justified `LMS-014` & `LMS-021`. |
 | **HW03** (`v1.1`) | `hw03-v3` *(frozen PDF)* | Sprint 1 (`6/6` Must, **`26 pts`**) | `7` entities, `6` enums + `account_credentials` | `132` Maven + `80` Python | `docs/03-design/SPIKE_LMS-008.md` (`DEC-31`) prepared Option A3/B3 for Sprint 3; Render live demo deployed (`DEC-32`). |
 | **HW04** (`v1.0`) | `hw04-final` *(frozen PDF)* | Sprint 2 (`5/5` Must, **`22 pts`**) | `7` entities, `6` enums (`18` values) | `269` Maven + `80` Python | Circulation core delivered; `REV-S2-002` & `REV-S2-004` cleanly closed in Sprint 3 (`ACT-S3-02`, `ACT-S3-03`); `SPRINT2_SSD.md` UC-ID typos fixed in source (`7f658b6`). |
-| **HW05** (`v1.0`) | **`v1.0`** *(this release)* | Sprint 3 (`6/6` Option X, **`24 pts`**; **`72/88 pts`** total) | **`8` entities** (+`Notification`), **`7` enums (`24` values)** | **`550` Maven + `80` Python** | **`280` Pure Unit > `243` Integration > `27` Selenium/NFR System** (`0` fail/err/skip); Codex `REVIEW.md` **PASS** (`0` Critical/High/Medium open). |
+| **HW05** (`v1.0`) | **`v1.0`** *(this release)* | Sprint 3 (`6/6` Option X, **`24 pts`**; **`72/88 pts`** total) | **`8` entities** (+`Notification`), **`7` enums (`24` values)** | **`551` Maven + `80` Python** | **`280` Pure Unit > `243` Integration > `28` Selenium/NFR System** (`0` fail/err/skip); Codex `REVIEW.md` **PASS** (`0` Critical/High/Medium open). |
 
 - **Frozen Asset Integrity Check:** `git diff --name-only hw04-final..HEAD -- HW01*.pdf HW02*.pdf HW03*.pdf HW04*.pdf docs/01-proposal/*.pdf docs/02-inception/` returns strictly **`docs/02-inception/TRELLO_BOARD.md`** (`0` edits to frozen PDFs or inception specifications).
 
@@ -185,7 +185,7 @@ Full repository sources: `docs/05-testing/TEST_PLAN.md`, `TRACEABILITY_MATRIX.md
 |---|---|---|
 | **Objective** | Verify business rules (`BR-001`..`BR-018`) and observable outcomes. | Measure quality attributes under defined conditions. |
 | **Test Types** | Unit, Integration, System (E2E), **Smoke**, **Sanity**, **Regression**. | **Performance**, **Security**, **Offline/Responsive**, Load, Scalability. |
-| **Repository Examples** | `ST-01`..`ST-24` (`FunctionalFlowsSystemIT`), `280` pure unit, `243` slice tests. | `ST-25` (`NFR-005` latency), `ST-26` (`NFR-007` security), `ST-27` (`NFR-004` offline/responsive). |
+| **Repository Examples** | `ST-01`..`ST-24` and `ST-28` (`FunctionalFlowsSystemIT`), `280` pure unit, `243` slice tests. | `ST-25` (`NFR-005` latency), `ST-26` (`NFR-007` security), `ST-27` (`NFR-004` offline/responsive). |
 | **Tools & Metrics** | JUnit 5, Mockito, AssertJ, MockMvc, H2, Selenium (`PASS`/`FAIL`). | Selenium, CDP, Resource Timing, `HttpClient` (`p95 <= 2000 ms`, `5/5` probes, `overflow <= 1 px`, `0` CDN/JS errors). |
 
 - **Smoke & Sanity Testing Roles:** **Smoke testing** verifies each build/deployment is usable (in-memory H2 `/browser` smoke across `1440px`/`390px` and post-deploy Render live smoke checks for `/login`, `/admin/dashboard`, `/me/account`, RBAC `403`, `/h2-console` `404`). **Sanity testing** runs targeted unit/slice checks on the exact area changed before merging (e.g., `mvn.cmd -B "-Dtest=LmsUserDetailsServiceUnitTest,AuthenticationFlowIntegrationTest" test`), followed by the full regression suite.
@@ -197,42 +197,42 @@ Full repository sources: `docs/05-testing/TEST_PLAN.md`, `TRACEABILITY_MATRIX.md
 
 | Responsible Team Member | Scrum Role | Primary Testing & QA Ownership |
 |---|---|---|
-| **Ibrahim Temur** (`231805033`) | Product Owner & QA Lead | Pure unit & Mockito suites (`32` classes / `280` tests), Selenium WebDriver 4 + NFR suite (`27` tests), `TEST_PLAN.md`, `TRACEABILITY_MATRIX.md`, `REVIEW.md` remediation |
+| **Ibrahim Temur** (`231805033`) | Product Owner & QA Lead | Pure unit & Mockito suites (`32` classes / `280` tests), Selenium WebDriver 4 + NFR suite (`28` tests), `TEST_PLAN.md`, `TRACEABILITY_MATRIX.md`, `REVIEW.md` remediation |
 | **Omer Faruk Kuş** (`231805026`) | Scrum Master & Release Manager | Sprint 2/3 integration & controller slices, `DEFECT_REPORT.md`, `RETROSPECTIVE.md`, Trello/charts, PDF/ZIP/Render live release verification |
 
 *(Cross-review rule: each team member reviews the other member's work; AI-assisted code is always audited read-only by a separate agent.)*
 
 - **Entry Criteria:** All `6/6` Sprint 3 stories implemented via strict TDD, `25` Thymeleaf templates offline (`0` CDNs), Seed v2 & `63` BCrypt accounts loading cleanly into H2.
-- **Exit / Pass-Fail Criteria:** (1) `mvn.cmd -B test` → `100%` pass (`0` fail/err/skip); (2) `mvn.cmd -B verify -Psystem` → `27/27` pass; (3) ROI pyramid `Pure Unit > Integration > System`; (4) Python Seed v2 → `80/80` `OK`; (5) `validate_backlog.py` → `OVERALL: PASS`; (6) `ST-25` (`p95 <= 2000 ms`), `ST-26` (all `5` probes), `ST-27` (`0` CDN, `0` JS errors, overflow `<= 1 px`); (7) Independent `codex-review` `REVIEW.md` → `0` Critical/High/Medium open.
+- **Exit / Pass-Fail Criteria:** (1) `mvn.cmd -B test` → `100%` pass (`0` fail/err/skip); (2) `mvn.cmd -B verify -Psystem` → `28/28` pass; (3) ROI pyramid `Pure Unit > Integration > System`; (4) Python Seed v2 → `80/80` `OK`; (5) `validate_backlog.py` → `OVERALL: PASS`; (6) `ST-25` (`p95 <= 2000 ms`), `ST-26` (all `5` probes), `ST-27` (`0` CDN, `0` JS errors, overflow `<= 1 px`); (7) Independent `codex-review` `REVIEW.md` → `0` Critical/High/Medium open.
 
 ## 3.3 Verified ROI Test Pyramid & Non-Functional Measurements
 
 | Testing Level / Suite | Tooling & Scope | Classes | Tests | Share | Result |
 |---|---|---:|---:|---:|---|
-| **Level 1 — Pure Unit** *(zero Spring/H2)* | JUnit 5 + Mockito + AssertJ (`22` `edu.adu.lms.unit.*` + `10` standalone classes) | **32** | **280** | **50.9%** | **PASS** |
-| **Level 2 — Integration / Slice** | `@SpringBootTest`, `@DataJpaTest`, `@WebMvcTest`, MockMvc, in-memory H2, rollback & security | **58** | **243** | **44.2%** | **PASS** |
-| **Level 3 — System / E2E + NFR** | Selenium WebDriver 4.31.0 (BOM) + POM + `HttpClient` + real Chrome (`-Psystem`) | **2** | **27** | **4.9%** | **PASS** |
-| **Total Automated Maven Suite** | **`mvn.cmd -B test` (`523`) + `mvn.cmd -B verify -Psystem` (`27`)** | **92** | **550** | **100%** | **`0` fail/err/skip** |
+| **Level 1 — Pure Unit** *(zero Spring/H2)* | JUnit 5 + Mockito + AssertJ (`22` `edu.adu.lms.unit.*` + `10` standalone classes) | **32** | **280** | **50.8%** | **PASS** |
+| **Level 2 — Integration / Slice** | `@SpringBootTest`, `@DataJpaTest`, `@WebMvcTest`, MockMvc, in-memory H2, rollback & security | **58** | **243** | **44.1%** | **PASS** |
+| **Level 3 — System / E2E + NFR** | Selenium WebDriver 4.31.0 (BOM) + POM + `HttpClient` + real Chrome (`-Psystem`) | **2** | **28** | **5.1%** | **PASS** |
+| **Total Automated Maven Suite** | **`mvn.cmd -B test` (`523`) + `mvn.cmd -B verify -Psystem` (`28`)** | **92** | **551** | **100%** | **`0` fail/err/skip** |
 | **Offline Seed v2 Pipeline** | `python -m unittest discover -s tools/data/tests` | `3` | **80** | — | **`OK`** |
 | **Backlog & Reconciliation Validator** | `python tools/agile/validate_backlog.py` | — | — | — | **`OVERALL: PASS`** |
 
 ```text
-          /\         Level 3: System / E2E + NFR   (27 tests,  4.9%,  2 classes)
+          /\         Level 3: System / E2E + NFR   (28 tests,  5.1%,  2 classes)
          /  \
-        /----\       Level 2: Integration / Slice (243 tests, 44.2%, 58 classes)
+        /----\       Level 2: Integration / Slice (243 tests, 44.1%, 58 classes)
        /      \
-      /--------\     Level 1: Pure Unit / Mockito (280 tests, 50.9%, 32 classes)
+      /--------\     Level 1: Pure Unit / Mockito (280 tests, 50.8%, 32 classes)
      ------------
-     ROI Pyramid Check: 280 > 243 > 27  ==>  PASS (Optimal ROI Distribution)
+     ROI Pyramid Check: 280 > 243 > 28  ==>  PASS (Optimal ROI Distribution)
 ```
 
-- **`ST-25` (`NFR-005`) Chrome Latency (`5` warmup + `20` timed loads, limit `<= 2000 ms`):** `/catalog` `median=61 ms, p95=74 ms` · `/admin/dashboard` `median=52 ms, p95=67 ms` · `/desk/fines` `median=70 ms, p95=92 ms` (**> 20× faster than target**; Step 8 rerun: `p95` `76 / 87 / 89 ms`).
+- **`ST-25` (`NFR-005`) Chrome Latency (`5` warmup + `20` timed loads, limit `<= 2000 ms`):** `/catalog` `median=49 ms, p95=57 ms` · `/admin/dashboard` `median=48 ms, p95=60 ms` · `/desk/fines` `median=57 ms, p95=63 ms` (**> 20× faster than target**; earlier run: `p95` `76 / 87 / 89 ms`).
 - **`ST-26` (`NFR-007`) Security Probes:** Unauthenticated `GET /admin/dashboard` → `302`; Member `GET` admin/desk routes → `403`; CSRF-less `POST /me/reservations` → `403`; IDOR `POST /me/loans/{otherId}/renew` → `403` (`renewalCount` unchanged); `SUSPENDED` `POST /me/reservations` → `403`.
 - **`ST-27` (`NFR-004`) Offline & Responsive:** CDP `Emulation.setDeviceMetricsOverride` (`1440×900` & `390×844`, `window.innerWidth` verified) across librarian & member routes → `0` external CDN requests, overflow `<= 1 px`, HTTP `200`, `0` `"Internal Server Error"`, `0` `SEVERE` console errors.
 
 <div style="page-break-before: always;"></div>
 
-## 3.4 System Tests Table (`ST-01`..`ST-27` — Mandatory 6-Column Format)
+## 3.4 System Tests Table (`ST-01`..`ST-28` — Mandatory 6-Column Format)
 
 <table style="font-size:7.2pt; table-layout:fixed; width:100%; overflow-wrap:anywhere;">
   <thead>
@@ -265,9 +265,10 @@ Full repository sources: `docs/05-testing/TEST_PLAN.md`, `TRACEABILITY_MATRIX.md
     <tr><td><code>ST-22</code></td><td><code>UC-10</code> / <code>LMS-013</code></td><td>Sign in as seeded <code>SUSPENDED</code> member; inspect <code>/me/account</code> (<code>BR-011</code>).</td><td>Login allowed; read-only view displays <code>SUSPENDED</code> &amp; <code>BR-011</code> banner.</td><td>Both notices rendered cleanly.</td><td><strong>PASS</strong></td></tr>
     <tr><td><code>ST-23</code></td><td><code>UC-11</code> / <code>LMS-015</code>, <code>021</code></td><td>Open <code>/admin/dashboard</code> and <code>/admin/reports/overdue</code>; compare live counts &amp; <code>BigDecimal</code> unpaid total via <code>data-testid</code>.</td><td>Both match <code>bookRepository.count()</code> &amp; <code>FineSummaryService</code> identically.</td><td>Exact count &amp; <code>BigDecimal</code> parity verified (<code>REV-S3-010</code>).</td><td><strong>PASS</strong></td></tr>
     <tr><td><code>ST-24</code></td><td><code>UC-11</code> / <code>LMS-015</code>, <code>021</code></td><td>As <code>SYN-STU-9801</code>, open <code>/admin/dashboard</code> and <code>/admin/reports/overdue</code>.</td><td>Both return custom HTTP <code>403</code> page (<code>BR-001</code>, <code>FR-017</code>).</td><td>Both rendered <code>403</code> Forbidden error page.</td><td><strong>PASS</strong></td></tr>
-    <tr><td><code>ST-25</code></td><td><code>NFR-005</code> <em>(Perf)</em></td><td><code>5</code> warmup + <code>20</code> timed Chrome loads each: <code>/catalog</code>, <code>/admin/dashboard</code>, <code>/desk/fines</code> (URL + <code>main</code> asserted).</td><td><code>p95 &lt;= 2000 ms</code> on all three routes.</td><td><code>p95 = 74 ms / 67 ms / 92 ms</code> (<strong>&gt; 20× below limit</strong>; rerun <code>76/87/89 ms</code>).</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>ST-25</code></td><td><code>NFR-005</code> <em>(Perf)</em></td><td><code>5</code> warmup + <code>20</code> timed Chrome loads each: <code>/catalog</code>, <code>/admin/dashboard</code>, <code>/desk/fines</code> (URL + <code>main</code> asserted).</td><td><code>p95 &lt;= 2000 ms</code> on all three routes.</td><td><code>p95 = 57 ms / 60 ms / 63 ms</code> (<strong>&gt; 20× below limit</strong>; earlier run <code>76/87/89 ms</code>).</td><td><strong>PASS</strong></td></tr>
     <tr><td><code>ST-26</code></td><td><code>NFR-007</code> <em>(Sec)</em></td><td><code>HttpClient</code> probes: unauth admin; member admin/desk/report; missing CSRF; IDOR renew; <code>SUSPENDED</code> reserve.</td><td>HTTP <code>302</code>, <code>403</code>, <code>403</code>, <code>403</code> (no mutation), <code>403</code>.</td><td>All 5 probes returned exact expected codes; zero mutation.</td><td><strong>PASS</strong></td></tr>
     <tr><td><code>ST-27</code></td><td><code>NFR-004</code> <em>(Offline/Resp)</em></td><td>CDP <code>1440×900</code> &amp; <code>390×844</code> (<code>innerWidth</code> asserted) across librarian &amp; member routes + HTTP 200 + console logs.</td><td><code>0</code> CDN, overflow <code>&lt;= 1 px</code>, HTTP <code>200</code>, <code>0</code> <code>SEVERE</code> JS logs.</td><td>All checks passed with <code>0</code> CDN, <code>0</code> 500s, <code>0</code> JS errors (<code>REV-S3-011</code>).</td><td><strong>PASS</strong></td></tr>
+    <tr><td>ST-28</td><td>UC-10 / LMS-013</td><td>Sign in as syn-lib-0001 and open /me/account.</td><td>403 denial without member cooldown section.</td><td>403 visible. Cooldown heading absent.</td><td><strong>PASS</strong></td></tr>
   </tbody>
 </table>
 
@@ -290,7 +291,7 @@ Full repository sources: `docs/05-testing/TEST_PLAN.md`, `TRACEABILITY_MATRIX.md
     <tr><td><code>UC-07</code></td><td>Renew Active Loan</td><td><code>FR-024</code></td><td><code>BR-003..006,011</code></td><td><code>LMS-014</code> (Done)</td><td><code>LoanRenewalServiceUnitTest</code>, <code>LoanPolicyUnitTest</code>, <code>DomainBoundaryMatrixUnitTest</code></td><td><code>LoanRenewalServiceTest</code>, <code>LoanRenewalControllerTest</code>, <code>LoanRenewalSecurityTest</code>, <code>Sprint3ReviewFindingsRegressionTest</code></td><td><code>ST-13,14,26</code></td></tr>
     <tr><td><code>UC-08</code></td><td>Reserve / Cancel Hold</td><td><code>FR-020..023</code></td><td><code>BR-011..014</code></td><td><code>LMS-008,017,012</code> (Done)</td><td><code>ReservationServiceUnitTest</code>, <code>ReservationExpiryServiceUnitTest</code>, <code>NotificationServiceUnitTest</code>, <code>BookReturnedEventListenerUnitTest</code>, <code>NaturalIdGeneratorUnitTest</code>, <code>EnumValuesTest</code></td><td><code>ReservationFlowIntegrationTest</code>, <code>RepositoryQueryTest</code>, <code>AssociationTest</code>, <code>MemberCirculationGuardLiveStatusTest</code>, <code>Sprint3ReviewFindingsRegressionTest</code></td><td><code>ST-15..18,26,27</code></td></tr>
     <tr><td><code>UC-09</code></td><td>Pay/Waive Fine &amp; Lost</td><td><code>FR-005,014,015,025..027*</code></td><td><code>BR-007..011,015,017</code></td><td><code>LMS-009,011</code> (Done), <code>LMS-016*</code></td><td><code>OverdueFineServiceUnitTest</code>, <code>FineSettlementServiceUnitTest</code>, <code>FineSummaryServiceUnitTest</code>, <code>FineCalculatorTest</code>, <code>DomainBoundaryMatrixUnitTest</code></td><td><code>OverdueFineServiceTest</code>, <code>FineSettlementServiceTest</code>, <code>FineSummaryServiceTest</code>, <code>FinesControllerTest</code>, <code>FineSettlementControllerTest</code>, <code>FinesSecurityTest</code>, <code>FineSettlementSecurityTest</code>, <code>FinesTemplatesTest</code>, <code>Sprint3ReviewFindingsRegressionTest</code></td><td><code>ST-19,20,25</code></td></tr>
-    <tr><td><code>UC-10</code></td><td>Member Self-Service</td><td><code>FR-008,018</code></td><td><code>BR-001,002,006,010,013</code></td><td><code>LMS-013</code> (Done)</td><td><code>MemberAccountServiceUnitTest</code>, <code>FineSummaryServiceUnitTest</code></td><td><code>MemberAccountServiceTest</code>, <code>MemberAccountControllerTest</code>, <code>MemberAccountTemplatesTest</code>, <code>MemberInspectionSecurityTest</code>, <code>SuspendedMemberAuthIntegrationTest</code></td><td><code>ST-21,22</code></td></tr>
+    <tr><td><code>UC-10</code></td><td>Member Self-Service</td><td><code>FR-008,018</code></td><td><code>BR-001,002,006,010,013</code></td><td><code>LMS-013</code> (Done)</td><td><code>MemberAccountServiceUnitTest</code>, <code>FineSummaryServiceUnitTest</code></td><td><code>MemberAccountServiceTest</code>, <code>MemberAccountControllerTest</code>, <code>MemberAccountTemplatesTest</code>, <code>MemberInspectionSecurityTest</code>, <code>SuspendedMemberAuthIntegrationTest</code></td><td><code>ST-21,22,28</code></td></tr>
     <tr><td><code>UC-11</code></td><td>Dashboard &amp; Reports</td><td><code>FR-014,015,028,029,032*</code></td><td><code>BR-001,007,008,011</code></td><td><code>LMS-015,021</code> (Done), <code>LMS-019*</code></td><td><code>DashboardServiceUnitTest</code>, <code>OperationalReportServiceUnitTest</code>, <code>FineSummaryServiceUnitTest</code></td><td><code>DashboardServiceTest</code>, <code>OperationalReportServiceTest</code>, <code>DashboardAndReportControllerTest</code></td><td><code>ST-23..25,27</code></td></tr>
     <tr><td><code>Init</code></td><td>Seed v2 Startup</td><td><code>FR-019</code></td><td><code>BR-017,018</code></td><td><code>LMS-002</code> (Done)</td><td><code>SeedDateShifterTest</code></td><td><code>SeedDataLoader{Counts,DateShift,Guard,Idempotency,Integrity,LostLoan}Test</code>, <code>LibraryManagementApplicationTests</code></td><td>All + <code>80</code> Py</td></tr>
   </tbody>
@@ -306,7 +307,7 @@ Full repository sources: `docs/05-testing/TEST_PLAN.md`, `TRACEABILITY_MATRIX.md
     <tr><td><code>NFR-002</code></td><td>Desk Efficiency</td><td><code>ST-09..12</code>, <code>ST-19..20</code>, <code>USER_MANUAL.md</code></td><td><strong>PASS</strong></td><td><code>NFR-008</code></td><td>Credential Hygiene</td><td>BCrypt <code>account_credentials</code>, <code>0</code> JSON pwd</td><td><strong>PASS</strong></td></tr>
     <tr><td><code>NFR-003</code></td><td>ACID Integrity</td><td><code>@MockitoSpyBean</code> rollback tests, <code>BR-017</code></td><td><strong>PASS</strong></td><td><code>NFR-009</code></td><td>Synthetic Privacy</td><td><code>@synthetic.lms.local</code>, <code>test_seed_data.py</code></td><td><strong>PASS</strong></td></tr>
     <tr><td><code>NFR-004</code></td><td>Offline Runtime</td><td><code>ST-27</code> (<code>0</code> CDN, <code>0</code> JS err, <code>&lt;=1px</code>)</td><td><strong>PASS</strong></td><td><code>NFR-010</code></td><td>Maintainability/Patterns</td><td>GoF State/Observer, Spec, <code>DCD-4a..4d</code></td><td><strong>PASS</strong></td></tr>
-    <tr><td><code>NFR-005</code></td><td>Latency (<code>&lt;=2000ms</code>)</td><td><code>ST-25</code> <code>p95 = 74 / 67 / 92 ms</code></td><td><strong>PASS</strong></td><td><code>NFR-011</code></td><td>Testability (TDD)</td><td><strong>550/550</strong> Maven + <strong>80/80</strong> Python</td><td><strong>PASS</strong></td></tr>
+    <tr><td><code>NFR-005</code></td><td>Latency (<code>&lt;=2000ms</code>)</td><td><code>ST-25</code> <code>p95 = 74 / 67 / 63 ms</code></td><td><strong>PASS</strong></td><td><code>NFR-011</code></td><td>Testability (TDD)</td><td><strong>551/551</strong> Maven + <strong>80/80</strong> Python</td><td><strong>PASS</strong></td></tr>
     <tr><td><code>NFR-006</code></td><td>Startup &amp; Seed</td><td><code>&lt; 10 s</code> startup + Seed v2 idempotent</td><td><strong>PASS</strong></td><td><code>NFR-012</code></td><td>Portability / DB Safety</td><td><code>--release 17</code>, <code>data/db</code> untracked</td><td><strong>PASS</strong></td></tr>
   </tbody>
 </table>
@@ -438,7 +439,7 @@ All nine prior black-box SSDs (`SSD-1`..`SSD-4` in `SPRINT1_SSD.md`, `SSD-5`..`S
 
 <!-- landscape:start -->
 <h2 id="part-5--burndown-velocity-chart-trello-evidence">Part 5 — Burndown, Velocity Chart &amp; Trello Evidence</h2>
-<p>Generated reproducibly offline via <code>tools/agile/make_sprint3_charts.py</code> directly from <code>docs/04-sprints/sprint-3/SPRINT_BACKLOG.md</code> §7. All <strong>24/24 pts</strong> reached <code>0</code> remaining on Day 7 (<code>2027-01-05</code>), leaving Days 8–11 dedicated to the ROI test pyramid, UML/manual deliverables, independent Codex review, and strict TDD fixes.</p>
+<p>Generated reproducibly offline via <code>tools/agile/make_sprint3_charts.py</code> directly from <code>docs/04-sprints/sprint-3/SPRINT_BACKLOG.md</code> §7. At the end of December 31, 5 points remained. Merge 109e2b5 closed them on January 1 at 00:00 TRT. Only the ideal line extends to the deadline.</p>
 <h3>5.1 Sprint 3 Burndown Chart (<code>2026-12-29</code> to <code>2027-01-12</code>)</h3>
 <img src="images/sprint-3-burndown.svg" alt="Sprint 3 Burndown Chart" style="max-height: 132mm;">
 <!-- landscape:end -->
@@ -469,7 +470,7 @@ All nine prior black-box SSDs (`SSD-1`..`SSD-4` in `SPRINT1_SSD.md`, `SSD-5`..`S
 
 ---
 
-# Part 6 — UI Gallery, User Manual & Skydive Demo Script
+# Part 6 — UI Gallery and User Manual
 
 ## 6.1 Responsive `v1.0` User Interface Gallery (`1440px` Desktop & `390px` Mobile — `0` CDNs)
 
@@ -573,33 +574,23 @@ All `25` Thymeleaf templates use exclusively local assets (`lms.css`, `sidebar.j
 - **Step-by-Step Member Workflows (`ROLE_MEMBER`):** View IDOR-safe **`/me/account`** (`Active Loans`, `30-Day Cooldowns`, fines, holds); **Reserve** unavailable circulating titles on `/catalog/{isbn13}`; **Renew** eligible loans once (`+30` d → `checkout + 60`, blocked if overdue/blocked/reserved); **Cancel** own holds; read/dismiss in-app hold alerts on **`/me/notifications`**.
 - **Core Business Rules (`BR-001`..`BR-018`):** Quotas `7/3/3` (`BR-002`); `30`-day loans (`BR-003`); max `1` renewal (`BR-004`/`005`); `30`-day post-renewal cooldown (`BR-006`); zero grace & uncapped `0.25 TRY/day` fine (`BR-007`..`009`); settlement only on closed loans & live `BR-011` blocking (`BR-010`/`011`); FIFO holds & `3`-day `READY` window (`BR-012`/`013`); non-circulating `referenceOnly` (`BR-014`); personal ID card (`BR-016`); single `ACTIVE` loan/copy (`BR-017`); 100% synthetic data (`BR-018`).
 
-## 6.3 Skydive + NVIDIA Recording Demo Script (`docs/04-sprints/sprint-3/DEMO_SCRIPT.md`)
-
-- **Recording Protocol (NVIDIA App / GeForce Experience):** Press **`Alt+F9`** to start (fallback: **`Alt+Z` → Record → Start**), wait `2 s`, execute 8 deterministic scenes (**`~8:30` min**, strictly inside HW05's **`5–10 min`** window), hold **`3 s`** on final green `BUILD SUCCESS`, then press **`Alt+F9`** to stop and save (`%USERPROFILE%\Videos\NVIDIA\...`).
-- **8-Scene Flow:** (1) Login negative/happy & Dashboard KPIs → (2) Catalog, `referenceOnly` & GoF copy guard → (3) `SYN-STU-0018` `SUSPENDED` guard → (4) Checkout blocked/happy & Return Observer → (5) FIFO Reservations, reserve-on-behalf & Hold Expiry → (6) Fines `BR-010` (`FINE-0033` vs. `FINE-0032`) & Overdue Report parity → (7) Member `/me/account`, `/me/notifications`, DevTools `0` CDN & `390px` drawer → (8) **Live Visible-Browser Selenium WebDriver 4 Run** (3 tests):
-
-```powershell
-$tests = @(
-  "st07AuthLoginLogoutHappy",
-  "st08AuthWrongPasswordRejected",
-  "st23DashboardAndReportConsistent"
-) -join "+"
-mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem `
-  "-Dselenium.headless=false" "-Dselenium.slowMoMs=400" `
-  "-Dit.test=FunctionalFlowsSystemIT#$tests"
-```
-
----
-
 <div style="page-break-before: always;"></div>
 
 # Part 7 — Independent Review & Whole-Project Retrospective
+
+## Final Sprint Review — January 1, 2027
+
+**Outcome.** All six selected stories shipped (24/24 points). FIFO holds and notifications (LMS-017), cancellation and expiry (012), fine settlement (011), renewal (014), dashboard (015) and overdue reporting (021) complete the circulation workflow. The release delivers 17 of 21 stories (80.95%) and 72 of 88 points (81.8%).
+
+**Deferred scope.** Lost-copy settlement (016) would exceed the 24-point velocity. Public browsing (018), CSV export (019) and ISBN lookup (020) remain optional follow-ups.
+
+**Demo evidence.** The rehearsal covered a blocked checkout, successful issue and return, hold expiry, settlement permissions and dashboard totals. Section 6.2 provides the walkthrough. ST-07, ST-08 and ST-23 passed in visible Chrome. The recording is a separate submission.
 
 ## 7.1 Independent Read-Only Codex Audit (`docs/04-sprints/sprint-3/REVIEW.md`)
 
 - **Auditor:** OpenAI Codex **`gpt-6.3-astra`** (`effort: high`, `sandbox: read-only`, `task_id: review-myc4bzwv-e52059bc`, `thread_id: 01a2ce25-b131-75c0-83e1-36ad1c1b73e3`, `175.5 s`, auditing `hw04-final..bdc6378` without modifying any code).
 - **Initial Findings (`5dd26ce`):** `0` Critical, **`5` High (`REV-S3-001`..`005`)**, **`7` Medium (`REV-S3-006`..`012`)**, `4` Low (`REV-S3-013`..`016`), `2` Info (`REV-S3-017`..`018`).
-- **Strict TDD Remediation (`fix/sprint-3-review-findings` → `07d196e`):** Failing regression tests (`cc8f748`) → surgical patches (`80d06ba`, `31` files) → **`550/550` Maven tests green** (incl. `LmsUserDetailsServiceUnitTest`).
+- **Strict TDD Remediation (`fix/sprint-3-review-findings` → `07d196e`):** Failing regression tests (`cc8f748`) → surgical patches (`80d06ba`, `31` files) → **`551/551` Maven tests green** (incl. `LmsUserDetailsServiceUnitTest`).
 - **Final Audit Verdict:** **`PASS — 0 Critical, 0 High, 0 Medium open`** (`REV-S3-001`..`013`, `015`, `016` **Resolved**; `REV-S3-014` Low intentionally documented as sequential E2E journey design for `v1.1`). Complete defect details & fix commits are listed in §3.6.
 
 ## 7.2 Whole-Project Retrospective (`docs/04-sprints/sprint-3/RETROSPECTIVE.md`)
@@ -610,7 +601,7 @@ mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem `
 |---|---:|---:|---:|---:|
 | Main Java classes / Test Java files | `74` / `31` | `113` / `56` | **`142` / `97`** | `+68` / `+66` |
 | Thymeleaf templates / Offline static assets | `13` / `2` | `21` / `2` | **`25` / `3`** | `+12` / `+1` |
-| Pure Unit / Integration / System (Maven) | `132` (mixed) / `0` | `269` (mixed) / `0` | **`280` / `243` / `27` (`550`)** | **`4.2×` growth** |
+| Pure Unit / Integration / System (Maven) | `132` (mixed) / `0` | `269` (mixed) / `0` | **`280` / `243` / `28` (`551`)** | **`4.2×` growth** |
 | Python Seed v2 / CSRF forms / External CDNs | `80` / `7` / `0` | `80` / `18` / `0` | **`80` / `24` / `0`** | `100%` offline |
 | Tracked `data/db` / Missing CSE305 headers | `0` / `0` | `0` / `0` | **`0` / `0`** | `100%` compliant |
 
@@ -622,13 +613,13 @@ mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem `
 | **`ACT-S3-02`** | Shared `FineSummaryService` across `/desk/fines`, `/admin/dashboard`, `/admin/reports/overdue`, `/me/account` | **Closed** | `c908308`, `109e2b5`, `80d06ba` |
 | **`ACT-S3-03`** | Pre-batch `Book.authors` (`N+1` fix) + thread-safe monotonic `NaturalIdGenerator` | **Closed** | `c908308`, `acb2955`, `80d06ba` |
 | **`ACT-S3-04`** | Archive unauthenticated `trello-start.png`, `trello-mid.png`, `trello-end.png` | **Closed** | `7f658b6`, `f406599`, `8fee262` |
-| **`ACT-S3-05`** | Verify Render Free Docker auto-deploy (`main`) after `v1.0` merge & live smoke checks | **Closed (Done)** | Deploy `dep-dcrdtdrrjlhs73faps40` (`main` @ `be4c673` / `v1.0`, `live` `2026-12-31T23:04:04Z`): `/login` `200`, unauth `/admin/dashboard` `302`, librarian `syn-lib-0001` dashboard `200` (`782`, `187.50`), `/desk/reservations` `200`, `/admin/reports/overdue` `200`, `/h2-console` `404`, member `SYN-STU-0001` `/me/account` & `/me/notifications` `200`, `/admin/dashboard` `403`. |
+| **`ACT-S3-05`** | Verify Render Free Docker auto-deploy (`main`) after `v1.0` merge & live smoke checks | **Closed (Done)** | Deploy `dep-dcrdtdrrjlhs73faps40` (`main` @ `be4c673` / original deployment, `live` `2026-12-31T23:04:04Z`): `/login` `200`, unauth `/admin/dashboard` `302`, librarian `syn-lib-0001` dashboard `200` (`782`, `187.50`), `/desk/reservations` `200`, `/admin/reports/overdue` `200`, `/h2-console` `404`, member `SYN-STU-0001` `/me/account` & `/me/notifications` `200`, `/admin/dashboard` `403`. |
 
 ### What Went Well, What Didn't Go Well & Whole-Project Lessons Learned
 
 - **What Went Well:**
   1. *Predictable velocity & scope discipline:* **`100%`** delivery across all 3 sprints (`26`, `22`, `24` pts; avg `24.0 pts/sprint`, `RISK-H01 = 0.138`).
-  2. *ROI-aligned test pyramid:* **`280` pure Mockito unit > `243` integration > `27` real-browser Selenium/NFR = `550/550` Maven** + `80/80` Python Seed v2.
+  2. *ROI-aligned test pyramid:* **`280` pure Mockito unit > `243` integration > `28` real-browser Selenium/NFR = `551/551` Maven** + `80/80` Python Seed v2.
   3. *High-value independent cross-review:* Read-only Codex `gpt-6.3-astra` uncovered `5` High concurrency/locking defects and `7` Medium issues that happy-path E2E tests alone missed; all resolved via Red→Green TDD.
   4. *100% offline reproducibility:* Zero external CDNs (`NFR-004`), leak-free PDFs, synced UML diagrams, and automated packaging.
 - **What Didn't Go Well & Challenges Overcome:**
@@ -643,13 +634,12 @@ mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem `
 
 # Part 8 — Offline Run Guide, Packaging & Release
 
-## 8.1 Reproducible Commands (Windows PowerShell — 100% Offline)
+## 8.1 Reproducible Commands (Windows PowerShell — Local execution)
 
 ```powershell
-.\tools\set-author.ps1 ibrahim                    # or: omer (--local only)
 mvn.cmd -B test                                   # 523/523 Surefire (280 Unit + 243 Integration)
-mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem  # 27/27 Selenium/NFR
-python -m unittest discover -s tools/data/tests   # 80/80 Seed v2 OK
+mvn.cmd -B test-compile failsafe:integration-test failsafe:verify -Psystem  # 28/28 Selenium/NFR
+python -m unittest discover -s tools/data/tests   # One raw-cache check skips in the ZIP
 python tools/agile/validate_backlog.py            # OVERALL: PASS
 python tools/agile/make_sprint3_charts.py         # Regenerates burndown & velocity SVG/PNG
 .\mvnw.cmd spring-boot:run                        # Starts offline at http://localhost:8080
@@ -670,4 +660,5 @@ python tools/export-pdf.py `
 | Version | Date | Author(s) | Summary |
 |---|---|---|---|
 | `1.0` | `2027-01-01` | Ibrahim Temur (`231805033`, PO & QA) · Omer Faruk Kuş (`231805026`, SM) | Initial HW05 Option B — Sprint 3 / MVP `v1.0` release report (`539/539` Maven + `80/80` Python). |
-| `1.1` | `2027-01-01` | Ibrahim Temur (`231805033`, PO & QA) · Omer Faruk Kuş (`231805026`, SM) | Complete standalone edition: added full 21-story Product Backlog, Sprint 3 Acceptance Criteria & Tasks, full Test Plan details, full `UC-01`..`UC-11` & `NFR-001`..`NFR-012` Traceability Matrix, full 29-defect Register w/ steps & fix commits, `LmsUserDetailsServiceUnitTest` (`550/550` Maven), synced `DCD-4a/4b/4c`, step-by-step User Manual, Skydive+NVIDIA `Alt+F9` Demo Script, `ACT-S3-05` closed w/ Render evidence, What Went Well/Didn't Go Well, and blue clickable Live Demo links. |
+| `1.1` | `2027-01-01` | Ibrahim Temur (`231805033`, PO & QA) · Omer Faruk Kuş (`231805026`, SM) | Complete standalone edition: added full 21-story Product Backlog, Sprint 3 Acceptance Criteria & Tasks, full Test Plan details, full `UC-01`..`UC-11` & `NFR-001`..`NFR-012` Traceability Matrix, full 29-defect Register w/ steps & fix commits, `LmsUserDetailsServiceUnitTest` (`550/550` Maven), synced `DCD-4a/4b/4c`, step-by-step User Manual, `ACT-S3-05` closed w/ Render evidence, What Went Well/Didn't Go Well, and blue clickable Live Demo links. |
+| 1.2 | 2027-01-01 | Ibrahim Temur and Omer Faruk Kuş | Corrected dates and percentages, added the sprint review and ST-28, and updated test totals. |

@@ -8,13 +8,18 @@
 - **Last Updated:** 2027-01-01
 - **Active Team Member:** Omer Faruk Kuş (`231805026` — Scrum Master / Release Manager)
 - **Team Members:** Ibrahim Temur (`231805033` — Product Owner & QA Lead) & Omer Faruk Kuş (`231805026` — Scrum Master & Release Manager)
-- **Active Branch:** `develop` *(post-`v1.0` release closure; `main` at annotated tag **`v1.0`** / `be4c673`; Render live demo `dep-dcrdtdrrjlhs73faps40` tracks `main` directly)*
+- **Active Branch:** develop. The annotated v1.0 tag identifies the submission on main.
 - **Repository:** `https://github.com/ibrahimtemur/cse305-library-management-system` (Public)
-- **Current Phase:** **HW05 Option B — Sprint 3 / MVP `v1.0` COMPLETE** *(Due `2027-01-12 23:59`; `6/6` Sprint 3 stories `Done`, `24/24 pts`, `v1.0 = 72/88 pts` / `17/21` stories; **`550/550` Maven + `80/80` Python tests green**; Codex `REVIEW.md` & Visual QA **PASS**; **`v1.0` standalone PDF (`39` pp) synced to `main`, `v1.0` tag, ZIP & GitHub Release**; Render live demo **`ACT-S3-05` LIVE & VERIFIED**).*
+- **Current Phase:** HW05 Option B, release report edition 1.2. Video recording and individual ADUZEM uploads remain pending.
 
 ---
 
 ## 0. Active Handoff Checkpoint
+
+2027-01-01 — Ibrahim Temur verified ST-28, the ST-12 explicit wait, 523 Surefire tests, 28 Selenium/NFR checks, 80 Python tests and backlog validation. Chrome p95 was 57/60/63 ms. Omer Faruk Kuş owns the corrected merge-date charts, report edition 1.2, recording guide and v1.0 release refresh. The report omits recording instructions. Use the release asset digests for current checksums.
+
+### Historical checkpoint before the submission audit
+
 - **Active Branch & Verified SHAs:** `develop` & `main` synced at annotated tag **`v1.0`** (`git diff main..develop` empty; `git status --short` empty).
 - **Release Deliverables & Checksums:**
   - **GitHub Release (`v1.0`, Latest):** `https://github.com/ibrahimtemur/cse305-library-management-system/releases/tag/v1.0`

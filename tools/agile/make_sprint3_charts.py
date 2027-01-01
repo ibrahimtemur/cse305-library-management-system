@@ -111,7 +111,7 @@ def build_burndown_svg(rows: List[BurndownRow]) -> str:
 
     x_ticks: List[str] = []
     for r in rows:
-        if r.day % 2 == 0 or r.day == max_day:
+        if r.day % 2 == 0 or r.day in (3, max_day):
             x = sx(r.day)
             x_ticks.append(f'<line x1="{x:.1f}" y1="{mt}" x2="{x:.1f}" y2="{mt + ph}" stroke="#e2e8f0" stroke-width="1"/>')
             x_ticks.append(f'<text x="{x:.1f}" y="{mt + ph + 24}" text-anchor="middle" font-size="12" fill="#334155" font-weight="600">{html.escape(r.date[5:])}</text>')
@@ -146,9 +146,9 @@ def build_burndown_svg(rows: List[BurndownRow]) -> str:
   <polyline points="{actual_pts}" fill="none" stroke="#0f766e" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
   {dots}
   <g>
-    <rect x="{min(sx(last_d) - 110, w - mr - 336):.1f}" y="{sy(last_v) - 72:.1f}" width="320" height="50" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
-    <text x="{min(sx(last_d) - 110, w - mr - 336) + 12:.1f}" y="{sy(last_v) - 51:.1f}" font-size="12" fill="#065f46" font-weight="700">0 pts remaining — 6/6 stories Done</text>
-    <text x="{min(sx(last_d) - 110, w - mr - 336) + 12:.1f}" y="{sy(last_v) - 33:.1f}" font-size="11" fill="#334155">LMS-017, 012, 011, 014, 015, 021 (v1.0 MVP+)</text>
+    <rect x="{min(sx(last_d) + 22, w - mr - 336):.1f}" y="{sy(last_v) - 72:.1f}" width="320" height="50" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
+    <text x="{min(sx(last_d) + 22, w - mr - 336) + 12:.1f}" y="{sy(last_v) - 51:.1f}" font-size="12" fill="#065f46" font-weight="700">0 pts remaining — 6/6 stories Done</text>
+    <text x="{min(sx(last_d) + 22, w - mr - 336) + 12:.1f}" y="{sy(last_v) - 33:.1f}" font-size="11" fill="#334155">LMS-017, 012, 011, 014, 015, 021 (v1.0 MVP+)</text>
   </g>
   <text x="28" y="{mt + ph / 2:.1f}" transform="rotate(-90 28 {mt + ph / 2:.1f})" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1e293b">Remaining Story Points (pts)</text>
   <text x="{ml + pw / 2:.1f}" y="{h - 42}" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1e293b">Sprint 3 Calendar Day (2026-12-29 to 2027-01-12)</text>
@@ -207,7 +207,7 @@ def build_velocity_svg() -> str:
   <rect width="{w}" height="{h}" fill="#ffffff"/>
   <rect x="16" y="16" width="{w - 32}" height="{h - 32}" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
   <text x="{ml}" y="52" font-size="22" font-weight="700" fill="#0f172a">3-Sprint Team Velocity — CSE305 Library Management System (v1.0)</text>
-  <text x="{ml}" y="76" font-size="13" fill="#475569">Cumulative Delivered: 72 / 88 pts (17 / 21 stories = 81.8%) · 3-Sprint Average Velocity: 24.0 pts / sprint</text>
+  <text x="{ml}" y="76" font-size="13" fill="#475569">Cumulative Delivered: 72 / 88 pts (81.8%) · 17 / 21 stories (80.95%) · 3-Sprint Average Velocity: 24.0 pts / sprint</text>
   <g transform="translate({w - mr - 420}, 90)">
     <rect x="0" y="0" width="420" height="30" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
     <rect x="12" y="8" width="16" height="14" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>

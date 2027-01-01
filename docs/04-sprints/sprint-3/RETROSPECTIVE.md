@@ -52,8 +52,8 @@
 | **Pure Unit tests (Level 1 — zero Spring/H2)** | — *(mixed)* | — *(mixed)* | **`280`** (`32` classes) | Explicit ROI tier |
 | **Integration / Slice tests (Level 2 — Spring/H2/MockMvc)** | — *(mixed)* | — *(mixed)* | **`243`** (`58` classes) | Explicit ROI tier |
 | **Surefire Total (`mvn.cmd -B test`)** | `132` | `269` | **`523`** (`90` classes) | **`+391` (`4.0×`)** |
-| **System / E2E + NFR tests (Level 3 — Selenium 4 `-Psystem`)** | `0` | `0` | **`27`** (`2` classes) | **`+27` (`ST-01`..`27`)** |
-| **Grand Total Automated Maven Tests** | `132` | `269` | **`550`** (`0` fail/err/skip) | **ROI: `280 > 243 > 27` (PASS)** |
+| **System / E2E + NFR tests (Level 3 — Selenium 4 `-Psystem`)** | `0` | `0` | **`28`** (`2` classes) | **`+28` (`ST-01`..`28`)** |
+| **Grand Total Automated Maven Tests** | `132` | `269` | **`551`** (`0` fail/err/skip) | **ROI: `280 > 243 > 28` (PASS)** |
 | Python Seed v2 tests (`tools/data/tests/`) | `80` | `80` | **`80`** (`OK`) | Stable |
 | CSRF-protected POST forms | `7` | `18` | **`24 / 24`** (`100%`) | **`+17`** |
 | External CDN URLs (`NFR-004`) | `0` | `0` | **`0`** | Strictly offline |
@@ -62,7 +62,7 @@
 | Backlog Validator (`validate_backlog.py`) | `PASS` | `PASS` | **`OVERALL: PASS`** | Byte-exact vs `28c40d9` |
 | `ST-25` (`NFR-005`) Chrome `p95` (`<= 2000 ms`) | — | — | **`74 ms` / `67 ms` / `92 ms`** | `> 20×` faster than target |
 
-- **Git Authorship Balance (`hw04-final..07d196e`, prior to this closure branch):** `13` commits **Ibrahim Temur** / `19` commits **Omer Faruk Kuş** (Ibrahim also delivered the `200`-test pure Mockito suite, `27` Selenium/NFR tests, Step 6A testing suite, and all Step 7.1–7.2 Codex review fixes; Omer delivered `LMS-011`, `014`, `015`, `021`, Step 6B UML/charts/Trello/manuals, and this closure retrospective).
+- **Git Authorship Balance (`hw04-final..07d196e`, prior to this closure branch):** `13` commits **Ibrahim Temur** / `19` commits **Omer Faruk Kuş** (Ibrahim also delivered the `200`-test pure Mockito suite, `28` Selenium/NFR tests, Step 6A testing suite, and all Step 7.1–7.2 Codex review fixes; Omer delivered `LMS-011`, `014`, `015`, `021`, Step 6B UML/charts/Trello/manuals, and this closure retrospective).
 
 ---
 
@@ -82,7 +82,7 @@
 
 ### 3.1 What Went Well
 1. **Predictable Velocity & Disciplined Scope Control (`Option X`):** Across all three sprints, the team delivered **`100%` of committed stories** (`26`, `22`, `24` pts; avg `24.0 pts/sprint`) without missing a deadline or forcing premature scope bloat. Deferring `LMS-016`/`018`/`019`/`020` (`16 pts`) kept `v1.0` cohesive and high-quality.
-2. **True ROI-Aligned Test Pyramid (`550/550` Maven + `80/80` Python):** Separating `280` fast zero-Spring pure unit tests from `243` Spring/H2 integration tests and `27` real-browser Selenium WebDriver 4 + NFR system tests achieved optimal feedback speed while measuring real latency (`ST-25` `p95` `67–92 ms`), security probes (`ST-26`), and responsive/offline hygiene (`ST-27`).
+2. **True ROI-Aligned Test Pyramid (`551/551` Maven + `80/80` Python):** Separating `280` fast zero-Spring pure unit tests from `243` Spring/H2 integration tests and `28` real-browser Selenium WebDriver 4 + NFR system tests achieved optimal feedback speed while measuring real latency (`ST-25` `p95` `67–92 ms`), security probes (`ST-26`), and responsive/offline hygiene (`ST-27`).
 3. **High-Value Two-Agent Cross-Review (Antigravity ↔ Codex `gpt-6.3-astra`):** Using an independent read-only auditor that did not author the implementation produced genuine engineering value. Codex **`gpt-6.3-astra`** (`effort: high`, `review-myc4bzwv-e52059bc`) caught **`5` High concurrency/locking/ID-generation defects** (`REV-S3-001`..`005`) and **`7` Medium business-rule/security/test-rigor defects** (`REV-S3-006`..`012`) that happy-path E2E tests alone had missed. Fixing all of them via strict Red→Green TDD (`cc8f748` → `80d06ba`) materially hardened `v1.0`.
 4. **100% Offline, Leak-Free, Reproducible Pipeline:** Every asset — `25` Thymeleaf templates, `lms.css`, `sidebar.js`, `favicon.svg`, `10` new Sprint 3 UML `.mmd`/`.svg`/`.png` diagrams, `2` chart generators, Seed v2 (`80/80`), and PDF/ZIP tooling — runs cleanly offline with zero external CDNs (`NFR-004`).
 
